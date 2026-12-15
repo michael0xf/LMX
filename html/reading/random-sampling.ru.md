@@ -646,9 +646,9 @@ Uniform distribution задаёт равномерность на выбранн
 
 [Integration](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-content) даёт sampling конкретную цель: оценить суммарный вклад функции по области.
 
-![Разные способы заполнить область](images/random-sampling-2.ru.svg)
+![Распределение задаёт частоты, а не вид чисел](images/random-sampling-3.ru.svg)
 
-Сравнение условное: случайная выборка может иметь скопления, а low-discrepancy sequence строится ради равномерного покрытия.
+Условные одинаковые интервалы показывают равномерный шанс слева и большую частоту около центра справа. Это объяснение формы распределений, а не измеренная выборка: отдельный конечный опыт не обязан повторить ровно эти высоты.
 
 <a id="reading-quote-2"></a>
 
@@ -664,6 +664,10 @@ Low-discrepancy sequences, например Sobol, целенаправленн�
 <a id="reading-connection-keys-randomness"></a>
 
 Для simulation важны свойства выборки, а для [cryptographic randomness](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-content) дополнительно нужна непредсказуемость для противника.
+
+![Разные способы заполнить область](images/random-sampling-2.ru.svg)
+
+Сравнение условное: случайная выборка может иметь скопления, а low-discrepancy sequence строится ради равномерного покрытия.
 
 <a id="reading-navigation-bottom"></a>
 

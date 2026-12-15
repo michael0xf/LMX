@@ -960,9 +960,9 @@ Matrices удобно объединяют повороты и масштаби�
 
 [Collision detection](../read.html?doc=html/reading/collisions.ru.md&lang=ru#reading-content) показывает, зачем координаты объектов нужно привести к согласованному пространству.
 
-![Преобразования сцены](images/vectors-transforms-2.ru.svg)
+![Перестановка transformations меняет точку](images/vectors-transforms-3.ru.svg)
 
-Узлы обозначают части сцены; связи показывают, где искать родительские преобразования.
+Обе схемы начинают с (1, 0), поворачивают на 90° против часовой стрелки вокруг origin и сдвигают на (2, 0). В левом порядке получается (2, 1), в правом — (0, 3): одинаковые transformations в разной последовательности дают разные точки.
 
 <a id="reading-quote-2"></a>
 
@@ -978,6 +978,10 @@ Matrices удобно объединяют повороты и масштаби�
 <a id="reading-connection-splines"></a>
 
 [Splines](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) показывают ещё один геометрический объект, заданный координатами control points.
+
+![Преобразования сцены](images/vectors-transforms-2.ru.svg)
+
+Узлы обозначают части сцены; связи показывают, где искать родительские преобразования.
 
 <a id="reading-navigation-bottom"></a>
 

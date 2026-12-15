@@ -520,6 +520,10 @@ A filename can suggest interpretation, but the bytes and format rules still dete
 
 A partial result should not silently replace a good previous file. A temporary file followed by name replacement is a common approach, but its atomicity and durability must be checked on the target platform. Atomicity means others observe the replacement as a whole rather than partly; durability means the confirmed result survives the specified kinds of failure. Account for short reads, full storage and access failures. Reliable saving specifies failure behaviour as well as the successful write path.
 
+![The name switches between complete versions](images/files-paths-3.en.svg)
+
+This illustrates atomic name replacement when the target system guarantees it: the name refers first to complete old contents, then to complete new contents. The temporary file is prepared before the switch; durability after a failure is a separate guarantee.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Storage, packaging and search / Files and storage media](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-filesystem) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-files-paths)

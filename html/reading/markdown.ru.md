@@ -45,9 +45,9 @@
 
 После преобразования Markdown браузер работает с [HTML и DOM](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-content), а не с исходными звёздочками и отступами.
 
-![Несколько путей к одному объяснению](images/markdown-2.ru.svg)
+![Один source может выглядеть по-разному](images/markdown-3.ru.svg)
 
-Общая статья не требует копирования текста; явные обратные ссылки сохраняют контекст читателя.
+Условный processor A поддерживает table extension, а processor B оставляет эту запись обычным текстом. Проверка публикации нужна с тем processor, который действительно собирает сайт: одинаковый source не гарантирует одинакового набора расширений.
 
 <a id="reading-quote-2"></a>
 
@@ -63,6 +63,10 @@
 <a id="reading-connection-pdf-print"></a>
 
 Для печати важен следующий переход: [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) фиксирует размещение документа на страницах.
+
+![Несколько путей к одному объяснению](images/markdown-2.ru.svg)
+
+Общая статья не требует копирования текста; явные обратные ссылки сохраняют контекст читателя.
 
 <a id="reading-navigation-bottom"></a>
 

@@ -1,0 +1,6757 @@
+{
+  "summary": {
+    "rendered": 420,
+    "errors": [],
+    "elapsed_seconds": 24.11,
+    "width_min": 420,
+    "width_median": 639.5,
+    "width_max": 908,
+    "height_min": 300,
+    "height_max": 605,
+    "total_svg_bytes": 13384812,
+    "creature_counts": {
+      "2": 70,
+      "3": 70,
+      "4": 70,
+      "5": 70,
+      "6": 70,
+      "7": 70
+    },
+    "font_bytes_median": 3452.0,
+    "width_buckets": {
+      "0-600": 151,
+      "600-760": 187,
+      "760-921": 82
+    }
+  },
+  "rows": [
+    {
+      "topic": "memory",
+      "figure": 1,
+      "variant": "memory_lifetime",
+      "kind": "memory",
+      "language": "ru",
+      "width": 595,
+      "height": 446,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27535,
+      "font_bytes": 3796
+    },
+    {
+      "topic": "memory",
+      "figure": 1,
+      "variant": "memory_lifetime",
+      "kind": "memory",
+      "language": "en",
+      "width": 595,
+      "height": 435,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26177,
+      "font_bytes": 3140
+    },
+    {
+      "topic": "memory",
+      "figure": 2,
+      "variant": "memory_fragmentation",
+      "kind": "memory",
+      "language": "ru",
+      "width": 563,
+      "height": 447,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29611,
+      "font_bytes": 3556
+    },
+    {
+      "topic": "memory",
+      "figure": 2,
+      "variant": "memory_fragmentation",
+      "kind": "memory",
+      "language": "en",
+      "width": 563,
+      "height": 442,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28255,
+      "font_bytes": 3056
+    },
+    {
+      "topic": "memory",
+      "figure": 3,
+      "variant": "memory_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 754,
+      "height": 529,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35855,
+      "font_bytes": 4500
+    },
+    {
+      "topic": "memory",
+      "figure": 3,
+      "variant": "memory_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 735,
+      "height": 548,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34265,
+      "font_bytes": 3716
+    },
+    {
+      "topic": "portable-c",
+      "figure": 1,
+      "variant": "library_contracts",
+      "kind": "tree",
+      "language": "ru",
+      "width": 656,
+      "height": 440,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29765,
+      "font_bytes": 3552
+    },
+    {
+      "topic": "portable-c",
+      "figure": 1,
+      "variant": "library_contracts",
+      "kind": "tree",
+      "language": "en",
+      "width": 638,
+      "height": 370,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29211,
+      "font_bytes": 3312
+    },
+    {
+      "topic": "portable-c",
+      "figure": 2,
+      "variant": "compile_link_run",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 647,
+      "height": 461,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34972,
+      "font_bytes": 4064
+    },
+    {
+      "topic": "portable-c",
+      "figure": 2,
+      "variant": "compile_link_run",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 621,
+      "height": 462,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33597,
+      "font_bytes": 3284
+    },
+    {
+      "topic": "portable-c",
+      "figure": 3,
+      "variant": "portable_c_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 883,
+      "height": 458,
+      "geometry_scale": 0.975,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 39257,
+      "font_bytes": 4916
+    },
+    {
+      "topic": "portable-c",
+      "figure": 3,
+      "variant": "portable_c_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 725,
+      "height": 408,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37022,
+      "font_bytes": 3440
+    },
+    {
+      "topic": "jit-executables",
+      "figure": 1,
+      "variant": "jit_translation",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 773,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27262,
+      "font_bytes": 3944
+    },
+    {
+      "topic": "jit-executables",
+      "figure": 1,
+      "variant": "jit_translation",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 641,
+      "height": 524,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26118,
+      "font_bytes": 3168
+    },
+    {
+      "topic": "jit-executables",
+      "figure": 2,
+      "variant": "jit_abi",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 647,
+      "height": 480,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26617,
+      "font_bytes": 3844
+    },
+    {
+      "topic": "jit-executables",
+      "figure": 2,
+      "variant": "jit_abi",
+      "kind": "sequence",
+      "language": "en",
+      "width": 593,
+      "height": 520,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25389,
+      "font_bytes": 3128
+    },
+    {
+      "topic": "jit-executables",
+      "figure": 3,
+      "variant": "jit_executables_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 818,
+      "height": 567,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30179,
+      "font_bytes": 3460
+    },
+    {
+      "topic": "jit-executables",
+      "figure": 3,
+      "variant": "jit_executables_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 650,
+      "height": 470,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28584,
+      "font_bytes": 3000
+    },
+    {
+      "topic": "arrays-lists",
+      "figure": 1,
+      "variant": "array_index",
+      "kind": "grid",
+      "language": "ru",
+      "width": 531,
+      "height": 382,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 44878,
+      "font_bytes": 8456
+    },
+    {
+      "topic": "arrays-lists",
+      "figure": 1,
+      "variant": "array_index",
+      "kind": "grid",
+      "language": "en",
+      "width": 531,
+      "height": 425,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 44600,
+      "font_bytes": 8244
+    },
+    {
+      "topic": "arrays-lists",
+      "figure": 2,
+      "variant": "collection_tree",
+      "kind": "tree",
+      "language": "ru",
+      "width": 738,
+      "height": 362,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31183,
+      "font_bytes": 3304
+    },
+    {
+      "topic": "arrays-lists",
+      "figure": 2,
+      "variant": "collection_tree",
+      "kind": "tree",
+      "language": "en",
+      "width": 595,
+      "height": 412,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30245,
+      "font_bytes": 2816
+    },
+    {
+      "topic": "arrays-lists",
+      "figure": 3,
+      "variant": "arrays_lists_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 558,
+      "height": 460,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 43563,
+      "font_bytes": 4360
+    },
+    {
+      "topic": "arrays-lists",
+      "figure": 3,
+      "variant": "arrays_lists_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 542,
+      "height": 452,
+      "geometry_scale": 0.65,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 41990,
+      "font_bytes": 3640
+    },
+    {
+      "topic": "maps-hashes",
+      "figure": 1,
+      "variant": "hash_lookup",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 597,
+      "height": 418,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26702,
+      "font_bytes": 3652
+    },
+    {
+      "topic": "maps-hashes",
+      "figure": 1,
+      "variant": "hash_lookup",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 611,
+      "height": 411,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26291,
+      "font_bytes": 3440
+    },
+    {
+      "topic": "maps-hashes",
+      "figure": 2,
+      "variant": "hash_collision",
+      "kind": "graph",
+      "language": "ru",
+      "width": 697,
+      "height": 389,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27626,
+      "font_bytes": 3748
+    },
+    {
+      "topic": "maps-hashes",
+      "figure": 2,
+      "variant": "hash_collision",
+      "kind": "graph",
+      "language": "en",
+      "width": 697,
+      "height": 391,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26483,
+      "font_bytes": 3120
+    },
+    {
+      "topic": "maps-hashes",
+      "figure": 3,
+      "variant": "maps_hashes_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 625,
+      "height": 470,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36577,
+      "font_bytes": 4360
+    },
+    {
+      "topic": "maps-hashes",
+      "figure": 3,
+      "variant": "maps_hashes_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 584,
+      "height": 453,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35633,
+      "font_bytes": 3684
+    },
+    {
+      "topic": "threads-locks",
+      "figure": 1,
+      "variant": "threads_lost_update",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 697,
+      "height": 509,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 39240,
+      "font_bytes": 8608
+    },
+    {
+      "topic": "threads-locks",
+      "figure": 1,
+      "variant": "threads_lost_update",
+      "kind": "sequence",
+      "language": "en",
+      "width": 697,
+      "height": 467,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37780,
+      "font_bytes": 7888
+    },
+    {
+      "topic": "threads-locks",
+      "figure": 2,
+      "variant": "threads_lock_order",
+      "kind": "graph",
+      "language": "ru",
+      "width": 649,
+      "height": 443,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32960,
+      "font_bytes": 3752
+    },
+    {
+      "topic": "threads-locks",
+      "figure": 2,
+      "variant": "threads_lock_order",
+      "kind": "graph",
+      "language": "en",
+      "width": 640,
+      "height": 411,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31941,
+      "font_bytes": 3224
+    },
+    {
+      "topic": "threads-locks",
+      "figure": 3,
+      "variant": "threads_locks_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 829,
+      "height": 456,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37932,
+      "font_bytes": 3828
+    },
+    {
+      "topic": "threads-locks",
+      "figure": 3,
+      "variant": "threads_locks_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 829,
+      "height": 458,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36688,
+      "font_bytes": 3264
+    },
+    {
+      "topic": "events-async",
+      "figure": 1,
+      "variant": "event_dispatch",
+      "kind": "graph",
+      "language": "ru",
+      "width": 625,
+      "height": 457,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25939,
+      "font_bytes": 3972
+    },
+    {
+      "topic": "events-async",
+      "figure": 1,
+      "variant": "event_dispatch",
+      "kind": "graph",
+      "language": "en",
+      "width": 637,
+      "height": 458,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24325,
+      "font_bytes": 3048
+    },
+    {
+      "topic": "events-async",
+      "figure": 2,
+      "variant": "async_late_result",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 616,
+      "height": 490,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26359,
+      "font_bytes": 3568
+    },
+    {
+      "topic": "events-async",
+      "figure": 2,
+      "variant": "async_late_result",
+      "kind": "sequence",
+      "language": "en",
+      "width": 613,
+      "height": 493,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25700,
+      "font_bytes": 3260
+    },
+    {
+      "topic": "events-async",
+      "figure": 3,
+      "variant": "events_async_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 653,
+      "height": 477,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33302,
+      "font_bytes": 4172
+    },
+    {
+      "topic": "events-async",
+      "figure": 3,
+      "variant": "events_async_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 672,
+      "height": 485,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31243,
+      "font_bytes": 3268
+    },
+    {
+      "topic": "unicode-text",
+      "figure": 1,
+      "variant": "unicode_layers",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 595,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33689,
+      "font_bytes": 4088
+    },
+    {
+      "topic": "unicode-text",
+      "figure": 1,
+      "variant": "unicode_layers",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 522,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33117,
+      "font_bytes": 3628
+    },
+    {
+      "topic": "unicode-text",
+      "figure": 2,
+      "variant": "unicode_grapheme",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 696,
+      "height": 438,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36,
+        52,
+        67
+      ],
+      "bytes": 44048,
+      "font_bytes": 9268
+    },
+    {
+      "topic": "unicode-text",
+      "figure": 2,
+      "variant": "unicode_grapheme",
+      "kind": "bytes",
+      "language": "en",
+      "width": 696,
+      "height": 445,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36,
+        52,
+        67
+      ],
+      "bytes": 42244,
+      "font_bytes": 8344
+    },
+    {
+      "topic": "unicode-text",
+      "figure": 3,
+      "variant": "unicode_text_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 816,
+      "height": 564,
+      "geometry_scale": 0.95,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 45075,
+      "font_bytes": 9500
+    },
+    {
+      "topic": "unicode-text",
+      "figure": 3,
+      "variant": "unicode_text_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 822,
+      "height": 544,
+      "geometry_scale": 0.95,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 43450,
+      "font_bytes": 8384
+    },
+    {
+      "topic": "patterns-parsing",
+      "figure": 1,
+      "variant": "lex_parse",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 543,
+      "height": 455,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27425,
+      "font_bytes": 4148
+    },
+    {
+      "topic": "patterns-parsing",
+      "figure": 1,
+      "variant": "lex_parse",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 543,
+      "height": 462,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25725,
+      "font_bytes": 3112
+    },
+    {
+      "topic": "patterns-parsing",
+      "figure": 2,
+      "variant": "expression_grouping",
+      "kind": "tree",
+      "language": "ru",
+      "width": 818,
+      "height": 407,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26286,
+      "font_bytes": 3380
+    },
+    {
+      "topic": "patterns-parsing",
+      "figure": 2,
+      "variant": "expression_grouping",
+      "kind": "tree",
+      "language": "en",
+      "width": 692,
+      "height": 407,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25241,
+      "font_bytes": 2908
+    },
+    {
+      "topic": "patterns-parsing",
+      "figure": 3,
+      "variant": "patterns_parsing_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 701,
+      "height": 567,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31405,
+      "font_bytes": 3812
+    },
+    {
+      "topic": "patterns-parsing",
+      "figure": 3,
+      "variant": "patterns_parsing_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 688,
+      "height": 553,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30371,
+      "font_bytes": 3460
+    },
+    {
+      "topic": "json",
+      "figure": 1,
+      "variant": "json_nested",
+      "kind": "tree",
+      "language": "ru",
+      "width": 743,
+      "height": 444,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30929,
+      "font_bytes": 3872
+    },
+    {
+      "topic": "json",
+      "figure": 1,
+      "variant": "json_nested",
+      "kind": "tree",
+      "language": "en",
+      "width": 745,
+      "height": 397,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29649,
+      "font_bytes": 3120
+    },
+    {
+      "topic": "json",
+      "figure": 2,
+      "variant": "json_validation",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 595,
+      "height": 528,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35749,
+      "font_bytes": 3980
+    },
+    {
+      "topic": "json",
+      "figure": 2,
+      "variant": "json_validation",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 480,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34904,
+      "font_bytes": 3656
+    },
+    {
+      "topic": "json",
+      "figure": 3,
+      "variant": "json_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 638,
+      "height": 507,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37077,
+      "font_bytes": 4844
+    },
+    {
+      "topic": "json",
+      "figure": 3,
+      "variant": "json_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 616,
+      "height": 517,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35239,
+      "font_bytes": 3940
+    },
+    {
+      "topic": "binary-messages",
+      "figure": 1,
+      "variant": "message_round_trip",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 513,
+      "height": 461,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27195,
+      "font_bytes": 3968
+    },
+    {
+      "topic": "binary-messages",
+      "figure": 1,
+      "variant": "message_round_trip",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 513,
+      "height": 462,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25879,
+      "font_bytes": 3164
+    },
+    {
+      "topic": "binary-messages",
+      "figure": 2,
+      "variant": "binary_fields",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 568,
+      "height": 379,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25845,
+      "font_bytes": 3476
+    },
+    {
+      "topic": "binary-messages",
+      "figure": 2,
+      "variant": "binary_fields",
+      "kind": "bytes",
+      "language": "en",
+      "width": 506,
+      "height": 380,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24614,
+      "font_bytes": 2780
+    },
+    {
+      "topic": "binary-messages",
+      "figure": 3,
+      "variant": "binary_messages_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 833,
+      "height": 548,
+      "geometry_scale": 0.975,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34085,
+      "font_bytes": 4536
+    },
+    {
+      "topic": "binary-messages",
+      "figure": 3,
+      "variant": "binary_messages_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 847,
+      "height": 505,
+      "geometry_scale": 0.975,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32056,
+      "font_bytes": 3548
+    },
+    {
+      "topic": "configuration",
+      "figure": 1,
+      "variant": "config_sections",
+      "kind": "tree",
+      "language": "ru",
+      "width": 595,
+      "height": 412,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31049,
+      "font_bytes": 3800
+    },
+    {
+      "topic": "configuration",
+      "figure": 1,
+      "variant": "config_sections",
+      "kind": "tree",
+      "language": "en",
+      "width": 607,
+      "height": 414,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29999,
+      "font_bytes": 3268
+    },
+    {
+      "topic": "configuration",
+      "figure": 2,
+      "variant": "configuration_precedence",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 617,
+      "height": 598,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36645,
+      "font_bytes": 4064
+    },
+    {
+      "topic": "configuration",
+      "figure": 2,
+      "variant": "configuration_precedence",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 524,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35075,
+      "font_bytes": 3220
+    },
+    {
+      "topic": "configuration",
+      "figure": 3,
+      "variant": "configuration_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 800,
+      "height": 497,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36615,
+      "font_bytes": 3988
+    },
+    {
+      "topic": "configuration",
+      "figure": 3,
+      "variant": "configuration_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 800,
+      "height": 454,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35077,
+      "font_bytes": 3268
+    },
+    {
+      "topic": "xml",
+      "figure": 1,
+      "variant": "xml_document",
+      "kind": "tree",
+      "language": "ru",
+      "width": 717,
+      "height": 368,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23660,
+      "font_bytes": 3292
+    },
+    {
+      "topic": "xml",
+      "figure": 1,
+      "variant": "xml_document",
+      "kind": "tree",
+      "language": "en",
+      "width": 622,
+      "height": 370,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23037,
+      "font_bytes": 3004
+    },
+    {
+      "topic": "xml",
+      "figure": 2,
+      "variant": "xml_validation",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 615,
+      "height": 529,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30206,
+      "font_bytes": 4388
+    },
+    {
+      "topic": "xml",
+      "figure": 2,
+      "variant": "xml_validation",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 524,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29119,
+      "font_bytes": 3676
+    },
+    {
+      "topic": "xml",
+      "figure": 3,
+      "variant": "xml_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 653,
+      "height": 483,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33707,
+      "font_bytes": 4016
+    },
+    {
+      "topic": "xml",
+      "figure": 3,
+      "variant": "xml_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 653,
+      "height": 483,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32157,
+      "font_bytes": 3188
+    },
+    {
+      "topic": "html-dom",
+      "figure": 1,
+      "variant": "dom_parts",
+      "kind": "tree",
+      "language": "ru",
+      "width": 767,
+      "height": 440,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30756,
+      "font_bytes": 3572
+    },
+    {
+      "topic": "html-dom",
+      "figure": 1,
+      "variant": "dom_parts",
+      "kind": "tree",
+      "language": "en",
+      "width": 686,
+      "height": 447,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29543,
+      "font_bytes": 2972
+    },
+    {
+      "topic": "html-dom",
+      "figure": 2,
+      "variant": "browser_rendering",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 595,
+      "height": 461,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35186,
+      "font_bytes": 3980
+    },
+    {
+      "topic": "html-dom",
+      "figure": 2,
+      "variant": "browser_rendering",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 530,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34459,
+      "font_bytes": 3672
+    },
+    {
+      "topic": "html-dom",
+      "figure": 3,
+      "variant": "html_dom_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 785,
+      "height": 504,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35185,
+      "font_bytes": 3608
+    },
+    {
+      "topic": "html-dom",
+      "figure": 3,
+      "variant": "html_dom_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 826,
+      "height": 516,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34367,
+      "font_bytes": 3060
+    },
+    {
+      "topic": "markdown",
+      "figure": 1,
+      "variant": "markdown_rendering",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 595,
+      "height": 529,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27478,
+      "font_bytes": 4024
+    },
+    {
+      "topic": "markdown",
+      "figure": 1,
+      "variant": "markdown_rendering",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 486,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26458,
+      "font_bytes": 3548
+    },
+    {
+      "topic": "markdown",
+      "figure": 2,
+      "variant": "shared_document_leaves",
+      "kind": "graph",
+      "language": "ru",
+      "width": 773,
+      "height": 426,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27343,
+      "font_bytes": 3620
+    },
+    {
+      "topic": "markdown",
+      "figure": 2,
+      "variant": "shared_document_leaves",
+      "kind": "graph",
+      "language": "en",
+      "width": 724,
+      "height": 406,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26361,
+      "font_bytes": 3084
+    },
+    {
+      "topic": "markdown",
+      "figure": 3,
+      "variant": "markdown_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 661,
+      "height": 554,
+      "geometry_scale": 0.725,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37049,
+      "font_bytes": 4496
+    },
+    {
+      "topic": "markdown",
+      "figure": 3,
+      "variant": "markdown_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 661,
+      "height": 520,
+      "geometry_scale": 0.725,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35162,
+      "font_bytes": 3444
+    },
+    {
+      "topic": "pdf-print",
+      "figure": 1,
+      "variant": "pdf_layers",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 580,
+      "height": 404,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33436,
+      "font_bytes": 3864
+    },
+    {
+      "topic": "pdf-print",
+      "figure": 1,
+      "variant": "pdf_layers",
+      "kind": "geometry",
+      "language": "en",
+      "width": 580,
+      "height": 405,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32235,
+      "font_bytes": 3120
+    },
+    {
+      "topic": "pdf-print",
+      "figure": 2,
+      "variant": "pdf_output",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 420,
+      "height": 565,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34136,
+      "font_bytes": 4028
+    },
+    {
+      "topic": "pdf-print",
+      "figure": 2,
+      "variant": "pdf_output",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 733,
+      "height": 301,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32938,
+      "font_bytes": 3524
+    },
+    {
+      "topic": "pdf-print",
+      "figure": 3,
+      "variant": "pdf_print_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 586,
+      "height": 432,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 41962,
+      "font_bytes": 3784
+    },
+    {
+      "topic": "pdf-print",
+      "figure": 3,
+      "variant": "pdf_print_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 567,
+      "height": 429,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40672,
+      "font_bytes": 3180
+    },
+    {
+      "topic": "spreadsheets",
+      "figure": 1,
+      "variant": "spreadsheet_cells",
+      "kind": "grid",
+      "language": "ru",
+      "width": 775,
+      "height": 500,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34171,
+      "font_bytes": 4648
+    },
+    {
+      "topic": "spreadsheets",
+      "figure": 1,
+      "variant": "spreadsheet_cells",
+      "kind": "grid",
+      "language": "en",
+      "width": 775,
+      "height": 455,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32945,
+      "font_bytes": 4080
+    },
+    {
+      "topic": "spreadsheets",
+      "figure": 2,
+      "variant": "spreadsheet_dependencies",
+      "kind": "graph",
+      "language": "ru",
+      "width": 681,
+      "height": 420,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27856,
+      "font_bytes": 3676
+    },
+    {
+      "topic": "spreadsheets",
+      "figure": 2,
+      "variant": "spreadsheet_dependencies",
+      "kind": "graph",
+      "language": "en",
+      "width": 673,
+      "height": 378,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26652,
+      "font_bytes": 2984
+    },
+    {
+      "topic": "spreadsheets",
+      "figure": 3,
+      "variant": "spreadsheets_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 814,
+      "height": 484,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36523,
+      "font_bytes": 5084
+    },
+    {
+      "topic": "spreadsheets",
+      "figure": 3,
+      "variant": "spreadsheets_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 814,
+      "height": 483,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34885,
+      "font_bytes": 4128
+    },
+    {
+      "topic": "compression",
+      "figure": 1,
+      "variant": "compression_repetition",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 636,
+      "height": 471,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37446,
+      "font_bytes": 4112
+    },
+    {
+      "topic": "compression",
+      "figure": 1,
+      "variant": "compression_repetition",
+      "kind": "bytes",
+      "language": "en",
+      "width": 653,
+      "height": 467,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36462,
+      "font_bytes": 3528
+    },
+    {
+      "topic": "compression",
+      "figure": 2,
+      "variant": "compression_round_trip",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 595,
+      "height": 529,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34953,
+      "font_bytes": 3964
+    },
+    {
+      "topic": "compression",
+      "figure": 2,
+      "variant": "compression_round_trip",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 529,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33945,
+      "font_bytes": 3308
+    },
+    {
+      "topic": "compression",
+      "figure": 3,
+      "variant": "compression_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 756,
+      "height": 503,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37479,
+      "font_bytes": 3848
+    },
+    {
+      "topic": "compression",
+      "figure": 3,
+      "variant": "compression_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 793,
+      "height": 483,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36000,
+      "font_bytes": 3096
+    },
+    {
+      "topic": "archives",
+      "figure": 1,
+      "variant": "archive_members",
+      "kind": "tree",
+      "language": "ru",
+      "width": 721,
+      "height": 407,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25507,
+      "font_bytes": 3920
+    },
+    {
+      "topic": "archives",
+      "figure": 1,
+      "variant": "archive_members",
+      "kind": "tree",
+      "language": "en",
+      "width": 646,
+      "height": 370,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24064,
+      "font_bytes": 3104
+    },
+    {
+      "topic": "archives",
+      "figure": 2,
+      "variant": "archive_extract",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 629,
+      "height": 522,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28778,
+      "font_bytes": 3596
+    },
+    {
+      "topic": "archives",
+      "figure": 2,
+      "variant": "archive_extract",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 605,
+      "height": 462,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28159,
+      "font_bytes": 3596
+    },
+    {
+      "topic": "archives",
+      "figure": 3,
+      "variant": "archives_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 717,
+      "height": 506,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31818,
+      "font_bytes": 3812
+    },
+    {
+      "topic": "archives",
+      "figure": 3,
+      "variant": "archives_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 655,
+      "height": 476,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30649,
+      "font_bytes": 3308
+    },
+    {
+      "topic": "checksums",
+      "figure": 1,
+      "variant": "checksum_compare",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 765,
+      "height": 406,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31062,
+      "font_bytes": 3680
+    },
+    {
+      "topic": "checksums",
+      "figure": 1,
+      "variant": "checksum_compare",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 715,
+      "height": 407,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29993,
+      "font_bytes": 3100
+    },
+    {
+      "topic": "checksums",
+      "figure": 2,
+      "variant": "checksum_corruption",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 635,
+      "height": 605,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 43192,
+      "font_bytes": 4364
+    },
+    {
+      "topic": "checksums",
+      "figure": 2,
+      "variant": "checksum_corruption",
+      "kind": "bytes",
+      "language": "en",
+      "width": 635,
+      "height": 600,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 41200,
+      "font_bytes": 3176
+    },
+    {
+      "topic": "checksums",
+      "figure": 3,
+      "variant": "checksums_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 815,
+      "height": 475,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38504,
+      "font_bytes": 4320
+    },
+    {
+      "topic": "checksums",
+      "figure": 3,
+      "variant": "checksums_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 824,
+      "height": 484,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36649,
+      "font_bytes": 3268
+    },
+    {
+      "topic": "files-paths",
+      "figure": 1,
+      "variant": "filesystem_names",
+      "kind": "tree",
+      "language": "ru",
+      "width": 723,
+      "height": 402,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24304,
+      "font_bytes": 3648
+    },
+    {
+      "topic": "files-paths",
+      "figure": 1,
+      "variant": "filesystem_names",
+      "kind": "tree",
+      "language": "en",
+      "width": 603,
+      "height": 370,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 22876,
+      "font_bytes": 2828
+    },
+    {
+      "topic": "files-paths",
+      "figure": 2,
+      "variant": "write_layers",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 611,
+      "height": 522,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29149,
+      "font_bytes": 3804
+    },
+    {
+      "topic": "files-paths",
+      "figure": 2,
+      "variant": "write_layers",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 486,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28454,
+      "font_bytes": 3544
+    },
+    {
+      "topic": "files-paths",
+      "figure": 3,
+      "variant": "files_paths_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 776,
+      "height": 532,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32407,
+      "font_bytes": 4260
+    },
+    {
+      "topic": "files-paths",
+      "figure": 3,
+      "variant": "files_paths_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 725,
+      "height": 507,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30758,
+      "font_bytes": 3208
+    },
+    {
+      "topic": "sql",
+      "figure": 1,
+      "variant": "sql_table",
+      "kind": "grid",
+      "language": "ru",
+      "width": 685,
+      "height": 458,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34071,
+      "font_bytes": 4268
+    },
+    {
+      "topic": "sql",
+      "figure": 1,
+      "variant": "sql_table",
+      "kind": "grid",
+      "language": "en",
+      "width": 685,
+      "height": 454,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32552,
+      "font_bytes": 3276
+    },
+    {
+      "topic": "sql",
+      "figure": 2,
+      "variant": "sql_transaction",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 599,
+      "height": 596,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36822,
+      "font_bytes": 4344
+    },
+    {
+      "topic": "sql",
+      "figure": 2,
+      "variant": "sql_transaction",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 599,
+      "height": 529,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35150,
+      "font_bytes": 3432
+    },
+    {
+      "topic": "sql",
+      "figure": 3,
+      "variant": "sql_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 864,
+      "height": 591,
+      "geometry_scale": 0.975,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36758,
+      "font_bytes": 4104
+    },
+    {
+      "topic": "sql",
+      "figure": 3,
+      "variant": "sql_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 864,
+      "height": 549,
+      "geometry_scale": 0.975,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35143,
+      "font_bytes": 3096
+    },
+    {
+      "topic": "key-value",
+      "figure": 1,
+      "variant": "kv_lookup",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 760,
+      "height": 300,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24847,
+      "font_bytes": 3680
+    },
+    {
+      "topic": "key-value",
+      "figure": 1,
+      "variant": "kv_lookup",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 420,
+      "height": 549,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24208,
+      "font_bytes": 3264
+    },
+    {
+      "topic": "key-value",
+      "figure": 2,
+      "variant": "kv_compare_swap",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 617,
+      "height": 492,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27347,
+      "font_bytes": 4168
+    },
+    {
+      "topic": "key-value",
+      "figure": 2,
+      "variant": "kv_compare_swap",
+      "kind": "sequence",
+      "language": "en",
+      "width": 553,
+      "height": 493,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25666,
+      "font_bytes": 3304
+    },
+    {
+      "topic": "key-value",
+      "figure": 3,
+      "variant": "key_value_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 744,
+      "height": 504,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34126,
+      "font_bytes": 4204
+    },
+    {
+      "topic": "key-value",
+      "figure": 3,
+      "variant": "key_value_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 744,
+      "height": 511,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33025,
+      "font_bytes": 3744
+    },
+    {
+      "topic": "document-database",
+      "figure": 1,
+      "variant": "document_nested",
+      "kind": "tree",
+      "language": "ru",
+      "width": 648,
+      "height": 406,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30311,
+      "font_bytes": 3552
+    },
+    {
+      "topic": "document-database",
+      "figure": 1,
+      "variant": "document_nested",
+      "kind": "tree",
+      "language": "en",
+      "width": 604,
+      "height": 368,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28942,
+      "font_bytes": 2740
+    },
+    {
+      "topic": "document-database",
+      "figure": 2,
+      "variant": "document_references",
+      "kind": "graph",
+      "language": "ru",
+      "width": 544,
+      "height": 413,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32640,
+      "font_bytes": 3584
+    },
+    {
+      "topic": "document-database",
+      "figure": 2,
+      "variant": "document_references",
+      "kind": "graph",
+      "language": "en",
+      "width": 460,
+      "height": 413,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31400,
+      "font_bytes": 2968
+    },
+    {
+      "topic": "document-database",
+      "figure": 3,
+      "variant": "document_database_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 648,
+      "height": 486,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38525,
+      "font_bytes": 4144
+    },
+    {
+      "topic": "document-database",
+      "figure": 3,
+      "variant": "document_database_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 648,
+      "height": 450,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36935,
+      "font_bytes": 3460
+    },
+    {
+      "topic": "scientific-arrays",
+      "figure": 1,
+      "variant": "scientific_dimensions",
+      "kind": "matrix",
+      "language": "ru",
+      "width": 828,
+      "height": 481,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31401,
+      "font_bytes": 4688
+    },
+    {
+      "topic": "scientific-arrays",
+      "figure": 1,
+      "variant": "scientific_dimensions",
+      "kind": "matrix",
+      "language": "en",
+      "width": 828,
+      "height": 477,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30183,
+      "font_bytes": 4008
+    },
+    {
+      "topic": "scientific-arrays",
+      "figure": 2,
+      "variant": "scientific_chunks",
+      "kind": "grid",
+      "language": "ru",
+      "width": 485,
+      "height": 428,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29853,
+      "font_bytes": 3628
+    },
+    {
+      "topic": "scientific-arrays",
+      "figure": 2,
+      "variant": "scientific_chunks",
+      "kind": "grid",
+      "language": "en",
+      "width": 547,
+      "height": 392,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28432,
+      "font_bytes": 2824
+    },
+    {
+      "topic": "scientific-arrays",
+      "figure": 3,
+      "variant": "scientific_arrays_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 627,
+      "height": 446,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33389,
+      "font_bytes": 4304
+    },
+    {
+      "topic": "scientific-arrays",
+      "figure": 3,
+      "variant": "scientific_arrays_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 627,
+      "height": 439,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32563,
+      "font_bytes": 3764
+    },
+    {
+      "topic": "sockets",
+      "figure": 1,
+      "variant": "socket_exchange",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 562,
+      "height": 491,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30460,
+      "font_bytes": 3648
+    },
+    {
+      "topic": "sockets",
+      "figure": 1,
+      "variant": "socket_exchange",
+      "kind": "sequence",
+      "language": "en",
+      "width": 553,
+      "height": 448,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29440,
+      "font_bytes": 3108
+    },
+    {
+      "topic": "sockets",
+      "figure": 2,
+      "variant": "tcp_framing",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 542,
+      "height": 430,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35969,
+      "font_bytes": 3720
+    },
+    {
+      "topic": "sockets",
+      "figure": 2,
+      "variant": "tcp_framing",
+      "kind": "bytes",
+      "language": "en",
+      "width": 542,
+      "height": 435,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34921,
+      "font_bytes": 3244
+    },
+    {
+      "topic": "sockets",
+      "figure": 3,
+      "variant": "sockets_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 860,
+      "height": 499,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 39750,
+      "font_bytes": 4288
+    },
+    {
+      "topic": "sockets",
+      "figure": 3,
+      "variant": "sockets_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 902,
+      "height": 466,
+      "geometry_scale": 0.95,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38075,
+      "font_bytes": 3348
+    },
+    {
+      "topic": "names-addresses",
+      "figure": 1,
+      "variant": "dns_delegation",
+      "kind": "tree",
+      "language": "ru",
+      "width": 595,
+      "height": 406,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24474,
+      "font_bytes": 3440
+    },
+    {
+      "topic": "names-addresses",
+      "figure": 1,
+      "variant": "dns_delegation",
+      "kind": "tree",
+      "language": "en",
+      "width": 595,
+      "height": 370,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23577,
+      "font_bytes": 3096
+    },
+    {
+      "topic": "names-addresses",
+      "figure": 2,
+      "variant": "dns_cached_answer",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 600,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26170,
+      "font_bytes": 3536
+    },
+    {
+      "topic": "names-addresses",
+      "figure": 2,
+      "variant": "dns_cached_answer",
+      "kind": "sequence",
+      "language": "en",
+      "width": 607,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25452,
+      "font_bytes": 3180
+    },
+    {
+      "topic": "names-addresses",
+      "figure": 3,
+      "variant": "names_addresses_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 797,
+      "height": 474,
+      "geometry_scale": 0.825,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30408,
+      "font_bytes": 3648
+    },
+    {
+      "topic": "names-addresses",
+      "figure": 3,
+      "variant": "names_addresses_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 776,
+      "height": 466,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29609,
+      "font_bytes": 3368
+    },
+    {
+      "topic": "http",
+      "figure": 1,
+      "variant": "http_request_response",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 626,
+      "height": 492,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31587,
+      "font_bytes": 4060
+    },
+    {
+      "topic": "http",
+      "figure": 1,
+      "variant": "http_request_response",
+      "kind": "sequence",
+      "language": "en",
+      "width": 626,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30284,
+      "font_bytes": 3188
+    },
+    {
+      "topic": "http",
+      "figure": 2,
+      "variant": "http_cache",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 651,
+      "height": 338,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33706,
+      "font_bytes": 3744
+    },
+    {
+      "topic": "http",
+      "figure": 2,
+      "variant": "http_cache",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 651,
+      "height": 337,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32553,
+      "font_bytes": 3048
+    },
+    {
+      "topic": "http",
+      "figure": 3,
+      "variant": "http_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 703,
+      "height": 511,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40439,
+      "font_bytes": 4076
+    },
+    {
+      "topic": "http",
+      "figure": 3,
+      "variant": "http_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 532,
+      "height": 441,
+      "geometry_scale": 0.65,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38856,
+      "font_bytes": 3364
+    },
+    {
+      "topic": "ssh-files",
+      "figure": 1,
+      "variant": "secure_peer_identity",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 634,
+      "height": 492,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25321,
+      "font_bytes": 4104
+    },
+    {
+      "topic": "ssh-files",
+      "figure": 1,
+      "variant": "secure_peer_identity",
+      "kind": "sequence",
+      "language": "en",
+      "width": 553,
+      "height": 493,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23616,
+      "font_bytes": 3144
+    },
+    {
+      "topic": "ssh-files",
+      "figure": 2,
+      "variant": "sftp_transfer",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 615,
+      "height": 529,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30498,
+      "font_bytes": 4352
+    },
+    {
+      "topic": "ssh-files",
+      "figure": 2,
+      "variant": "sftp_transfer",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 486,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28591,
+      "font_bytes": 3256
+    },
+    {
+      "topic": "ssh-files",
+      "figure": 3,
+      "variant": "ssh_files_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 892,
+      "height": 471,
+      "geometry_scale": 0.95,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30921,
+      "font_bytes": 3992
+    },
+    {
+      "topic": "ssh-files",
+      "figure": 3,
+      "variant": "ssh_files_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 728,
+      "height": 420,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29200,
+      "font_bytes": 2980
+    },
+    {
+      "topic": "mqtt",
+      "figure": 1,
+      "variant": "mqtt_broker",
+      "kind": "graph",
+      "language": "ru",
+      "width": 687,
+      "height": 458,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31848,
+      "font_bytes": 3860
+    },
+    {
+      "topic": "mqtt",
+      "figure": 1,
+      "variant": "mqtt_broker",
+      "kind": "graph",
+      "language": "en",
+      "width": 648,
+      "height": 458,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30699,
+      "font_bytes": 3168
+    },
+    {
+      "topic": "mqtt",
+      "figure": 2,
+      "variant": "mqtt_topic_tree",
+      "kind": "tree",
+      "language": "ru",
+      "width": 730,
+      "height": 413,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32286,
+      "font_bytes": 3296
+    },
+    {
+      "topic": "mqtt",
+      "figure": 2,
+      "variant": "mqtt_topic_tree",
+      "kind": "tree",
+      "language": "en",
+      "width": 596,
+      "height": 407,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31761,
+      "font_bytes": 3064
+    },
+    {
+      "topic": "mqtt",
+      "figure": 3,
+      "variant": "mqtt_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 874,
+      "height": 456,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37631,
+      "font_bytes": 4024
+    },
+    {
+      "topic": "mqtt",
+      "figure": 3,
+      "variant": "mqtt_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 874,
+      "height": 450,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36398,
+      "font_bytes": 3216
+    },
+    {
+      "topic": "fieldbus",
+      "figure": 1,
+      "variant": "fieldbus_shared_line",
+      "kind": "graph",
+      "language": "ru",
+      "width": 769,
+      "height": 390,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24481,
+      "font_bytes": 3596
+    },
+    {
+      "topic": "fieldbus",
+      "figure": 1,
+      "variant": "fieldbus_shared_line",
+      "kind": "graph",
+      "language": "en",
+      "width": 769,
+      "height": 388,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23312,
+      "font_bytes": 2880
+    },
+    {
+      "topic": "fieldbus",
+      "figure": 2,
+      "variant": "fieldbus_frame",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 649,
+      "height": 414,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25987,
+      "font_bytes": 3528
+    },
+    {
+      "topic": "fieldbus",
+      "figure": 2,
+      "variant": "fieldbus_frame",
+      "kind": "bytes",
+      "language": "en",
+      "width": 646,
+      "height": 374,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24781,
+      "font_bytes": 2764
+    },
+    {
+      "topic": "fieldbus",
+      "figure": 3,
+      "variant": "fieldbus_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 845,
+      "height": 511,
+      "geometry_scale": 0.95,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30162,
+      "font_bytes": 3952
+    },
+    {
+      "topic": "fieldbus",
+      "figure": 3,
+      "variant": "fieldbus_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 732,
+      "height": 500,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28688,
+      "font_bytes": 3104
+    },
+    {
+      "topic": "encryption",
+      "figure": 1,
+      "variant": "authenticated_encryption",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 743,
+      "height": 389,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30926,
+      "font_bytes": 3536
+    },
+    {
+      "topic": "encryption",
+      "figure": 1,
+      "variant": "authenticated_encryption",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 764,
+      "height": 434,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30215,
+      "font_bytes": 3108
+    },
+    {
+      "topic": "encryption",
+      "figure": 2,
+      "variant": "encrypted_message_parts",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 777,
+      "height": 414,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33500,
+      "font_bytes": 4112
+    },
+    {
+      "topic": "encryption",
+      "figure": 2,
+      "variant": "encrypted_message_parts",
+      "kind": "bytes",
+      "language": "en",
+      "width": 777,
+      "height": 364,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31520,
+      "font_bytes": 2920
+    },
+    {
+      "topic": "encryption",
+      "figure": 3,
+      "variant": "encryption_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 860,
+      "height": 541,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38639,
+      "font_bytes": 4420
+    },
+    {
+      "topic": "encryption",
+      "figure": 3,
+      "variant": "encryption_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 819,
+      "height": 517,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37382,
+      "font_bytes": 3576
+    },
+    {
+      "topic": "public-key",
+      "figure": 1,
+      "variant": "public_key_agreement",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 553,
+      "height": 493,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23870,
+      "font_bytes": 3552
+    },
+    {
+      "topic": "public-key",
+      "figure": 1,
+      "variant": "public_key_agreement",
+      "kind": "sequence",
+      "language": "en",
+      "width": 553,
+      "height": 486,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 22748,
+      "font_bytes": 2748
+    },
+    {
+      "topic": "public-key",
+      "figure": 2,
+      "variant": "digital_signature",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 615,
+      "height": 530,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29245,
+      "font_bytes": 4176
+    },
+    {
+      "topic": "public-key",
+      "figure": 2,
+      "variant": "digital_signature",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 530,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28191,
+      "font_bytes": 3504
+    },
+    {
+      "topic": "public-key",
+      "figure": 3,
+      "variant": "public_key_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 719,
+      "height": 529,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32384,
+      "font_bytes": 4084
+    },
+    {
+      "topic": "public-key",
+      "figure": 3,
+      "variant": "public_key_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 727,
+      "height": 504,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30624,
+      "font_bytes": 3232
+    },
+    {
+      "topic": "hash-authentication",
+      "figure": 1,
+      "variant": "hash_digest",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 591,
+      "height": 311,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30557,
+      "font_bytes": 3648
+    },
+    {
+      "topic": "hash-authentication",
+      "figure": 1,
+      "variant": "hash_digest",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 591,
+      "height": 311,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29607,
+      "font_bytes": 3052
+    },
+    {
+      "topic": "hash-authentication",
+      "figure": 2,
+      "variant": "mac_authentication",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 615,
+      "height": 529,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35026,
+      "font_bytes": 3836
+    },
+    {
+      "topic": "hash-authentication",
+      "figure": 2,
+      "variant": "mac_authentication",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 530,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34093,
+      "font_bytes": 3372
+    },
+    {
+      "topic": "hash-authentication",
+      "figure": 3,
+      "variant": "hash_authentication_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 807,
+      "height": 536,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 39605,
+      "font_bytes": 3644
+    },
+    {
+      "topic": "hash-authentication",
+      "figure": 3,
+      "variant": "hash_authentication_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 741,
+      "height": 518,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38691,
+      "font_bytes": 3508
+    },
+    {
+      "topic": "keys-randomness",
+      "figure": 1,
+      "variant": "key_generation",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 722,
+      "height": 342,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25909,
+      "font_bytes": 3936
+    },
+    {
+      "topic": "keys-randomness",
+      "figure": 1,
+      "variant": "key_generation",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 722,
+      "height": 339,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25333,
+      "font_bytes": 3600
+    },
+    {
+      "topic": "keys-randomness",
+      "figure": 2,
+      "variant": "key_derivation_contexts",
+      "kind": "tree",
+      "language": "ru",
+      "width": 745,
+      "height": 480,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27201,
+      "font_bytes": 3964
+    },
+    {
+      "topic": "keys-randomness",
+      "figure": 2,
+      "variant": "key_derivation_contexts",
+      "kind": "tree",
+      "language": "en",
+      "width": 688,
+      "height": 413,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25317,
+      "font_bytes": 2936
+    },
+    {
+      "topic": "keys-randomness",
+      "figure": 3,
+      "variant": "keys_randomness_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 782,
+      "height": 432,
+      "geometry_scale": 0.825,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32986,
+      "font_bytes": 4360
+    },
+    {
+      "topic": "keys-randomness",
+      "figure": 3,
+      "variant": "keys_randomness_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 782,
+      "height": 433,
+      "geometry_scale": 0.825,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31399,
+      "font_bytes": 3244
+    },
+    {
+      "topic": "base64",
+      "figure": 1,
+      "variant": "base64_bits",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 541,
+      "height": 442,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38962,
+      "font_bytes": 3512
+    },
+    {
+      "topic": "base64",
+      "figure": 1,
+      "variant": "base64_bits",
+      "kind": "bytes",
+      "language": "en",
+      "width": 541,
+      "height": 442,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38283,
+      "font_bytes": 3168
+    },
+    {
+      "topic": "base64",
+      "figure": 2,
+      "variant": "base64_round_trip",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 595,
+      "height": 572,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36348,
+      "font_bytes": 4500
+    },
+    {
+      "topic": "base64",
+      "figure": 2,
+      "variant": "base64_round_trip",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 530,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34689,
+      "font_bytes": 3564
+    },
+    {
+      "topic": "base64",
+      "figure": 3,
+      "variant": "base64_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 639,
+      "height": 440,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 39090,
+      "font_bytes": 4376
+    },
+    {
+      "topic": "base64",
+      "figure": 3,
+      "variant": "base64_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 594,
+      "height": 427,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37679,
+      "font_bytes": 3536
+    },
+    {
+      "topic": "pixels",
+      "figure": 1,
+      "variant": "pixel_channels",
+      "kind": "grid",
+      "language": "ru",
+      "width": 543,
+      "height": 359,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28601,
+      "font_bytes": 3412
+    },
+    {
+      "topic": "pixels",
+      "figure": 1,
+      "variant": "pixel_channels",
+      "kind": "grid",
+      "language": "en",
+      "width": 543,
+      "height": 360,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27982,
+      "font_bytes": 2820
+    },
+    {
+      "topic": "pixels",
+      "figure": 2,
+      "variant": "image_decode_scale",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 541,
+      "height": 418,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28932,
+      "font_bytes": 4092
+    },
+    {
+      "topic": "pixels",
+      "figure": 2,
+      "variant": "image_decode_scale",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 513,
+      "height": 412,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27458,
+      "font_bytes": 3164
+    },
+    {
+      "topic": "pixels",
+      "figure": 3,
+      "variant": "pixels_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 780,
+      "height": 555,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37924,
+      "font_bytes": 4364
+    },
+    {
+      "topic": "pixels",
+      "figure": 3,
+      "variant": "pixels_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 643,
+      "height": 491,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35698,
+      "font_bytes": 3656
+    },
+    {
+      "topic": "raster-vector",
+      "figure": 1,
+      "variant": "vector_shape_grid",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 518,
+      "height": 372,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31974,
+      "font_bytes": 2312
+    },
+    {
+      "topic": "raster-vector",
+      "figure": 1,
+      "variant": "vector_shape_grid",
+      "kind": "geometry",
+      "language": "en",
+      "width": 494,
+      "height": 367,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32055,
+      "font_bytes": 2592
+    },
+    {
+      "topic": "raster-vector",
+      "figure": 2,
+      "variant": "vector_rasterization",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 577,
+      "height": 417,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34792,
+      "font_bytes": 3836
+    },
+    {
+      "topic": "raster-vector",
+      "figure": 2,
+      "variant": "vector_rasterization",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 541,
+      "height": 418,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34019,
+      "font_bytes": 3308
+    },
+    {
+      "topic": "raster-vector",
+      "figure": 3,
+      "variant": "raster_vector_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 760,
+      "height": 548,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35419,
+      "font_bytes": 3328
+    },
+    {
+      "topic": "raster-vector",
+      "figure": 3,
+      "variant": "raster_vector_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 814,
+      "height": 538,
+      "geometry_scale": 0.975,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34590,
+      "font_bytes": 3244
+    },
+    {
+      "topic": "graphics-pipeline",
+      "figure": 1,
+      "variant": "render_stages",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 651,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26905,
+      "font_bytes": 3916
+    },
+    {
+      "topic": "graphics-pipeline",
+      "figure": 1,
+      "variant": "render_stages",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26226,
+      "font_bytes": 3536
+    },
+    {
+      "topic": "graphics-pipeline",
+      "figure": 2,
+      "variant": "depth_overlap",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 710,
+      "height": 513,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24771,
+      "font_bytes": 3196
+    },
+    {
+      "topic": "graphics-pipeline",
+      "figure": 2,
+      "variant": "depth_overlap",
+      "kind": "geometry",
+      "language": "en",
+      "width": 708,
+      "height": 508,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23494,
+      "font_bytes": 2536
+    },
+    {
+      "topic": "graphics-pipeline",
+      "figure": 3,
+      "variant": "graphics_pipeline_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 783,
+      "height": 545,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32797,
+      "font_bytes": 4468
+    },
+    {
+      "topic": "graphics-pipeline",
+      "figure": 3,
+      "variant": "graphics_pipeline_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 706,
+      "height": 500,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30537,
+      "font_bytes": 3352
+    },
+    {
+      "topic": "vectors-transforms",
+      "figure": 1,
+      "variant": "coordinates_transform",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 539,
+      "height": 446,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28731,
+      "font_bytes": 3232
+    },
+    {
+      "topic": "vectors-transforms",
+      "figure": 1,
+      "variant": "coordinates_transform",
+      "kind": "geometry",
+      "language": "en",
+      "width": 537,
+      "height": 449,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27569,
+      "font_bytes": 2568
+    },
+    {
+      "topic": "vectors-transforms",
+      "figure": 2,
+      "variant": "scene_hierarchy",
+      "kind": "tree",
+      "language": "ru",
+      "width": 595,
+      "height": 368,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32208,
+      "font_bytes": 3136
+    },
+    {
+      "topic": "vectors-transforms",
+      "figure": 2,
+      "variant": "scene_hierarchy",
+      "kind": "tree",
+      "language": "en",
+      "width": 595,
+      "height": 363,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31689,
+      "font_bytes": 2900
+    },
+    {
+      "topic": "vectors-transforms",
+      "figure": 3,
+      "variant": "vectors_transforms_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 833,
+      "height": 562,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 48896,
+      "font_bytes": 8928
+    },
+    {
+      "topic": "vectors-transforms",
+      "figure": 3,
+      "variant": "vectors_transforms_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 852,
+      "height": 569,
+      "geometry_scale": 0.95,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 47811,
+      "font_bytes": 8372
+    },
+    {
+      "topic": "collisions",
+      "figure": 1,
+      "variant": "collision_bounds",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 485,
+      "height": 461,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 22474,
+      "font_bytes": 3368
+    },
+    {
+      "topic": "collisions",
+      "figure": 1,
+      "variant": "collision_bounds",
+      "kind": "geometry",
+      "language": "en",
+      "width": 470,
+      "height": 451,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 21104,
+      "font_bytes": 2588
+    },
+    {
+      "topic": "collisions",
+      "figure": 2,
+      "variant": "collision_stages",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 613,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29067,
+      "font_bytes": 3656
+    },
+    {
+      "topic": "collisions",
+      "figure": 2,
+      "variant": "collision_stages",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 591,
+      "height": 418,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28307,
+      "font_bytes": 3376
+    },
+    {
+      "topic": "collisions",
+      "figure": 3,
+      "variant": "collisions_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 559,
+      "height": 515,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28948,
+      "font_bytes": 3356
+    },
+    {
+      "topic": "collisions",
+      "figure": 3,
+      "variant": "collisions_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 558,
+      "height": 452,
+      "geometry_scale": 0.65,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27778,
+      "font_bytes": 3096
+    },
+    {
+      "topic": "sprites",
+      "figure": 1,
+      "variant": "sprite_atlas",
+      "kind": "grid",
+      "language": "ru",
+      "width": 528,
+      "height": 382,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32917,
+      "font_bytes": 3016
+    },
+    {
+      "topic": "sprites",
+      "figure": 1,
+      "variant": "sprite_atlas",
+      "kind": "grid",
+      "language": "en",
+      "width": 535,
+      "height": 373,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32431,
+      "font_bytes": 2360
+    },
+    {
+      "topic": "sprites",
+      "figure": 2,
+      "variant": "sprite_animation",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 727,
+      "height": 388,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31739,
+      "font_bytes": 3188
+    },
+    {
+      "topic": "sprites",
+      "figure": 2,
+      "variant": "sprite_animation",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 649,
+      "height": 384,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30821,
+      "font_bytes": 2712
+    },
+    {
+      "topic": "sprites",
+      "figure": 3,
+      "variant": "sprites_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 672,
+      "height": 458,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36472,
+      "font_bytes": 3680
+    },
+    {
+      "topic": "sprites",
+      "figure": 3,
+      "variant": "sprites_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 670,
+      "height": 463,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35249,
+      "font_bytes": 3120
+    },
+    {
+      "topic": "tilemaps",
+      "figure": 1,
+      "variant": "tilemap_palette",
+      "kind": "grid",
+      "language": "ru",
+      "width": 529,
+      "height": 402,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27655,
+      "font_bytes": 3384
+    },
+    {
+      "topic": "tilemaps",
+      "figure": 1,
+      "variant": "tilemap_palette",
+      "kind": "grid",
+      "language": "en",
+      "width": 532,
+      "height": 395,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27034,
+      "font_bytes": 2736
+    },
+    {
+      "topic": "tilemaps",
+      "figure": 2,
+      "variant": "tilemap_layers",
+      "kind": "tree",
+      "language": "ru",
+      "width": 618,
+      "height": 368,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25912,
+      "font_bytes": 3440
+    },
+    {
+      "topic": "tilemaps",
+      "figure": 2,
+      "variant": "tilemap_layers",
+      "kind": "tree",
+      "language": "en",
+      "width": 595,
+      "height": 363,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24843,
+      "font_bytes": 2848
+    },
+    {
+      "topic": "tilemaps",
+      "figure": 3,
+      "variant": "tilemaps_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 587,
+      "height": 438,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38244,
+      "font_bytes": 4028
+    },
+    {
+      "topic": "tilemaps",
+      "figure": 3,
+      "variant": "tilemaps_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 585,
+      "height": 440,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36625,
+      "font_bytes": 3300
+    },
+    {
+      "topic": "gui",
+      "figure": 1,
+      "variant": "gui_event_state",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 729,
+      "height": 417,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32852,
+      "font_bytes": 3744
+    },
+    {
+      "topic": "gui",
+      "figure": 1,
+      "variant": "gui_event_state",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 475,
+      "height": 418,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31806,
+      "font_bytes": 3172
+    },
+    {
+      "topic": "gui",
+      "figure": 2,
+      "variant": "gui_control_tree",
+      "kind": "tree",
+      "language": "ru",
+      "width": 645,
+      "height": 396,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31874,
+      "font_bytes": 2760
+    },
+    {
+      "topic": "gui",
+      "figure": 2,
+      "variant": "gui_control_tree",
+      "kind": "tree",
+      "language": "en",
+      "width": 622,
+      "height": 363,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31655,
+      "font_bytes": 2756
+    },
+    {
+      "topic": "gui",
+      "figure": 3,
+      "variant": "gui_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 749,
+      "height": 470,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37116,
+      "font_bytes": 3628
+    },
+    {
+      "topic": "gui",
+      "figure": 3,
+      "variant": "gui_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 749,
+      "height": 465,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36198,
+      "font_bytes": 3132
+    },
+    {
+      "topic": "fonts",
+      "figure": 1,
+      "variant": "text_shaping",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 549,
+      "height": 417,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27332,
+      "font_bytes": 3760
+    },
+    {
+      "topic": "fonts",
+      "figure": 1,
+      "variant": "text_shaping",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 583,
+      "height": 412,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26430,
+      "font_bytes": 3176
+    },
+    {
+      "topic": "fonts",
+      "figure": 2,
+      "variant": "font_baseline",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 672,
+      "height": 407,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36,
+        172
+      ],
+      "bytes": 25395,
+      "font_bytes": 3612
+    },
+    {
+      "topic": "fonts",
+      "figure": 2,
+      "variant": "font_baseline",
+      "kind": "geometry",
+      "language": "en",
+      "width": 672,
+      "height": 395,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36,
+        172
+      ],
+      "bytes": 24393,
+      "font_bytes": 2948
+    },
+    {
+      "topic": "fonts",
+      "figure": 3,
+      "variant": "fonts_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 699,
+      "height": 485,
+      "geometry_scale": 0.725,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32493,
+      "font_bytes": 4508
+    },
+    {
+      "topic": "fonts",
+      "figure": 3,
+      "variant": "fonts_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 590,
+      "height": 483,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30798,
+      "font_bytes": 3608
+    },
+    {
+      "topic": "terminal",
+      "figure": 1,
+      "variant": "terminal_streams",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 611,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31783,
+      "font_bytes": 3068
+    },
+    {
+      "topic": "terminal",
+      "figure": 1,
+      "variant": "terminal_streams",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 585,
+      "height": 418,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31736,
+      "font_bytes": 3248
+    },
+    {
+      "topic": "terminal",
+      "figure": 2,
+      "variant": "terminal_dialogue",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 600,
+      "height": 448,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31685,
+      "font_bytes": 3300
+    },
+    {
+      "topic": "terminal",
+      "figure": 2,
+      "variant": "terminal_dialogue",
+      "kind": "sequence",
+      "language": "en",
+      "width": 565,
+      "height": 449,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30763,
+      "font_bytes": 2808
+    },
+    {
+      "topic": "terminal",
+      "figure": 3,
+      "variant": "terminal_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 575,
+      "height": 393,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38899,
+      "font_bytes": 3572
+    },
+    {
+      "topic": "terminal",
+      "figure": 3,
+      "variant": "terminal_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 605,
+      "height": 400,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38007,
+      "font_bytes": 3100
+    },
+    {
+      "topic": "barcodes",
+      "figure": 1,
+      "variant": "barcode_modules",
+      "kind": "grid",
+      "language": "ru",
+      "width": 499,
+      "height": 362,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36451,
+      "font_bytes": 2872
+    },
+    {
+      "topic": "barcodes",
+      "figure": 1,
+      "variant": "barcode_modules",
+      "kind": "grid",
+      "language": "en",
+      "width": 492,
+      "height": 366,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34490,
+      "font_bytes": 2664
+    },
+    {
+      "topic": "barcodes",
+      "figure": 2,
+      "variant": "barcode_decode",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 615,
+      "height": 417,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28072,
+      "font_bytes": 3376
+    },
+    {
+      "topic": "barcodes",
+      "figure": 2,
+      "variant": "barcode_decode",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 519,
+      "height": 454,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28086,
+      "font_bytes": 3460
+    },
+    {
+      "topic": "barcodes",
+      "figure": 3,
+      "variant": "barcodes_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 663,
+      "height": 484,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 41217,
+      "font_bytes": 3888
+    },
+    {
+      "topic": "barcodes",
+      "figure": 3,
+      "variant": "barcodes_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 835,
+      "height": 507,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40008,
+      "font_bytes": 3432
+    },
+    {
+      "topic": "digital-audio",
+      "figure": 1,
+      "variant": "sampled_wave",
+      "kind": "wave",
+      "language": "ru",
+      "width": 607,
+      "height": 400,
+      "geometry_scale": 0.65,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36008,
+      "font_bytes": 3212
+    },
+    {
+      "topic": "digital-audio",
+      "figure": 1,
+      "variant": "sampled_wave",
+      "kind": "wave",
+      "language": "en",
+      "width": 625,
+      "height": 408,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35644,
+      "font_bytes": 2968
+    },
+    {
+      "topic": "digital-audio",
+      "figure": 2,
+      "variant": "stereo_interleaved",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 734,
+      "height": 409,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38470,
+      "font_bytes": 3800
+    },
+    {
+      "topic": "digital-audio",
+      "figure": 2,
+      "variant": "stereo_interleaved",
+      "kind": "bytes",
+      "language": "en",
+      "width": 734,
+      "height": 404,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37599,
+      "font_bytes": 3444
+    },
+    {
+      "topic": "digital-audio",
+      "figure": 3,
+      "variant": "digital_audio_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 781,
+      "height": 561,
+      "geometry_scale": 0.85,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38387,
+      "font_bytes": 3940
+    },
+    {
+      "topic": "digital-audio",
+      "figure": 3,
+      "variant": "digital_audio_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 887,
+      "height": 553,
+      "geometry_scale": 1.05,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37206,
+      "font_bytes": 3424
+    },
+    {
+      "topic": "audio-formats",
+      "figure": 1,
+      "variant": "media_decode",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 595,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27313,
+      "font_bytes": 3876
+    },
+    {
+      "topic": "audio-formats",
+      "figure": 1,
+      "variant": "media_decode",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 486,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26475,
+      "font_bytes": 3360
+    },
+    {
+      "topic": "audio-formats",
+      "figure": 2,
+      "variant": "media_timeline",
+      "kind": "sequence",
+      "language": "ru",
+      "width": 588,
+      "height": 446,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33263,
+      "font_bytes": 4368
+    },
+    {
+      "topic": "audio-formats",
+      "figure": 2,
+      "variant": "media_timeline",
+      "kind": "sequence",
+      "language": "en",
+      "width": 588,
+      "height": 407,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31911,
+      "font_bytes": 3588
+    },
+    {
+      "topic": "audio-formats",
+      "figure": 3,
+      "variant": "audio_formats_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 678,
+      "height": 509,
+      "geometry_scale": 0.725,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40162,
+      "font_bytes": 4460
+    },
+    {
+      "topic": "audio-formats",
+      "figure": 3,
+      "variant": "audio_formats_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 600,
+      "height": 488,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37672,
+      "font_bytes": 3576
+    },
+    {
+      "topic": "music-synthesis",
+      "figure": 1,
+      "variant": "midi_to_sound",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 627,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33507,
+      "font_bytes": 4364
+    },
+    {
+      "topic": "music-synthesis",
+      "figure": 1,
+      "variant": "midi_to_sound",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 479,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31612,
+      "font_bytes": 3056
+    },
+    {
+      "topic": "music-synthesis",
+      "figure": 2,
+      "variant": "synth_envelope",
+      "kind": "wave",
+      "language": "ru",
+      "width": 700,
+      "height": 423,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31285,
+      "font_bytes": 3136
+    },
+    {
+      "topic": "music-synthesis",
+      "figure": 2,
+      "variant": "synth_envelope",
+      "kind": "wave",
+      "language": "en",
+      "width": 570,
+      "height": 357,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30262,
+      "font_bytes": 2608
+    },
+    {
+      "topic": "music-synthesis",
+      "figure": 3,
+      "variant": "music_synthesis_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 585,
+      "height": 478,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37628,
+      "font_bytes": 4284
+    },
+    {
+      "topic": "music-synthesis",
+      "figure": 3,
+      "variant": "music_synthesis_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 589,
+      "height": 484,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35977,
+      "font_bytes": 3264
+    },
+    {
+      "topic": "fourier",
+      "figure": 1,
+      "variant": "fourier_components",
+      "kind": "wave",
+      "language": "ru",
+      "width": 814,
+      "height": 437,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34220,
+      "font_bytes": 3156
+    },
+    {
+      "topic": "fourier",
+      "figure": 1,
+      "variant": "fourier_components",
+      "kind": "wave",
+      "language": "en",
+      "width": 573,
+      "height": 359,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33596,
+      "font_bytes": 2700
+    },
+    {
+      "topic": "fourier",
+      "figure": 2,
+      "variant": "fourier_spectrum",
+      "kind": "plot",
+      "language": "ru",
+      "width": 662,
+      "height": 425,
+      "geometry_scale": 0.725,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25963,
+      "font_bytes": 3564
+    },
+    {
+      "topic": "fourier",
+      "figure": 2,
+      "variant": "fourier_spectrum",
+      "kind": "plot",
+      "language": "en",
+      "width": 716,
+      "height": 459,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25291,
+      "font_bytes": 3356
+    },
+    {
+      "topic": "fourier",
+      "figure": 3,
+      "variant": "fourier_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 840,
+      "height": 553,
+      "geometry_scale": 0.9,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34635,
+      "font_bytes": 3620
+    },
+    {
+      "topic": "fourier",
+      "figure": 3,
+      "variant": "fourier_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 908,
+      "height": 533,
+      "geometry_scale": 0.975,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34042,
+      "font_bytes": 3212
+    },
+    {
+      "topic": "filters",
+      "figure": 1,
+      "variant": "filter_smoothing",
+      "kind": "wave",
+      "language": "ru",
+      "width": 652,
+      "height": 410,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35455,
+      "font_bytes": 3096
+    },
+    {
+      "topic": "filters",
+      "figure": 1,
+      "variant": "filter_smoothing",
+      "kind": "wave",
+      "language": "en",
+      "width": 570,
+      "height": 428,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33808,
+      "font_bytes": 2712
+    },
+    {
+      "topic": "filters",
+      "figure": 2,
+      "variant": "resampling_filter",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 595,
+      "height": 523,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35071,
+      "font_bytes": 3680
+    },
+    {
+      "topic": "filters",
+      "figure": 2,
+      "variant": "resampling_filter",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 533,
+      "height": 456,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34067,
+      "font_bytes": 3136
+    },
+    {
+      "topic": "filters",
+      "figure": 3,
+      "variant": "filters_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 902,
+      "height": 491,
+      "geometry_scale": 0.95,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36926,
+      "font_bytes": 4192
+    },
+    {
+      "topic": "filters",
+      "figure": 3,
+      "variant": "filters_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 881,
+      "height": 446,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34825,
+      "font_bytes": 3108
+    },
+    {
+      "topic": "modems",
+      "figure": 1,
+      "variant": "modem_link",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 675,
+      "height": 417,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26675,
+      "font_bytes": 3940
+    },
+    {
+      "topic": "modems",
+      "figure": 1,
+      "variant": "modem_link",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 675,
+      "height": 417,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25545,
+      "font_bytes": 3224
+    },
+    {
+      "topic": "modems",
+      "figure": 2,
+      "variant": "modem_symbols",
+      "kind": "wave",
+      "language": "ru",
+      "width": 576,
+      "height": 367,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40392,
+      "font_bytes": 3116
+    },
+    {
+      "topic": "modems",
+      "figure": 2,
+      "variant": "modem_symbols",
+      "kind": "wave",
+      "language": "en",
+      "width": 576,
+      "height": 363,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 39944,
+      "font_bytes": 2912
+    },
+    {
+      "topic": "modems",
+      "figure": 3,
+      "variant": "modems_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 860,
+      "height": 581,
+      "geometry_scale": 0.95,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32232,
+      "font_bytes": 3964
+    },
+    {
+      "topic": "modems",
+      "figure": 3,
+      "variant": "modems_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 691,
+      "height": 492,
+      "geometry_scale": 0.7,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31095,
+      "font_bytes": 3208
+    },
+    {
+      "topic": "floating-point",
+      "figure": 1,
+      "variant": "floating_fields",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 614,
+      "height": 329,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29013,
+      "font_bytes": 3472
+    },
+    {
+      "topic": "floating-point",
+      "figure": 1,
+      "variant": "floating_fields",
+      "kind": "bytes",
+      "language": "en",
+      "width": 614,
+      "height": 336,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28022,
+      "font_bytes": 2832
+    },
+    {
+      "topic": "floating-point",
+      "figure": 2,
+      "variant": "floating_spacing",
+      "kind": "plot",
+      "language": "ru",
+      "width": 659,
+      "height": 367,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34021,
+      "font_bytes": 3236
+    },
+    {
+      "topic": "floating-point",
+      "figure": 2,
+      "variant": "floating_spacing",
+      "kind": "plot",
+      "language": "en",
+      "width": 719,
+      "height": 390,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33844,
+      "font_bytes": 2964
+    },
+    {
+      "topic": "floating-point",
+      "figure": 3,
+      "variant": "floating_point_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 830,
+      "height": 505,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40395,
+      "font_bytes": 4532
+    },
+    {
+      "topic": "floating-point",
+      "figure": 3,
+      "variant": "floating_point_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 830,
+      "height": 510,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38887,
+      "font_bytes": 3652
+    },
+    {
+      "topic": "big-integers",
+      "figure": 1,
+      "variant": "bigint_limbs",
+      "kind": "bytes",
+      "language": "ru",
+      "width": 498,
+      "height": 447,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36,
+        42
+      ],
+      "bytes": 28010,
+      "font_bytes": 3472
+    },
+    {
+      "topic": "big-integers",
+      "figure": 1,
+      "variant": "bigint_limbs",
+      "kind": "bytes",
+      "language": "en",
+      "width": 475,
+      "height": 455,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36,
+        42
+      ],
+      "bytes": 27327,
+      "font_bytes": 3288
+    },
+    {
+      "topic": "big-integers",
+      "figure": 2,
+      "variant": "modular_cycle",
+      "kind": "graph",
+      "language": "ru",
+      "width": 601,
+      "height": 342,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26483,
+      "font_bytes": 2732
+    },
+    {
+      "topic": "big-integers",
+      "figure": 2,
+      "variant": "modular_cycle",
+      "kind": "graph",
+      "language": "en",
+      "width": 601,
+      "height": 348,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26497,
+      "font_bytes": 2860
+    },
+    {
+      "topic": "big-integers",
+      "figure": 3,
+      "variant": "big_integers_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 647,
+      "height": 474,
+      "geometry_scale": 0.725,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31631,
+      "font_bytes": 4600
+    },
+    {
+      "topic": "big-integers",
+      "figure": 3,
+      "variant": "big_integers_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 669,
+      "height": 430,
+      "geometry_scale": 0.725,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30223,
+      "font_bytes": 3768
+    },
+    {
+      "topic": "elementary-functions",
+      "figure": 1,
+      "variant": "exponential_growth",
+      "kind": "plot",
+      "language": "ru",
+      "width": 570,
+      "height": 435,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30306,
+      "font_bytes": 3632
+    },
+    {
+      "topic": "elementary-functions",
+      "figure": 1,
+      "variant": "exponential_growth",
+      "kind": "plot",
+      "language": "en",
+      "width": 570,
+      "height": 443,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29211,
+      "font_bytes": 3104
+    },
+    {
+      "topic": "elementary-functions",
+      "figure": 2,
+      "variant": "trig_circle",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 420,
+      "height": 570,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31926,
+      "font_bytes": 2972
+    },
+    {
+      "topic": "elementary-functions",
+      "figure": 2,
+      "variant": "trig_circle",
+      "kind": "geometry",
+      "language": "en",
+      "width": 420,
+      "height": 564,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31279,
+      "font_bytes": 2488
+    },
+    {
+      "topic": "elementary-functions",
+      "figure": 3,
+      "variant": "elementary_functions_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 742,
+      "height": 506,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 41894,
+      "font_bytes": 4200
+    },
+    {
+      "topic": "elementary-functions",
+      "figure": 3,
+      "variant": "elementary_functions_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 742,
+      "height": 507,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40125,
+      "font_bytes": 3216
+    },
+    {
+      "topic": "special-functions",
+      "figure": 1,
+      "variant": "special_families",
+      "kind": "tree",
+      "language": "ru",
+      "width": 645,
+      "height": 480,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25157,
+      "font_bytes": 3912
+    },
+    {
+      "topic": "special-functions",
+      "figure": 1,
+      "variant": "special_families",
+      "kind": "tree",
+      "language": "en",
+      "width": 645,
+      "height": 475,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23934,
+      "font_bytes": 3056
+    },
+    {
+      "topic": "special-functions",
+      "figure": 2,
+      "variant": "special_evaluation",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 563,
+      "height": 459,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28502,
+      "font_bytes": 3640
+    },
+    {
+      "topic": "special-functions",
+      "figure": 2,
+      "variant": "special_evaluation",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 565,
+      "height": 456,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27923,
+      "font_bytes": 3316
+    },
+    {
+      "topic": "special-functions",
+      "figure": 3,
+      "variant": "special_functions_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 844,
+      "height": 528,
+      "geometry_scale": 0.825,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36085,
+      "font_bytes": 4464
+    },
+    {
+      "topic": "special-functions",
+      "figure": 3,
+      "variant": "special_functions_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 844,
+      "height": 522,
+      "geometry_scale": 0.825,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34672,
+      "font_bytes": 3596
+    },
+    {
+      "topic": "splines",
+      "figure": 1,
+      "variant": "spline_control_polygon",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 575,
+      "height": 413,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29157,
+      "font_bytes": 3156
+    },
+    {
+      "topic": "splines",
+      "figure": 1,
+      "variant": "spline_control_polygon",
+      "kind": "geometry",
+      "language": "en",
+      "width": 555,
+      "height": 487,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29038,
+      "font_bytes": 3048
+    },
+    {
+      "topic": "splines",
+      "figure": 2,
+      "variant": "spline_local_basis",
+      "kind": "plot",
+      "language": "ru",
+      "width": 570,
+      "height": 366,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30110,
+      "font_bytes": 3300
+    },
+    {
+      "topic": "splines",
+      "figure": 2,
+      "variant": "spline_local_basis",
+      "kind": "plot",
+      "language": "en",
+      "width": 570,
+      "height": 393,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29423,
+      "font_bytes": 2936
+    },
+    {
+      "topic": "splines",
+      "figure": 3,
+      "variant": "splines_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 558,
+      "height": 457,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37313,
+      "font_bytes": 3400
+    },
+    {
+      "topic": "splines",
+      "figure": 3,
+      "variant": "splines_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 558,
+      "height": 446,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36049,
+      "font_bytes": 2724
+    },
+    {
+      "topic": "integration",
+      "figure": 1,
+      "variant": "integration_rectangles",
+      "kind": "plot",
+      "language": "ru",
+      "width": 570,
+      "height": 395,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24539,
+      "font_bytes": 3260
+    },
+    {
+      "topic": "integration",
+      "figure": 1,
+      "variant": "integration_rectangles",
+      "kind": "plot",
+      "language": "en",
+      "width": 570,
+      "height": 369,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23635,
+      "font_bytes": 2804
+    },
+    {
+      "topic": "integration",
+      "figure": 2,
+      "variant": "adaptive_quadrature",
+      "kind": "plot",
+      "language": "ru",
+      "width": 570,
+      "height": 441,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27462,
+      "font_bytes": 3484
+    },
+    {
+      "topic": "integration",
+      "figure": 2,
+      "variant": "adaptive_quadrature",
+      "kind": "plot",
+      "language": "en",
+      "width": 570,
+      "height": 448,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26524,
+      "font_bytes": 2992
+    },
+    {
+      "topic": "integration",
+      "figure": 3,
+      "variant": "integration_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 601,
+      "height": 439,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33869,
+      "font_bytes": 3716
+    },
+    {
+      "topic": "integration",
+      "figure": 3,
+      "variant": "integration_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 589,
+      "height": 477,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33343,
+      "font_bytes": 3572
+    },
+    {
+      "topic": "optimization",
+      "figure": 1,
+      "variant": "optimization_descent",
+      "kind": "plot",
+      "language": "ru",
+      "width": 570,
+      "height": 405,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30835,
+      "font_bytes": 2896
+    },
+    {
+      "topic": "optimization",
+      "figure": 1,
+      "variant": "optimization_descent",
+      "kind": "plot",
+      "language": "en",
+      "width": 570,
+      "height": 411,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30156,
+      "font_bytes": 2584
+    },
+    {
+      "topic": "optimization",
+      "figure": 2,
+      "variant": "fit_residuals",
+      "kind": "plot",
+      "language": "ru",
+      "width": 570,
+      "height": 396,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30957,
+      "font_bytes": 3044
+    },
+    {
+      "topic": "optimization",
+      "figure": 2,
+      "variant": "fit_residuals",
+      "kind": "plot",
+      "language": "en",
+      "width": 570,
+      "height": 358,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30163,
+      "font_bytes": 2656
+    },
+    {
+      "topic": "optimization",
+      "figure": 3,
+      "variant": "optimization_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 825,
+      "height": 532,
+      "geometry_scale": 0.825,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38384,
+      "font_bytes": 4364
+    },
+    {
+      "topic": "optimization",
+      "figure": 3,
+      "variant": "optimization_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 825,
+      "height": 529,
+      "geometry_scale": 0.825,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36548,
+      "font_bytes": 3380
+    },
+    {
+      "topic": "differential-equations",
+      "figure": 1,
+      "variant": "ode_step",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 689,
+      "height": 483,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26846,
+      "font_bytes": 3660
+    },
+    {
+      "topic": "differential-equations",
+      "figure": 1,
+      "variant": "ode_step",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 417,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25641,
+      "font_bytes": 3020
+    },
+    {
+      "topic": "differential-equations",
+      "figure": 2,
+      "variant": "ode_step_sizes",
+      "kind": "plot",
+      "language": "ru",
+      "width": 570,
+      "height": 369,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25915,
+      "font_bytes": 3104
+    },
+    {
+      "topic": "differential-equations",
+      "figure": 2,
+      "variant": "ode_step_sizes",
+      "kind": "plot",
+      "language": "en",
+      "width": 570,
+      "height": 368,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25047,
+      "font_bytes": 2612
+    },
+    {
+      "topic": "differential-equations",
+      "figure": 3,
+      "variant": "differential_equations_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 904,
+      "height": 540,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31081,
+      "font_bytes": 3380
+    },
+    {
+      "topic": "differential-equations",
+      "figure": 3,
+      "variant": "differential_equations_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 862,
+      "height": 523,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29973,
+      "font_bytes": 3236
+    },
+    {
+      "topic": "random-sampling",
+      "figure": 1,
+      "variant": "prng_state",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 722,
+      "height": 515,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32557,
+      "font_bytes": 3808
+    },
+    {
+      "topic": "random-sampling",
+      "figure": 1,
+      "variant": "prng_state",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 691,
+      "height": 422,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31123,
+      "font_bytes": 3012
+    },
+    {
+      "topic": "random-sampling",
+      "figure": 2,
+      "variant": "sampling_coverage",
+      "kind": "plot",
+      "language": "ru",
+      "width": 612,
+      "height": 443,
+      "geometry_scale": 0.65,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40423,
+      "font_bytes": 3756
+    },
+    {
+      "topic": "random-sampling",
+      "figure": 2,
+      "variant": "sampling_coverage",
+      "kind": "plot",
+      "language": "en",
+      "width": 626,
+      "height": 416,
+      "geometry_scale": 0.65,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 39170,
+      "font_bytes": 3040
+    },
+    {
+      "topic": "random-sampling",
+      "figure": 3,
+      "variant": "random_sampling_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 805,
+      "height": 536,
+      "geometry_scale": 0.825,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37884,
+      "font_bytes": 3884
+    },
+    {
+      "topic": "random-sampling",
+      "figure": 3,
+      "variant": "random_sampling_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 894,
+      "height": 568,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36587,
+      "font_bytes": 3304
+    },
+    {
+      "topic": "geodesy",
+      "figure": 1,
+      "variant": "earth_geodesic",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 547,
+      "height": 370,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24263,
+      "font_bytes": 3260
+    },
+    {
+      "topic": "geodesy",
+      "figure": 1,
+      "variant": "earth_geodesic",
+      "kind": "geometry",
+      "language": "en",
+      "width": 533,
+      "height": 370,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23448,
+      "font_bytes": 2776
+    },
+    {
+      "topic": "geodesy",
+      "figure": 2,
+      "variant": "geodesic_inverse",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 716,
+      "height": 372,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25821,
+      "font_bytes": 3256
+    },
+    {
+      "topic": "geodesy",
+      "figure": 2,
+      "variant": "geodesic_inverse",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 729,
+      "height": 384,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25094,
+      "font_bytes": 2824
+    },
+    {
+      "topic": "geodesy",
+      "figure": 3,
+      "variant": "geodesy_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 798,
+      "height": 570,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33452,
+      "font_bytes": 5052
+    },
+    {
+      "topic": "geodesy",
+      "figure": 3,
+      "variant": "geodesy_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 798,
+      "height": 543,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31436,
+      "font_bytes": 3988
+    },
+    {
+      "topic": "spatial-index",
+      "figure": 1,
+      "variant": "spatial_cells",
+      "kind": "grid",
+      "language": "ru",
+      "width": 450,
+      "height": 361,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31701,
+      "font_bytes": 2900
+    },
+    {
+      "topic": "spatial-index",
+      "figure": 1,
+      "variant": "spatial_cells",
+      "kind": "grid",
+      "language": "en",
+      "width": 450,
+      "height": 362,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31365,
+      "font_bytes": 2676
+    },
+    {
+      "topic": "spatial-index",
+      "figure": 2,
+      "variant": "rtree_bounds",
+      "kind": "tree",
+      "language": "ru",
+      "width": 664,
+      "height": 439,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 33407,
+      "font_bytes": 3512
+    },
+    {
+      "topic": "spatial-index",
+      "figure": 2,
+      "variant": "rtree_bounds",
+      "kind": "tree",
+      "language": "en",
+      "width": 611,
+      "height": 404,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32233,
+      "font_bytes": 2988
+    },
+    {
+      "topic": "spatial-index",
+      "figure": 3,
+      "variant": "spatial_index_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 661,
+      "height": 484,
+      "geometry_scale": 0.625,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38236,
+      "font_bytes": 4208
+    },
+    {
+      "topic": "spatial-index",
+      "figure": 3,
+      "variant": "spatial_index_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 617,
+      "height": 436,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36309,
+      "font_bytes": 2920
+    },
+    {
+      "topic": "geodata",
+      "figure": 1,
+      "variant": "geodata_shape_attributes",
+      "kind": "graph",
+      "language": "ru",
+      "width": 681,
+      "height": 370,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24357,
+      "font_bytes": 3548
+    },
+    {
+      "topic": "geodata",
+      "figure": 1,
+      "variant": "geodata_shape_attributes",
+      "kind": "graph",
+      "language": "en",
+      "width": 686,
+      "height": 370,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23542,
+      "font_bytes": 3056
+    },
+    {
+      "topic": "geodata",
+      "figure": 2,
+      "variant": "geodata_crs",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 719,
+      "height": 479,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28234,
+      "font_bytes": 3848
+    },
+    {
+      "topic": "geodata",
+      "figure": 2,
+      "variant": "geodata_crs",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 719,
+      "height": 486,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27571,
+      "font_bytes": 3424
+    },
+    {
+      "topic": "geodata",
+      "figure": 3,
+      "variant": "geodata_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 804,
+      "height": 537,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32073,
+      "font_bytes": 4468
+    },
+    {
+      "topic": "geodata",
+      "figure": 3,
+      "variant": "geodata_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 804,
+      "height": 499,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30339,
+      "font_bytes": 3468
+    },
+    {
+      "topic": "astronomy",
+      "figure": 1,
+      "variant": "observer_sky",
+      "kind": "geometry",
+      "language": "ru",
+      "width": 753,
+      "height": 485,
+      "geometry_scale": 0.925,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28322,
+      "font_bytes": 2932
+    },
+    {
+      "topic": "astronomy",
+      "figure": 1,
+      "variant": "observer_sky",
+      "kind": "geometry",
+      "language": "en",
+      "width": 528,
+      "height": 375,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27515,
+      "font_bytes": 2568
+    },
+    {
+      "topic": "astronomy",
+      "figure": 2,
+      "variant": "orbit_prediction",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 752,
+      "height": 405,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32098,
+      "font_bytes": 3196
+    },
+    {
+      "topic": "astronomy",
+      "figure": 2,
+      "variant": "orbit_prediction",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 678,
+      "height": 407,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31338,
+      "font_bytes": 2836
+    },
+    {
+      "topic": "astronomy",
+      "figure": 3,
+      "variant": "astronomy_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 682,
+      "height": 496,
+      "geometry_scale": 0.8,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40561,
+      "font_bytes": 4356
+    },
+    {
+      "topic": "astronomy",
+      "figure": 3,
+      "variant": "astronomy_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 673,
+      "height": 477,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 39369,
+      "font_bytes": 3520
+    },
+    {
+      "topic": "sensor-fusion",
+      "figure": 1,
+      "variant": "sensor_fusion_inputs",
+      "kind": "graph",
+      "language": "ru",
+      "width": 461,
+      "height": 499,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24463,
+      "font_bytes": 3428
+    },
+    {
+      "topic": "sensor-fusion",
+      "figure": 1,
+      "variant": "sensor_fusion_inputs",
+      "kind": "graph",
+      "language": "en",
+      "width": 474,
+      "height": 452,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 23472,
+      "font_bytes": 2876
+    },
+    {
+      "topic": "sensor-fusion",
+      "figure": 2,
+      "variant": "kalman_cycle",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 787,
+      "height": 390,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 25934,
+      "font_bytes": 3436
+    },
+    {
+      "topic": "sensor-fusion",
+      "figure": 2,
+      "variant": "kalman_cycle",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 741,
+      "height": 390,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 24814,
+      "font_bytes": 2656
+    },
+    {
+      "topic": "sensor-fusion",
+      "figure": 3,
+      "variant": "sensor_fusion_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 691,
+      "height": 522,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29759,
+      "font_bytes": 3844
+    },
+    {
+      "topic": "sensor-fusion",
+      "figure": 3,
+      "variant": "sensor_fusion_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 691,
+      "height": 517,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28352,
+      "font_bytes": 3100
+    },
+    {
+      "topic": "feedback-control",
+      "figure": 1,
+      "variant": "pid_loop",
+      "kind": "graph",
+      "language": "ru",
+      "width": 751,
+      "height": 409,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31719,
+      "font_bytes": 3764
+    },
+    {
+      "topic": "feedback-control",
+      "figure": 1,
+      "variant": "pid_loop",
+      "kind": "graph",
+      "language": "en",
+      "width": 751,
+      "height": 409,
+      "geometry_scale": 0.775,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30513,
+      "font_bytes": 2988
+    },
+    {
+      "topic": "feedback-control",
+      "figure": 2,
+      "variant": "pid_terms",
+      "kind": "tree",
+      "language": "ru",
+      "width": 702,
+      "height": 368,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31883,
+      "font_bytes": 3140
+    },
+    {
+      "topic": "feedback-control",
+      "figure": 2,
+      "variant": "pid_terms",
+      "kind": "tree",
+      "language": "en",
+      "width": 702,
+      "height": 363,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 31565,
+      "font_bytes": 2976
+    },
+    {
+      "topic": "feedback-control",
+      "figure": 3,
+      "variant": "feedback_control_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 816,
+      "height": 552,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 37867,
+      "font_bytes": 4092
+    },
+    {
+      "topic": "feedback-control",
+      "figure": 3,
+      "variant": "feedback_control_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 816,
+      "height": 511,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36422,
+      "font_bytes": 3420
+    },
+    {
+      "topic": "neural-networks",
+      "figure": 1,
+      "variant": "neural_layers",
+      "kind": "graph",
+      "language": "ru",
+      "width": 609,
+      "height": 466,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 27356,
+      "font_bytes": 3380
+    },
+    {
+      "topic": "neural-networks",
+      "figure": 1,
+      "variant": "neural_layers",
+      "kind": "graph",
+      "language": "en",
+      "width": 611,
+      "height": 466,
+      "geometry_scale": 0.675,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 26657,
+      "font_bytes": 3072
+    },
+    {
+      "topic": "neural-networks",
+      "figure": 2,
+      "variant": "training_cycle",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 697,
+      "height": 417,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 29482,
+      "font_bytes": 4184
+    },
+    {
+      "topic": "neural-networks",
+      "figure": 2,
+      "variant": "training_cycle",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 565,
+      "height": 417,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 28032,
+      "font_bytes": 3248
+    },
+    {
+      "topic": "neural-networks",
+      "figure": 3,
+      "variant": "neural_networks_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 612,
+      "height": 492,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 36000,
+      "font_bytes": 4096
+    },
+    {
+      "topic": "neural-networks",
+      "figure": 3,
+      "variant": "neural_networks_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 736,
+      "height": 507,
+      "geometry_scale": 0.75,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34992,
+      "font_bytes": 3516
+    },
+    {
+      "topic": "embeddings",
+      "figure": 1,
+      "variant": "embedding_points",
+      "kind": "plot",
+      "language": "ru",
+      "width": 607,
+      "height": 429,
+      "geometry_scale": 0.65,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 32460,
+      "font_bytes": 3944
+    },
+    {
+      "topic": "embeddings",
+      "figure": 1,
+      "variant": "embedding_points",
+      "kind": "plot",
+      "language": "en",
+      "width": 570,
+      "height": 423,
+      "geometry_scale": 0.6,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 30767,
+      "font_bytes": 3064
+    },
+    {
+      "topic": "embeddings",
+      "figure": 2,
+      "variant": "embedding_search",
+      "kind": "pipeline",
+      "language": "ru",
+      "width": 619,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 35285,
+      "font_bytes": 3916
+    },
+    {
+      "topic": "embeddings",
+      "figure": 2,
+      "variant": "embedding_search",
+      "kind": "pipeline",
+      "language": "en",
+      "width": 595,
+      "height": 485,
+      "geometry_scale": 1.0,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 34337,
+      "font_bytes": 3360
+    },
+    {
+      "topic": "embeddings",
+      "figure": 3,
+      "variant": "embeddings_detail",
+      "kind": "scene",
+      "language": "ru",
+      "width": 897,
+      "height": 583,
+      "geometry_scale": 0.95,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 40309,
+      "font_bytes": 4896
+    },
+    {
+      "topic": "embeddings",
+      "figure": 3,
+      "variant": "embeddings_detail",
+      "kind": "scene",
+      "language": "en",
+      "width": 835,
+      "height": 554,
+      "geometry_scale": 0.875,
+      "text_sizes": [
+        28,
+        36
+      ],
+      "bytes": 38490,
+      "font_bytes": 3980
+    }
+  ]
+}

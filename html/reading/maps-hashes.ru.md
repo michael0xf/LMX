@@ -1057,6 +1057,10 @@ Collision требует различить записи внутри выбра
 
 Hash table обычно не обещает удобный порядок обхода. Если нужны соседние keys и диапазоны, полезно рассмотреть ordered tree. Рост таблицы может перераспределить много записей сразу. Iterator хранит текущее место обхода и позволяет перейти к следующему элементу. При чтении интерфейса проверьте, сохраняются ли адреса элементов и действительность iterators после вставки или удаления. Это часть поведения коллекции, а не второстепенная деталь.
 
+![Порядок ключей делает диапазон видимым](images/maps-hashes-3.ru.svg)
+
+В этом ordered tree ключи слева меньше родительского, а справа больше. Выбранный диапазон даёт последовательность 20, 30, 40, 50: соседство по ключу имеет смысл, которого обычный hash table не обязан обещать.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections) · [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-maps-hashes) · [Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru#reading-connection-maps-hashes)

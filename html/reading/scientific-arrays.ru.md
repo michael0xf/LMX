@@ -73,6 +73,10 @@ Scientific dataset часто представляет многомерный ar
 
 Описание осей, преобразований и версии обработки помогает повторить результат позже. Parallel I/O позволяет нескольким участникам работать с данными, но требует согласованных правил доступа. При переносе между программами проверяют типы, порядок измерений и трактовку отсутствующих значений. Хороший dataset объясняет себя следующему исследователю, а не только текущему скрипту.
 
+![Missing value не становится измерением](images/scientific-arrays-3.ru.svg)
+
+Метаданные объявляют −9999 маркером missing value. На графике ему соответствует пропуск, а не огромное падение температуры; другой программе нужна эта договорённость вместе с числами.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Хранение, упаковка и поиск / Базы данных](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-databases) · [Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru#reading-connection-scientific-arrays) · [Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru#reading-connection-scientific-arrays)

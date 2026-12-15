@@ -327,6 +327,10 @@ A nearby cell or intersecting rectangle identifies candidates. Exact distance, p
 
 [Geodata](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-content) associates geometric objects with a CRS and descriptive attributes returned by a query.
 
+![Cells supply candidates; radius supplies the exact test](images/spatial-index-3.en.svg)
+
+Highlighted cells intersect the query region. A point outside the circle still occupies one of those cells, so it remains a candidate until exact distance is tested; the other point passes that test.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Measurements, space and learning / Maps and coordinates](../read.html?doc=html/reading/index.en.md&lang=en#reading-science-earth) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-spatial-index) · [How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-connection-spatial-index) · [How geographic data connects object shapes with attributes](../read.html?doc=html/reading/geodata.en.md&lang=en#reading-connection-spatial-index)

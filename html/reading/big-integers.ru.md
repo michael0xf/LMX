@@ -469,6 +469,10 @@ Modular arithmetic оставляет остаток от деления на в
 
 [Public-key cryptography](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content) использует точную арифметику над большими целыми, но требует также свойств конкретного алгоритма.
 
+![Одно число, два порядка bytes](images/big-integers-3.ru.svg)
+
+Один unsigned integer 4660 записывается как hex bytes 12 и 34. Порядок 12 34 и порядок 34 12 передают его по разным соглашениям: получателю нужен договор о byte order вместе с величиной и знаком.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Числа и вычислительные методы / Представление чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-representation) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-big-integers) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-big-integers)

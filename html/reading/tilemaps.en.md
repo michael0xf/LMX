@@ -66,6 +66,10 @@ A large map can be split into chunks, drawing only its visible region. Tile sets
 
 Loading a world in pieces needs a [memory lifetime](../read.html?doc=html/reading/memory.en.md&lang=en#reading-content) policy: an image cannot be released while a visible region still uses it.
 
+![The viewport sees part of a chunked world](images/tilemaps-3.en.svg)
+
+Thin lines mark cells, thick boundaries mark chunks, and the inner frame marks the visible region. A large world can process the relevant chunks while accounting separately for shared tile-set and decoded-image memory.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Images, interfaces and games / Geometry and game worlds](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-worlds) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-tilemaps) · [How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en#reading-connection-tilemaps)

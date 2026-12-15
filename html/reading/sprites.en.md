@@ -24,9 +24,9 @@ A sprite is a small image placed in a scene as an independent element. A game ch
 
 Animation changes images over time: one step, the next, then a return to the cycle start. Frames need not have equal durations. An anchor attaches the image to the character position, preventing accidental jumps when frames change. Transparent margins also affect placement and the size of the occupied image region. Several frames often share one large image, a texture atlas, with a separate rectangle for each frame.
 
-![Frames in an atlas](images/sprites-1.en.svg)
+![Motion over time](images/sprites-2.en.svg)
 
-Separate image regions hold the frames referenced by sprites.
+Image selection and position are updated together before drawing the scene.
 
 <a id="reading-quote-1"></a>
 
@@ -45,9 +45,9 @@ Each sprite refers to a rectangle within the atlas, making texture sharing easie
 
 Frame selection prepares data; the sprite's position and appearance still pass through the [rendering pipeline](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-content).
 
-![Motion over time](images/sprites-2.en.svg)
+![Frames in an atlas](images/sprites-1.en.svg)
 
-Image selection and position are updated together before drawing the scene.
+Separate image regions hold the frames referenced by sprites.
 
 <a id="reading-quote-2"></a>
 
@@ -65,6 +65,10 @@ Batching groups compatible sprites into fewer draw commands. It must preserve la
 <a id="reading-connection-tilemaps"></a>
 
 A [tile map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) suits repeated scenery, while sprites represent separately moving objects above it.
+
+![Batching preserves the meaning of layers](images/sprites-3.en.svg)
+
+The left side gives three-layer order; the right shows the composite: the foreground covers the character's lower part while the background stays behind. Grouping draw commands must preserve this overlap meaning.
 
 <a id="reading-navigation-bottom"></a>
 

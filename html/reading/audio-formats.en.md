@@ -822,9 +822,9 @@ Lossless compression reconstructs the original values; FLAC follows this approac
 
 [Compression](../read.html?doc=html/reading/compression.en.md&lang=en#reading-content) explains why encoded file size differs from the volume of reconstructed samples.
 
-![A shared playback instant](images/audio-formats-2.en.svg)
+![Compression can preserve or change values](images/audio-formats-3.en.svg)
 
-Both streams must relate their data to a shared timeline.
+Both branches start from the same short sequence. Lossless returns identical numbers, while the illustrative lossy branch permits changes to reduce the representation. The numbers explain the distinction, not the output of a particular codec.
 
 <a id="reading-quote-2"></a>
 
@@ -838,6 +838,10 @@ A familiar container name does not guarantee one particular codec.
 ## Playback needs a shared timeline
 
 Correct values also need timestamps identifying playback time. These synchronize speech and pictures, support seeking and expose gaps. Loading an entire file and streaming it place different demands on memory. A playback chain includes container parsing, decoding, queues and output devices; trouble anywhere along it may appear as a delay.
+
+![A shared playback instant](images/audio-formats-2.en.svg)
+
+Both streams must relate their data to a shared timeline.
 
 <a id="reading-navigation-bottom"></a>
 

@@ -693,6 +693,10 @@ When a key is known instead of a position, a [hash table](../read.html?doc=html/
 
 Nearest-object queries depend on coordinates: a [spatial index](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-content) organises space rather than merely item positions.
 
+![Sorting brings a range together](images/arrays-lists-3.en.svg)
+
+The selected range is scattered in the upper array and contiguous in the sorted one. Rearranging values costs work now but can simplify later searches and range traversal.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Programs, memory and execution / Collections and lookup](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-collections) · [How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en#reading-connection-arrays-lists) · [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-arrays-lists) · [How spatial grids and trees find nearby objects](../read.html?doc=html/reading/spatial-index.en.md&lang=en#reading-connection-arrays-lists)

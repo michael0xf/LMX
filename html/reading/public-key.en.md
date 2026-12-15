@@ -132,6 +132,10 @@ Equal byte lengths do not make keys interchangeable. Purpose, encoding, paramete
 
 [Big integers](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) explain the arithmetic underlying many schemes; having those operations alone does not create a secure protocol.
 
+![Key length does not determine its purpose](images/public-key-3.en.svg)
+
+Two equal-length blocks have different purposes and feed their corresponding operations. Equal byte counts do not make keys interchangeable: each API defines its encoding, parameters and validation.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-public-key) · [How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en#reading-connection-public-key) · [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-public-key)

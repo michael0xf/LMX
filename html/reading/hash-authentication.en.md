@@ -126,6 +126,10 @@ Length extension shows why authentication needs a designed construction rather t
 
 Digest length alone does not establish an algorithm’s security. The permitted application and protocol threat model matter. Password storage needs a dedicated KDF (key derivation function) that derives a result from the password while deliberately making each attempt costly, and an unkeyed hash does not authenticate a sender. Use the library’s intended authentication-tag comparison facilities so the check does not introduce a timing leak.
 
+![A password KDF costs work for every attempt](images/hash-authentication-3.en.svg)
+
+Each row performs its own password-KDF computation before the result can be checked. The small blocks illustrate work cost rather than the internal steps of a particular algorithm: the cost repeats for every attempt.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en#reading-connection-hash-authentication) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-hash-authentication)

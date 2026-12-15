@@ -261,6 +261,10 @@ After disconnection, a client may not know whether an action completed. Idempote
 
 HTTPS combines HTTP with protected transport; [encryption and authentication](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-content) are distinct from response status codes.
 
+![Repeating a request can change its effect](images/http-3.en.svg)
+
+Repeating the assignment to 3 leaves the same final state in the upper row. Repeating an increment changes the state again in the lower row. These illustrative actions show why a retry must respect an operation's promised idempotency.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en#reading-connection-http) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-http) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-http) · [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-http)

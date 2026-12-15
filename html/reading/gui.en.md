@@ -2721,6 +2721,10 @@ The interaction idea applies across many device sizes and purposes.
 
 Focus identifies the destination of keyboard input. Disabled actions, errors and lengthy work need clear feedback. Clipboard operations and file dialogs connect an application to its environment. Review complete paths: select a control, act, observe the result and repeat with another input device. Appearance alone cannot demonstrate that the interaction works.
 
+![Focus selects the text-input destination](images/gui-3.en.svg)
+
+The lower field has focus, so completed text input goes there. A visible indicator helps the user understand which field typing will change; pointer position alone does not determine that destination.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Images, interfaces and games / User interaction](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-interaction) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-gui) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-gui)

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-15",
+  "purpose": "Additional free art collections retained from the reading-art discussion; not all are used on the published pages.",
+  "collections": [
+    {"name": "Foliage Pack", "author": "Kenney", "url": "https://opengameart.org/content/foliage-pack-100x", "license": "CC0-1.0", "ru": "деревья, кусты и времена года", "en": "trees, shrubs and seasons"},
+    {"name": "Planets", "author": "Kenney", "url": "https://kenney-assets.itch.io/planets", "license": "CC0-1.0", "ru": "планеты и детали для космических сцен", "en": "planets and parts for space scenes"},
+    {"name": "Simple Fruits", "author": "Bluerobin2", "url": "https://opengameart.org/content/simple-fruits", "license": "CC0-1.0", "ru": "простые цветные фрукты", "en": "simple colourful fruit"},
+    {"name": "Boardgame Pack", "author": "Kenney", "url": "https://opengameart.org/content/boardgame-pack", "license": "CC0-1.0", "ru": "кости, фишки и карты", "en": "dice, playing pieces and cards"},
+    {"name": "Isometric City", "author": "Kenney", "url": "https://opengameart.org/content/isometric-city", "license": "CC0-1.0", "ru": "город, дороги, деревья и остановки", "en": "a city, roads, trees and bus stops"},
+    {"name": "Open Peeps", "author": "Pablo Stanley", "url": "https://www.openpeeps.com/", "license": "CC0-1.0", "ru": "люди: лица, позы и одежда", "en": "people: faces, poses and clothes"},
+    {"name": "Open Doodles", "author": "Pablo Stanley", "url": "https://www.opendoodles.com/", "license": "CC0-1.0", "ru": "люди, чтение и повседневные занятия", "en": "people, reading and everyday activities"}
+  ]
+}

@@ -284,6 +284,10 @@ Shapefile обычно представляет набор связанных ф
 
 Поиск объектов карты ускоряет [spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content), если его координаты согласованы с координатами запроса.
 
+![Связанные части dataset передаются вместе](images/geodata-3.ru.svg)
+
+Условный комплект объединяет geometry, index, attributes и сведения о CRS. Эти части описывают один dataset; перенос одной геометрии не сохраняет автоматически его свойства и координатный смысл.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Измерения, пространство и обучение / Карты и координаты](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-earth) · [Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru#reading-connection-geodata) · [Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru#reading-connection-geodata) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-geodata)

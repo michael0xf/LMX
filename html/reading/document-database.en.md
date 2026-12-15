@@ -611,6 +611,10 @@ The chosen shard key influences distribution, so scaling is tied to data and que
 
 A nested-field query may use an index or scan many documents. An aggregation pipeline transforms a record set through stages such as filtering and grouping. Replication maintains copies of data on several participants; sharding distributes different portions of the dataset among them. These address distinct availability and distribution concerns. Neither makes every query inexpensive or automatically supplies atomicity, where a related change is observed as a whole. Size limits and input validation still matter.
 
+![Copying a dataset and splitting it are different jobs](images/document-database-3.en.svg)
+
+Every participant in the upper row holds records 1, 2, 3. The lower row distributes them between participants: replication creates copies while sharding splits the dataset. The two arrangements can be combined, but they are not the same operation.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How JSON represents nested data as readable text](../read.html?doc=html/reading/json.en.md&lang=en#reading-connection-document-database) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-document-database)

@@ -247,9 +247,9 @@ Shell — командная оболочка — разбирает введё�
 
 Standard input и output относятся к [library contracts](../read.html?doc=html/reading/portable-c.ru.md&lang=ru#reading-content), поэтому их поведение нужно отличать от возможностей конкретного terminal.
 
-![Соединение программ](images/terminal-1.ru.svg)
+![Ввод и отображение](images/terminal-2.ru.svg)
 
-Обычный вывод одной программы может стать входом следующей.
+Terminal работа чередует ввод команды и показ ответа; отдельные приложения обновляют экран непрерывно.
 
 <a id="reading-quote-1"></a>
 
@@ -262,9 +262,9 @@ Standard input и output относятся к [library contracts](../read.html?
 
 Standard input, standard output и standard error позволяют соединять программы. Одна выдаёт данные, другая их читает; диагностика при этом может идти отдельно. Удобный для машины вывод требует устойчивого формата. Цветные украшения и перемещение курсора уместны на интерактивном экране, но могут помешать обработке сохранённого текста или конвейера.
 
-![Ввод и отображение](images/terminal-2.ru.svg)
+![Соединение программ](images/terminal-1.ru.svg)
 
-Terminal работа чередует ввод команды и показ ответа; отдельные приложения обновляют экран непрерывно.
+Обычный вывод одной программы может стать входом следующей.
 
 <a id="reading-quote-2"></a>
 
@@ -280,6 +280,10 @@ Terminal работа чередует ввод команды и показ о�
 <a id="reading-connection-unicode-text"></a>
 
 Для корректного отображения строк terminal должен учитывать [Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-content), а не только считать bytes.
+
+![Cursor меняет смысл следующего символа](images/terminal-3.ru.svg)
+
+Cursor уже установлен в первую cell строки. При получении Z emulator заменяет её содержимое, сохраняя b и c: видимый результат зависит не только от bytes потока, но и от текущего состояния экрана.
 
 <a id="reading-navigation-bottom"></a>
 

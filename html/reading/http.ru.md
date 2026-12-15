@@ -257,6 +257,10 @@ Headers управляют допустимым хранением и повто
 
 HTTPS соединяет HTTP с защищённым транспортом; смысл [encryption и authentication](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content) стоит рассматривать отдельно от статусов ответа.
 
+![Одинаковый повтор может менять эффект](images/http-3.ru.svg)
+
+В верхней строке повтор установки значения 3 оставляет тот же итог. В нижней повтор прибавления единицы даёт ещё одно изменение. Эти условные действия показывают, почему retry должен соответствовать обещанной idempotency операции.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru#reading-connection-http) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-http) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-http) · [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-http)

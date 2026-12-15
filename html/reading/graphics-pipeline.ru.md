@@ -1982,6 +1982,10 @@ Clipping убирает части за пределами видимой обл
 
 Тема [pixels](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-content) объясняет, в каких величинах хранится конечный результат rendering.
 
+![Подготовка следующего кадра может перекрываться с работой](images/graphics-pipeline-3.ru.svg)
+
+Временные полосы показывают условное перекрытие: application готовит B, пока graphics hardware использует A. Диагональные стрелки отмечают зависимость каждого draw от готовых данных; рисунок не задаёт конкретную длительность или обещанный уровень параллелизма.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Геометрия и игровые миры](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-worlds) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru#reading-connection-graphics-pipeline) · [Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru#reading-connection-graphics-pipeline)

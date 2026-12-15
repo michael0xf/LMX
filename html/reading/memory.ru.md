@@ -189,6 +189,10 @@ Allocation выдаёт программе участок bytes на некот�
 
 Рост [array](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-content) может потребовать переноса элементов; поэтому сохранённые адреса нужно сверять с правилами его хранения.
 
+![После переезда старый адрес не следует за данными](images/memory-3.ru.svg)
+
+При показанном переезде три значения копируются в более вместительный участок. Сохранённый pointer по-прежнему указывает на старый адрес: после освобождения старого участка использовать его нельзя.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Программа, память и исполнение / Основа программы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-runtime) · [Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru#reading-connection-memory) · [Как tile map строит игровой мир из cells, layers и объектов](../read.html?doc=html/reading/tilemaps.ru.md&lang=ru#reading-connection-memory) · [Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru#reading-connection-memory)

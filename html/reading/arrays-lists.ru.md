@@ -689,6 +689,10 @@ Tree хранит отношения; путь к узлу определяет�
 
 Для поиска ближайших объектов важны их координаты: [spatial index](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-content) организует поиск по областям, а не только по порядковому номеру.
 
+![Sorting собирает диапазон рядом](images/arrays-lists-3.ru.svg)
+
+В верхнем array значения выбранного диапазона разбросаны; в отсортированном они стоят рядом. Такая перестановка требует работы сейчас, зато может упростить последующие поиски и обход диапазонов.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Программа, память и исполнение / Коллекции и поиск](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-systems-collections) · [Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru#reading-connection-arrays-lists) · [Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru#reading-connection-arrays-lists) · [Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru#reading-connection-arrays-lists)

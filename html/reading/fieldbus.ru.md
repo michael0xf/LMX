@@ -215,6 +215,10 @@ CAN — protocol общей шины — передаёт frames, огранич
 
 В [feedback control](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content) задержка доставки измерения влияет на то, насколько своевременно controller реагирует на процесс.
 
+![Heartbeat помогает заметить молчание](images/fieldbus-3.ru.svg)
+
+После последнего Heartbeat отсчёт времени продолжается. Когда выбранный Timeout пройден, контроллер может отметить отсутствие ожидаемых подтверждений работы узла; свежесть самого измерения требует собственного timestamp.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Сети и защищённая связь / Прикладные протоколы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-protocols) · [Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru#reading-connection-fieldbus) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-fieldbus)

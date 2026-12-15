@@ -368,6 +368,10 @@ A buffer holds the next block of samples. Hardware consumes them at a steady rat
 
 Changing sample rate requires an appropriate [filter](../read.html?doc=html/reading/filters.en.md&lang=en#reading-content) to avoid unwanted frequencies turning into distortion.
 
+![A longer queue adds waiting time](images/digital-audio-3.en.svg)
+
+All illustrated blocks have equal duration, and the new sound is at the queue's tail. The lower example places more ready data ahead of it: scheduling margin grows together with the delay before playback.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Sound, signals and transmission / Digital audio](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-audio) · [How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-digital-audio) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-digital-audio) · [How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en#reading-connection-digital-audio) · [How MIDI messages and sound banks turn into audible music](../read.html?doc=html/reading/music-synthesis.en.md&lang=en#reading-connection-digital-audio)

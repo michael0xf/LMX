@@ -814,9 +814,9 @@ IIR filter (infinite impulse response) использует и предыдущ�
 
 [Fourier analysis](../read.html?doc=html/reading/fourier.ru.md&lang=ru#reading-content) предлагает взгляд на filtering через частоты вместо последовательности значений во времени.
 
-![Подготовка новой sample rate](images/filters-2.ru.svg)
+![Предыдущий output становится памятью filter](images/filters-3.ru.svg)
 
-Изменение сетки времени сопровождается фильтрацией и вычислением выходных значений.
+IIR filter использует текущий input вместе с сохранённым output прошлого шага. Новый output записывается для следующего шага: эта задержка отличает feedback через состояние от мгновенного кругового вычисления.
 
 <a id="reading-quote-2"></a>
 
@@ -832,6 +832,10 @@ Resampling — переход к другой сетке временных от
 <a id="reading-connection-sensor-fusion"></a>
 
 [Sensor fusion](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-content) объединяет filtering с моделью и несколькими источниками наблюдений.
+
+![Подготовка новой sample rate](images/filters-2.ru.svg)
+
+Изменение сетки времени сопровождается фильтрацией и вычислением выходных значений.
 
 <a id="reading-navigation-bottom"></a>
 

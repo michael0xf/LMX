@@ -132,6 +132,10 @@ HTTP поверх TLS, то есть [HTTPS](../read.html?doc=html/reading/http.
 
 [Public-key protocols](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-content) помогают договориться о секретах или проверить подписи, после чего данные часто защищаются симметричной схемой.
 
+![Plaintext используют после успешной проверки](images/encryption-3.ru.svg)
+
+Ciphertext, tag, key, nonce и associated data участвуют в проверке. Ветвь успеха разрешает использовать plaintext, а ветвь ошибки заканчивается отказом; associated data проверяется, хотя сама остаётся видимой.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-encryption) · [Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru#reading-connection-encryption) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-encryption) · [Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru#reading-connection-encryption)

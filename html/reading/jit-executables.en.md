@@ -335,6 +335,10 @@ Translation has a cost, so useful JIT work targets code where later execution ca
 
 Generated instructions need storage, appropriate memory permissions and a lifetime that covers every call. External names and functions must also be resolved. An executable file packages code and metadata for a loader, the system component that places the program in memory and prepares it to run. A JIT performs related preparation inside a running process. Neither approach by itself establishes that the program is correct.
 
+![Code storage must cover every call](images/jit-executables-3.en.svg)
+
+The lifetime bar starts before execution and ends after the last illustrated call. Releasing the region earlier would remove storage still needed by executing code; memory permissions must also match the current stage.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-jit-executables)

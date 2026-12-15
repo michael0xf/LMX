@@ -128,6 +128,10 @@ Digital signature позволяет проверить соответствие
 
 [Big integers](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-content) объясняют вычислительную основу многих схем; наличие этих операций само по себе не создаёт защищённый protocol.
 
+![Длина key не определяет его назначение](images/public-key-3.ru.svg)
+
+Два блока одинаковой длины снабжены разными назначениями и передаются соответствующим операциям. Совпадение числа bytes не делает ключи взаимозаменяемыми: encoding, параметры и проверки задаются каждым API.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-public-key) · [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-public-key) · [Как big integers и modular arithmetic расширяют возможности вычислений](../read.html?doc=html/reading/big-integers.ru.md&lang=ru#reading-connection-public-key)

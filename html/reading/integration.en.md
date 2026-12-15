@@ -69,6 +69,10 @@ Solving a [differential equation](../read.html?doc=html/reading/differential-equ
 
 For some problems, [sampling](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-content) estimates an integral from chosen points instead of a regular partition.
 
+![Each axis multiplies a full grid's point count](images/integration-3.en.svg)
+
+With three positions on each axis, a full grid contains 3, 3 × 3 and 3 × 3 × 3 points. On the right, the third coordinate selects one of three layers; multiplying combinations explains the cost of multidimensional quadrature.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-integration) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-integration)

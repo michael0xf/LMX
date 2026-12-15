@@ -136,6 +136,10 @@ HTTP over TLS, or [HTTPS](../read.html?doc=html/reading/http.en.md&lang=en#readi
 
 [Public-key protocols](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content) can establish secrets or verify signatures before bulk data is protected symmetrically.
 
+![Use plaintext only after successful verification](images/encryption-3.en.svg)
+
+Ciphertext, tag, key, nonce and associated data participate in verification. The successful branch permits use of plaintext, while the failure branch ends in rejection; associated data is verified even though it remains visible.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-encryption) · [Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en#reading-connection-encryption) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-encryption) · [How binary data travels through a text-only channel](../read.html?doc=html/reading/base64.en.md&lang=en#reading-connection-encryption)

@@ -26,6 +26,7 @@ import xml.etree.ElementTree as ET
 import build_reading_pages as pages
 import reading_links
 import reading_routes as routes
+from reading_teasers import TEASERS, image_name as teaser_name
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -57,7 +58,8 @@ h2{font-size:28px;line-height:1.3}h3{font-size:22px}
 a{color:#80d9e1;text-decoration-thickness:1.5px;text-underline-offset:3px}
 article{padding:28px 0 55px;border-top:3px solid #3b6587;margin-top:45px}
 article nav{font-weight:650}
-img{display:block;width:auto;max-width:100%;height:auto;margin:18px auto}
+img{display:block;width:auto;max-width:none;height:auto;margin:18px auto}
+p:has(>img){max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
 blockquote{background:#0c1d33;border-left:6px solid #75b7c9;margin:24px 0;padding:8px 24px;
   border-radius:0 12px 12px 0}blockquote p{margin:12px 0}
 details{background:#10243b;border:1px solid #40627d;border-radius:8px;padding:10px 16px;
@@ -72,7 +74,7 @@ li{margin:6px 0}
 .source-group>summary{font-size:17px}.page-notice{font-size:16px;margin-top:28px}
 @media(max-width:600px){body{font-size:18px}header,main{padding:20px}
   blockquote{padding:8px 14px}details{padding:10px}}
-@media print{details>summary{font-weight:400}details>*{display:block!important}}
+@media print{details>summary{font-weight:400}details>*{display:block!important}img{max-width:100%}}
 """.strip()
 
 
@@ -123,6 +125,8 @@ class Fragment(HTMLParser):
             attributes['href'] = preview_href(attributes['href'], self.ident,
                                                self.language, self.known_topics)
         if original == 'img' and 'src' in attributes:
+            attributes.setdefault('loading', 'lazy')
+            attributes.setdefault('decoding', 'async')
             source = attributes['src']
             if not source.startswith('data:'):
                 path = self.root / 'html/reading' / unquote(urlsplit(source).path)
@@ -182,10 +186,17 @@ def body_markdown(root, ident, language):
     return text[start:min(ends)].strip()
 
 
-def contents_html(taxonomy, language):
+def contents_html(taxonomy, language, root=ROOT):
     rows = ['<nav id="contents">']
     for category in taxonomy['categories']:
         rows += ['<section><h2>' + escape(category['title_' + language]) + '</h2>']
+        teaser=TEASERS.get(category['id'])
+        if teaser and teaser['topic'] in taxonomy['_leaves']:
+            data=(root/'html/reading/images'/teaser_name(category['id'])).read_bytes()
+            width,height=teaser['size']
+            rows += ['<p><img alt="'+escape(teaser[language],quote=True)+'" '
+                     f'width="{width}" height="{height}" '
+                     'src="data:image/svg+xml;base64,'+base64.b64encode(data).decode('ascii')+'"></p>']
         for subcategory in taxonomy['subcategories']:
             leaves = [leaf for leaf in taxonomy['leaves'] if leaf['category'] == category['id']
                       and leaf['subcategory'] == subcategory['id']]
@@ -270,6 +281,7 @@ def render_preview(root, language, node):
     credits = list(dict.fromkeys(credit for leaf in leaves
                                 for credit in pages.source_credits(content[leaf['id']], language)))
     chunks.append({'key': 'credits', 'markdown': '\n\n'.join(credits)})
+    chunks.append({'key': 'art-credits', 'markdown': pages.collection_credits(language)})
     chunks.append({'key': 'notice', 'markdown': pages.page_notice(language)})
     result = subprocess.run([node, '--input-type=module', '-e', RENDER_JS, str(root)],
                             input=json.dumps(chunks, ensure_ascii=False), text=True,
@@ -285,7 +297,7 @@ def render_preview(root, language, node):
               '<meta name="viewport" content="width=device-width,initial-scale=1">',
               '<title>LMX — ' + title + '</title><style>' + CSS + '</style></head><body>',
               '<header><h1>' + title + '</h1><p>' + introduction + '</p>',
-              contents_html(taxonomy, language), '</header><main>']
+              contents_html(taxonomy, language, root), '</header><main>']
     for leaf in leaves:
         ident = leaf['id']
         body = Fragment(root, ident, language, known_topics).result(rendered['body:' + ident])
@@ -298,7 +310,8 @@ def render_preview(root, language, node):
             rendered['sources:' + ident])
         output += ['<details class="source-group" id="sources-' + ident + '"><summary>' +
                    escape(leaf['title_' + language]) + '</summary>', source_html, '</details>']
-    output += ['<div class="copyright-credits">' + rendered['credits'] + '</div>',
+    output += ['<div class="art-credits">' + rendered['art-credits'] + '</div>',
+               '<div class="copyright-credits">' + rendered['credits'] + '</div>',
                '<div class="page-notice">' + rendered['notice'] + '</div></footer></main></body></html>']
     html = '\n'.join(output) + '\n'
 
@@ -313,6 +326,7 @@ def render_preview(root, language, node):
     lost_sources = {url: count - checked.hrefs[url] for url, count in expected_sources.items()
                     if checked.hrefs[url] < count}
     expected_images = sum(len(content[leaf['id']]['figures']) for leaf in leaves)
+    expected_images += sum(category['id'] in TEASERS for category in taxonomy['categories'])
     if (missing or repeated or lost_sources or checked.empty_items or checked.empty_links
             or checked.articles != len(leaves) or checked.images != expected_images
             or checked.related_dropdowns != 2 * len(leaves)):

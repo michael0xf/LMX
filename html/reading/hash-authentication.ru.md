@@ -122,6 +122,10 @@ Message authentication code (MAC) связывает сообщение с об�
 
 Длина digest сама по себе не гарантирует безопасность алгоритма. Важно, для какой задачи он разрешён и какие атаки учитывает protocol. Password storage требует специального KDF (key derivation function), который получает результат из пароля и намеренно делает каждую попытку вычисления затратной, а unkeyed hash не подтверждает отправителя. При сравнении authentication tags используют предусмотренные библиотекой средства, чтобы не добавить утечку через время проверки.
 
+![Password KDF требует работы на каждую попытку](images/hash-authentication-3.ru.svg)
+
+Каждая строка проходит собственное вычисление password KDF прежде, чем можно сравнить результат. Малые блоки условно показывают затраты работы, а не внутренние шаги конкретного алгоритма: стоимость повторяется для каждой попытки.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru#reading-connection-hash-authentication) · [Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru#reading-connection-hash-authentication)

@@ -161,6 +161,10 @@ Numerical implementations must account for [floating-point](../read.html?doc=htm
 
 Training a [neural network](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-content) is parameter fitting against a loss, with gradients connecting error to weights.
 
+![Different starts can finish in different valleys](images/optimization-3.en.svg)
+
+Two illustrative descent paths end in different valleys. The right endpoint has a lower objective within the shown region, so stopping on the left does not establish the best result over the whole domain; checking sensitivity to initialization is useful.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Numbers and numerical methods / Numerical algorithms](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-algorithms) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-optimization) · [How numerical solvers follow a system from its rate of change](../read.html?doc=html/reading/differential-equations.en.md&lang=en#reading-connection-optimization) · [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en#reading-connection-optimization)

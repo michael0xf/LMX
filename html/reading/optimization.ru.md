@@ -157,6 +157,10 @@ Objective function сопоставляет набору параметров ч
 
 Обучение [neural network](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-content) — пример подбора параметров по loss, причём вычисление gradients связывает ошибку с weights.
 
+![Разные старты могут закончиться в разных впадинах](images/optimization-3.ru.svg)
+
+Два условных пути спуска заканчиваются в разных впадинах. Правая точка имеет меньший objective на показанном участке, поэтому остановка в левой не доказывает лучший результат во всей области; полезно проверять зависимость от initialization.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru#reading-connection-optimization) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-optimization) · [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru#reading-connection-optimization)

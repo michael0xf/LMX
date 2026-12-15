@@ -1,0 +1,13 @@
+{
+  "collections": 3,
+  "creatures": 18,
+  "creatures_per_collection": {
+    "animal-pack-redux": 6,
+    "jumper-pack": 6,
+    "monster-builder": 6
+  },
+  "original_files": 39,
+  "sprite_bytes": 23007,
+  "mean_data_uri_bytes": 1727.1,
+  "max_data_uri_bytes": 2178
+}

@@ -12,6 +12,8 @@
 
 ## Программа, память и исполнение
 
+![Memory: блоки данных и свободные ячейки](images/index-systems.svg)
+
 <a id="reading-systems-runtime"></a>
 
 ### Основа программы
@@ -37,6 +39,8 @@
 <a id="reading-text"></a>
 
 ## Текст, документы и форматы
+
+![Страница с текстом, vector graphics и маленьким изображением](images/index-text.svg)
 
 <a id="reading-text-characters"></a>
 
@@ -67,6 +71,8 @@
 
 ## Хранение, упаковка и поиск
 
+![Archive: файлы внутри коробки с застёжкой](images/index-data.svg)
+
 <a id="reading-data-packing"></a>
 
 ### Сжатие и целостность
@@ -93,6 +99,8 @@
 <a id="reading-networks"></a>
 
 ## Сети и защищённая связь
+
+![MQTT: sensor отправляет сообщение через broker](images/index-networks.svg)
 
 <a id="reading-networks-transport"></a>
 
@@ -124,6 +132,8 @@
 
 ## Изображения, интерфейсы и игры
 
+![Tile map: игровой остров из повторяющихся клеток](images/index-graphics.svg)
+
 <a id="reading-graphics-pictures"></a>
 
 ### Пиксели и формы
@@ -154,6 +164,8 @@
 
 ## Звук, сигналы и передача
 
+![Клавиши, нота и звук из динамика](images/index-signals.svg)
+
 <a id="reading-signals-audio"></a>
 
 ### Цифровой звук
@@ -178,6 +190,8 @@
 <a id="reading-math"></a>
 
 ## Числа и вычислительные методы
+
+![Spline: плавная кривая и точки управления](images/index-math.svg)
 
 <a id="reading-math-representation"></a>
 
@@ -206,6 +220,8 @@
 <a id="reading-science"></a>
 
 ## Измерения, пространство и обучение
+
+![Телескоп, Земля и наблюдаемая звезда](images/index-science.svg)
 
 <a id="reading-science-earth"></a>
 
@@ -239,5 +255,26 @@
 <a id="reading-sources"></a>
 
 Источники, переводы и права
+
+Персонажи на рисунках взяты из трёх коллекций Kenney:
+
+- [Monster Builder Pack](https://kenney-assets.itch.io/monster-builder-pack) — добрые фантастические существа из готовых деталей.
+- [Animal Pack Redux](https://opengameart.org/content/animal-pack-redux) — маленькие животные.
+- [Jumper Pack](https://opengameart.org/content/jumper-pack) — кролики в разных позах.
+
+Другие бесплатные коллекции, сохранённые для следующих иллюстраций:
+
+- [Foliage Pack](https://opengameart.org/content/foliage-pack-100x) — Kenney; деревья, кусты и времена года.
+- [Planets](https://kenney-assets.itch.io/planets) — Kenney; планеты и детали для космических сцен.
+- [Simple Fruits](https://opengameart.org/content/simple-fruits) — Bluerobin2; простые цветные фрукты.
+- [Boardgame Pack](https://opengameart.org/content/boardgame-pack) — Kenney; кости, фишки и карты.
+- [Isometric City](https://opengameart.org/content/isometric-city) — Kenney; город, дороги, деревья и остановки.
+- [Open Peeps](https://www.openpeeps.com/) — Pablo Stanley; люди: лица, позы и одежда.
+- [Open Doodles](https://www.opendoodles.com/) — Pablo Stanley; люди, чтение и повседневные занятия.
+
+Все перечисленные коллекции опубликованы по [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Персонажи уменьшены; существа Monster Builder собраны из исходных деталей.
+
+Шрифты: [Nunito Black (weight 1000)](https://github.com/google/fonts/tree/main/ofl/nunito) — [SIL Open Font License 1.1](https://openfontlicense.org/open-font-license-official-text/); [DejaVu Sans (symbol subset)](https://dejavu-fonts.github.io/) — [Bitstream Vera / DejaVu](https://dejavu-fonts.github.io/License.html). Эти лицензии относятся к самим шрифтам; рисунки содержат необходимые наборы символов.
+
 
 текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

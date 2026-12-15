@@ -281,6 +281,10 @@ Prediction продвигает модель во времени, а update уч
 
 Оценённое состояние может стать входом [controller](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content), поэтому задержка и ошибка оценки влияют на реакцию системы.
 
+![Prediction продолжается, неопределённость меняется](images/sensor-fusion-3.ru.svg)
+
+После трёх measurements линия продолжается по модели. В этом условном примере uncertainty расширяется без новых наблюдений; гладкость prediction сама по себе не показывает точность, а ширина зависит от предположений о модели и ошибках.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как digital filters и resampling изменяют сигнал](../read.html?doc=html/reading/filters.ru.md&lang=ru#reading-connection-sensor-fusion) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-sensor-fusion)

@@ -219,6 +219,10 @@ A controller should notice not only new values but values that have become too o
 
 In [feedback control](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-content), measurement delivery delay affects how promptly a controller reacts to the process.
 
+![Heartbeats help expose a silent device](images/fieldbus-3.en.svg)
+
+Time keeps passing after the last heartbeat. When the chosen timeout is crossed, the controller can flag missing expected signs of node activity; measurement freshness requires its own timestamp.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Application protocols](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-protocols) · [How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en#reading-connection-fieldbus) · [How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en#reading-connection-fieldbus)

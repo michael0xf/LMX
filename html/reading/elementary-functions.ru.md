@@ -178,6 +178,10 @@ Sine и cosine связывают угол с положением на окру
 
 Если функция известна по точкам, [spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-content) позволяет строить плавное приближение между ними.
 
+![Малая разность зависит от сохранённых цифр](images/elementary-functions-3.ru.svg)
+
+В учебном десятичном примере числа сначала округляются до семи знаков после точки. Различие 0.00000001 исчезает ещё до вычитания; специализированные вычисления малых значений помогают избегать потери нужных цифр в близких величинах.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru#reading-connection-elementary-functions) · [Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru#reading-connection-elementary-functions)

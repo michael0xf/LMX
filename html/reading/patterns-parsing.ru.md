@@ -112,6 +112,10 @@ Grammar задаёт правила, по которым tokens образуют
 
 Некоторые движки перебирают варианты совпадения с возвратами. Неудачный образец на длинном входе способен потребовать неожиданно много шагов. Полезно ограничивать вход, выбирать подходящий движок и проверять отрицательные примеры. Для сообщения об ошибке сохраняйте позицию и ожидаемую конструкцию: читателю важнее увидеть место сбоя, чем услышать общее «не распознано».
 
+![Полезная ошибка показывает точное место](images/patterns-parsing-3.ru.svg)
+
+В условном арифметическом выражении после + требуется значение, а встречается закрывающая скобка. Отметка у конкретного token вместе с ожидаемой конструкцией помогает исправить ввод лучше, чем общее сообщение о неудаче.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Текст, документы и форматы / Символы и языки](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-characters) · [Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru#reading-connection-patterns-parsing) · [Как JSON описывает вложенные objects и arrays](../read.html?doc=html/reading/json.ru.md&lang=ru#reading-connection-patterns-parsing) · [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-patterns-parsing)

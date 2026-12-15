@@ -577,6 +577,10 @@ Buffers are finite. When the receiver falls behind, sending may slow down or req
 
 Protected exchange adds [SSH](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-content) checks to byte transport: channel encryption and peer identity verification.
 
+![A full buffer can make the sender wait](images/sockets-3.en.svg)
+
+The upper buffer is almost full; the lower one has no free slots. When the selected API reports that readiness must be awaited, the sender retains the remaining data and resumes later: slow reading limits write progress.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Network transport](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-transport) · [How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en#reading-connection-sockets) · [How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en#reading-connection-sockets) · [How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en#reading-connection-sockets) · [How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en#reading-connection-sockets)

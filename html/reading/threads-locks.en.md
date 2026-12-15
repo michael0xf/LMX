@@ -316,6 +316,10 @@ When porting concurrent code, check the guarantees of the chosen [standard libra
 
 Some waiting can be expressed through an [event loop](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content), but data shared with other threads still needs synchronisation.
 
+![A wake-up returns to the condition check](images/threads-locks-3.en.svg)
+
+A notification wakes the waiting participant but does not replace the condition check. If the condition is still false after waking, the participant waits again; work proceeds only along the true branch.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Programs, memory and execution / Concurrent execution](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-execution) · [What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en#reading-connection-threads-locks) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-threads-locks)

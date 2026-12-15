@@ -473,6 +473,10 @@ Exchanging a number requires agreed sign, byte order and textual format. Divisio
 
 [Public-key cryptography](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-content) uses exact large-integer arithmetic and additionally depends on algorithm-specific security properties.
 
+![One number, two byte orders](images/big-integers-3.en.svg)
+
+Unsigned integer 4660 is represented by hexadecimal bytes 12 and 34. Orders 12 34 and 34 12 carry it under different conventions; the receiver needs a byte-order agreement along with value and sign.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation) · [How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en#reading-connection-big-integers) · [How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en#reading-connection-big-integers)

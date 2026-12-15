@@ -47,9 +47,9 @@ Tables, notes and special blocks are not supported identically everywhere. Check
 
 After Markdown conversion, the browser works with [HTML and the DOM](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-content), not the original asterisks and indentation.
 
-![Several paths to one explanation](images/markdown-2.en.svg)
+![One source can render differently](images/markdown-3.en.svg)
 
-A shared article avoids copying the explanation; explicit return links preserve the reader’s context.
+Illustrative processor A supports the table extension, while processor B leaves the notation as plain text. Check publication with the processor that actually builds the site: identical source does not guarantee identical extension support.
 
 <a id="reading-quote-2"></a>
 
@@ -67,6 +67,10 @@ A link that describes its subject helps readers choose a next step more effectiv
 <a id="reading-connection-pdf-print"></a>
 
 Printing adds another transformation: [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) fixes the document's arrangement on pages.
+
+![Several paths to one explanation](images/markdown-2.en.svg)
+
+A shared article avoids copying the explanation; explicit return links preserve the reader’s context.
 
 <a id="reading-navigation-bottom"></a>
 

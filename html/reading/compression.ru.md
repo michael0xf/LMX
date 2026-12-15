@@ -1222,6 +1222,10 @@ Streaming позволяет обрабатывать данные частям�
 
 Для звука важно различать lossless compression и [audio codec](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-content), который может намеренно отбрасывать часть информации.
 
+![Размер распаковки тоже требует лимита](images/compression-3.ru.svg)
+
+Маленький сжатый input может породить большой output. Вертикальная отметка ограничивает суммарный результат, а не размер очередного входного куска; блоки справа от неё показывают данные, которые уже не должны безусловно увеличивать buffer.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-compression) · [Как codecs и containers хранят звук и видео](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru#reading-connection-compression) · [Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru#reading-connection-compression)

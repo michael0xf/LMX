@@ -182,6 +182,10 @@ Domains, overflow and rounding affect results. Equivalent formulas may differ in
 
 When a function is known through points, a [spline](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content) provides a smooth representation between them.
 
+![A small difference depends on retained digits](images/elementary-functions-3.en.svg)
+
+In this decimal teaching example, the inputs are first rounded to seven decimal places. The difference of 0.00000001 disappears before subtraction; specialized evaluations of small values help avoid losing needed digits in nearly equal quantities.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en#reading-connection-elementary-functions) · [How control points shape a smooth spline curve](../read.html?doc=html/reading/splines.en.md&lang=en#reading-connection-elementary-functions)

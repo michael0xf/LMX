@@ -922,6 +922,10 @@ A decoder turns a file into pixels. Lossless compression can reconstruct origina
 
 [Rasterization](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-content) explains how a geometric boundary becomes individual pixel values.
 
+![Dimensions and channels determine pixel-buffer size](images/pixels-3.en.svg)
+
+A 4 × 3 image contains twelve pixels. One R, G and B value per pixel makes 36 channel values; even a small compressed file must provide that amount of decoded data.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en#reading-connection-pixels) · [How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en#reading-connection-pixels) · [How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en#reading-connection-pixels)

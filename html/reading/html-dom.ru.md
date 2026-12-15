@@ -792,6 +792,10 @@ CSS выбирает элементы и задаёт правила оформ�
 
 Дерево документа связано с [GUI state](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-content): изменение состояния может потребовать обновить соответствующие узлы и layout.
 
+![Event может подняться от button к предкам](images/html-dom-3.ru.svg)
+
+Вложенные рамки показывают Document, Panel и Button. Event начинается на Button и может пройти через предков; поэтому handler на окружающем узле может реагировать на действие внутри него.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Текст, документы и форматы / Структурированные документы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-structured) · [Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru#reading-connection-html-dom) · [Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru#reading-connection-html-dom) · [Как Markdown помогает писать связные документы](../read.html?doc=html/reading/markdown.ru.md&lang=ru#reading-connection-html-dom) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-html-dom)

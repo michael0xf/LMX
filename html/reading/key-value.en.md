@@ -402,6 +402,10 @@ Treating values as opaque simplifies the contract but leaves internal-field inte
 
 If later you need every ticket for a particular date, lookup by ticket number may be insufficient. An additional index must stay consistent with the primary record. A shared prefix, the beginning of several keys, can identify a group of records; batching submits several operations together. Alongside key ordering, these choices affect access to ranges. Redis, LMDB and LevelDB provide different operating models; choose according to required operations and guarantees, not merely the category name.
 
+![A date index leads to the primary records](images/key-value-3.en.svg)
+
+One date in the secondary index points to tickets 42 and 81. The primary records retain their identifiers and date; changes to those values must keep the index consistent with them.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Storage, packaging and search / Databases](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-databases) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-key-value) · [How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en#reading-connection-key-value)

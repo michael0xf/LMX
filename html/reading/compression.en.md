@@ -1226,6 +1226,10 @@ Streaming processes input in pieces, although the decoder may retain a history w
 
 For sound, distinguish lossless compression from an [audio codec](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-content) that may deliberately discard information.
 
+![Decompressed size needs a limit too](images/compression-3.en.svg)
+
+A small compressed input can produce a large output. The vertical mark limits the total result, not just the next input chunk; blocks beyond it represent output that must not grow the buffer without a bound.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Storage, packaging and search / Compression and integrity](../read.html?doc=html/reading/index.en.md&lang=en#reading-data-packing) · [How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en#reading-connection-compression) · [How audio and video formats store sequences of samples and frames](../read.html?doc=html/reading/audio-formats.en.md&lang=en#reading-connection-compression) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-compression)

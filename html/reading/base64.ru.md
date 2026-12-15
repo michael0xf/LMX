@@ -68,6 +68,10 @@ Encoding обеспечивает переносимость представл�
 
 Чтобы скрыть содержимое, требуется [encryption](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-content); Base64 только меняет способ записи исходных bytes.
 
+![Две позиции алфавита различаются](images/base64-3.ru.svg)
+
+Для значений 62 и 63 standard Base64 использует + и /, а URL-safe вариант — - и _. Эти два соответствия должны совпадать у encoder и decoder; padding и переносы строк согласуются отдельно.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Сети и защищённая связь / Сетевой обмен](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-transport) · [Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru#reading-connection-base64) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-base64)

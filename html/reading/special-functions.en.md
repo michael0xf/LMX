@@ -60,6 +60,10 @@ These functions often connect a differential equation with an integral represent
 
 Absolute error measures the difference from the correct value; relative error compares that difference with the size of the correct value. Near a zero, relative error can therefore be large even when absolute error is small. Near singularities, values may grow rapidly. Sometimes a logarithm or scaled form is more useful. A sound example states the argument range, required accuracy and treatment of exceptional values as well as the function’s name.
 
+![The same absolute error can have a different relative size](images/special-functions-3.en.svg)
+
+Both rows differ from the correct value by 0.01. That is 0.01% of 100 but 100% of 0.01; proximity to zero changes the meaning of relative error even when absolute error is identical.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-special-functions)

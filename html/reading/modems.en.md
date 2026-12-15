@@ -564,6 +564,10 @@ The channel need not be a telephone line; the central requirement is distinguish
 
 An error-correcting code adds redundancy that can repair some damage. Its power is finite; severe corruption may require retransmission. Payload, headers and redundancy all consume channel capacity. A workable protocol balances rate, latency, acceptable errors and channel conditions, instead of simply transmitting the densest possible symbol stream.
 
+![Payload shares capacity with headers and redundancy](images/modems-3.en.svg)
+
+Both rows carry six identical payload units and two header units. The lower example adds two redundancy units, reducing the payload fraction: error-recovery information consumes channel capacity alongside the data.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Sound, signals and transmission / Communication channels](../read.html?doc=html/reading/index.en.md&lang=en#reading-signals-channels) · [How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en#reading-connection-modems)

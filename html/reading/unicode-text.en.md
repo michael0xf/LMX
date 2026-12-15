@@ -863,6 +863,10 @@ Between code points and visible text, [text shaping](../read.html?doc=html/readi
 
 [Terminal](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-content) width is not simply the code-point count: combining marks and wide glyphs change placement.
 
+![Different representations can reach one form](images/unicode-text-3.en.svg)
+
+The left spelling uses a letter and accent as two code points; the right uses one. Normalization to the illustrated composed form maps these equivalent representations to U+00E9; visual similarity alone does not make other letters equivalent.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Text, documents and formats / Characters and languages](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-characters) · [How fonts turn characters into shapes and lines on the screen](../read.html?doc=html/reading/fonts.en.md&lang=en#reading-connection-unicode-text) · [How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en#reading-connection-unicode-text) · [How terminals converse with programs through text and commands](../read.html?doc=html/reading/terminal.en.md&lang=en#reading-connection-unicode-text)

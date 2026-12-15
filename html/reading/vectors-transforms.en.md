@@ -962,9 +962,9 @@ Matrices combine rotations and scaling. Homogeneous coordinates add a component 
 
 [Collision detection](../read.html?doc=html/reading/collisions.en.md&lang=en#reading-content) shows why object coordinates must be expressed in a compatible space.
 
-![Scene transformations](images/vectors-transforms-2.en.svg)
+![Changing transform order changes the point](images/vectors-transforms-3.en.svg)
 
-Nodes represent scene parts; links indicate where parent transforms must be considered.
+Both examples start at (1, 0), rotate 90° counterclockwise around the origin, and translate by (2, 0). The left order ends at (2, 1), the right at (0, 3): the same transformations in different sequences produce different points.
 
 <a id="reading-quote-2"></a>
 
@@ -982,6 +982,10 @@ OBJ and glTF convey geometry differently; a scene may contain nodes, materials a
 <a id="reading-connection-splines"></a>
 
 [Splines](../read.html?doc=html/reading/splines.en.md&lang=en#reading-content) provide another geometric object described by control-point coordinates.
+
+![Scene transformations](images/vectors-transforms-2.en.svg)
+
+Nodes represent scene parts; links indicate where parent transforms must be considered.
 
 <a id="reading-navigation-bottom"></a>
 

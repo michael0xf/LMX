@@ -67,6 +67,10 @@ Worksheets, styles, drawings and relationships form one document. XLSX packages 
 
 When queries and coordinated row changes matter, compare a worksheet with an [SQL table](../read.html?doc=html/reading/sql.en.md&lang=en#reading-content).
 
+![A workbook stores more than cell values](images/spreadsheets-3.en.svg)
+
+The large frame contains workbook parts and their relationships. CSV on the right conveys a much simpler value table; an exchange must decide in advance which formulas, presentation and related parts need preserving.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en#reading-connection-spreadsheets) · [How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en#reading-connection-spreadsheets)

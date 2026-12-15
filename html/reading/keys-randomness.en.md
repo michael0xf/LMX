@@ -76,6 +76,10 @@ Uniqueness, unpredictability and entropy are different requirements; the role of
 
 Keys, nonces, salts and identifiers can look like similar byte blocks while having different requirements. Some need unpredictability, some uniqueness, and some both. Check the specific construction, then consider the lifecycle: storage, access, renewal and destruction. A good randomness source addresses only the beginning of that story.
 
+![Similar blocks, different requirements](images/keys-randomness-3.en.svg)
+
+A key requires suitable unpredictability, nonce rules come from the selected scheme, and a salt separates records with identical passwords. These are different roles, not permission to apply one generation rule to every byte block.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Networks and secure communication / Cryptographic mechanisms](../read.html?doc=html/reading/index.en.md&lang=en#reading-networks-security) · [How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en#reading-connection-keys-randomness) · [How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en#reading-connection-keys-randomness)

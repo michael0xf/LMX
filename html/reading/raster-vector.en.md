@@ -119,6 +119,10 @@ Coverage still leaves colour, opacity and compositing order to decide. Compositi
 
 [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) is a practical document format combining vector geometry and raster images.
 
+![Drawing order changes overlap](images/raster-vector-3.en.svg)
+
+The same shapes occupy the same positions but are painted in the reverse order. Here the final opaque shape covers the overlap; with translucent shapes, order affects the mixed colour in that region.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Images, interfaces and games / Pixels and shapes](../read.html?doc=html/reading/index.en.md&lang=en#reading-graphics-pictures) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-raster-vector) · [How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en#reading-connection-raster-vector)

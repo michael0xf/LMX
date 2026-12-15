@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 import build_reading_pages as build
 import reading_links
 import reading_routes as routes
+from reading_teasers import TEASERS, image_name as teaser_name
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -132,7 +133,85 @@ def validate_introduction(markdown, language):
     return 1
 
 
-def _svg(project, document, topic):
+def validate_art_svg(svg, name, *, teaser=False):
+    """Inspect the saved SVG's actual text and image attributes, offline."""
+    namespace = "{http://www.w3.org/2000/svg}"
+    width, height = float(svg.get('width')), float(svg.get('height'))
+    if list(map(float, svg.get('viewBox').split())) != [0, 0, width, height]:
+        raise ValueError('SVG display size scales its native lettering: '+name)
+    background=svg.find(namespace+'rect')
+    if background is None or background.get('fill')!='#7ca5ca':
+        raise ValueError('Illustration does not use the approved canvas colour: '+name)
+    creatures=[]
+    creature_boxes=[]
+    for node in svg.iter(namespace+'image'):
+        ident, collection=node.get('data-creature-id'),node.get('data-collection')
+        if not ident or not collection or not node.get('href','').startswith('data:image/png;base64,'):
+            raise ValueError('Illustration has an unaccounted or remote image: '+name)
+        x,y,w,h=(float(node.get(key)) for key in ('x','y','width','height'))
+        if x<0 or y<0 or x+w>width+.01 or y+h>height+.01 or not 20<=h<=36:
+            raise ValueError('Creature is clipped or no longer small: '+name)
+        creatures.append((ident,collection))
+        creature_boxes.append((x,y,x+w,y+h))
+    collection_counts=Counter(collection for _,collection in creatures)
+    if (not 2<=len(creatures)<=7 or len({ident for ident,_ in creatures})!=len(creatures)
+            or len(collection_counts)<min(3,len(creatures))
+            or max(collection_counts.values())-min(collection_counts.values())>1):
+        raise ValueError('Creature selection is not distinct and evenly mixed: '+name)
+
+    def overlaps(a,b):
+        return a[0]<b[2] and b[0]<a[2] and a[1]<b[3] and b[1]<a[3]
+
+    if any(overlaps(a,b) for i,a in enumerate(creature_boxes) for b in creature_boxes[i+1:]):
+        raise ValueError('Creatures overlap each other: '+name)
+    text_nodes=list(svg.iter(namespace+'text'))
+    if teaser:
+        if text_nodes:
+            raise ValueError('Index teaser has a visible caption: '+name)
+        return {'creatures':creatures,'width':width,'height':height}
+    meta=svg.find(namespace+"metadata[@id='reading-art-layout']")
+    provenance=svg.find(namespace+"metadata[@id='reading-art-provenance']")
+    if meta is None or provenance is None:
+        raise ValueError('Illustration lacks its layout or font provenance: '+name)
+    report=json.loads(meta.text)
+    rights=json.loads(provenance.text)
+    if report['clipped'] or report['overlaps'] or report['text_scale']!=1:
+        raise ValueError('Illustration reports clipped, overlapping or scaled labels: '+name)
+    if (report['creature_count']!=len(creatures)
+            or [(row['id'],row['collection']) for row in report['creatures']]!=creatures):
+        raise ValueError('Creature metadata differs from the actual drawing: '+name)
+    labels={row['id']:row for row in report['labels']}
+    actual_sizes={float(node.get('font-size')) for node in text_nodes}
+    if len(text_nodes)!=len(labels) or actual_sizes!=set(report['text_sizes']):
+        raise ValueError('Illustration lettering disagrees with its size record: '+name)
+    label_boxes=[]
+    for node in text_nodes:
+        box=tuple(map(float,node.get('data-box').split(',')))
+        label=labels[node.get('data-label-id')]
+        role=node.get('data-text-role')
+        size=float(node.get('font-size'))
+        if (role!=label.get('role') or size!=label['size']
+                or role not in ('title','body','specimen')
+                or (role=='title' and size!=36) or (role=='body' and size!=28)
+                or (role=='specimen' and size<42)):
+            raise ValueError('Title, body label or teaching specimen has the wrong fixed size: '+name)
+        if (box[0]<-.01 or box[1]<-.01 or box[2]>width+.01 or box[3]>height+.01
+                or node.get('fill')!=label['color']
+                or node.get('data-background')!=label['background']):
+            raise ValueError('A text label is clipped or disagrees with its colour record: '+name)
+        if any(overlaps(box,creature_box) for creature_box in creature_boxes):
+            raise ValueError('A creature covers a label: '+name)
+        label_boxes.append(box)
+    if any(overlaps(a,b) for i,a in enumerate(label_boxes) for b in label_boxes[i+1:]):
+        raise ValueError('Two labels overlap: '+name)
+    if not rights.get('fonts') or any(not row.get('license_text') for row in rights['fonts']):
+        raise ValueError('Standalone font subsets lack their licence text: '+name)
+    if not any('data:font/woff;base64,' in (node.text or '') for node in svg.iter(namespace+'style')):
+        raise ValueError('Illustration depends on a viewer-installed font: '+name)
+    return {'creatures':creatures,'width':width,'height':height,'labels':len(labels)}
+
+
+def _svg(project, document, topic, *, art_reports=None):
     source = (project / document).read_text(encoding="utf-8")
     paths = []
     for href in _IMAGE.findall(source):
@@ -145,6 +224,9 @@ def _svg(project, document, topic):
             raise ValueError("Reading diagram is not a standalone SVG: " + name)
         if not svg.findtext(namespace + "title") or not svg.findtext(namespace + "desc"):
             raise ValueError("Reading diagram lacks a title or text description: " + name)
+        report=validate_art_svg(svg,name)
+        if art_reports is not None:
+            art_reports[name]=report
         paths.append(name)
     if len(paths) != len(topic["figures"]) or len(paths) != len(set(paths)):
         raise ValueError("Reading page lost or duplicated a teaching diagram: " + document)
@@ -198,6 +280,8 @@ def validate_reading_pages(project_root, *, expected_topics=70, expected_origins
                       compact_blocks=sum(row["compact"] for row in rows))
     targets = list(origins)
     all_images = set()
+    art_reports = {}
+    teaser_paths = set()
     directed_edges = set()
     for language in ("en", "ru"):
         index_document = "html/reading/index." + language + ".md"
@@ -211,6 +295,20 @@ def validate_reading_pages(project_root, *, expected_topics=70, expected_origins
         index_body, index_footer = _navigation_regions(index)
         if build.LICENSE in index_body or build.LICENSE not in index_footer:
             raise ValueError("Hierarchy licensing notices are not confined to its footer")
+        if build.collection_credits(language) not in index_footer:
+            raise ValueError('Collection bookmarks or font licences are missing from the final footer')
+        if not index.rstrip().endswith(build.page_notice(language)):
+            raise ValueError('The index has content after its final rights notice')
+        expected_teasers=['images/'+teaser_name(row['id']) for row in taxonomy['categories']
+                         if row['id'] in TEASERS]
+        if _IMAGE.findall(index_body)!=expected_teasers:
+            raise ValueError('The reading index lost or repeated a category teaser')
+        for href in expected_teasers:
+            name='html/reading/'+href
+            if name not in teaser_paths:
+                svg=ET.fromstring((project/name).read_bytes())
+                art_reports[name]=validate_art_svg(svg,name,teaser=True)
+                teaser_paths.add(name)
         hierarchy = []
         for href in _READER_LINK.findall(index_body):
             query = parse_qs(urlsplit(href).query)
@@ -251,7 +349,7 @@ def validate_reading_pages(project_root, *, expected_topics=70, expected_origins
             checked["reading_backlinks"] += result["reading_parents"] * result["reading_copies"]
             checked["retained_source_urls"] += validate_source_footer(markdown, leaf_context, language)
             checked["quote_paragraphs_with_immediate_sources"] += validate_quote_paragraphs(markdown, content[ident], language)
-            images = _svg(project, document, content[ident])
+            images = _svg(project, document, content[ident], art_reports=art_reports)
             if all_images.intersection(images):
                 raise ValueError("Different leaf editions unexpectedly share an image path")
             all_images.update(images)
@@ -285,6 +383,17 @@ def validate_reading_pages(project_root, *, expected_topics=70, expected_origins
     if len(taxonomy["categories"]) > 1 and not checked["cross_category_connections"]:
         raise ValueError("The reading tree has no connection between subject categories")
     checked["svg_diagrams"] = len(all_images)
+    checked['index_teasers']=len(teaser_paths)
+    checked['small_creatures']=sum(len(row['creatures']) for row in art_reports.values())
+    checked['fixed_size_text_labels']=sum(row.get('labels',0) for row in art_reports.values())
+    for name in all_images:
+        if name.endswith('.ru.svg'):
+            other=name[:-7]+'.en.svg'
+            if art_reports[name]['creatures']!=art_reports[other]['creatures']:
+                raise ValueError('The two language editions use different creatures: '+name)
+    counts=Counter(len(art_reports[name]['creatures']) for name in all_images)
+    if set(counts)!={2,3,4,5,6,7} or max(counts.values())-min(counts.values())>2:
+        raise ValueError('Creature counts are not distributed evenly across the topic diagrams')
     # This is intentionally one global call. It caches each large reference
     # page once while checking all 133,024 direct parents plus peer targets.
     checked["unique_target_anchors_checked"] = routes.validate_origin_targets(project, targets)

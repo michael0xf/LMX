@@ -68,6 +68,10 @@ Proportional term реагирует на текущую error. Integral term н
 
 [Fieldbus](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-content) связывает датчики и исполнительные устройства; время обмена становится частью control loop.
 
+![Запрос выше лимита не добавляет мощности](images/feedback-control-3.ru.svg)
+
+Условный heater увеличивает мощность до 100%, после чего кривая остаётся горизонтальной, хотя запрос растёт. Если integral продолжит накапливаться на этом участке, требуемое действие станет недоступным; anti-windup ограничивает или корректирует такой вклад.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Измерения, пространство и обучение / Наблюдение и управление](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-science-measurements) · [Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru#reading-connection-feedback-control) · [Как sensor fusion объединяет измерения в оценку состояния](../read.html?doc=html/reading/sensor-fusion.ru.md&lang=ru#reading-connection-feedback-control) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-feedback-control)

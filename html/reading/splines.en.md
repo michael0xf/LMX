@@ -65,6 +65,10 @@ The same control-point machinery supports both shape design and analysis of meas
 
 Uniform parameter changes may produce uneven travel speed along the curve. Constant-speed motion requires considering arc length. Drawing samples the curve to a chosen accuracy, often using more points around tight bends. Endpoints, closure and continuity between pieces deserve separate checks.
 
+![Equal parameter steps can travel different distances](images/splines-3.en.svg)
+
+Both rows show the same curve. Upper markers use equal parameter steps and have uneven spacing; lower markers approximately divide arc length equally, as required for constant travel speed.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Numbers and numerical methods / Functions and numerical geometry](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-functions) · [How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en#reading-connection-splines) · [How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en#reading-connection-splines)

@@ -207,6 +207,10 @@ Checksum вычисляет небольшое значение из всей п
 
 Для защиты от намеренной подмены нужен другой договор: [authentication](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-content) связывает проверку с секретом или доверенным ключом.
 
+![Похожая проверка не означает одинаковую гарантию](images/checksums-3.ru.svg)
+
+Checksum не требует secret key и сам по себе не устанавливает отправителя. MAC проверяется относительно shared key: это другое требование, даже если обе проверки представлены короткими блоками bytes.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Хранение, упаковка и поиск / Сжатие и целостность](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-data-packing) · [Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru#reading-connection-checksums) · [Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru#reading-connection-checksums) · [Как QR code и Data Matrix записывают сообщение в клетках](../read.html?doc=html/reading/barcodes.ru.md&lang=ru#reading-connection-checksums)

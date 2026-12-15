@@ -69,6 +69,10 @@ Stiffness возникает, когда устойчивость заставл
 
 [Feedback control](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content) использует динамическую модель для выбора воздействий на наблюдаемый процесс.
 
+![Неизвестное состояние входит в своё уравнение](images/differential-equations-3.ru.svg)
+
+В implicit step неизвестное новое состояние участвует в вычислении производной, а производная — в уравнении этого же шага. Стрелки показывают зависимости; замкнутую часть нужно решать совместно, а не один раз проходить как готовую последовательность.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-differential-equations) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-differential-equations) · [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-differential-equations) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-differential-equations)

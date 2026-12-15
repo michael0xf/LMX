@@ -72,6 +72,10 @@ Context separation в KDF не позволяет случайно считат�
 
 Key, nonce, salt и identifier могут выглядеть как похожие блоки bytes, но требования различаются. Где-то нужна непредсказуемость, где-то уникальность, а где-то оба свойства. Эти условия проверяют по конкретному construction. Затем учитывают lifecycle: хранение, доступ, обновление и уничтожение ключей. Хороший источник randomness решает только начало этой истории.
 
+![Похожие blocks, разные требования](images/keys-randomness-3.ru.svg)
+
+Key требует подходящей непредсказуемости, требования к nonce определяет выбранная схема, а salt разделяет записи с одинаковыми passwords. Это карта разных назначений, а не разрешение применять одно правило генерации ко всем блокам bytes.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Сети и защищённая связь / Криптографические механизмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-networks-security) · [Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru#reading-connection-keys-randomness) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-keys-randomness)

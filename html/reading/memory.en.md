@@ -193,6 +193,10 @@ A growing array may move into a larger region and copy its contents. Previously 
 
 Growing an [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) can move its elements, so saved addresses depend on its storage rules.
 
+![An old address does not follow moved data](images/memory-3.en.svg)
+
+In this relocation, three values are copied into a larger region. A saved pointer still contains the old address; once the old region is released, that pointer cannot be used.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-memory) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-memory) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-memory)

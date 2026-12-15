@@ -918,6 +918,10 @@ Decoder превращает файл в pixels. Lossless compression позво
 
 [Rasterization](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-content) объясняет, как геометрическая граница превращается в значения отдельных pixels.
 
+![Размеры и каналы задают объём pixel buffer](images/pixels-3.ru.svg)
+
+У изображения 4 × 3 есть двенадцать pixels. По одному значению R, G и B на каждый pixel дают 36 значений каналов; маленький сжатый файл всё равно должен предоставить этот объём данных после decoding.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Изображения, интерфейсы и игры / Пиксели и формы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-graphics-pictures) · [Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru#reading-connection-pixels) · [Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru#reading-connection-pixels) · [Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru#reading-connection-pixels)

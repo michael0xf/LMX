@@ -523,6 +523,10 @@ Decimal arithmetic suits decimal quantities but still has precision and rounding
 
 When an integer result must be exact, [big integers](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-content) grow their representation instead of rounding significant digits.
 
+![Fixed point defines a constant step](images/floating-point-3.en.svg)
+
+With fixed point at scale 100, stored integer 1234 represents 12.34. Increasing the integer by one always changes the value by 0.01; a constant step does not remove range limits or conversion rules.
+
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Numbers and numerical methods / Number representations](../read.html?doc=html/reading/index.en.md&lang=en#reading-math-representation) · [How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en#reading-connection-floating-point) · [How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en#reading-connection-floating-point)

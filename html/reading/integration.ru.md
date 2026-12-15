@@ -65,6 +65,10 @@ Adaptive refinement размещает дополнительные точки �
 
 В некоторых задачах [sampling](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-content) оценивает integral по выбранным точкам вместо регулярного разбиения области.
 
+![Каждая ось умножает число точек полной сетки](images/integration-3.ru.svg)
+
+При трёх положениях вдоль каждой оси полный набор содержит 3, 3 × 3 и 3 × 3 × 3 точек. Справа третья координата выбирает один из трёх слоёв; рост числа комбинаций объясняет цену многомерной quadrature.
+
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как ODE solver вычисляет изменение состояния системы](../read.html?doc=html/reading/differential-equations.ru.md&lang=ru#reading-connection-integration) · [Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru#reading-connection-integration)

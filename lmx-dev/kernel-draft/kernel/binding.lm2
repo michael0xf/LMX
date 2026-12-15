@@ -2261,6 +2261,10 @@ Binding:
                 above :@KernelLmx level\parent
                 if: above != 0
                     at := Binding\arena_list_child_to_size_t\position(arena above level)
+                    # a declaration of ONE cell that was entered from the squares of its own head (at its first cell) is no more seen by the list that holds it than a Frame is
+                    # that was entered from its head: the extent is obtained before the declaration is made, so its own name is not one the squares may name
+                    if: made\before != 0 && made\at = 0U && at < length(above) && Builder\arena_place_declared_to_ref_lmx\head(arena (cast: (@@) above\storage) + at 0) != 0
+                        entered := 1
                 if: above = 0
                     above := Binding\walk_level_to_ref_lmx\bridged(walk level)
                     at := walk\bridge_at

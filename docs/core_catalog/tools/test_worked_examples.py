@@ -1,6 +1,6 @@
 """Cross-file checks for the authored paired examples and their source links."""
 import json
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 import re
 import tempfile
 import unittest
@@ -91,6 +91,11 @@ class WorkedExamplesTests(unittest.TestCase):
     def test_viewer_accepts_lmx_without_loosening_native_implementation_paths(self):
         url = source_viewer_url("docs/core_catalog/examples/sample.lm2", 1, "html/operators/test.ru.md", "ru")
         self.assertNotIn("ref=", url)
+        windows_path = PureWindowsPath(r"html\operators\test.ru.md")
+        self.assertTrue(source_viewer_url("docs/core_catalog/examples/sample.lm2", 1,
+                                          windows_path, "ru").startswith("../read.html?"))
+        self.assertTrue(source_viewer_url("docs/core_catalog/examples/sample.lm2", 1,
+                                          r"html\operators\test.ru.md", "ru").startswith("../read.html?"))
         with self.assertRaisesRegex(ValueError, "implementation source path"):
             source_path("docs/core_catalog/examples/sample.lm2")
         with self.assertRaisesRegex(ValueError, "revision"):

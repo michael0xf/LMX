@@ -290,9 +290,9 @@ layout:
         graph :@KernelLmx, row :@KernelLmx
         table :@
     ExecutorFields:
-        canonical :@@, parent_arena :@@, parent :@@, arena :@@, thread :@@, root_token :@@
+        canonical :@@, parent_arena :@@, parent :@@, arena :@@, thread :@@, root_token :@@, watchdog :@@
         close_limit :@size_t
-        state :@int
+        state :@int, close_outcome :@int
     ReservationFields:
         result :@@, message :@@, arena :@@, thread :@@, registration :@@, next :@@
     OrphanFields:

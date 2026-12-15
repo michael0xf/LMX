@@ -18,7 +18,7 @@ from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, _me
                    member_owner, method_parameters, parse_type, pointer_depth, pointer_signature, record_pointee,
                    record_through, resolve, string_pointer_record, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
-from runtime import ATOMIC_DECLARATIONS, core_prelude, thread_local_declarations
+from runtime import core_prelude, thread_local_declarations
 from numeric import NumericABI, guard_c, integer_bits, literal_exact
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
                       array_reference_actual, c_member, condition_refusal, converted, door_callee, place_of, refused,
@@ -1420,8 +1420,6 @@ class Backend:
         for header in sorted(set(self.program.includes)):
             generated.append("#include " + (header if header.startswith("<") else quote(header)))
         generated.append(self.c_declarations())
-        if self.uses_atomic_adapter:
-            generated.append(ATOMIC_DECLARATIONS)
         generated.append(thread_local_declarations([
             (self.ctype(item.type), item.name) for item in self.program.c_tls.values()
         ]))
@@ -1501,7 +1499,7 @@ class Backend:
         deferred = self.deferred_graph_definitions(graph_emitter.graph_result)
         generated.insert(owners_at, self.owners() + ("\n" + deferred if deferred else ""))
         # decided last: any section may be the first to name a callback TYPE
-        generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + core_prelude(graph_emitter.uses_structural_names)
+        generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + core_prelude(graph_emitter.uses_structural_names, atomics=self.uses_atomic_adapter or self.uses_callbacks)
         result = "\n\n".join(generated) + "\n"
         self.graph_result = graph_emitter.graph_result
         # Optional diagnostics are compile-time only and do not alter generated C.

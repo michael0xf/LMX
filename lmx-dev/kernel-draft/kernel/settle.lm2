@@ -42,7 +42,7 @@ Settle:
                     child :@KernelLmx Thread\item_index\at(subject index)
                     child_fields :@ThreadFields Thread\item_to_ref_ThreadFields\fields(child)
                     child_arena :@KernelArena Thread\item_to_ref_KernelArena\arena(child)
-                    if: Thread\item_now_deadline\request(child Clock\now() inherited) != 0
+                    if: Thread\item_now_deadline\request(child Clock\ulong\now() inherited) != 0
                         return: status\invalid
                     if: Thread\item_to_int\lane_ended(child) != 0
                         if: item_arena_deadline\one_level(child child_arena inherited) != 0
@@ -53,10 +53,10 @@ Settle:
                     index += 1U
                 manager :@KernelLmx Thread\item_to_ref_lmx\manager(subject)
                 if: manager != 0
-                    if: Manager\item_ticks_now\round(manager 1U Clock\now()) != 0
+                    if: Manager\item_ticks_now\round(manager 1U Clock\ulong\now()) != 0
                         return: status\invalid
                     ---
-                if: item_arena_now\children(subject owner_arena Clock\now()) != 0
+                if: item_arena_now\children(subject owner_arena Clock\ulong\now()) != 0
                     return: status\invalid
                 if: Thread\item_to_size_t\count(subject) != 0U
                     live := 1

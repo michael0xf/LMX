@@ -26,7 +26,7 @@ def cases_from(path):
 
 def merge(paths, cases):
     expected = set(cases.values())
-    entries, candidates, unresolved, incomplete, inputs = {}, {}, {}, {}, []
+    entries, candidates, unresolved, incomplete, inputs, opaque, opaque_missing = {}, {}, {}, {}, [], {}, []
     for path in paths:
         raw = path.read_bytes()
         data = json.loads(raw)
@@ -37,6 +37,19 @@ def merge(paths, cases):
             raise ValueError(f"{path}: unknown or duplicate entry {entry!r}")
         entries[entry] = {"candidates": len(data["candidates"]), "unresolved": len(data["unresolved"])}
         inputs.append({"entry": entry, "path": str(path), "sha256": hashlib.sha256(raw).hexdigest()})
+        opaque_data = data.get("opaqueDoorCalls")
+        if opaque_data is None:
+            opaque_missing.append(entry)
+        elif (not isinstance(opaque_data, dict) or not isinstance(opaque_data.get("sites"), list)
+              or opaque_data.get("count") != len(opaque_data["sites"])):
+            raise ValueError(f"{path}: invalid opaque door coverage")
+        else:
+            for record in opaque_data["sites"]:
+                key = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+                if key not in opaque:
+                    opaque[key] = {"fact": record, "entries": []}
+                if entry not in opaque[key]["entries"]:
+                    opaque[key]["entries"].append(entry)
         for category, aggregate in (("candidates", candidates), ("unresolved", unresolved)):
             for record in data[category]:
                 key = json.dumps(record, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -53,6 +66,8 @@ def merge(paths, cases):
     return {"format": "lmx-sibling-frame-merged-1", "sourceEvidence": "per-entry reports; verify their run receipts separately",
             "caseCount": len(cases), "expectedEntries": len(expected), "reports": inputs,
             "entries": entries, "missingEntries": missing, "incompleteEntries": incomplete,
+            "opaqueDoorCalls": {"count": len(opaque), "sites": list(opaque.values()),
+                                "coverageMissingEntries": sorted(opaque_missing)},
             "countsByCallFile": dict(sorted(counts.items())),
             "candidates": list(candidates.values()), "unresolved": list(unresolved.values())}
 
@@ -67,7 +82,8 @@ def main():
         parser.error("output must not replace an input")
     result = merge(args.report, cases_from(args.cases_file))
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return 1 if result["missingEntries"] or result["incompleteEntries"] else 0
+    return 1 if (result["missingEntries"] or result["incompleteEntries"]
+                 or result["opaqueDoorCalls"]["coverageMissingEntries"]) else 0
 
 
 if __name__ == "__main__":

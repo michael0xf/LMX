@@ -29,6 +29,19 @@ CallbackCheck:
                 return: 1
             return: 8
         ---
+        # the outer entry: it runs as its owner, enters a nested packet (the argument) synchronously, and gets its Thread back after it
+        outer:
+            owner :@KernelLmx Thread\ref_lmx\current()
+            target :@Callback\Entry @(probe\outer)
+            if: owner = 0 || CallbackCheck\owner\bridge(owner) != (cast: (@) target)
+                return: 1
+            nested :@KernelLmx (cast: (@KernelLmx) argument)
+            if: Callback\packet\enter(nested) != 0 || Callback\packet\read(nested) != 8
+                return: 2
+            if: Thread\ref_lmx\current() != owner
+                return: 3
+            return: 23
+        ---
     exercise:
         arena :@KernelArena
         @KernelLmx: owner other

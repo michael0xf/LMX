@@ -28,8 +28,7 @@ GraphDump:
             word\add("structure fields=")
             decimal\add((cast: (ulonglong) counted\fields(structure)))
             word\add("\n")
-            walk()
-            return: out
+            return: walk()
         # The Structures open, each with its next slot and the indent of its lines, on a stack that grows
         walk:
             room_open :size_t 16U

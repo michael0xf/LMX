@@ -655,16 +655,16 @@ Builder:
             parts :@@ (cast: (@@) name\storage)
             return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) ":") != 0
     ---
-    arena_structure_index_declared_to_ref_lmx:
+    arena_structure_index_pair_to_ref_lmx:
         arena :@KernelArena
         structure :@KernelLmx
         index :size_t
         declared :@@KernelLmx
         return: @KernelLmx
-        # THE reader of the single declaration `name :T value`, for the pass that settles it and the ones that read it later. The slot at index
-        # is the Frame the colon names, the slot before it holds the declared name, and the body of the Frame is what is written after the
-        # head. It gives the TYPE head, the colon taken off: a word (`int`, `@Model`), or the Structure of the parts after the colon; the
-        # declared name through declared. 0 where the two slots are no such pair.
+        # The pair P0 writes for a single declaration `name :T value`: the slot at index is the Frame the colon names, the slot before it holds the
+        # declared name, and the body of the Frame is what is written after the head. It gives the TYPE head, the colon taken off: a word (`int`,
+        # `@Model`), or the Structure of the parts after the colon; the declared name through declared. 0 where the two slots are no such pair. Only the
+        # settle step below reads the pair; whatever follows it reads the ONE cell it makes (arena_structure_index_declared_to_ref_lmx).
         head:
             if: index = 0U || index >= length(structure)
                 return: 0
@@ -689,23 +689,76 @@ Builder:
                 i := i + 1U
             return: rest
     ---
+    arena_structure_index_declared_to_ref_lmx:
+        arena :@KernelArena
+        structure :@KernelLmx
+        index :size_t
+        declared :@@KernelLmx
+        return: @KernelLmx
+        # THE reader of a single declaration `name :T value` the Builder did not settle, for every pass that reads it after the Builder. It is ONE cell: a
+        # Structure named by the declared name (the table, by its address), whose body is the cell of the head `:T` (a name atom, or the Structure of the
+        # parts with the colon first) and then what was written after the head. The declared name comes from the table, never from an atom beside the value.
+        # It gives the TYPE head, the colon taken off: a word (`int`, `@Model`), or the Structure of the parts after the colon; the declared name through
+        # declared; the tail is the body from its second cell. 0 where the cell at index is no such Structure (a record of a system TYPE is read as a record).
+        head:
+            if: index >= length(structure)
+                return: 0
+            slots :@@ (cast: (@@) structure\storage)
+            if: Records\value\type_of((cast: (@byte) slots[index])) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            name :@KernelLmx Names\arena_slot\lookup(arena @slots[index])
+            if: name = 0 || length(name) = 0U || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            first :char ((cast: (@char) name\storage))@
+            if: first != '`' && Scan\character\is_word_start_byte(first) = 0
+                return: 0
+            body :@KernelLmx (cast: (@KernelLmx) slots[index])
+            if: length(body) = 0U
+                return: 0
+            cells :@@ (cast: (@@) body\storage)
+            if: Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\name(arena)
+                return: 0
+            written :@KernelLmx Names\arena_slot\lookup(arena @cells[0])
+            if: written = 0 || length(written) < 2U
+                return: 0
+            declared@ := name
+            if: Records\value\type_of((cast: (@byte) written)) = Types\arena_to_ref_lmx\characters(arena)
+                bytes :@char (cast: (@char) written\storage)
+                if: bytes[0] != ':' || bytes[1] = ':' || bytes[1] = '='
+                    return: 0
+                return: Names\arena_bytes_count\intern(arena, bytes + 1U, length(written) - 1U)
+            if: Records\value\type_of((cast: (@byte) written)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            parts :@@ (cast: (@@) written\storage)
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) ":") = 0
+                return: 0
+            rest :@KernelLmx Graph\arena_parent_count\create(arena 0 length(written) - 1U)
+            if: rest = 0
+                return: 0
+            kept :@@ (cast: (@@) rest\storage)
+            at :size_t 1U
+            while: at < length(written)
+                kept[at - 1U] := parts[at]
+                at := at + 1U
+            return: rest
+    ---
     arena_structure_index_status_to_int:
         arena :@KernelArena
         structure :@KernelLmx
         index :size_t
         status :@int
         return: int
-        # The single declaration at index of a Structure: 0 where the slot is no Frame the colon names; else after it was read, 1 where the
-        # pair became one record under the declared name (the slot of the Frame is gone, those after it moved up), 2 where the tree stays
-        # (the literals written in the Frame take the records the walk would have given them), 3 where memory is short or the TYPE invalid
-        # (status says which).
+        # The single declaration at index of a Structure, in the pair P0 writes: 0 where the slot is no Frame the colon names; else after it was read, 1
+        # where the pair became ONE cell (a record under the declared name where the TYPE admits what is written, else a Structure named by it that holds
+        # the head and the tail; the slot of the Frame is gone, those after it moved up), 2 where the Frame stands alone (no declared name before it; the
+        # literals written in it take the records the walk would have given them), 3 where memory is short or the TYPE invalid (status says which).
         settled:
             slots :@@ (cast: (@@) structure\storage)
             if: Builder\arena_slot_to_int\declaring(arena @slots[index]) = 0
                 return: 0
             frame :@KernelLmx (cast: (@KernelLmx) slots[index])
             declared :@KernelLmx 0
-            head :@KernelLmx Builder\arena_structure_index_declared_to_ref_lmx\head(arena structure index @declared)
+            head :@KernelLmx Builder\arena_structure_index_pair_to_ref_lmx\head(arena structure index @declared)
             record :@byte 0
             if: head != 0
                 type :@KernelLmx Builder\arena_head_status_to_ref_lmx\classify(arena head status 0 0)
@@ -721,7 +774,29 @@ Builder:
                         status@ := 1
                         return: 3
                     at := at + 1U
-                return: 2
+                if: head = 0
+                    return: 2
+                # a declaration the TYPE does not admit is ONE cell as well: a Structure named by the declared name (the table, by its address), whose
+                # body is the cell of the head `:T` and then what the Frame held. The pair exists in the output of P0 only.
+                made :@KernelLmx Graph\arena_parent_count\create(arena structure length(frame) + 1U)
+                mark :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+                if: made = 0 || mark = 0 || Names\arena_address_record\bind(arena mark Names\arena_slot\lookup(arena @slots[index])) != 0 || Names\arena_address_record\bind(arena made declared) != 0
+                    status@ := 1
+                    return: 3
+                fields :@@ (cast: (@@) made\storage)
+                fields[0] := mark
+                at := 0U
+                while: at < length(frame)
+                    fields[at + 1U] := inner[at]
+                    if: Records\value\type_of((cast: (@byte) inner[at])) = Types\arena_to_ref_lmx\structure(arena)
+                        sys.changeParent((cast: (@KernelLmx) inner[at]) made)
+                    at := at + 1U
+                slots[index - 1U] := made
+                if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(arena, structure, index + 1U, structure, index, length(structure) - index - 1U) != 0
+                    status@ := 1
+                    return: 3
+                structure\length := length(structure) - 1U
+                return: 1
             slots[index - 1U] := record
             if: Names\arena_slot_record\rename(arena @slots[index - 1U] declared) != 0
                 status@ := 1

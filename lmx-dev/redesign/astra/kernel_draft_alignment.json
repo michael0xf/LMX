@@ -743,7 +743,7 @@
       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
       "previousActiveSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
-      "sha256": "a7f2bb3a3ac40a4763e4eefa14e6327becf0ed14f96f0571d8d836ebecc7cc5d"
+      "sha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/expression.lm2",
@@ -2026,7 +2026,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
       "previousActiveSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
-      "sha256": "a7f2bb3a3ac40a4763e4eefa14e6327becf0ed14f96f0571d8d836ebecc7cc5d"
+      "sha256": "e897bdf1cf5b348f76fc0097a55d5e607b5e415bc7a6378281d540bf2db7fee5"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression.lm2",

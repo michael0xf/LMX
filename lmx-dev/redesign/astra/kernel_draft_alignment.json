@@ -1097,7 +1097,7 @@
       "target": "lmx-dev/kernel-draft/tests/places.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/places.lm2",
       "previousActiveSha256": "155c404ed8fd4ef95f11ba08d69ae19ca32ea3f2ba3bdc4078347d9c8d5ba9d6",
-      "sha256": "454a57dd54ae7d61b966c942bf371d0a23b44960b71541c977429189aa78b480"
+      "sha256": "936c8a5247106e84db9030d25ba9350d8e18b9decdbbfaf44e99ea6ae3599e86"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/printer-sources.txt",
@@ -2380,7 +2380,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/places.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/places.lm2",
       "previousActiveSha256": "454a57dd54ae7d61b966c942bf371d0a23b44960b71541c977429189aa78b480",
-      "sha256": "454a57dd54ae7d61b966c942bf371d0a23b44960b71541c977429189aa78b480"
+      "sha256": "936c8a5247106e84db9030d25ba9350d8e18b9decdbbfaf44e99ea6ae3599e86"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/printer-sources.txt",

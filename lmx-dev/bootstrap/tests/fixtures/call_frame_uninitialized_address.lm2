@@ -1,0 +1,11 @@
+probe:
+    Worker:
+        x :int
+        return: int
+        run:
+            pointer :@int @x
+            pointer@ := 5
+            return: x
+    return: int
+    run:
+        return: Worker\run()

@@ -1,0 +1,13 @@
+probe:
+    Work:
+        first :int 9
+        second :int 0
+        return: int
+        f:
+            return: first * 10 + second
+        run:
+            result :int f(first := 3, second := first)
+            return: result + first
+    return: int
+    run:
+        return: Work\run()

@@ -91,7 +91,7 @@ class QualifiedCodeLocals(unittest.TestCase):
             start = code.rindex(f'static int body_{backend.name(entry)}(LmContext *e) {{')
             body = code[start:code.index('\n}', start) + 2]
             producer = resolve(root, r'P\produce\run', program)
-            self.assertEqual(body.count(f'call_{backend.name(producer)}('), 1)
+            self.assertEqual(body.count(f'invoke_complete_{backend.name(producer)}('), 1)
             self.assertNotIn('lm_name', body)
             self.assertNotIn('lookup', body)
             for name in ('first', 'second'):

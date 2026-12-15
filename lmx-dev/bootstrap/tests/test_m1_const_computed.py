@@ -69,7 +69,7 @@ class ComputedConst(unittest.TestCase):
                         backend = Backend(program, program.abi)
                         output.append(backend.compile(entry, [], capture_graph=capture))
                         body = body_text(output[-1], backend, entry)
-                        call = f'call_{backend.name(program.roots[0].children["touch"])}('
+                        call = f'invoke_{backend.name(program.roots[0].children["touch"])}('
                         self.assertEqual(body.count(call), 1)
                         self.assertRegex(body, rf'(?s)if \({condition}\) \{{.*{re.escape(call)}.*local_l_value.*return v_')
                         self.assertNotIn('LM_CONST_GRAPH_PLACE_', body)

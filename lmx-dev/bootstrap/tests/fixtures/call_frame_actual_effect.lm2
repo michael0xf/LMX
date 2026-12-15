@@ -1,0 +1,24 @@
+probe:
+    Work:
+        x :int 1
+        y :int 0
+        Bump:
+            return: int
+            run:
+                x := 2
+                return: 0
+        return: int
+        f:
+            return: x
+        run:
+            first :int f(y := Bump\run())
+            if: first != 2
+                return: 1
+            x := 1
+            second :int f(x := x, y := Bump\run())
+            if: second != 1
+                return: 2
+            return: 0
+    return: int
+    run:
+        return: Work\run()

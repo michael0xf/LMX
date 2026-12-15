@@ -1,0 +1,16 @@
+probe:
+    Worker:
+        values :[1]int [7]
+        return: int
+        change:
+            values[0] := 9
+            return: values[0]
+        read:
+            return: values[0]
+    return: int
+    run:
+        first :int Worker\change()
+        second :int Worker\read()
+        if: first != 9 || second != 7
+            return: 1
+        return: 0

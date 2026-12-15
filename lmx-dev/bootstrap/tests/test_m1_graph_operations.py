@@ -440,7 +440,7 @@ class M1GraphOperations(unittest.TestCase):
         generated = Backend(program, ABI).compile(run, [])
         body_start = generated.rfind("body_", 0, generated.rfind("static int lm_R0"))
         body = generated[body_start:generated.rfind("static int lm_R0")]
-        called = "call_" + backend.name(resolve(program.roots[0], "P\\touch", program)) + "("
+        called = "invoke_" + backend.name(resolve(program.roots[0], "P\\touch", program)) + "("
         destination = "->" + backend.field_name(steps[0][1]) + ") ="
         local_y = "local_" + ident("y:" + str(occurrences[1].tokens[0].line))
         self.assertEqual(body.count(called), 1)

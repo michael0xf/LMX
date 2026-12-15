@@ -654,7 +654,7 @@
       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
       "previousActiveSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
-      "sha256": "633dc8cb37d86f31a953b7180a41b6fa43dbe451a96401c42f0978dee36786a5"
+      "sha256": "1df6d9681639de908eaba470e6412cf07888cb3568df511d0bf6b5ec720b94b7"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/binding.lm2",
@@ -743,7 +743,7 @@
       "target": "lmx-dev/kernel-draft/tests/expression-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
       "previousActiveSha256": "3b5dbc070f3378a1b630e89b883c4c21a49541a5b0286829d02f9cc5fc115bd6",
-      "sha256": "8ff0e025896c77ee46afa6e99f0097207e238402725dc45c83df982a2bcebb5d"
+      "sha256": "a7f2bb3a3ac40a4763e4eefa14e6327becf0ed14f96f0571d8d836ebecc7cc5d"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/expression.lm2",
@@ -1937,7 +1937,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
       "previousActiveSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
-      "sha256": "633dc8cb37d86f31a953b7180a41b6fa43dbe451a96401c42f0978dee36786a5"
+      "sha256": "1df6d9681639de908eaba470e6412cf07888cb3568df511d0bf6b5ec720b94b7"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding.lm2",
@@ -2026,7 +2026,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/expression-reference.txt",
       "previousActiveSha256": "0ec73f4ad39942f2b3cf6b828f917db8c3572030e51eb34cf1983b41959c5f6d",
-      "sha256": "8ff0e025896c77ee46afa6e99f0097207e238402725dc45c83df982a2bcebb5d"
+      "sha256": "a7f2bb3a3ac40a4763e4eefa14e6327becf0ed14f96f0571d8d836ebecc7cc5d"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/expression.lm2",

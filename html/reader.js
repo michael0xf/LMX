@@ -64,7 +64,7 @@
 
   const introductionUrl = entryUrl("introduction", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v53</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v54</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -798,6 +798,31 @@
     for (const row of document.querySelectorAll(".github-source-row")) row.hidden = true;
   }
 
+  function svgRootSize(markup) {
+    const tag = String(markup).match(/<svg\b[^>]*>/i)?.[0] || "";
+    const width = tag.match(/\bwidth="([0-9.]+)"/i)?.[1];
+    const height = tag.match(/\bheight="([0-9.]+)"/i)?.[1];
+    return width && height ? { width, height } : null;
+  }
+
+  // Reading SVGs paint at intrinsic size (max-width: none). Without a reserved
+  // box they start at 0×0, then jump the page when decoded — often scrolling
+  // unread text out of view. Read the SVG first, set width/height, then show.
+  async function showReadingIllustration(image, url) {
+    image.classList.add("reading-illustration");
+    image.closest("p")?.classList.add("reading-figure");
+    try {
+      const response = await fetch(url.href);
+      if (!response.ok) throw new Error(String(response.status));
+      const size = svgRootSize(await response.text());
+      if (size && image.isConnected) {
+        image.setAttribute("width", size.width);
+        image.setAttribute("height", size.height);
+      }
+    } catch {}
+    if (image.isConnected) image.src = url.href;
+  }
+
   async function show(text, source, modified, markdown = true, pattern = null, operator = null, sourceName = source.pathname, githubSourceUrl = null, addressableCurrent = true) {
     section.dataset.rawSource = String(!markdown);
     section.dataset.navigationAddressable = String(addressableCurrent);
@@ -810,10 +835,13 @@
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
       for (const image of section.querySelectorAll("img")) {
         const url = new URL(image.getAttribute("src"), source);
-        image.src = url;
-        if (/\/reading\/images\/[^/]+\.svg$/.test(url.pathname)) {
-          image.classList.add("reading-illustration");
-          image.closest("p")?.classList.add("reading-figure");
+        if (/\/reading\/images\/[^/]+\.svg$/i.test(url.pathname)) {
+          // Cancel the relative src from innerHTML before the first paint can
+          // commit a 0-height box, then restore after the size is known.
+          image.removeAttribute("src");
+          void showReadingIllustration(image, url);
+        } else {
+          image.src = url.href;
         }
       }
       for (const heading of section.querySelectorAll("h1,h2,h3,h4,h5,h6")) {

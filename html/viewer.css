@@ -158,6 +158,10 @@ a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .lmx-token-punctuation, .c-token-punctuation, .prism-token-punctuation { color: #FFFFFF; }
 .c-token-constant, .prism-token-constant { color: #AAAAFF; }
 .doc-page img { max-width: 100%; height: auto; }
+/* Illustration size changes must not drag the viewport; width/height attrs
+   from reader.js reserve the box before decode. */
+.doc-page .reading-figure,
+.doc-page img.reading-illustration { overflow-anchor: none; }
 .doc-page .reading-figure .line-content { display: block; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; }
 .doc-page img.reading-illustration { display: block; width: auto; max-width: none; height: auto; margin: 0 auto; }
 @media print { .doc-page img.reading-illustration { max-width: 100%; } }

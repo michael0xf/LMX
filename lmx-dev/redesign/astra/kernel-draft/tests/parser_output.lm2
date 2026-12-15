@@ -343,6 +343,7 @@ ParserOutputCheck:
             Parser\document\close(spaced_doc)
             if: head_result != 0
                 return: head_result
+            # the head `:@[2]q`: the colon and @ are its first parts and the square with its terminal ]q the last; P0 does not type the 2
             square_source :@char "r :@[2]q\n"
             square_doc :@P0Document Parser\arena_source_count\parse(arena square_source Memory\text\measure(square_source))
             if: square_doc = 0
@@ -364,9 +365,8 @@ ParserOutputCheck:
                             square_end :size_t 0U
                             if: SquareParts\arena_square_end_to_int\view(arena square_piece @square_end) = SquareParts\status\present && square_end = 1U
                                 square_terminal :@@ SquareParts\arena_square_to_ref_slot\terminal(arena square_piece)
-                                if: square_terminal != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena square_terminal) "]q") != 0 && slot_value\at(square_piece 0U) != 0 && literal_slot\is(square_piece 0U "decimal" "int") != 0
-                                    if: ((cast: (@int) slot_value\at(square_piece 0U)))@ = 2
-                                        square_found := 1
+                                if: square_terminal != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena square_terminal) "]q") != 0 && length(square_piece) = 2U && slot_value\at(square_piece 0U) != 0
+                                    square_found := 1
                         square_index := square_index + 1U
                     if: square_found = 0
                         head_result := 91
@@ -473,8 +473,8 @@ ParserOutputCheck:
                 i := i + 1U
             @byte:
                 bare := slot_text\first("@void{ v }")
-                reference := slot_text\first("< @ [ 3 ] int >{ pa }")
-            if: Records\value\type_of(bare) != Types\arena_to_ref_lmx\absent_pointer(arena) || Records\value\type_of(reference) = Records\value\type_of(bare)
+                array_pointer := slot_text\first("< @ [ 3 ] int >{ pa }")
+            if: Records\value\type_of(bare) != Types\arena_to_ref_lmx\absent_pointer(arena) || Records\value\type_of(array_pointer) = Records\value\type_of(bare)
                 return: 53
             return: 0
         listed:

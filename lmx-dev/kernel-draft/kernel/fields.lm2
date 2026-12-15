@@ -438,8 +438,23 @@ Fields:
             context\at := i
             if: i >= end
                 return: ended()
-            # the colon that leads the head is its first piece, a prefix of what it touches as @ is
+            # the colon that leads the head is one word with the word it touches (:int, :@Model), as a glued @Model is one; before a
+            # square or a parenthesis it is a prefix piece of the head, which then names the Structure of its parts
             if: context\leading != 0 && text[i] = ':' && i = context\start
+                after :size_t 0U
+                if: i + 1U < end && text[i + 1U] != '[' && text[i + 1U] != '('
+                    if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document context\slice end i + 1U @after) = 0
+                        return: 1
+                    ats :size_t (i + 1U)
+                    while: ats < after && text[ats] = '@'
+                        ats := ats + 1U
+                    if: after > i + 1U && ats < after
+                        if: span\word(i, after) != 0
+                            return: 1
+                        context\prefix_chain := 0
+                        context\after_count := 0
+                        context\at := after
+                        return: 0
                 if: span\word(i, i + 1U) != 0
                     return: 1
                 lead :@P0Field (context\body\fields + (context\body\count - 1U))

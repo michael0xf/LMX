@@ -299,26 +299,28 @@ ParserOutputCheck:
                 return: 44
             return: 0
         # P0 keeps glued pointer words as one canonical name per slot; the
-        # spaced form is separate, and a square remains a composite head.
+        # spaced form is separate, and a square remains a composite head. A single
+        # declaration `name :TYPE` is two fields: the name, then a Frame whose name
+        # is the colon and the head it touches.
         glued_names:
             head_source :@char "a :@Model\nb :@Model\np :@@int\nq :@@int\n"
             head_doc :@P0Document Parser\arena_source_count\parse(arena head_source Memory\text\measure(head_source))
             if: head_doc = 0
                 return: 80
             head_result :int 0
-            if: head_doc\code != 0 || head_doc\root = 0 || length(head_doc\root) != 4U || head_doc\root\storage = 0
+            if: head_doc\code != 0 || head_doc\root = 0 || length(head_doc\root) != 8U || head_doc\root\storage = 0
                 head_result := 81
             else:
                 head_slots :@@ (cast: (@@) head_doc\root\storage)
                 @KernelLmx:
-                    first_model := Names\arena_slot\lookup(arena @head_slots[0])
-                    second_model := Names\arena_slot\lookup(arena @head_slots[1])
-                    first_int := Names\arena_slot\lookup(arena @head_slots[2])
-                    second_int := Names\arena_slot\lookup(arena @head_slots[3])
-                if: @head_slots[0] = @head_slots[1] || @head_slots[2] = @head_slots[3] || first_model = 0 || first_int = 0
+                    first_model := Names\arena_slot\lookup(arena @head_slots[1])
+                    second_model := Names\arena_slot\lookup(arena @head_slots[3])
+                    first_int := Names\arena_slot\lookup(arena @head_slots[5])
+                    second_int := Names\arena_slot\lookup(arena @head_slots[7])
+                if: @head_slots[1] = @head_slots[3] || @head_slots[5] = @head_slots[7] || first_model = 0 || first_int = 0
                     head_result := 82
                 else:
-                    if: first_model != second_model || first_int != second_int || first_model != Names\arena_bytes_count\intern(arena "@Model" 6U) || first_int != Names\arena_bytes_count\intern(arena "@@int" 5U)
+                    if: first_model != second_model || first_int != second_int || first_model != Names\arena_bytes_count\intern(arena ":@Model" 7U) || first_int != Names\arena_bytes_count\intern(arena ":@@int" 6U)
                         head_result := 83
                     if: Records\value\type_of((cast: (@byte) first_model)) != Types\arena_to_ref_lmx\characters(arena) || Records\value\type_of((cast: (@byte) first_int)) != Types\arena_to_ref_lmx\characters(arena)
                         head_result := 84
@@ -345,11 +347,11 @@ ParserOutputCheck:
             square_doc :@P0Document Parser\arena_source_count\parse(arena square_source Memory\text\measure(square_source))
             if: square_doc = 0
                 return: 88
-            if: square_doc\code != 0 || square_doc\root = 0 || length(square_doc\root) != 1U || square_doc\root\storage = 0
+            if: square_doc\code != 0 || square_doc\root = 0 || length(square_doc\root) != 2U || square_doc\root\storage = 0
                 head_result := 89
             else:
                 square_slots :@@ (cast: (@@) square_doc\root\storage)
-                square_head :@KernelLmx Names\arena_slot\lookup(arena @square_slots[0])
+                square_head :@KernelLmx Names\arena_slot\lookup(arena @square_slots[1])
                 if: square_head = 0 || Records\value\type_of((cast: (@byte) square_head)) != Types\arena_to_ref_lmx\structure(arena)
                     head_result := 90
                 else:

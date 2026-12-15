@@ -138,6 +138,11 @@ layout:
         suffix :int, prefixing :int
         # the Structure a % precedes, which takes the % into its name
         disabled :int
+        # the colon that leads the head of a single declaration (`name :T`): a run reads it as its first piece, and the
+        # body of the Frame it makes is one expression, which a comma ends as a ; does
+        leading :int
+        # how many fields the body held when the context began: a leading colon needs a field of its own region before it
+        first :size_t
     # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
     # body that takes its Structure when it closes (no owner: the root, or no level at all); hard once an item of the next
     # line has joined it; a Frame that had a tail on its line (tail) takes its later lines as one Structure (wrap)

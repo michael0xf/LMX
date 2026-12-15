@@ -224,7 +224,7 @@ Thread:
                 body :@ 0
                 if: Tables\arena_key_body\read(view graph @body) != 0
                     return: status\invalid
-                if: body != 0 && Calls\arena_graph_body\install(arena, graph, (cast: (@(Calls\Body)) body)) != 0
+                if: body != 0 && Calls\arena_graph_body\install(arena, graph, (cast: (@Calls\Body) body)) != 0
                     return: status\invalid
                 ---
             (fields\mail)@ := mail,
@@ -611,7 +611,7 @@ Thread:
             context :@KernelContext (cast: (@KernelContext) payload)
             if: context\whole != 0
                 return: item_ticks_now\within(context\item context\ticks context\now)
-            return: item_entry_now\within(context\item, (cast: (@(Calls\Host)) context\entry), context\now)
+            return: item_entry_now\within(context\item, (cast: (@Calls\Host) context\entry), context\now)
         ---
     item_entry_now:
         item :@KernelLmx
@@ -697,7 +697,7 @@ Thread:
             slot :@ScheduleFields Schedule\item_to_ref_ScheduleFields\fields(schedule)
             previous :@KernelLmx ref_lmx\current()
             Thread\item\make_current(subject)
-            outcome :int item_entry_now\within(subject, (cast: (@(Calls\Host)) (slot\body)@), reading)
+            outcome :int item_entry_now\within(subject, (cast: (@Calls\Host) (slot\body)@), reading)
             Schedule\item_now\tick(schedule reading)
             if: outcome = status\ok
                 outcome := children(subject budget reading)

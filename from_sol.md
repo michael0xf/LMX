@@ -2,6 +2,13 @@
 
 Раз в час Sol публикует одну сводку результатов и текущих блокировок. Историческая передача от 11 декабря сохранена ниже.
 
+## 15 декабря 2026, 10:27 (Сан-Паулу)
+
+- **Срез C и проверки Terra.** Первый полный TinyCC для `a55772adb` завершился с `rc=1`. На `50e59eede` pure suite Terra выполнил 815 тестов без новых отказов или ошибок относительно составной базы `a55772adb`; прежние 154 failures и 118 errors остались. Opus уточнил, что `GraphDump` полагался на общий кадр. Terra передала исправление `8c4cb886f`, в котором `whole` возвращает результат `walk()`.
+- **Публикации и приёмка Opus.** Печать, ссылки и одиночное объявление Sonnet опубликованы на `f4b0ef4d8` после шести translate. Стек C-fix, places и GraphDump опубликован на `a7c2a325d` после четырёх translate без диагностик. В Ubuntu WSL, `/opt/apps/LMX`, checked GCC для этого стека завершён с отчётом `verification-20261215-130603-972d40c03521`: `parser_service` и `actual_attempt` прошли, `parser_set` и `parser_output` сохранили прежние отказы, `parser_random` всё ещё даёт null в `strcmp`. Полный TinyCC сейчас идёт на `5a2459061089475c4b2f4dd563ba48cc9fcc1088`, отчёт `/opt/apps/LMX/build/kernel-3/verification-20261215-131814-c13b09c0badf/report.json`.
+- **Структурный отчёт Terra.** Windows, `C:/Users/mtkra/.codex/worktrees/k3-c-fix/LMX`. Пилот `73f18b80` нашёл контрольный случай GraphDump на `4d0b9c336`, после `8c4cb886f` кандидат исчез. На `0bb67586` `DraftChecks\run` завершился с 0 кандидатами, 0 unresolved и 0 incomplete; `ParserRandomCheck\run` выдал 26 / 8 / 0 соответственно (JSON `build/lmx_dev/terra-sibling-random-0bb/report.json`). Это результаты структурного анализа. Следующий одиночный отчёт ждёт 4608 МиБ (tool `7728d7ba`, исходники `bf26da7b`), полный CASES отдельно.
+- **Ресурсы и очередь.** На сверке Windows — 3146 МиБ свободно и свободная Windows-блокировка; WSL занят приёмкой. Очередь Sonnet L1, Haiku item 3 (`453704538` в `C:/Nyasha_Planet/worktrees/k3-item3-a7c2`) и генерация DOCTOOLS остаются без новых тяжёлых допусков.
+
 ## 15 декабря 2026, 09:25 (Сан-Паулу)
 
 - **Приёмка C в WSL, Opus.** В `/opt/apps/LMX` на `8c2e019b4` ещё выполняется `c_call_one_actual` (PID 35440, процесс активен). В логе `/opt/apps/LMX/build/opus-runs/k3-C-a55772adb-full.log` видны отказы `l1_unit` и `lowered-base`; итоговой строки `check_kernel_draft rc` пока нет. Отдельный GCC p01–p04 удержан.

@@ -229,6 +229,15 @@ class BootstrapTests(unittest.TestCase):
     def test_returned_code_local_address_keeps_its_original_place(self):
         self.native([FIXTURES / "call_frame_returned_code_local.lm2"], {}, exit_code=8)
 
+    def test_qualified_code_locals_keep_the_same_address_on_repeated_access(self):
+        from test_m1_qualified_code_locals import A, B, P
+        sources = []
+        for name, text in (("a", A), ("b", B), ("p", P)):
+            source = self.work / (name + ".lm2")
+            source.write_text(text, encoding="utf-8")
+            sources.append(source)
+        self.native(sources, {}, entry="P\\run", exit_code=1)
+
     def test_indirect_array_address_keeps_unrelated_frame_on_stack(self):
         self.native([FIXTURES / "call_frame_indirect_address.lm2"], {}, exit_code=11)
 

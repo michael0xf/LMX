@@ -326,9 +326,11 @@ GraphDump:
                 size_t:
                     written
                     unwritten
+                    open
                     d
                 written := 1U
                 unwritten := depth
+                open := 0U
                 d := 0U
                 while: d < depth
                     extents[d] := 0U
@@ -337,7 +339,13 @@ GraphDump:
                         written := written * extents[d]
                     else:
                         unwritten := d
+                        open := open + 1U
                     d := d + 1U
+                # the record keeps the TYPE the declaration wrote and its elements in order; where two axes or more are unwritten it does not
+                # tell the extent of any of them, and the elements are printed in one row
+                if: open > 1U
+                    depth := 1U
+                    unwritten := 1U
                 if: unwritten != depth && written != 0U
                     extents[unwritten] := length(array) / written
                 element :@KernelLmx Arrays\arena_description\dense(arena type)

@@ -58,6 +58,7 @@ CASES = {
     "p0_right_tail": "P0RightTailCheck\\run",
     "p0_square_terminal": "P0SquareTerminalCheck\\run",
     "p0_colon": "P0ColonCheck\\run",
+    "builder_pair": "BuilderPairCheck\\run",
     "parser_stream": "ParserStreamCheck\\run",
     "parser_set": "ParserSetCheck\\run",
     "parser_service": "ParserServiceCheck\\run",

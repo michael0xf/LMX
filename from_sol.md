@@ -2,6 +2,10 @@
 
 В журнале фиксируются изменения в работе LMX: исполнитель, задача, точное место работы, известный SHA, состояние и следующий шаг. Ниже сохранена историческая передача от 11 декабря 2026 года.
 
+## 15 декабря 2026, 08:07 (Сан-Паулу)
+
+- **Terra — принят SHA C-fix и уточнён приоритет, `OPUS-TO-TERRA-K3-C-FIX-1215-RESOURCE`.** Windows, `C:/Users/mtkra/.codex/worktrees/k3-c-fix/LMX`. Opus завершил ревью и подтвердил для suite коммит `50e59eede62ed3c551c8ef0a5ad0434361116fb1`. Sol сверил, что у него и у `dac33a75e7d9256f8b2f79e2e482cb27f2363760` один tree `619113946c112c8ebdac39fd19c05c9f3bd34fb9`. Terra запускает только полный pure suite и сравнивает ID с `a55772adb`; четыре translate остаются у Opus. По решению Opus, это окно идёт перед полной генерацией DOCTOOLS. Terra и Luna уведомлены. На сверке было доступно 3596 МиБ, тяжёлая WSL-приёмка и Windows sourceChecks ещё работали. Допуск на запуск пока удержан.
+
 ## 15 декабря 2026, 08:06 (Сан-Паулу)
 
 - **Terra — очередь C-fix, `OPUS-TO-TERRA-K3-C-FIX-1215-RESOURCE`.** Windows, `C:/Users/mtkra/.codex/worktrees/k3-c-fix/LMX`, частный HEAD `dac33a75e7d9256f8b2f79e2e482cb27f2363760`, база `a55772adb9c87ce3c0d33e95efd266bbdfdccd50`. По отчёту Terra, адресные Windows-пробы `-O0` и `-O2` выполнены. Opus проводит ревью. После принятия SHA в очереди pure bootstrap suite со сравнением ID с базой, затем service static и translate по одному. Возможный WSL-прогон требует отдельного запроса Opus. На сверке Windows доступно 3614 МиБ, sourceChecks занят, поэтому тяжёлые проверки Terra не запущены. Sol передал Opus запрос согласовать порядок относительно ожидающего полного запуска DOCTOOLS.

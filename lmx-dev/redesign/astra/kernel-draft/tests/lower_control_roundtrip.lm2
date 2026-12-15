@@ -127,7 +127,6 @@ LowerControlRoundtripCheck:
             result :int 10
             if: work != 0 && walk != 0
                 walk\declarations := declarations
-                L1EmitFn\unit_begin()
                 if: L1Unit\arena_methods_work_to_int\exports(arena methods work) = 0 && work\count = 1U
                     result := LowerControlRoundtripCheck\arena_declarations_methods_walk_work_to_int\print(arena declarations methods walk work)
             if: walk != 0

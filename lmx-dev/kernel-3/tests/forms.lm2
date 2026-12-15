@@ -116,7 +116,6 @@ FormsCheck:
             work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
             if: work = 0
                 return: 0
-            L1EmitFn\unit_begin()
             if: Binding\work_method\add(work method_value) < 0
                 return: 0
             rule :@char 0

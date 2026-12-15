@@ -230,7 +230,6 @@ LowerCaseCheck:
             if: walk = 0
                 return: 0
             walk\declarations := declarations_graph
-            L1EmitFn\unit_begin()
             if: L1Unit\arena_methods_work_to_int\exports(arena methods_graph work) != 0 || work\count = 0U
                 return: 0
             at :size_t 0U

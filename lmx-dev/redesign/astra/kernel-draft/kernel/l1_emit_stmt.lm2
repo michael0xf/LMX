@@ -452,17 +452,31 @@ L1EmitStmt:
                 declared := L1Graph\declaration_type\record(arena cell)
                 variable := name
             int: typed := 0, has_value := 0
+            # where the value of the expression starts in value: after the name, or after the head `:T` of a single declaration of one cell; the sole group
+            # a cell is given is transparent, its cells are the expression (no parentheses are written around them)
+            value_from :size_t 1U
             if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
                 if: L1Graph\slots\count(value) = 0U
                     refusal\refuse(rule\no_name(), name)
                     return: 1
-                first :@@ L1Graph\slot_at\address(value 0U)
-                variable := L1Graph\cell_name\lookup(arena first)
-                if: variable = 0
-                    refusal\refuse(rule\no_name(), name)
-                    return: 1
-                if: L1Graph\slots\count(value) > 1U
-                    has_value := 1
+                if: L1Graph\declaration_cell\is(arena cell) != 0
+                    # the variable is the name of the cell itself; the head of the TYPE is the first cell
+                    if: L1Graph\slots\count(value) > 1U
+                        has_value := 1
+                    if: L1Graph\slots\count(value) = 2U
+                        sole :@@ L1Graph\slot_at\address(value 1U)
+                        inside :@KernelLmx sole@
+                        if: inside != 0 && Records\value\type_of((cast: (@byte) inside)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\cell_name\lookup(arena sole) = 0
+                            value := inside
+                            value_from := 0U
+                else:
+                    first :@@ L1Graph\slot_at\address(value 0U)
+                    variable := L1Graph\cell_name\lookup(arena first)
+                    if: variable = 0
+                        refusal\refuse(rule\no_name(), name)
+                        return: 1
+                    if: L1Graph\slots\count(value) > 1U
+                        has_value := 1
             else:
                 typed := 1
                 if: declared != 0
@@ -483,7 +497,7 @@ L1EmitStmt:
             if: typed != 0
                 value_text := L1EmitExpr\literal_text(arena := arena, literal_value := value, refused_rule := refused_rule, refused_node := refused_node)
             else:
-                value_text := L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := value, from := 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                value_text := L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, tls_registry := tls_registry, c_uses := c_uses, body := value, from := value_from, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: 1
@@ -740,6 +754,11 @@ L1EmitStmt:
                 return: at + 1U
             if: name_is\check(name "continue") != 0 && bare_word\check(cell) != 0
                 word\add("continue;\n")
+                return: at + 1U
+            # a single declaration of ONE cell of the clean graph (the shared reader says so) is a local as well, named by the variable: written in place
+            if: L1Graph\declaration_cell\is(arena cell) != 0
+                if: local_at\write(source := source, index := at) != 0
+                    failed := 1
                 return: at + 1U
             # a typed record is a declaration (int: x 5 keeps int in its record): a local, written in place (section 7n)
             declared :@KernelLmx L1Graph\declaration_type\record(arena cell)

@@ -342,8 +342,9 @@ L1Headers:
                 return: 0
         ---
     ---
-    # the head of a declaration: the name of the cell that holds its frame, a Structure of its body; 0 for any other cell
-    # (a declaration such as Point: a 0 is a frame named Point, whose body holds its name and its value)
+    # the head of a declaration: the name of the cell that holds its frame, a Structure of its body, or, for the single declaration of ONE cell
+    # (`b :@Point 0`), the head of its TYPE that the shared reader gives; 0 for any other cell (a declaration such as Point: a 0 is a frame
+    # named Point, whose body holds its name and its value)
     spell:
         arena :@KernelArena
         cell :@@
@@ -352,7 +353,7 @@ L1Headers:
             value :@KernelLmx cell@
             if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
-            return: L1Graph\cell_name\lookup(arena cell)
+            return: L1Graph\declaration_head\of(arena cell)
     ---
     # the by-value dependency of a field: a header type it holds by value (a struct or a function pointer), or 0. A pointer,
     # an array, a type that is not registered, and the other forms are no dependency; const is looked through
@@ -612,6 +613,7 @@ L1Headers:
                     at := first
                     value := at@
                     head := L1Graph\cell_name\lookup(arena at)
+                head := L1Graph\declaration_head\of(arena at)
                 if: head = 0 || L1Graph\declaration_type\record(arena at) != 0
                     return: 0
                 if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)

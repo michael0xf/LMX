@@ -305,7 +305,7 @@ Typing:
             head :@KernelLmx Names\arena_slot\lookup(arena made\slot)
             if: head = 0
                 return: 0
-            if: Binding\walk_name_to_int\evaluated(binding head) != 0
+            if: Binding\walk_name_to_int\evaluated(binding head) != 0 || Binding\walk_slot_to_int\query(binding made\slot) != 0
                 return: Typing\walk_number_closed_to_int\framed(walk number)
             if: Printer\arena_name_word\equals(arena head "length") != 0
                 made\sort := Expression\sorts\value
@@ -511,7 +511,7 @@ Typing:
             made :@ExpressionNode (walk\nodes + (number - 1U))
             made\sort := Expression\sorts\value
             made\type := Types\arena_to_ref_lmx\size(arena)
-            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena made\slot) "priority") != 0
+            if: Binding\walk_slot_to_int\query(walk\binding made\slot) != 0
                 made\type := Types\arena_to_ref_lmx\integer(arena)
             return: 0
         operand_valued:
@@ -555,7 +555,7 @@ Typing:
                     return: 0
                 Static\arena_type_result_to_int\aligned(arena shown\type here)
                 return: 0
-            if: Printer\arena_name_word\equals(arena head "priority") != 0 && walk\lists[made\opens - 1U]\count = 1U
+            if: Binding\walk_slot_to_int\query(walk\binding made\slot) != 0 && walk\lists[made\opens - 1U]\count = 1U
                 written :@ExpressionNode (walk\nodes + (first - 1U))
                 if: Printer\arena_place\field(arena written\slot) != Printer\field\literal
                     return: 0

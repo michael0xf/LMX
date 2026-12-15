@@ -205,7 +205,7 @@ Binding:
                 Binding\walk_to_int\release(walk)
                 return: 0
             # the receivers whose value the translator knows before the program runs: the contract marks them, and Extent reads the mark
-            if: Binding\walk_words_to_int\evaluated(walk "sizeof alignof priority") != 0
+            if: Binding\walk_words_to_int\evaluated(walk "sizeof alignof") != 0
                 Binding\walk_to_int\release(walk)
                 return: 0
             return: walk
@@ -215,8 +215,8 @@ Binding:
         words :@char
         return: int
         # marks the rows of the table of receivers for the words, separated by one space, as evaluated by the translator: sizeof and
-        # alignof are the size of a TYPE and its alignment, priority is the priority of a sign (sys\priority("+")), each a value known
-        # before the program runs; the rows must exist. 0, or 1 where a word has none or memory is short
+        # alignof are the size of a TYPE and its alignment, each a value known before the program runs (the priority of a sign, sys.priority("+"),
+        # is told by its service-root form, walk_slot_to_int query, not by the word); the rows must exist. 0, or 1 where a word has none or memory is short
         evaluated:
             arena :@KernelArena walk\arena
             at :size_t 0U
@@ -2550,6 +2550,23 @@ Binding:
             if: result = 0
                 return: Binding\kinds\none
             return: result\head_kind
+        # whether the Frame at a slot is a call of the language's sys.priority, the query that a name which is no sign is refused at (B10): it is written in the form of the service root,
+        # the word sys.priority (ASTRA-DOT: the first step of a service root is written sys., and a bare sys is an ordinary name of the program, so sys\priority is a path into a Structure of the
+        # program, and priority alone a method of it: never the query), and where the walk bound it, the row denotes a form of the language (kind system, the binding of the service root).
+        # Where the walk did not bind it, as the log of an extent, which is read before the names are bound, the written form is all there is. 1, or 0
+        query:
+            arena :@KernelArena walk\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            if: head = 0 || length(head) != 12U || Binding\arena_name_to_int\system_tail(arena head) = 0
+                return: 0
+            if: Memory\left_right_count\compare((cast: (@char) head\storage) + 4U "priority" 8U) != 0
+                return: 0
+            denoted :@BindingResult Binding\walk_slot_to_ref_result\result(walk slot)
+            if: denoted != 0 && denoted\kind != Binding\denotes\system
+                return: 0
+            return: 1
         # whether the DATA of the Structure at a slot, called, declares a result: a field return, or one in the branch of an os receiver
         # that the target takes; 1 where its DATA is not found
         returns:

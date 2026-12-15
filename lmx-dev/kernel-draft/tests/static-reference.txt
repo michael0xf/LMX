@@ -6381,7 +6381,7 @@ probe:
         V
 list code
   V<int>
-== priority_of_a_sum 598 85
+== priority_of_a_sum 598 73
 Rec:
     m :int 1
     wide :long 2L
@@ -6421,12 +6421,12 @@ probe:
             return: 0
     return: int
     run:
-        sys\priority("+")
+        sys.priority("+")
 list code
-  (\ sys<?> priority:<int 100>)<int 100>
-list frame priority
+  sys.priority:<int 100>
+list frame sys.priority
   "+"<[]char>
-== priority_of_a_power 599 86
+== priority_of_a_power 599 74
 Rec:
     m :int 1
     wide :long 2L
@@ -6466,12 +6466,12 @@ probe:
             return: 0
     return: int
     run:
-        sys\priority("**")
+        sys.priority("**")
 list code
-  (\ sys<?> priority:<int 131>)<int 131>
-list frame priority
+  sys.priority:<int 131>
+list frame sys.priority
   "**"<[]char>
-== priority_of_a_product 598 85
+== priority_of_a_product 598 73
 Rec:
     m :int 1
     wide :long 2L
@@ -6511,12 +6511,12 @@ probe:
             return: 0
     return: int
     run:
-        sys\priority("*")
+        sys.priority("*")
 list code
-  (\ sys<?> priority:<int 110>)<int 110>
-list frame priority
+  sys.priority:<int 110>
+list frame sys.priority
   "*"<[]char>
-== priority_of_minus_is_the_subtraction 598 85
+== priority_of_minus_is_the_subtraction 598 73
 Rec:
     m :int 1
     wide :long 2L
@@ -6556,12 +6556,12 @@ probe:
             return: 0
     return: int
     run:
-        sys\priority("-")
+        sys.priority("-")
 list code
-  (\ sys<?> priority:<int 100>)<int 100>
-list frame priority
+  sys.priority:<int 100>
+list frame sys.priority
   "-"<[]char>
-== priority_of_a_shift 599 84
+== priority_of_a_shift 599 73
 Rec:
     m :int 1
     wide :long 2L
@@ -6601,12 +6601,12 @@ probe:
             return: 0
     return: int
     run:
-        sys\priority("<<")
+        sys.priority("<<")
 list code
-  (\ sys<?> priority:<int 90>)<int 90>
-list frame priority
+  sys.priority:<int 90>
+list frame sys.priority
   "<<"<[]char>
-== priority_of_the_assignment 599 84
+== priority_of_the_assignment 599 73
 Rec:
     m :int 1
     wide :long 2L
@@ -6646,12 +6646,12 @@ probe:
             return: 0
     return: int
     run:
-        sys\priority(":=")
+        sys.priority(":=")
 list code
-  (\ sys<?> priority:<int 10>)<int 10>
-list frame priority
+  sys.priority:<int 10>
+list frame sys.priority
   ":="<[]char>
-== priority_of_a_suffix 599 86
+== priority_of_a_suffix 599 74
 Rec:
     m :int 1
     wide :long 2L
@@ -6691,12 +6691,12 @@ probe:
             return: 0
     return: int
     run:
-        sys\priority("++")
+        sys.priority("++")
 list code
-  (\ sys<?> priority:<int 150>)<int 150>
-list frame priority
+  sys.priority:<int 150>
+list frame sys.priority
   "++"<[]char>
-== priority_of_a_prefix_only_sign_is_none 598 77
+== priority_of_a_prefix_only_sign_is_none 598 69
 Rec:
     m :int 1
     wide :long 2L
@@ -6736,10 +6736,10 @@ probe:
             return: 0
     return: int
     run:
-        sys\priority("!")
+        sys.priority("!")
 list code
-  (\ sys<?> priority:<int>)<int>
-list frame priority
+  sys.priority:<int>
+list frame sys.priority
   "!"<[]char>
 == refuse_priority_of_no_sign 603 21
 Rec:
@@ -6781,8 +6781,8 @@ probe:
             return: 0
     return: int
     run:
-        sys\priority("nosuch")
-refused B10 1 22 2 0
+        sys.priority("nosuch")
+refused B10 1 22 0 0
 == s8_division_by_zero_is_refused 604 17
 Rec:
     m :int 1
@@ -7296,7 +7296,7 @@ probe:
         int: s
         g:
             return: 0
-    [sys\priority("nosuch")]int: sk11
+    [sys.priority("nosuch")]int: sk11
     return: int
     run:
         sk11
@@ -7339,7 +7339,7 @@ probe:
         int: s
         g:
             return: 0
-    [sys\priority("*") / 10]int: sk12
+    [sys.priority("*") / 10]int: sk12
     return: int
     run:
         sk12

@@ -194,6 +194,52 @@ CallbackCheck:
             return: 0
         ---
     ---
+    # The splice preflight refuses while the source arena's sync packet has not run: nothing changes, and the chains of both arenas keep
+    # their heads. Splice itself is only called after its preflight (child.lm2), so the test calls the preflight.
+    splice_refusal:
+        return: int
+        run:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 1
+            destination :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: destination = 0
+                Arena\arena\release(canonical)
+                return: 2
+            source :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: source = 0
+                Arena\arena\release(destination)
+                Arena\arena\release(canonical)
+                return: 3
+            graph :@KernelLmx Graph\arena_parent_count\create(source 0 0U)
+            owner :@KernelLmx Thread\arena_graph_limit\create(source graph 1000U)
+            if: owner = 0 || Thread\arena_item\open_context(source owner) != 0 || source\context = 0
+                Arena\arena\release(source)
+                Arena\arena\release(destination)
+                Arena\arena\release(canonical)
+                return: 4
+            context :@KernelContext source\context
+            destination_first :@KernelChunk destination\first
+            destination_last :@KernelChunk destination\last
+            source_first :@KernelChunk source\first
+            source_last :@KernelChunk source\last
+            c.lmx_callback_arm(context\packet)
+            refused :int Ownership\destination_source_to_int\preflight(destination source)
+            unchanged :int 0
+            if: destination\first = destination_first && destination\last = destination_last && source\first = source_first && source\last = source_last
+                unchanged := 1
+            c.lmx_callback_disarm(context\packet)
+            ThreadMail\arena_item\close(source owner)
+            Arena\arena\release(source)
+            Arena\arena\release(destination)
+            Arena\arena\release(canonical)
+            if: refused != Ownership\status\refused
+                return: 5
+            if: unchanged = 0
+                return: 6
+            return: 0
+        ---
+    ---
     check:
         return: int
         run:
@@ -231,6 +277,7 @@ CallbackCheck:
             owner_closed :int ThreadMail\arena_item\close(arena owner)
             nested_outcome :int nested\run(canonical)
             release_outcome :int release_refusal\run()
+            splice_outcome :int splice_refusal\run()
             Arena\arena\release(other_arena)
             Arena\arena\release(arena)
             Arena\arena\release(canonical)
@@ -240,6 +287,8 @@ CallbackCheck:
                 return: 40 + nested_outcome
             if: release_outcome != 0
                 return: 60 + release_outcome
+            if: splice_outcome != 0
+                return: 70 + splice_outcome
             if: other_closed != 0 || owner_closed != 0
                 return: 20
             Platform\text\line("kernel callback: PASS")

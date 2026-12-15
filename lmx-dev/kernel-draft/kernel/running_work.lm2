@@ -93,6 +93,10 @@ RunningWork:
                 ---
                 # joined: a refused release below keeps the carrier, the packet and the handle, and a repeat of join does only the release
                 (fields\started)@ := 0
+            # invariant (K3-ITEM3-NATIVE): the RunningWork packet holds no execution roots, and its OS thread sets done before it returns,
+            # so after a successful carrier join, or when no carrier was started, this release cannot refuse. If a carrier ever holds
+            # an owner-level packet, its release goes through Callback packet release with the keep-on-refusal rule: the carrier, the
+            # packet and the handle stay on a refusal.
             if: Platform\callback_release\release(callback) != 0
                 return: 1
             Memory\address\free(handle),

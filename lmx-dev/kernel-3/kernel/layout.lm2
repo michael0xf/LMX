@@ -522,25 +522,6 @@ layout:
         member :int
         path_first :size_t
         ended :int, operating :int, rowed :int
-    # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
-    # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot. The NAME of a declaration group
-    # carries the head of the TYPE its group is written with, the name of the Frame of the group (head), and, where it is given a value
-    # with :=, the slot of the first field of that value (source), which the consumers of the row read instead of looking in the
-    # group; 0 for every other row. A step written with an
-    # occurrence, S\[N]f, carries how it was selected (Binding selections), the member word it names, and the number of the
-    # same-named members of the owner with the number this one is; the selection of an expression is the run-time one, which no
-    # consumer reads as a statically selected member (K50)
-    BindingResult:
-        key :@@
-        noun :int, kind :int, place :int, selection :int
-        word :@KernelLmx
-        count :size_t, occurrence :size_t
-        target :@@
-        container :@KernelLmx
-        head :@KernelLmx
-        source :@@
-        # the contract of the DATA of what a call is bound to, made when it is first asked for (Binding\walk_result_to_ref_data target); freed with the walk
-        data :@BindingData
     # a place of the DATA of a method as the contract of the DATA tells it: its number among the places, in the order of their declaration, its slot, the name it
     # declares, the head of its TYPE as written (the head of the group of a NAME, of a one-cell declaration or of a Frame; 0 for a record), the TYPE of a record (its
     # description, the wrapper of the absence taken off; 0 for the others) and the slot of the first field of the value it is given (the record itself where it
@@ -562,6 +543,25 @@ layout:
         answer :int
         result_slot :@@
         result_head :@KernelLmx
+    # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
+    # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot. The NAME of a declaration group
+    # carries the head of the TYPE its group is written with, the name of the Frame of the group (head), and, where it is given a value
+    # with :=, the slot of the first field of that value (source), which the consumers of the row read instead of looking in the
+    # group; 0 for every other row. A step written with an
+    # occurrence, S\[N]f, carries how it was selected (Binding selections), the member word it names, and the number of the
+    # same-named members of the owner with the number this one is; the selection of an expression is the run-time one, which no
+    # consumer reads as a statically selected member (K50)
+    BindingResult:
+        key :@@
+        noun :int, kind :int, place :int, selection :int
+        word :@KernelLmx
+        count :size_t, occurrence :size_t
+        target :@@
+        container :@KernelLmx
+        head :@KernelLmx
+        source :@@
+        # the contract of the DATA of what a call is bound to, made when it is first asked for (Binding\walk_result_to_ref_data target); freed with the walk
+        data :@BindingData
     # a receiver the language reads by its word, and how (Binding receivers)
     BindingContract:
         name :@KernelLmx

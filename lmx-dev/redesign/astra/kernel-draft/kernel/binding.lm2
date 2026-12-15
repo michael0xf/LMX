@@ -1715,6 +1715,7 @@ Binding:
             walk\declared_head := 0
             made\source := walk\declared_source
             walk\declared_source := 0
+            made\data := 0
             walk\result_count := walk\result_count + 1U
             # a Structure that is called is a method of the call tree
             if: walk\kind = Binding\denotes\method && walk\typing = 0
@@ -2765,10 +2766,10 @@ Binding:
         release:
             Memory\address\free(walk\levels)
             Memory\address\free(walk\frames)
-            Binding\walk_data_to_int\free(walk\own)
+            Binding\data_to_int\free(walk\own)
             kept :size_t 0U
             while: kept < walk\result_count
-                Binding\walk_data_to_int\free(walk\results[kept]\data)
+                Binding\data_to_int\free(walk\results[kept]\data)
                 kept := kept + 1U
             Memory\address\free(walk\results)
             Memory\address\free(walk\contracts)
@@ -3261,7 +3262,7 @@ Binding:
                 i := i + 1U
             return: 0
     ---
-    walk_data_to_int:
+    data_to_int:
         data :@BindingData
         return: int
         # the contract of a DATA made by walk_data_to_ref_data facts, freed: 0
@@ -3272,7 +3273,7 @@ Binding:
             Memory\address\free(data)
             return: 0
     ---
-    walk_formal_to_int:
+    walk_formal_index_to_int:
         walk :@BindingWalk
         formal :@BindingFormal
         index :size_t
@@ -3290,13 +3291,9 @@ Binding:
             at :size_t Binding\arena_list_slot_to_size_t\index(arena container place)
             formal\name := Binding\walk_container_at_to_lmx\declared(walk container at)
             kind :int Printer\arena_place\field(arena place)
-            # a record `x :int 5`: the TYPE of the record, that of a declaration without a value being the target of its absence, and the record itself the value where it writes one
+            # a record `x :int 5`: the TYPE its declaration writes (the target of the absence of a declaration without a value), and the record itself as the value where it writes one
             if: kind = Printer\field\record
-                written :@KernelLmx Records\value\type_of((cast: (@byte) place@))
-                fields :@KernelTypeFields (cast: (@KernelTypeFields) written\storage)
-                formal\type := written
-                if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
-                    formal\type := (cast: (@KernelLmx) (fields\target)@)
+                formal\type := Printer\arena_value\head(arena (cast: (@byte) place@))
                 if: Printer\arena_value_to_int\written(arena (cast: (@byte) place@)) != 0
                     formal\source := place
                 return: 0
@@ -3331,7 +3328,7 @@ Binding:
         # the contract of the DATA at data, made from the graph by the readers of the walk: its places, those under its modifiers and under the branch of an os receiver that the
         # target takes, in the order of their declaration (the scan the lowerer lays the frames out from), and what it says about its result: a field return, or one in the
         # branch of an os receiver that the target takes. known is 0 where a scan failed or an os receiver with no target tells nothing; the answer about the result is then
-        # unknown unless a field return stands outside it. 0 where memory is short; the result is freed by walk_data_to_int free
+        # unknown unless a field return stands outside it. 0 where memory is short; the result is freed by data_to_int free
         facts:
             arena :@KernelArena walk\arena
             made :@BindingData (cast: (@BindingData) Memory\count_size\allocate(1U sizeof(BindingData)))
@@ -3363,7 +3360,8 @@ Binding:
                         made\known := 0
                         made\count := at
                         break
-                    Binding\walk_formal_to_int\fill(walk made\formals + at at)
+                    row :@BindingFormal (made\formals + at)
+                    Binding\walk_formal_index_to_int\fill(walk row at)
                     at := at + 1U
             walk\slot := kept_slot
             walk\container := kept_container
@@ -3392,6 +3390,7 @@ Binding:
                                         found := inside + j
                                     j := j + 1U
                 i := i + 1U
+            # a field return that tells a TYPE is present; one that tells none is proof of nothing (unknown, its slot still told)
             if: found != 0
                 body :@KernelLmx (cast: (@KernelLmx) found@)
                 word :size_t Binding\arena_list_at_to_size_t\after(arena body 0U)
@@ -3399,8 +3398,6 @@ Binding:
                 if: word < length(body)
                     made\answer := Binding\answers\present
                     made\result_head := Names\arena_slot\lookup(arena (cast: (@@) body\storage) + word)
-                else:
-                    made\answer := Binding\answers\absent
                 return: made
             if: unproved = 0 && total != (cast: (size_t) -1) && guarded = 0
                 made\answer := Binding\answers\absent

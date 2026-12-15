@@ -1934,53 +1934,65 @@ declaration q -> variable input 0 1 0
 name p -> variable input 0 0 0
 declaration n: -> variable local 0 3 0
 name q -> variable input 0 1 0
-== head_square_one_cell_word 80 12 0
+== head_square_one_cell_word 80 220 0
 probe:
     a :int 3
     @int: p
     return: int
     run:
         z :[][a]@int p
-PLACEHOLDER
-== head_square_one_cell_own 67 12 0
+declaration a :int 3 -> variable input 0 0
+declaration @int: -> variable input 0 1
+declaration p -> variable input 0 1 0
+declaration z: -> variable local 0 3 0
+name a -> variable input 0 0
+name p -> variable input 0 1 0
+== head_square_one_cell_own 67 19 0
 probe:
     @int: p
     return: int
     run:
         z :[][z]@int p
-PLACEHOLDER
-== head_square_one_cell_unknown 72 12 0
+refused B1 0 2 0 0
+== head_square_one_cell_unknown 72 19 0
 probe:
     @int: p
     return: int
     run:
         z :[][nosuch]@int p
-PLACEHOLDER
-== head_square_one_cell_outer 80 12 0
+refused B1 0 2 0 0
+== head_square_one_cell_outer 80 220 0
 probe:
     z :int 3
     @int: p
     return: int
     run:
         z :[][z]@int p
-PLACEHOLDER
-== head_square_group_own 67 12 0
+declaration z :int 3 -> variable input 0 0
+declaration @int: -> variable input 0 1
+declaration p -> variable input 0 1 0
+declaration z: -> variable local 0 3 0
+name z -> variable input 0 0
+name p -> variable input 0 1 0
+== head_square_group_own 67 17 0
 probe:
     @int: p
     return: int
     run:
         [][z]@int: z p
-PLACEHOLDER
-== value_one_cell_own 53 12 0
+refused B1 0 2 0
+== value_one_cell_own 53 19 0
 probe:
     return: int
     run:
         z :int z + 1
-PLACEHOLDER
-== value_one_cell_outer 66 12 0
+refused B1 0 1 0 1
+== value_one_cell_outer 66 111 0
 probe:
     z :int 3
     return: int
     run:
         z :int z + 1
-PLACEHOLDER
+declaration z :int 3 -> variable input 0 0
+declaration z: -> variable local 0 2 0
+name z -> variable input 0 0

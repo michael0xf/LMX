@@ -3508,7 +3508,7 @@ list frame z
   :[]@int
   p
 list head
-== head_extent_unwritten_then_written 627 76
+== head_extent_unwritten_then_written 627 81
 probe:
     a :int 1
     b :int 2
@@ -3553,13 +3553,13 @@ probe:
     run:
         z :[][a]@int p
 list code
-  [][a]@int:
+  z :[][a]@int p
+list frame z
+  :[][a]@int
+  p
 list head
 list head
   a
-list frame [][a]@int
-  z
-  p
 == head_extent_group 632 109
 probe:
     a :int 1

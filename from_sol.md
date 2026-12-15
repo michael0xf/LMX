@@ -2,6 +2,10 @@
 
 В журнале фиксируются изменения в работе LMX: исполнитель, задача, точное место работы, известный SHA, состояние и следующий шаг. Ниже сохранена историческая передача от 11 декабря 2026 года.
 
+## 15 декабря 2026, 08:12 (Сан-Паулу)
+
+- **Opus — очередь Windows для печати Sonnet, `OPUS-TO-SOL-QUEUE-1215-09`.** Подготовлено дерево `C:/Nyasha_Planet/worktrees/k3-gate-c2`, HEAD `0d28bc3e2565dc111672dbc71da271e289f7e7b4`: коммит Sonnet `808c525cc` на `main` `18568b09c`. По отчёту Opus, S прошёл. Sol зарезервировал три translate (`PrinterCheck`, `ParserServiceCheck`, `LowerCaseCheck`) вторыми после pure suite Terra. Затем идут четыре translate C-fix и полная генерация DOCTOOLS. На сверке доступно 4061 МиБ, Windows sourceChecks занят PID 24948, приёмка C в WSL продолжается. Запуск `(c)` в Windows пока удержан. Порядок WSL: приёмка C, GCC p01–p04 для C, затем отдельное окно `(c)`.
+
 ## 15 декабря 2026, 08:07 (Сан-Паулу)
 
 - **Terra — принят SHA C-fix и уточнён приоритет, `OPUS-TO-TERRA-K3-C-FIX-1215-RESOURCE`.** Windows, `C:/Users/mtkra/.codex/worktrees/k3-c-fix/LMX`. Opus завершил ревью и подтвердил для suite коммит `50e59eede62ed3c551c8ef0a5ad0434361116fb1`. Sol сверил, что у него и у `dac33a75e7d9256f8b2f79e2e482cb27f2363760` один tree `619113946c112c8ebdac39fd19c05c9f3bd34fb9`. Terra запускает только полный pure suite и сравнивает ID с `a55772adb`; четыре translate остаются у Opus. По решению Opus, это окно идёт перед полной генерацией DOCTOOLS. Terra и Luna уведомлены. На сверке было доступно 3596 МиБ, тяжёлая WSL-приёмка и Windows sourceChecks ещё работали. Допуск на запуск пока удержан.

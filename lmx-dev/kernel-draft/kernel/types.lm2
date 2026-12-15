@@ -97,6 +97,13 @@ Types:
                 roots\names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                 if: roots\names = 0
                     return: 0
+                # the cells of the derived indexes of the names relation, empty: Names makes the tables when it first needs them
+                roots\names_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                if: roots\names_index = 0
+                    return: 0
+                roots\spellings_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
+                if: roots\spellings_index = 0
+                    return: 0
                 roots\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena pointer sizeof(@) sys.alignof(@) @empty))
                 if: roots\native = 0
                     return: 0
@@ -1140,6 +1147,13 @@ Types:
                 return: 1
             into\names := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
             if: into\names = 0
+                return: 1
+            # the roots were copied: the cells of the indexes are the arena's own, as the cell of the names is
+            into\names_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
+            if: into\names_index = 0
+                return: 1
+            into\spellings_index := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
+            if: into\spellings_index = 0
                 return: 1
             into\native := (cast: (@@) Records\arena_description_bytes_alignment_source\write(arena from\pointer sizeof(@) sys.alignof(@) @empty))
             if: into\native = 0

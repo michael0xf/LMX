@@ -29,6 +29,18 @@ RunningWork:
                 join()
                 return: 1
             return: 0
+        # 1 when the OS thread of this work (and the payload's, when there is one) has run its packet: the test before a join, which
+        # does not block. A work with no packet has no OS thread and is done
+        thread_done:
+            if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
+                return: 1
+            fields :@RunningWorkFields (cast: (@RunningWorkFields) item\storage)
+            if: (cast: (@KernelLmx) (fields\payload)@) != 0
+                if: RunningWork\item\thread_done((cast: (@KernelLmx) (fields\payload)@)) = 0
+                    return: 0
+            @: callback := (cast: (@) (fields\callback)@)
+            return: Platform\callback_release\done(callback)
+        ---
         join:
             if: item = 0
                 return: 0
@@ -79,7 +91,10 @@ RunningWork:
                 if: Platform\carrier\join(handle) != 0
                     return: 1
                 ---
-            Platform\callback_release\release(callback)
+                # joined: a refused release below keeps the carrier, the packet and the handle, and a repeat of join does only the release
+                (fields\started)@ := 0
+            if: Platform\callback_release\release(callback) != 0
+                return: 1
             Memory\address\free(handle),
             (fields\thread)@ := 0,
             (fields\callback)@ := 0,

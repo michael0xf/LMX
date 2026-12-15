@@ -112,9 +112,12 @@ Platform:
     callback_release:
         callback :@
         return: int
+        # 1 while the OS thread of the packet has not run it: the packet is kept, and a join must come first
         release:
-            c.lmx_callback_release(callback)
-            return: 0
+            return: c.lmx_callback_release(callback)
+        ---
+        done:
+            return: c.lmx_callback_done(callback)
         ---
     os:
         win:
@@ -154,8 +157,12 @@ Platform:
                 return: int
                 start:
                     slot :@c.HANDLE (cast: (@c.HANDLE) carrier)
+                    c.lmx_callback_arm(callback)
                     slot@ := c.CreateThread(c.NULL 0U c.lmx_callback_win32 callback 0U c.NULL)
                     created :@ (cast: (@) slot@)
+                    if: created = 0
+                        c.lmx_callback_disarm(callback)
+                    ---
                     return: (cast: (int) (created = 0))
                 ---
             carrier:
@@ -222,7 +229,12 @@ Platform:
                 return: int
                 start:
                     handle :@c.pthread_t (cast: (@c.pthread_t) carrier)
-                    return: c.pthread_create(handle c.NULL c.lmx_callback_posix callback)
+                    c.lmx_callback_arm(callback)
+                    status :int c.pthread_create(handle c.NULL c.lmx_callback_posix callback)
+                    if: status != 0
+                        c.lmx_callback_disarm(callback)
+                    ---
+                    return: status
                 ---
             carrier:
                 carrier :@

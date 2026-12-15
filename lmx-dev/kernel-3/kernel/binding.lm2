@@ -1208,6 +1208,13 @@ Binding:
                     walk\refusal\slot := slot
                     return: 1
                 return: absent()
+            # a bare pointer @ that is an operand: after an operation (:= or +), or a value cell of a declaration, of actuals, typed or args;
+            # at statement position @: p q stays the TYPE group (named_group) (review of Sonnet, g1c)
+            if: receiver = Binding\receivers\declaring && Builder\word\ats(head) = length(head) && (top\prev = Operand\class\operation || top\class = Binding\classes\declared || top\class = Binding\classes\actuals || top\class = Binding\classes\typed || top\class = Binding\classes\args)
+                body :@KernelLmx (cast: (@KernelLmx) slot@)
+                Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
+                walk\push_yields := 0
+                return: 0
             if: receiver = Binding\receivers\declaring
                 # the TYPE a group Frame names: its base must name something in scope, or the Frame is refused where it is read (B1, B9)
                 base_status :int Binding\walk_slot_type_base_to_int\unknown(walk top\list slot head)

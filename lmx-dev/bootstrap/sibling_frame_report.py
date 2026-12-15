@@ -47,6 +47,7 @@ class Report:
         self.calls = defaultdict(set)
         self.writes = defaultdict(list)
         self.unknown = []
+        self.opaque_doors = []
 
     def field(self, expression):
         node = bare(expression)
@@ -79,6 +80,16 @@ class Report:
         if node.kind in {"group", "cast"} and len(node.args) == 1:
             return self.callable_argument(node.args[0])
         return False
+
+    def opaque_argument(self, node):
+        """A bare @ value whose original callable provenance is not known here."""
+        if self.callable_argument(node):
+            return False
+        found = self.program.results.get(id(node))
+        result = found[1] if found is not None and found[0] is node else None
+        typ = result.type if result is not None else None
+        return (typ is not None and typ.kind == "pointer" and isinstance(typ.target, Type)
+                and typ.target.kind == "void")
 
     def expression(self, node, method, events, loops, mode="read"):
         if node is None:
@@ -114,12 +125,18 @@ class Report:
             elif callee is not None and callee.kind == "method" and callee.scope is not None:
                 events.append(("call", callee.scope, node.token, loops))
                 self.calls[method].add(callee.scope)
-            elif (callee is None or callee.kind == "reference" or
-                  callee.kind == "door" and any(self.callable_argument(arg) for arg in node.args[1:])):
+            elif callee is not None and callee.kind == "door" and node.token is not None:
+                opaque = [arg for arg in node.args[1:] if self.opaque_argument(arg)]
+                if opaque:
+                    self.opaque_doors.append({"method": path(method), "site": location(node.token),
+                                              "arguments": [location(arg.token) for arg in opaque if arg.token is not None]})
+                if any(self.callable_argument(arg) for arg in node.args[1:]):
+                    self.unknown.append({"method": path(method), "site": location(node.token),
+                                         "reason": "door receives callable"})
+            elif callee is None or callee.kind == "reference":
                 if node.token is not None:
                     self.unknown.append({"method": path(method), "site": location(node.token),
-                                         "reason": ("unresolved" if callee is None else
-                                                    "door receives callable" if callee.kind == "door" else "reference")})
+                                         "reason": "unresolved" if callee is None else "reference"})
             return
         field = self.field(node)
         if field is not None and node.token is not None:
@@ -225,8 +242,9 @@ class Report:
         for candidate in candidates:
             counts[candidate["call"]["file"]] += 1
         return {"format": "lmx-sibling-frame-candidates-1", "entry": path(self.entry),
-                "scope": "resolved calls only; candidates are structural, not execution proof",
+                "scope": "resolved calls only; candidates are structural, not execution proof; bare @ door argument provenance is not traced",
                 "countsByCallFile": dict(sorted(counts.items())),
+                "opaqueDoorCalls": {"count": len(self.opaque_doors), "sites": self.opaque_doors},
                 "candidates": candidates, "unresolved": self.unknown}
 
 

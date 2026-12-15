@@ -62,7 +62,7 @@ text\ryu\d2exp(input_d input_precision)
 
 **Реализация C:** [d2fixed.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-814)
 
-Источник: [ryu.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-40) · [Адаптер LMX: text.lm2:7962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7962)
+Источник: [ryu.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-40) · [LMX adapter: text.lm2:7962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7962)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -92,7 +92,7 @@ text\ryu\d2exp_buffered(input_d input_precision input_result)
 
 **Реализация C:** [d2fixed.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-809)
 
-Источник: [ryu.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-39) · [Адаптер LMX: text.lm2:8002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8002)
+Источник: [ryu.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-39) · [LMX adapter: text.lm2:8002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8002)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -124,7 +124,7 @@ text\ryu\d2exp_buffered_n(input_d input_precision input_result)
 
 **Реализация C:** [d2fixed.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-566)
 
-Источник: [ryu.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-38) · [Адаптер LMX: text.lm2:7980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7980)
+Источник: [ryu.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-38) · [LMX adapter: text.lm2:7980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7980)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -155,7 +155,7 @@ text\ryu\d2fixed(input_d input_precision)
 
 **Реализация C:** [d2fixed.c:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-557)
 
-Источник: [ryu.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-36) · [Адаптер LMX: text.lm2:7962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7962)
+Источник: [ryu.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-36) · [LMX adapter: text.lm2:7962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7962)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -185,7 +185,7 @@ text\ryu\d2fixed_buffered(input_d input_precision input_result)
 
 **Реализация C:** [d2fixed.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-552)
 
-Источник: [ryu.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-35) · [Адаптер LMX: text.lm2:8002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8002)
+Источник: [ryu.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-35) · [LMX adapter: text.lm2:8002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8002)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -217,7 +217,7 @@ text\ryu\d2fixed_buffered_n(input_d input_precision input_result)
 
 **Реализация C:** [d2fixed.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2fixed.c&lang=ru#line-358)
 
-Источник: [ryu.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-34) · [Адаптер LMX: text.lm2:7980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7980)
+Источник: [ryu.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-34) · [LMX adapter: text.lm2:7980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7980)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -289,7 +289,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [d2s.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=ru#line-505)
 
-Источник: [ryu.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-28) · [Адаптер LMX: text.lm2:7919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7919)
+Источник: [ryu.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-28) · [LMX adapter: text.lm2:7919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7919)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -318,7 +318,7 @@ text\ryu\d2s_buffered(input_f input_result)
 
 **Реализация C:** [d2s.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=ru#line-498)
 
-Источник: [ryu.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-27) · [Адаптер LMX: text.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7951)
+Источник: [ryu.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-27) · [LMX adapter: text.lm2:7951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7951)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -349,7 +349,7 @@ text\ryu\d2s_buffered_n(input_f input_result)
 
 **Реализация C:** [d2s.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fd2s.c&lang=ru#line-454)
 
-Источник: [ryu.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-26) · [Адаптер LMX: text.lm2:7939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7939)
+Источник: [ryu.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-26) · [LMX adapter: text.lm2:7939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7939)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -379,7 +379,7 @@ text\ryu\f2s(input_f)
 
 **Реализация C:** [f2s.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=ru#line-341)
 
-Источник: [ryu.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-32) · [Адаптер LMX: text.lm2:7929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7929)
+Источник: [ryu.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-32) · [LMX adapter: text.lm2:7929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-7929)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -408,7 +408,7 @@ text\ryu\f2s_buffered(input_f input_result)
 
 **Реализация C:** [f2s.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=ru#line-334)
 
-Источник: [ryu.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-31) · [Адаптер LMX: text.lm2:8034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8034)
+Источник: [ryu.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-31) · [LMX adapter: text.lm2:8034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8034)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -439,6 +439,6 @@ text\ryu\f2s_buffered_n(input_f input_result)
 
 **Реализация C:** [f2s.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Ff2s.c&lang=ru#line-308)
 
-Источник: [ryu.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-30) · [Адаптер LMX: text.lm2:8022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8022)
+Источник: [ryu.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fryu%2Fryu%2Fryu.h&lang=ru#line-30) · [LMX adapter: text.lm2:8022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-8022)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)

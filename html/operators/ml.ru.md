@@ -4,22 +4,24 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `ml`.
 
 Работа с моделью состоит из подготовки данных и структуры сети, прямого вычисления, а при обучении — вычисления ошибки и обновления параметров. Формы тензоров, типы значений и память промежуточных результатов задаются конкретной моделью.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| Genann | [Справка](../../docs/core_catalog/bindings/genann_genann.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/genann_genann.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L273) | genann реализует небольшие полносвязные нейронные сети с выбираемыми функциями активации. |
-| KANN | [Справка](../../docs/core_catalog/bindings/kann_kann.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/kann_kann.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L452) | Построение вычислительных графов нейронных сетей и автоматического дифференцирования с явными размерностями узлов. |
-| Neural Network (afan0918) | [Справка](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L10) | Построение и обучение полносвязных нейронных сетей. |
-| Tinn | [Справка](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L7456) | Обучение сети с одним скрытым слоем. |
-| NNoM | [Справка](../../docs/core_catalog/bindings/nnom_nnom.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/ml.lm2#L3917) | Компактное исполнение нейронных сетей для встраиваемых систем. |
+| Genann | [Справка](../../docs/core_catalog/bindings/genann_genann.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/genann_genann.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L273) | genann реализует небольшие полносвязные нейронные сети с выбираемыми функциями активации. |
+| KANN | [Справка](../../docs/core_catalog/bindings/kann_kann.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/kann_kann.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L452) | Построение вычислительных графов нейронных сетей и автоматического дифференцирования с явными размерностями узлов. |
+| Neural Network (afan0918) | [Справка](../../docs/core_catalog/bindings/micro_mlp_afan_neural_network.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L10) | Построение и обучение полносвязных нейронных сетей. |
+| Tinn | [Справка](../../docs/core_catalog/bindings/micro_mlp_tinn.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L7456) | Обучение сети с одним скрытым слоем. |
+| NNoM | [Справка](../../docs/core_catalog/bindings/nnom_nnom.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ml.lm2#L3917) | Компактное исполнение нейронных сетей для встраиваемых систем. |
 
 <a id="adapter-examples"></a>
-## Примеры адаптеров на LMX
+<a id="примеры-адаптеров-на-lmx"></a>
+
+## Примеры adapters на LMX
 
 ### Линейная активация через именованную сигнатуру
 
@@ -83,7 +85,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-228)
 
-  Источник: [nnom_tensor.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-225) · [nnom_tensor.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4210)
+  Источник: [nnom_tensor.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-225) · [nnom_tensor.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-48) · [LMX adapter: ml.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_53abb74e81bf1a55).
 
@@ -103,7 +105,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-181)
 
-  Источник: [genann.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-82) · [Адаптер LMX: ml.lm2:409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-409) · [genann.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-409)
+  Источник: [genann.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-82) · [LMX adapter: ml.lm2:409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-409) · [genann.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-83) · [LMX adapter: ml.lm2:409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_2abeb2ab6b304ac7).
 
@@ -163,7 +165,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-104)
 
-  Источник: [genann.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-73) · [Адаптер LMX: ml.lm2:277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-277) · [genann.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-277)
+  Источник: [genann.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-73) · [LMX adapter: ml.lm2:277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-277) · [genann.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-74) · [LMX adapter: ml.lm2:277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-277)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_43af6dcbdac5233e).
 
@@ -190,7 +192,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-210)
 
-  Источник: [nnom_tensor.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-207) · [nnom_tensor.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4210)
+  Источник: [nnom_tensor.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-207) · [nnom_tensor.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-46) · [LMX adapter: ml.lm2:4210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2509e8fcef52db6d).
 
@@ -208,7 +210,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-94)
 
-  Источник: [kann.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-95) · [Адаптер LMX: ml.lm2:1270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1270)
+  Источник: [kann.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-95) · [LMX adapter: ml.lm2:1270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8fb2804d47c5dcac).
 
@@ -235,7 +237,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-409)
 
-  Источник: [kann.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-139) · [Адаптер LMX: ml.lm2:1308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1308) · [kann.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-149) · [Адаптер LMX: ml.lm2:1308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1308)
+  Источник: [kann.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-139) · [LMX adapter: ml.lm2:1308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1308) · [kann.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-149) · [LMX adapter: ml.lm2:1308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1308)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_82c432d9de452161).
 
@@ -257,7 +259,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-162)
 
-  Источник: [kann.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-112) · [Адаптер LMX: ml.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1401) · [kann.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-122) · [Адаптер LMX: ml.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1401)
+  Источник: [kann.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-112) · [LMX adapter: ml.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1401) · [kann.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-122) · [LMX adapter: ml.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1401)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_643c4425eaf59884).
 
@@ -302,7 +304,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-671)
 
-  Источник: [kann.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-221) · [Адаптер LMX: ml.lm2:518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-518)
+  Источник: [kann.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-221) · [LMX adapter: ml.lm2:518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-518)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7c10c6d99eb153dc).
 
@@ -350,7 +352,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-668)
 
-  Источник: [kann.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-219) · [Адаптер LMX: ml.lm2:1419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1419)
+  Источник: [kann.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-219) · [LMX adapter: ml.lm2:1419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1419)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_2d3c75130d9276bc).
 
@@ -368,7 +370,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-669)
 
-  Источник: [kann.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-220) · [Адаптер LMX: ml.lm2:508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-508)
+  Источник: [kann.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-220) · [LMX adapter: ml.lm2:508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-508)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_14cc94c50803edbc).
 
@@ -388,7 +390,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-53)
 
-  Источник: [nnom_tensor.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-52) · [nnom_tensor.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-25) · [Адаптер LMX: ml.lm2:4244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4244)
+  Источник: [nnom_tensor.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-52) · [nnom_tensor.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-25) · [LMX adapter: ml.lm2:4244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4244)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a64702b7b31e4b9e).
 
@@ -408,7 +410,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-58)
 
-  Источник: [nnom.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-384) · [Адаптер LMX: ml.lm2:6678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678) · [nnom.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-385) · [Адаптер LMX: ml.lm2:6678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678)
+  Источник: [nnom.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-384) · [LMX adapter: ml.lm2:6678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678) · [nnom.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-385) · [LMX adapter: ml.lm2:6678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3074294852097c20).
 
@@ -428,7 +430,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-70)
 
-  Источник: [nnom.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-387) · [Адаптер LMX: ml.lm2:5853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5853) · [nnom.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-388) · [Адаптер LMX: ml.lm2:5853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5853)
+  Источник: [nnom.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-387) · [LMX adapter: ml.lm2:5853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5853) · [nnom.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-388) · [LMX adapter: ml.lm2:5853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5853)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_efba9a4bb5a511cf).
 
@@ -455,7 +457,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-183)
 
-  Источник: [nnom_tensor.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-181) · [nnom_tensor.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:6598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6598)
+  Источник: [nnom_tensor.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-181) · [nnom_tensor.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-42) · [LMX adapter: ml.lm2:6598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab0516d24f265c71).
 
@@ -475,7 +477,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-137)
 
-  Источник: [nnom_tensor.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-134) · [nnom_tensor.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:6585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6585)
+  Источник: [nnom_tensor.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-134) · [nnom_tensor.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-32) · [LMX adapter: ml.lm2:6585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6585)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b0639746a6f726cf).
 
@@ -493,7 +495,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-39)
 
-  Источник: [nnom_tensor.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6615)
+  Источник: [nnom_tensor.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-33) · [LMX adapter: ml.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6615)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fb33e38e53a95107).
 
@@ -520,7 +522,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-162)
 
-  Источник: [nnom_tensor.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-160) · [nnom_tensor.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6598)
+  Источник: [nnom_tensor.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-160) · [nnom_tensor.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-37) · [LMX adapter: ml.lm2:6598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3c3cc09a99052b75).
 
@@ -540,7 +542,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-111)
 
-  Источник: [nnom_tensor.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-109) · [nnom_tensor.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-30) · [Адаптер LMX: ml.lm2:5319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5319)
+  Источник: [nnom_tensor.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-109) · [nnom_tensor.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-30) · [LMX adapter: ml.lm2:5319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5319)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4038f098f9a3f9d1).
 
@@ -560,7 +562,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-93)
 
-  Источник: [nnom_tensor.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-91) · [nnom_tensor.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-26) · [Адаптер LMX: ml.lm2:5299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5299)
+  Источник: [nnom_tensor.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-91) · [nnom_tensor.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-26) · [LMX adapter: ml.lm2:5299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5299)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_de13283095be87dd).
 
@@ -592,7 +594,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-22)
 
-  Источник: [nnom_tensor.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-21) · [nnom_tensor.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6615)
+  Источник: [nnom_tensor.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-21) · [nnom_tensor.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-34) · [LMX adapter: ml.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6615)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5cf3220627d37216).
 
@@ -610,7 +612,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-33)
 
-  Источник: [nnom_tensor.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6615)
+  Источник: [nnom_tensor.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-35) · [LMX adapter: ml.lm2:6615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6615)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_79ed823b5f4e47dd).
 
@@ -636,7 +638,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_tensor.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-85)
 
-  Источник: [nnom_tensor.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-24) · [Адаптер LMX: ml.lm2:6635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6635)
+  Источник: [nnom_tensor.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-24) · [LMX adapter: ml.lm2:6635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6635)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f90f53dae7d87561).
 
@@ -669,7 +671,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-207)
 
-  Источник: [genann.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393) · [genann.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-86) · [Адаптер LMX: ml.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
+  Источник: [genann.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-85) · [LMX adapter: ml.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393) · [genann.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-86) · [LMX adapter: ml.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_beec36282fb8680b).
 
@@ -687,7 +689,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann_data.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=ru#line-100)
 
-  Источник: [kann_data.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=ru#line-16) · [Адаптер LMX: ml.lm2:1662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1662)
+  Источник: [kann_data.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=ru#line-16) · [LMX adapter: ml.lm2:1662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_95ad82ede1496f22).
 
@@ -707,7 +709,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-135)
 
-  Источник: [kann.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-96) · [Адаптер LMX: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
+  Источник: [kann.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-96) · [LMX adapter: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7b2e99f701e84da9).
 
@@ -727,7 +729,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-128)
 
-  Источник: [kann.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-97) · [Адаптер LMX: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
+  Источник: [kann.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-97) · [LMX adapter: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_60df097b606fae6b).
 
@@ -745,7 +747,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-55)
 
-  Источник: [nnom.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-337) · [Адаптер LMX: ml.lm2:5864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5864)
+  Источник: [nnom.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-337) · [LMX adapter: ml.lm2:5864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5864)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0f1704c0b0e1a48c).
 
@@ -763,7 +765,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-36)
 
-  Источник: [nnom.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-336) · [Адаптер LMX: ml.lm2:6678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678)
+  Источник: [nnom.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-336) · [LMX adapter: ml.lm2:6678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cf61a397c316f11c).
 
@@ -781,7 +783,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_simple_cell.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-57)
 
-  Источник: [nnom_simple_cell.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
+  Источник: [nnom_simple_cell.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-77) · [LMX adapter: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b71ac992b3b2e8f9).
 
@@ -799,7 +801,7 @@ GenannLinearExample:
 
   **Реализация C:** [Tinn.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-161)
 
-  Источник: [Tinn.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:7470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7470)
+  Источник: [Tinn.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-38) · [LMX adapter: ml.lm2:7470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7470)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_d55539903135f7aa).
 
@@ -839,7 +841,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-151)
 
-  Источник: [genann.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-76) · [Адаптер LMX: ml.lm2:373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-373) · [genann.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-373)
+  Источник: [genann.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-76) · [LMX adapter: ml.lm2:373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-373) · [genann.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-77) · [LMX adapter: ml.lm2:373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-373)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_1065de2c0e707572).
 
@@ -859,7 +861,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-408)
 
-  Источник: [genann.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-94) · [Адаптер LMX: ml.lm2:361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-361) · [genann.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-95) · [Адаптер LMX: ml.lm2:361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-361)
+  Источник: [genann.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-94) · [LMX adapter: ml.lm2:361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-361) · [genann.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-95) · [LMX adapter: ml.lm2:361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-361)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_00abdf2bd40c96b0).
 
@@ -877,7 +879,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann_data.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=ru#line-15)
 
-  Источник: [kann_data.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=ru#line-15) · [Адаптер LMX: ml.lm2:456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-456)
+  Источник: [kann_data.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.h&lang=ru#line-15) · [LMX adapter: ml.lm2:456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-456)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_415712e1bf7c85a7).
 
@@ -895,7 +897,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-520)
 
-  Источник: [kann.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-243) · [Адаптер LMX: ml.lm2:465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-465)
+  Источник: [kann.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-243) · [LMX adapter: ml.lm2:465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_5d66343a2574c3a1).
 
@@ -913,7 +915,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-496)
 
-  Источник: [kann.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-242) · [Адаптер LMX: ml.lm2:1473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1473)
+  Источник: [kann.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-242) · [LMX adapter: ml.lm2:1473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1473)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_faf96c02ae22a93f).
 
@@ -931,7 +933,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-488)
 
-  Источник: [kann.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-241) · [Адаптер LMX: ml.lm2:528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-528)
+  Источник: [kann.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-241) · [LMX adapter: ml.lm2:528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-528)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a1e473139a105e9e).
 
@@ -960,7 +962,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-479)
 
-  Источник: [kann.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-473) · [kann.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-239) · [Адаптер LMX: ml.lm2:835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-835)
+  Источник: [kann.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-473) · [kann.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-239) · [LMX adapter: ml.lm2:835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e91d8b60c0874fc6).
 
@@ -978,7 +980,7 @@ GenannLinearExample:
 
   **Реализация C:** [Tinn.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-143)
 
-  Источник: [Tinn.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:7479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7479)
+  Источник: [Tinn.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-36) · [LMX adapter: ml.lm2:7479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7479)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_eca9a9b4dece9642).
 
@@ -996,7 +998,7 @@ GenannLinearExample:
 
   **Реализация C:** [Tinn.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-131)
 
-  Источник: [Tinn.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:7501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7501)
+  Источник: [Tinn.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-34) · [LMX adapter: ml.lm2:7501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7501)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_9fbc28e9544b86e3).
 
@@ -1044,7 +1046,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_concat.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-32)
 
-  Источник: [nnom_concat.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-30) · [nnom_concat.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:4051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4051)
+  Источник: [nnom_concat.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-30) · [nnom_concat.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-48) · [LMX adapter: ml.lm2:4051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4051)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cd38bc96115c1273).
 
@@ -1064,7 +1066,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_cropping.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-31)
 
-  Источник: [nnom_cropping.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-30) · [nnom_cropping.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:5790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5790)
+  Источник: [nnom_cropping.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-30) · [nnom_cropping.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-42) · [LMX adapter: ml.lm2:5790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_774afaf17e7441c2).
 
@@ -1082,7 +1084,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_flatten.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=ru#line-30)
 
-  Источник: [nnom_flatten.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
+  Источник: [nnom_flatten.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-40) · [LMX adapter: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_51337c7719d132d8).
 
@@ -1102,7 +1104,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_zero_padding.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-31)
 
-  Источник: [nnom_zero_padding.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-30) · [nnom_zero_padding.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:5790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5790)
+  Источник: [nnom_zero_padding.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-30) · [nnom_zero_padding.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-44) · [LMX adapter: ml.lm2:5790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5790)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_40274caf359f8e2e).
 
@@ -1122,7 +1124,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_concat.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-66)
 
-  Источник: [nnom_concat.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_concat.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_concat.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-42) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_concat.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-43) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4e8eafbeb45ef2ef).
 
@@ -1140,7 +1142,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_concat.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-149)
 
-  Источник: [nnom_concat.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_concat.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-44) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3577cf86ce9b28dc).
 
@@ -1160,7 +1162,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_concat.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-22)
 
-  Источник: [nnom_concat.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:5873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5873) · [nnom_concat.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:5873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5873)
+  Источник: [nnom_concat.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-46) · [LMX adapter: ml.lm2:5873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5873) · [nnom_concat.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-47) · [LMX adapter: ml.lm2:5873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ad8643fc0145c62b).
 
@@ -1180,7 +1182,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_cropping.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-45)
 
-  Источник: [nnom_cropping.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_cropping.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_cropping.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-36) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_cropping.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-37) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_15131f2ec5ae3064).
 
@@ -1198,7 +1200,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_cropping.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-69)
 
-  Источник: [nnom_cropping.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_cropping.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-38) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b65e910468dec551).
 
@@ -1218,7 +1220,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_cropping.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-22)
 
-  Источник: [nnom_cropping.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:5910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5910) · [nnom_cropping.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-41) · [Адаптер LMX: ml.lm2:5910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5910)
+  Источник: [nnom_cropping.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-40) · [LMX adapter: ml.lm2:5910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5910) · [nnom_cropping.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-41) · [LMX adapter: ml.lm2:5910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5910)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab820ce61400cb08).
 
@@ -1238,7 +1240,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_flatten.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=ru#line-63)
 
-  Источник: [nnom_flatten.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_flatten.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_flatten.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-34) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_flatten.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-35) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ec8152a0fb950fe3).
 
@@ -1256,7 +1258,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_flatten.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=ru#line-77)
 
-  Источник: [nnom_flatten.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_flatten.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-36) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_18270a31582363bd).
 
@@ -1276,7 +1278,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_flatten.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=ru#line-22)
 
-  Источник: [nnom_flatten.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:5933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5933) · [nnom_flatten.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-39) · [Адаптер LMX: ml.lm2:5933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5933)
+  Источник: [nnom_flatten.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-38) · [LMX adapter: ml.lm2:5933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5933) · [nnom_flatten.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-39) · [LMX adapter: ml.lm2:5933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8fd626948dd258df).
 
@@ -1294,7 +1296,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-985)
 
-  Источник: [nnom_local.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-800) · [Адаптер LMX: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-800) · [Адаптер LMX: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
+  Источник: [nnom_local.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-800) · [LMX adapter: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-800) · [LMX adapter: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5567691e640b7c7b).
 
@@ -1312,7 +1314,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-985)
 
-  Источник: [nnom_local.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-341) · [Адаптер LMX: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-341) · [Адаптер LMX: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
+  Источник: [nnom_local.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-341) · [LMX adapter: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-341) · [LMX adapter: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_662a5b23e56c19ef).
 
@@ -1330,7 +1332,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-952)
 
-  Источник: [nnom_local.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-788) · [Адаптер LMX: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-788) · [Адаптер LMX: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
+  Источник: [nnom_local.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-788) · [LMX adapter: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-788) · [LMX adapter: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_766c3d1b6c398061).
 
@@ -1348,7 +1350,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-952)
 
-  Источник: [nnom_local.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-329) · [Адаптер LMX: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-329) · [Адаптер LMX: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
+  Источник: [nnom_local.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-329) · [LMX adapter: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-329) · [LMX adapter: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a69114c43f0fb0a3).
 
@@ -1366,7 +1368,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-909)
 
-  Источник: [nnom_local.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-776) · [Адаптер LMX: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-776) · [Адаптер LMX: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
+  Источник: [nnom_local.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-776) · [LMX adapter: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-776) · [LMX adapter: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e5f9854b4ca84c6a).
 
@@ -1384,7 +1386,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-908)
 
-  Источник: [nnom_local.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-317) · [Адаптер LMX: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-317) · [Адаптер LMX: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
+  Источник: [nnom_local.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-317) · [LMX adapter: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-317) · [LMX adapter: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4c50973bce36f336).
 
@@ -1402,7 +1404,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-869)
 
-  Источник: [nnom_local.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-764) · [Адаптер LMX: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-764) · [Адаптер LMX: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
+  Источник: [nnom_local.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-764) · [LMX adapter: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-764) · [LMX adapter: ml.lm2:4453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_443afb356b10bdfc).
 
@@ -1420,7 +1422,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-868)
 
-  Источник: [nnom_local.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-305) · [Адаптер LMX: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-305) · [Адаптер LMX: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
+  Источник: [nnom_local.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-305) · [LMX adapter: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-305) · [LMX adapter: ml.lm2:4903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_630f6b16dab37e85).
 
@@ -1438,7 +1440,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_reshape.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=ru#line-59)
 
-  Источник: [nnom_reshape.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_reshape.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-46) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_520f62a5e1aca955).
 
@@ -1470,7 +1472,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_reshape.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=ru#line-73)
 
-  Источник: [nnom_reshape.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_reshape.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-45) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_reshape.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-44) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_reshape.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-45) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ee4259afcffc6d5c).
 
@@ -1490,7 +1492,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_reshape.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=ru#line-23)
 
-  Источник: [nnom_reshape.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:6065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6065) · [nnom_reshape.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:6065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6065)
+  Источник: [nnom_reshape.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-49) · [LMX adapter: ml.lm2:6065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6065) · [nnom_reshape.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-50) · [LMX adapter: ml.lm2:6065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6065)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_be97084b8b6e6f7e).
 
@@ -1510,7 +1512,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_zero_padding.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-64)
 
-  Источник: [nnom_zero_padding.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_zero_padding.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_zero_padding.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-46) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_zero_padding.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-47) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d461d5fe332ab85e).
 
@@ -1528,7 +1530,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_zero_padding.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-87)
 
-  Источник: [nnom_zero_padding.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_zero_padding.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-48) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_aef3c1c3d0d1164b).
 
@@ -1548,7 +1550,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_zero_padding.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-22)
 
-  Источник: [nnom_zero_padding.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6113) · [nnom_zero_padding.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6113)
+  Источник: [nnom_zero_padding.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-42) · [LMX adapter: ml.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6113) · [nnom_zero_padding.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-43) · [LMX adapter: ml.lm2:6113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7f33310a0587c26f).
 
@@ -1576,7 +1578,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-386)
 
-  Источник: [nnom_local.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-632) · [Адаптер LMX: ml.lm2:4371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-632) · [Адаптер LMX: ml.lm2:4371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371)
+  Источник: [nnom_local.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-632) · [LMX adapter: ml.lm2:4371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-632) · [LMX adapter: ml.lm2:4371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5175b80c9264e0ba).
 
@@ -1594,7 +1596,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-354)
 
-  Источник: [nnom_local.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-621) · [Адаптер LMX: ml.lm2:4371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-621) · [Адаптер LMX: ml.lm2:4371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371)
+  Источник: [nnom_local.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-621) · [LMX adapter: ml.lm2:4371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-621) · [LMX adapter: ml.lm2:4371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cf06dbd33f931166).
 
@@ -1612,7 +1614,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-387)
 
-  Источник: [nnom_local.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-172) · [Адаптер LMX: ml.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-172) · [Адаптер LMX: ml.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866)
+  Источник: [nnom_local.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-172) · [LMX adapter: ml.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-172) · [LMX adapter: ml.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b8aac59256ded00d).
 
@@ -1645,7 +1647,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-355)
 
-  Источник: [nnom_local.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-160) · [Адаптер LMX: ml.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-161) · [Адаптер LMX: ml.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866)
+  Источник: [nnom_local.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-160) · [LMX adapter: ml.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-161) · [LMX adapter: ml.lm2:4866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_681bd15372495969).
 
@@ -1676,7 +1678,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_matrix.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-54)
 
-  Источник: [nnom_matrix.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-55) · [Адаптер LMX: ml.lm2:3992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3992)
+  Источник: [nnom_matrix.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-55) · [LMX adapter: ml.lm2:3992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3992)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bd3ce125abd069a8).
 
@@ -1694,7 +1696,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_matrix.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-78)
 
-  Источник: [nnom_matrix.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:3992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3992)
+  Источник: [nnom_matrix.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-57) · [LMX adapter: ml.lm2:3992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3992)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_74ff5ca3067b0c2e).
 
@@ -1712,7 +1714,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_matrix.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-66)
 
-  Источник: [nnom_matrix.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:3992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3992)
+  Источник: [nnom_matrix.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-56) · [LMX adapter: ml.lm2:3992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3992)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_462830a70a9a29d8).
 
@@ -1730,7 +1732,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_matrix.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-145)
 
-  Источник: [nnom_matrix.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_matrix.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-47) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cd9e5d4fa18598d3).
 
@@ -1762,7 +1764,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_matrix.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-30)
 
-  Источник: [nnom_matrix.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-51) · [Адаптер LMX: ml.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021) · [nnom_matrix.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021)
+  Источник: [nnom_matrix.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-51) · [LMX adapter: ml.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021) · [nnom_matrix.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-52) · [LMX adapter: ml.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_198fe1634901afc1).
 
@@ -1782,7 +1784,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_layers.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-70)
 
-  Источник: [nnom_layers.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-67) · [nnom_layers.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6179)
+  Источник: [nnom_layers.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-67) · [nnom_layers.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-36) · [LMX adapter: ml.lm2:6179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bb2833491776c71f).
 
@@ -1800,7 +1802,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-684)
 
-  Источник: [kann.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-210) · [Адаптер LMX: ml.lm2:1493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1493)
+  Источник: [kann.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-210) · [LMX adapter: ml.lm2:1493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1493)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_51ca3601f1e5b66a).
 
@@ -1818,7 +1820,7 @@ GenannLinearExample:
 
   **Реализация C:** [kann.c:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-586)
 
-  Источник: [kann.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-228) · [Адаптер LMX: ml.lm2:945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-945)
+  Источник: [kann.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-228) · [LMX adapter: ml.lm2:945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a2070c4394c638ea).
 
@@ -1838,7 +1840,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1582)
 
-  Источник: [nnom_local_q15.c:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1581) · [nnom_local.h:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-886) · [Адаптер LMX: ml.lm2:5444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5444)
+  Источник: [nnom_local_q15.c:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1581) · [nnom_local.h:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-886) · [LMX adapter: ml.lm2:5444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5444)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e6e93ebbba0b6e9a).
 
@@ -1858,7 +1860,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1496)
 
-  Источник: [nnom_local.h:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-873) · [Адаптер LMX: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408) · [nnom_local.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-874) · [Адаптер LMX: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
+  Источник: [nnom_local.h:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-873) · [LMX adapter: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408) · [nnom_local.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-874) · [LMX adapter: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_35ce1457cd6db1f8).
 
@@ -1878,7 +1880,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1552)
 
-  Источник: [nnom_local.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-424) · [Адаптер LMX: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580) · [nnom_local.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-425) · [Адаптер LMX: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
+  Источник: [nnom_local.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-424) · [LMX adapter: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580) · [nnom_local.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-425) · [LMX adapter: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_25f0f68781d0f970).
 
@@ -1896,7 +1898,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1016)
 
-  Источник: [nnom_local.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-813) · [Адаптер LMX: ml.lm2:4658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658) · [nnom_local.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-815) · [Адаптер LMX: ml.lm2:4658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658)
+  Источник: [nnom_local.h:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-813) · [LMX adapter: ml.lm2:4658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658) · [nnom_local.h:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-815) · [LMX adapter: ml.lm2:4658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_133c764da66c1ea2).
 
@@ -1914,7 +1916,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1034)
 
-  Источник: [nnom_local.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-820) · [Адаптер LMX: ml.lm2:4658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658)
+  Источник: [nnom_local.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-820) · [LMX adapter: ml.lm2:4658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d189fe571d39b18f).
 
@@ -1932,7 +1934,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1120)
 
-  Источник: [nnom_local.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-381) · [Адаптер LMX: ml.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-383) · [Адаптер LMX: ml.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105)
+  Источник: [nnom_local.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-381) · [LMX adapter: ml.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-383) · [LMX adapter: ml.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e465bd1f2dd310f1).
 
@@ -1952,7 +1954,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1016)
 
-  Источник: [nnom_local.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-372) · [Адаптер LMX: ml.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-374) · [Адаптер LMX: ml.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105)
+  Источник: [nnom_local.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-372) · [LMX adapter: ml.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-374) · [LMX adapter: ml.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0066e4d819140266).
 
@@ -1972,7 +1974,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1481)
 
-  Источник: [nnom_local_q15.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1480) · [nnom_local.h:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-871) · [Адаптер LMX: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
+  Источник: [nnom_local_q15.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1480) · [nnom_local.h:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-871) · [LMX adapter: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab994b9a68ea22f5).
 
@@ -1992,7 +1994,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1537)
 
-  Источник: [nnom_local.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1536) · [nnom_local.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-421) · [Адаптер LMX: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
+  Источник: [nnom_local.c:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1536) · [nnom_local.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-421) · [LMX adapter: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_12671a65615b7f43).
 
@@ -2012,7 +2014,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1527)
 
-  Источник: [nnom_local.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-852) · [Адаптер LMX: ml.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339) · [nnom_local.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-853) · [Адаптер LMX: ml.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
+  Источник: [nnom_local.h:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-852) · [LMX adapter: ml.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339) · [nnom_local.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-853) · [LMX adapter: ml.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c3de18ac2dffebc1).
 
@@ -2032,7 +2034,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1584)
 
-  Источник: [nnom_local.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-430) · [Адаптер LMX: ml.lm2:5512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512) · [nnom_local.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-431) · [Адаптер LMX: ml.lm2:5512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
+  Источник: [nnom_local.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-430) · [LMX adapter: ml.lm2:5512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512) · [nnom_local.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-431) · [LMX adapter: ml.lm2:5512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e400495a2f4b932d).
 
@@ -2050,7 +2052,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1545)
 
-  Источник: [nnom_local.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-859) · [Адаптер LMX: ml.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
+  Источник: [nnom_local.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-859) · [LMX adapter: ml.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7b41d6f7cb8a8d1a).
 
@@ -2068,7 +2070,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1602)
 
-  Источник: [nnom_local.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-437) · [Адаптер LMX: ml.lm2:5512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
+  Источник: [nnom_local.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-437) · [LMX adapter: ml.lm2:5512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_26ca8bca21f5b1b0).
 
@@ -2086,7 +2088,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1563)
 
-  Источник: [nnom_local.h:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-865) · [Адаптер LMX: ml.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
+  Источник: [nnom_local.h:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-865) · [LMX adapter: ml.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a95edd4ff8d33653).
 
@@ -2104,7 +2106,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1620)
 
-  Источник: [nnom_local.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-443) · [Адаптер LMX: ml.lm2:5512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
+  Источник: [nnom_local.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-443) · [LMX adapter: ml.lm2:5512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5a6a737658dea3b3).
 
@@ -2124,7 +2126,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1511)
 
-  Источник: [nnom_local.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-876) · [Адаптер LMX: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408) · [nnom_local.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-877) · [Адаптер LMX: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
+  Источник: [nnom_local.h:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-876) · [LMX adapter: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408) · [nnom_local.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-877) · [LMX adapter: ml.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_194e08b040fb2252).
 
@@ -2144,7 +2146,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1567)
 
-  Источник: [nnom_local.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-427) · [Адаптер LMX: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580) · [nnom_local.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-428) · [Адаптер LMX: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
+  Источник: [nnom_local.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-427) · [LMX adapter: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580) · [nnom_local.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-428) · [LMX adapter: ml.lm2:5580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8674fc489d694411).
 
@@ -2162,7 +2164,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_matrix.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-209)
 
-  Источник: [nnom_matrix.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_matrix.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-49) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a827a95ea21df106).
 
@@ -2180,7 +2182,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_matrix.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-46)
 
-  Источник: [nnom_matrix.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-54) · [Адаптер LMX: ml.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021)
+  Источник: [nnom_matrix.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-54) · [LMX adapter: ml.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ed91d9abe44bc978).
 
@@ -2200,7 +2202,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_utils.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-227)
 
-  Источник: [nnom_utils.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-226) · [nnom_utils.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-72) · [Адаптер LMX: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
+  Источник: [nnom_utils.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-226) · [nnom_utils.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-72) · [LMX adapter: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_046bd9d5bc5d9112).
 
@@ -2218,7 +2220,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_matrix.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-177)
 
-  Источник: [nnom_matrix.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_matrix.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-48) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_554a1cd4c69ddf83).
 
@@ -2236,7 +2238,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_matrix.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=ru#line-38)
 
-  Источник: [nnom_matrix.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021)
+  Источник: [nnom_matrix.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-53) · [LMX adapter: ml.lm2:6021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a134d4333d7a7cac).
 
@@ -2273,7 +2275,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-30)
 
-  Источник: [nnom_layers.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-90) · [Адаптер LMX: ml.lm2:6136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6136) · [nnom_activation.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-73) · [Адаптер LMX: ml.lm2:6136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6136)
+  Источник: [nnom_layers.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-90) · [LMX adapter: ml.lm2:6136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6136) · [nnom_activation.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-73) · [LMX adapter: ml.lm2:6136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_57e713cb0d2363b0).
 
@@ -2291,7 +2293,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-87)
 
-  Источник: [nnom_activation.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-76) · [Адаптер LMX: ml.lm2:3951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3951)
+  Источник: [nnom_activation.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-76) · [LMX adapter: ml.lm2:3951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3951)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_96aa3375eee406f5).
 
@@ -2309,7 +2311,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-76)
 
-  Источник: [nnom_activation.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-75) · [Адаптер LMX: ml.lm2:3971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3971)
+  Источник: [nnom_activation.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-75) · [LMX adapter: ml.lm2:3971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3971)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f0c6fb462b668c3f).
 
@@ -2327,7 +2329,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-65)
 
-  Источник: [nnom_activation.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
+  Источник: [nnom_activation.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-74) · [LMX adapter: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_81822521dc0bb300).
 
@@ -2345,7 +2347,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-98)
 
-  Источник: [nnom_activation.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:4036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4036)
+  Источник: [nnom_activation.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-77) · [LMX adapter: ml.lm2:4036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_631bb4434c300d55).
 
@@ -2363,7 +2365,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-109)
 
-  Источник: [nnom_activation.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-78) · [Адаптер LMX: ml.lm2:4036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4036)
+  Источник: [nnom_activation.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-78) · [LMX adapter: ml.lm2:4036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_af9166d408ecf37e).
 
@@ -2381,7 +2383,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-301)
 
-  Источник: [nnom_activation.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:3980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3980)
+  Источник: [nnom_activation.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-83) · [LMX adapter: ml.lm2:3980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3980)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ffc3592989af783c).
 
@@ -2420,7 +2422,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-364)
 
-  Источник: [nnom_activation.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-363) · [nnom_activation.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-89) · [Адаптер LMX: ml.lm2:4231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4231)
+  Источник: [nnom_activation.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-363) · [nnom_activation.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-89) · [LMX adapter: ml.lm2:4231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3a6ee1d1e020d8f3).
 
@@ -2438,7 +2440,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-351)
 
-  Источник: [nnom_activation.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-87) · [Адаптер LMX: ml.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
+  Источник: [nnom_activation.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-87) · [LMX adapter: ml.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5779c65283fd1d8d).
 
@@ -2456,7 +2458,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-339)
 
-  Источник: [nnom_activation.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-86) · [Адаптер LMX: ml.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
+  Источник: [nnom_activation.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-86) · [LMX adapter: ml.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e78f1ca0ec9f4899).
 
@@ -2474,7 +2476,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-289)
 
-  Источник: [nnom_activation.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-82) · [Адаптер LMX: ml.lm2:3962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3962)
+  Источник: [nnom_activation.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-82) · [LMX adapter: ml.lm2:3962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_070df2774fa92636).
 
@@ -2494,7 +2496,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-278)
 
-  Источник: [nnom_layers.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-180) · [Адаптер LMX: ml.lm2:5806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5806) · [nnom_activation.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-81) · [Адаптер LMX: ml.lm2:5806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5806)
+  Источник: [nnom_layers.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-180) · [LMX adapter: ml.lm2:5806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5806) · [nnom_activation.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-81) · [LMX adapter: ml.lm2:5806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_50ec4b260ac8d5fc).
 
@@ -2512,7 +2514,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-327)
 
-  Источник: [nnom_activation.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
+  Источник: [nnom_activation.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-85) · [LMX adapter: ml.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a2a55bc5bae98281).
 
@@ -2530,7 +2532,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-315)
 
-  Источник: [nnom_activation.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-84) · [Адаптер LMX: ml.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
+  Источник: [nnom_activation.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-84) · [LMX adapter: ml.lm2:4012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_43e77e2491ef2a2c).
 
@@ -2557,7 +2559,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-383)
 
-  Источник: [nnom_activation.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-382) · [nnom_activation.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-68) · [Адаптер LMX: ml.lm2:5190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5190)
+  Источник: [nnom_activation.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-382) · [nnom_activation.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-68) · [LMX adapter: ml.lm2:5190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_13f3e328c1d7bf1b).
 
@@ -2575,7 +2577,7 @@ GenannLinearExample:
 
   **Реализация C:** [neural_network.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-65)
 
-  Источник: [neural_network.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:65](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-65)
+  Источник: [neural_network.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-52) · [LMX adapter: ml.lm2:65](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-65)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_4740df7b22b29d1d).
 
@@ -2593,7 +2595,7 @@ GenannLinearExample:
 
   **Реализация C:** [neural_network.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-82)
 
-  Источник: [neural_network.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:65](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-65)
+  Источник: [neural_network.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-53) · [LMX adapter: ml.lm2:65](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-65)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_2e329ad92dbc0d2c).
 
@@ -2613,7 +2615,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_activation.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-132)
 
-  Источник: [nnom_activation.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-61) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_activation.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-62) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_activation.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-61) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_activation.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-62) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_914f42324f2871c1).
 
@@ -2631,7 +2633,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-88)
 
-  Источник: [genann.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-101) · [Адаптер LMX: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+  Источник: [genann.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-101) · [LMX adapter: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_44616543c9845426).
 
@@ -2649,7 +2651,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-100)
 
-  Источник: [genann.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-103) · [Адаптер LMX: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+  Источник: [genann.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-103) · [LMX adapter: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_2d8e8e01ac4b3902).
 
@@ -2667,7 +2669,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-58)
 
-  Источник: [genann.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-98) · [Адаптер LMX: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+  Источник: [genann.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-98) · [LMX adapter: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_4d937a0997541b3b).
 
@@ -2685,7 +2687,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-74)
 
-  Источник: [genann.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-99) · [Адаптер LMX: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+  Источник: [genann.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-99) · [LMX adapter: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_bb1da0ca84abfe93).
 
@@ -2703,7 +2705,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-96)
 
-  Источник: [genann.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-102) · [Адаптер LMX: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+  Источник: [genann.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-102) · [LMX adapter: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_6160f40b0554ee01).
 
@@ -2721,7 +2723,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-92)
 
-  Источник: [genann.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-100) · [Адаптер LMX: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
+  Источник: [genann.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-100) · [LMX adapter: ml.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_e22b8ec1b9ecb5b1).
 
@@ -2739,7 +2741,7 @@ GenannLinearExample:
 
   **Реализация C:** [genann.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-64)
 
-  Источник: [genann.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-97) · [Адаптер LMX: ml.lm2:384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-384)
+  Источник: [genann.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-97) · [LMX adapter: ml.lm2:384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-384)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_8a2901250e3e59f5).
 
@@ -2759,7 +2761,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1424)
 
-  Источник: [nnom_local_q15.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1422) · [nnom_local.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-894) · [Адаптер LMX: ml.lm2:5377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5377)
+  Источник: [nnom_local_q15.c:1422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1422) · [nnom_local.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-894) · [LMX adapter: ml.lm2:5377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5377)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5662552879bc013e).
 
@@ -2779,7 +2781,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1520)
 
-  Источник: [nnom_local.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1518) · [nnom_local.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-405) · [Адаптер LMX: ml.lm2:5550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5550)
+  Источник: [nnom_local.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1518) · [nnom_local.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-405) · [LMX adapter: ml.lm2:5550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5550)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d6b156f6fa4bf2d5).
 
@@ -2799,7 +2801,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1337)
 
-  Источник: [nnom_local_q15.c:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1333) · [nnom_local.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-890) · [Адаптер LMX: ml.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5470)
+  Источник: [nnom_local_q15.c:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1333) · [nnom_local.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-890) · [LMX adapter: ml.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5470)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f4e2f9cb4d15b702).
 
@@ -2819,7 +2821,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1363)
 
-  Источник: [nnom_local.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1359) · [nnom_local.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-409) · [Адаптер LMX: ml.lm2:5628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628)
+  Источник: [nnom_local.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1359) · [nnom_local.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-409) · [LMX adapter: ml.lm2:5628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dcf8fd45aefc8217).
 
@@ -2839,7 +2841,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1361)
 
-  Источник: [nnom_local_q15.c:1357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1357) · [nnom_local.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-891) · [Адаптер LMX: ml.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5470)
+  Источник: [nnom_local_q15.c:1357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1357) · [nnom_local.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-891) · [LMX adapter: ml.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5470)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_78619ad717deac22).
 
@@ -2859,7 +2861,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1387)
 
-  Источник: [nnom_local.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1383) · [nnom_local.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-415) · [Адаптер LMX: ml.lm2:5628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628)
+  Источник: [nnom_local.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1383) · [nnom_local.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-415) · [LMX adapter: ml.lm2:5628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfb7cef443388be2).
 
@@ -2879,7 +2881,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1409)
 
-  Источник: [nnom_local_q15.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1408) · [nnom_local.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-893) · [Адаптер LMX: ml.lm2:5394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5394)
+  Источник: [nnom_local_q15.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1408) · [nnom_local.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-893) · [LMX adapter: ml.lm2:5394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b2ed661f65366bdc).
 
@@ -2906,7 +2908,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1505)
 
-  Источник: [nnom_local.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1504) · [nnom_local.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-402) · [Адаптер LMX: ml.lm2:5566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5566)
+  Источник: [nnom_local.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1504) · [nnom_local.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-402) · [LMX adapter: ml.lm2:5566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dc063375ee6308c8).
 
@@ -2924,7 +2926,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1397)
 
-  Источник: [nnom_local.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-892) · [Адаптер LMX: ml.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5459)
+  Источник: [nnom_local.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-892) · [LMX adapter: ml.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4ead1e2c9459960c).
 
@@ -2944,7 +2946,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1493)
 
-  Источник: [nnom_local.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-399) · [Адаптер LMX: ml.lm2:5616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5616) · [nnom_local.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-400) · [Адаптер LMX: ml.lm2:5616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5616)
+  Источник: [nnom_local.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-399) · [LMX adapter: ml.lm2:5616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5616) · [nnom_local.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-400) · [LMX adapter: ml.lm2:5616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b200530f3662577b).
 
@@ -2962,7 +2964,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1470)
 
-  Источник: [nnom_local.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-895) · [Адаптер LMX: ml.lm2:5492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5492)
+  Источник: [nnom_local.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-895) · [LMX adapter: ml.lm2:5492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_65b0a0ed56fddd45).
 
@@ -2982,7 +2984,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1423)
 
-  Источник: [nnom_local.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-393) · [Адаптер LMX: ml.lm2:5649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649) · [nnom_local.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-394) · [Адаптер LMX: ml.lm2:5649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649)
+  Источник: [nnom_local.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-393) · [LMX adapter: ml.lm2:5649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649) · [nnom_local.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-394) · [LMX adapter: ml.lm2:5649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_adc607277fd0289a).
 
@@ -3000,7 +3002,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local_q15.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1475)
 
-  Источник: [nnom_local.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-896) · [Адаптер LMX: ml.lm2:5492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5492)
+  Источник: [nnom_local.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-896) · [LMX adapter: ml.lm2:5492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_847018e101398e20).
 
@@ -3020,7 +3022,7 @@ GenannLinearExample:
 
   **Реализация C:** [nnom_local.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1456)
 
-  Источник: [nnom_local.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-396) · [Адаптер LMX: ml.lm2:5649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649) · [nnom_local.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-397) · [Адаптер LMX: ml.lm2:5649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649)
+  Источник: [nnom_local.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-396) · [LMX adapter: ml.lm2:5649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649) · [nnom_local.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-397) · [LMX adapter: ml.lm2:5649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_06fc2f1eed57e910).
 
@@ -3069,7 +3071,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_softmax.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=ru#line-35)
 
-  Источник: [nnom_softmax.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-41) · [Адаптер LMX: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
+  Источник: [nnom_softmax.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-41) · [LMX adapter: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_46c5bc5403c19c25).
 
@@ -3089,7 +3091,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1277)
 
-  Источник: [nnom_local_q15.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1275) · [nnom_local.h:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-889) · [Адаптер LMX: ml.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4642)
+  Источник: [nnom_local_q15.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1275) · [nnom_local.h:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-889) · [LMX adapter: ml.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_542cee777b1c4e32).
 
@@ -3107,7 +3109,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1300)
 
-  Источник: [nnom_local.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-391) · [Адаптер LMX: ml.lm2:5092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5092)
+  Источник: [nnom_local.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-391) · [LMX adapter: ml.lm2:5092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5092)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c02dcdd3d953a14c).
 
@@ -3125,7 +3127,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_softmax.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=ru#line-64)
 
-  Источник: [nnom_softmax.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_softmax.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-37) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8769ba6aa8761aae).
 
@@ -3145,7 +3147,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_softmax.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=ru#line-76)
 
-  Источник: [nnom_softmax.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_softmax.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_softmax.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-35) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_softmax.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-36) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a726d091757f257c).
 
@@ -3177,7 +3179,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_softmax.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=ru#line-27)
 
-  Источник: [nnom_softmax.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-39) · [Адаптер LMX: ml.lm2:6089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6089) · [nnom_softmax.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:6089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6089)
+  Источник: [nnom_softmax.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-39) · [LMX adapter: ml.lm2:6089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6089) · [nnom_softmax.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-40) · [LMX adapter: ml.lm2:6089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6089)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_894971cd637f7729).
 
@@ -3202,7 +3204,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_activation.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-119)
 
-  Источник: [nnom_activation.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-65) · [Адаптер LMX: ml.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6147) · [nnom_activation.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-66) · [Адаптер LMX: ml.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6147)
+  Источник: [nnom_activation.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-65) · [LMX adapter: ml.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6147) · [nnom_activation.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-66) · [LMX adapter: ml.lm2:6147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3df1ce437298ca0d).
 
@@ -3234,7 +3236,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_activation.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-125)
 
-  Источник: [nnom_activation.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-123) · [nnom_activation.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-63) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_activation.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-123) · [nnom_activation.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-63) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b56458dbcd3aa42c).
 
@@ -3270,7 +3272,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_avgpool.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=ru#line-52)
 
-  Источник: [nnom_avgpool.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158)
+  Источник: [nnom_avgpool.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-40) · [LMX adapter: ml.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f4a4d356e5c989d2).
 
@@ -3297,7 +3299,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-108)
 
-  Источник: [nnom_conv2d.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-105) · [nnom_layers.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-105) · [Адаптер LMX: ml.lm2:5699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699)
+  Источник: [nnom_conv2d.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-105) · [nnom_layers.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-105) · [LMX adapter: ml.lm2:5699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d1bac98886729aeb).
 
@@ -3317,7 +3319,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d_trans.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-36)
 
-  Источник: [nnom_layers.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-110) · [Адаптер LMX: ml.lm2:5699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699) · [nnom_conv2d_trans.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-45) · [Адаптер LMX: ml.lm2:5699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699)
+  Источник: [nnom_layers.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-110) · [LMX adapter: ml.lm2:5699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699) · [nnom_conv2d_trans.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-45) · [LMX adapter: ml.lm2:5699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d017fa14440f2d0e).
 
@@ -3337,7 +3339,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_dw_conv2d.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=ru#line-40)
 
-  Источник: [nnom_layers.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-114) · [Адаптер LMX: ml.lm2:5731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5731) · [nnom_dw_conv2d.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:5731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5731)
+  Источник: [nnom_layers.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-114) · [LMX adapter: ml.lm2:5731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5731) · [nnom_dw_conv2d.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-37) · [LMX adapter: ml.lm2:5731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5731)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_84f445aaa4dd0370).
 
@@ -3355,7 +3357,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_global_pool.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-72)
 
-  Источник: [nnom_global_pool.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
+  Источник: [nnom_global_pool.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-46) · [LMX adapter: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_52283d103261f5b5).
 
@@ -3373,7 +3375,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_global_pool.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-56)
 
-  Источник: [nnom_global_pool.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-45) · [Адаптер LMX: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
+  Источник: [nnom_global_pool.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-45) · [LMX adapter: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e7bdd389c54ea719).
 
@@ -3391,7 +3393,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_global_pool.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-89)
 
-  Источник: [nnom_global_pool.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
+  Источник: [nnom_global_pool.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-47) · [LMX adapter: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f5a472fcb20d0c81).
 
@@ -3411,7 +3413,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_maxpool.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=ru#line-50)
 
-  Источник: [nnom_layers.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158) · [nnom_maxpool.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158)
+  Источник: [nnom_layers.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-77) · [LMX adapter: ml.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158) · [nnom_maxpool.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-57) · [LMX adapter: ml.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_e883d751f3e36176).
 
@@ -3429,7 +3431,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_sumpool.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-46)
 
-  Источник: [nnom_sumpool.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158)
+  Источник: [nnom_sumpool.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-40) · [LMX adapter: ml.lm2:4158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_65ea572fc88567fb).
 
@@ -3447,7 +3449,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_avgpool.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=ru#line-82)
 
-  Источник: [nnom_avgpool.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_avgpool.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-36) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b4b6b3f2cea7c431).
 
@@ -3467,7 +3469,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_avgpool.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=ru#line-27)
 
-  Источник: [nnom_avgpool.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042) · [nnom_avgpool.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-39) · [Адаптер LMX: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042)
+  Источник: [nnom_avgpool.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-38) · [LMX adapter: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042) · [nnom_avgpool.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-39) · [LMX adapter: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a7f1d37a6e29cf51).
 
@@ -3487,7 +3489,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-250)
 
-  Источник: [nnom_conv2d.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-66) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_conv2d.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-67) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_conv2d.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-66) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_conv2d.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-67) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a93424a245a88ca6).
 
@@ -3526,7 +3528,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-29)
 
-  Источник: [nnom_conv2d.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-28) · [nnom_conv2d.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884)
+  Источник: [nnom_conv2d.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-28) · [nnom_conv2d.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-74) · [LMX adapter: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0d261bbe71c3ffac).
 
@@ -3546,7 +3548,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d_trans.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-108)
 
-  Источник: [nnom_conv2d_trans.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_conv2d_trans.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_conv2d_trans.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-36) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_conv2d_trans.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-37) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5c9a262844cf3f2e).
 
@@ -3566,7 +3568,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d_trans.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-23)
 
-  Источник: [nnom_conv2d_trans.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884) · [nnom_conv2d_trans.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884)
+  Источник: [nnom_conv2d_trans.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-43) · [LMX adapter: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884) · [nnom_conv2d_trans.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-44) · [LMX adapter: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9bd9e56452ec791a).
 
@@ -3584,7 +3586,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_dw_conv2d.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=ru#line-95)
 
-  Источник: [nnom_dw_conv2d.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_dw_conv2d.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-33) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_627b5df4b8d7471a).
 
@@ -3604,7 +3606,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_dw_conv2d.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=ru#line-27)
 
-  Источник: [nnom_dw_conv2d.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884) · [nnom_dw_conv2d.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884)
+  Источник: [nnom_dw_conv2d.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-35) · [LMX adapter: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884) · [nnom_dw_conv2d.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-36) · [LMX adapter: ml.lm2:5884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_107c8e98a8918a2e).
 
@@ -3622,7 +3624,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_global_pool.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-33)
 
-  Источник: [nnom_global_pool.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:5945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945)
+  Источник: [nnom_global_pool.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-42) · [LMX adapter: ml.lm2:5945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5913414ae700843a).
 
@@ -3642,7 +3644,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_global_pool.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-23)
 
-  Источник: [nnom_global_pool.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:5945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945) · [nnom_global_pool.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-41) · [Адаптер LMX: ml.lm2:5945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945)
+  Источник: [nnom_global_pool.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-40) · [LMX adapter: ml.lm2:5945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945) · [nnom_global_pool.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-41) · [LMX adapter: ml.lm2:5945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d037d947e3ca8563).
 
@@ -3660,7 +3662,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_global_pool.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-44)
 
-  Источник: [nnom_global_pool.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:5945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945)
+  Источник: [nnom_global_pool.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-43) · [LMX adapter: ml.lm2:5945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_916786ad1381f1d6).
 
@@ -3678,7 +3680,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-673)
 
-  Источник: [kann.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-223) · [Адаптер LMX: ml.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-497)
+  Источник: [kann.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-223) · [LMX adapter: ml.lm2:497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_871b7681e5076004).
 
@@ -3696,7 +3698,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-672)
 
-  Источник: [kann.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-222) · [Адаптер LMX: ml.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-485)
+  Источник: [kann.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-222) · [LMX adapter: ml.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_cfa57dfb5e831ff7).
 
@@ -3714,7 +3716,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-65)
 
-  Источник: [nnom_local.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-543) · [Адаптер LMX: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-543) · [Адаптер LMX: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
+  Источник: [nnom_local.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-543) · [LMX adapter: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-543) · [LMX adapter: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1bed58d69db1baf4).
 
@@ -3732,7 +3734,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-21)
 
-  Источник: [nnom_local.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-527) · [Адаптер LMX: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-527) · [Адаптер LMX: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
+  Источник: [nnom_local.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-527) · [LMX adapter: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-527) · [LMX adapter: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5752fc759755568a).
 
@@ -3750,7 +3752,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-67)
 
-  Источник: [nnom_local.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:4736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:4736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736)
+  Источник: [nnom_local.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-83) · [LMX adapter: ml.lm2:4736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-83) · [LMX adapter: ml.lm2:4736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f1fee081f3f8de6d).
 
@@ -3770,7 +3772,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-23)
 
-  Источник: [nnom_local.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-64) · [Адаптер LMX: ml.lm2:4736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-67) · [Адаптер LMX: ml.lm2:4736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736)
+  Источник: [nnom_local.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-64) · [LMX adapter: ml.lm2:4736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-67) · [LMX adapter: ml.lm2:4736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fa7b98d5cce8863b).
 
@@ -3788,7 +3790,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-604)
 
-  Источник: [nnom_local.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-692) · [Адаптер LMX: ml.lm2:4119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-707) · [Адаптер LMX: ml.lm2:4119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119)
+  Источник: [nnom_local.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-692) · [LMX adapter: ml.lm2:4119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-707) · [LMX adapter: ml.lm2:4119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d856c336749a3fe6).
 
@@ -3806,7 +3808,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-605)
 
-  Источник: [nnom_local.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-233) · [Адаптер LMX: ml.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-248) · [Адаптер LMX: ml.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080)
+  Источник: [nnom_local.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-233) · [LMX adapter: ml.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-248) · [LMX adapter: ml.lm2:4080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a270b6ea6a5b79aa).
 
@@ -3824,7 +3826,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-497)
 
-  Источник: [nnom_local.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-667) · [Адаптер LMX: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-667) · [Адаптер LMX: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
+  Источник: [nnom_local.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-667) · [LMX adapter: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-667) · [LMX adapter: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfda8a7e6afdaeb4).
 
@@ -3842,7 +3844,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-497)
 
-  Источник: [nnom_local.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-208) · [Адаптер LMX: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-208) · [Адаптер LMX: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
+  Источник: [nnom_local.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-208) · [LMX adapter: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-208) · [LMX adapter: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_efe2b540a0a51020).
 
@@ -3860,7 +3862,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-420)
 
-  Источник: [nnom_local.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-643) · [Адаптер LMX: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-643) · [Адаптер LMX: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
+  Источник: [nnom_local.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-643) · [LMX adapter: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-643) · [LMX adapter: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_aae3cce675cf2043).
 
@@ -3878,7 +3880,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-421)
 
-  Источник: [nnom_local.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-183) · [Адаптер LMX: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-183) · [Адаптер LMX: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
+  Источник: [nnom_local.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-183) · [LMX adapter: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-183) · [LMX adapter: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a70ab1e9c57dd75).
 
@@ -3896,7 +3898,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-796)
 
-  Источник: [nnom_local.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-739) · [Адаптер LMX: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-739) · [Адаптер LMX: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
+  Источник: [nnom_local.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-739) · [LMX adapter: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-739) · [LMX adapter: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d2897f108f255f7e).
 
@@ -3914,7 +3916,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-794)
 
-  Источник: [nnom_local.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-280) · [Адаптер LMX: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-280) · [Адаптер LMX: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
+  Источник: [nnom_local.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-280) · [LMX adapter: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-280) · [LMX adapter: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7fc4c3d2e3704bf6).
 
@@ -3932,7 +3934,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-724)
 
-  Источник: [nnom_local.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-714) · [Адаптер LMX: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-714) · [Адаптер LMX: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
+  Источник: [nnom_local.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-714) · [LMX adapter: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-714) · [LMX adapter: ml.lm2:4520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_21748bc3c4387762).
 
@@ -3950,7 +3952,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-722)
 
-  Источник: [nnom_local.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-255) · [Адаптер LMX: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-255) · [Адаптер LMX: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
+  Источник: [nnom_local.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-255) · [LMX adapter: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-255) · [LMX adapter: ml.lm2:4970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f7c0467fd2f7dc53).
 
@@ -3968,7 +3970,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-156)
 
-  Источник: [nnom_local.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-574) · [Адаптер LMX: ml.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-574) · [Адаптер LMX: ml.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408)
+  Источник: [nnom_local.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-574) · [LMX adapter: ml.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-574) · [LMX adapter: ml.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_408d82f162886641).
 
@@ -3986,7 +3988,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-112)
 
-  Источник: [nnom_local.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-559) · [Адаптер LMX: ml.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-559) · [Адаптер LMX: ml.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408)
+  Источник: [nnom_local.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-559) · [LMX adapter: ml.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-559) · [LMX adapter: ml.lm2:4408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f443cabe83bb9114).
 
@@ -4004,7 +4006,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-158)
 
-  Источник: [nnom_local.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-115) · [Адаптер LMX: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-115) · [Адаптер LMX: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
+  Источник: [nnom_local.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-115) · [LMX adapter: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-115) · [LMX adapter: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4ffc1ce146e3a577).
 
@@ -4024,7 +4026,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-114)
 
-  Источник: [nnom_local.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-99) · [Адаптер LMX: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-100) · [Адаптер LMX: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
+  Источник: [nnom_local.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-99) · [LMX adapter: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-100) · [LMX adapter: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4adb7d56989960f2).
 
@@ -4042,7 +4044,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-277)
 
-  Источник: [nnom_local.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-605) · [Адаптер LMX: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-605) · [Адаптер LMX: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
+  Источник: [nnom_local.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-605) · [LMX adapter: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-605) · [LMX adapter: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_40b437190c6ce622).
 
@@ -4060,7 +4062,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-203)
 
-  Источник: [nnom_local.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-589) · [Адаптер LMX: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-589) · [Адаптер LMX: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
+  Источник: [nnom_local.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-589) · [LMX adapter: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-589) · [LMX adapter: ml.lm2:4284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a90846fde5fd2d4).
 
@@ -4078,7 +4080,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-279)
 
-  Источник: [nnom_local.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-145) · [Адаптер LMX: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-145) · [Адаптер LMX: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
+  Источник: [nnom_local.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-145) · [LMX adapter: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-145) · [LMX adapter: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fc4cd25a95722229).
 
@@ -4096,7 +4098,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-206)
 
-  Источник: [nnom_local.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-130) · [Адаптер LMX: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-130) · [Адаптер LMX: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
+  Источник: [nnom_local.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-130) · [LMX adapter: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-130) · [LMX adapter: ml.lm2:4783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b060a1ac8c5c4e8b).
 
@@ -4114,7 +4116,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_maxpool.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=ru#line-134)
 
-  Источник: [nnom_maxpool.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_maxpool.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-53) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a5a2f23e1621dee7).
 
@@ -4134,7 +4136,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_maxpool.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=ru#line-27)
 
-  Источник: [nnom_maxpool.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-55) · [Адаптер LMX: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042) · [nnom_maxpool.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042)
+  Источник: [nnom_maxpool.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-55) · [LMX adapter: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042) · [nnom_maxpool.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-56) · [LMX adapter: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0b65c94c7823725a).
 
@@ -4154,7 +4156,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_sumpool.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-73)
 
-  Источник: [nnom_sumpool.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-72) · [nnom_sumpool.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_sumpool.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-72) · [nnom_sumpool.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-36) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_fdc32026d48dbc88).
 
@@ -4174,7 +4176,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_sumpool.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-22)
 
-  Источник: [nnom_sumpool.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042) · [nnom_sumpool.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-39) · [Адаптер LMX: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042)
+  Источник: [nnom_sumpool.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-38) · [LMX adapter: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042) · [nnom_sumpool.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-39) · [LMX adapter: ml.lm2:6042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9ef586fe6bf43d25).
 
@@ -4201,7 +4203,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_avgpool.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=ru#line-65)
 
-  Источник: [nnom_layers.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-143) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_layers.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-143) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b315f5ec8287d934).
 
@@ -4233,7 +4235,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-196)
 
-  Источник: [nnom_conv2d.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-68) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_conv2d.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-68) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bc35a819feb51921).
 
@@ -4251,7 +4253,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d_trans.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-60)
 
-  Источник: [nnom_conv2d_trans.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_conv2d_trans.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-38) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8bd5c8a849d86c56).
 
@@ -4291,7 +4293,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-183)
 
-  Источник: [nnom_conv2d.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-181) · [nnom_conv2d.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-71) · [Адаптер LMX: ml.lm2:5752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5752)
+  Источник: [nnom_conv2d.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-181) · [nnom_conv2d.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-71) · [LMX adapter: ml.lm2:5752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_032f6e5c78f77aff).
 
@@ -4319,7 +4321,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d_trans.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-52)
 
-  Источник: [nnom_conv2d_trans.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-49) · [nnom_conv2d_trans.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:5752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5752)
+  Источник: [nnom_conv2d_trans.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-49) · [nnom_conv2d_trans.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-40) · [LMX adapter: ml.lm2:5752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5effbaa04c5f3e97).
 
@@ -4339,7 +4341,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_dw_conv2d.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=ru#line-53)
 
-  Источник: [nnom_dw_conv2d.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-31) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_dw_conv2d.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_dw_conv2d.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-31) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_dw_conv2d.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-32) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6b140c4bff2eac4a).
 
@@ -4359,7 +4361,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_global_pool.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=ru#line-106)
 
-  Источник: [nnom_global_pool.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_global_pool.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_global_pool.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-37) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_global_pool.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-38) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_905a1895b075a791).
 
@@ -4377,7 +4379,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-756)
 
-  Источник: [kann.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-215) · [Адаптер LMX: ml.lm2:1116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1116)
+  Источник: [kann.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-215) · [LMX adapter: ml.lm2:1116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_ebe1036791aff840).
 
@@ -4395,7 +4397,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-749)
 
-  Источник: [kann.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-214) · [Адаптер LMX: ml.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1152)
+  Источник: [kann.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-214) · [LMX adapter: ml.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1152)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7d31f94c2ec246a4).
 
@@ -4415,7 +4417,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_maxpool.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=ru#line-101)
 
-  Источник: [nnom_maxpool.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-51) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_maxpool.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_maxpool.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-51) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_maxpool.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-52) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a220b2beb5d5ba6c).
 
@@ -4435,7 +4437,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_sumpool.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-60)
 
-  Источник: [nnom_sumpool.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_sumpool.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_sumpool.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-34) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_sumpool.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-35) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d48fceb1a8b718ef).
 
@@ -4470,7 +4472,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_conv2d.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-237)
 
-  Источник: [nnom_conv2d.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-69) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_conv2d.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-69) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ca165b49f3865489).
 
@@ -4499,7 +4501,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_gru_cell.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-59)
 
-  Источник: [nnom_gru_cell.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-58) · [nnom_gru_cell.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
+  Источник: [nnom_gru_cell.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-58) · [nnom_gru_cell.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-53) · [LMX adapter: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cead04f548dd7a16).
 
@@ -4517,7 +4519,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_gru_cell.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-53)
 
-  Источник: [nnom_gru_cell.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
+  Источник: [nnom_gru_cell.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-52) · [LMX adapter: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4d6be1710260f93d).
 
@@ -4535,7 +4537,7 @@ LinearOutput:
 
   **Реализация C — варианты исходников:** [nnom_gru_cell.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-119) · [nnom_gru_cell.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-231)
 
-  Источник: [nnom_gru_cell.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-54) · [Адаптер LMX: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
+  Источник: [nnom_gru_cell.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-54) · [LMX adapter: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f6c4ee06d263f9bf).
 
@@ -4567,7 +4569,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_gru_cell.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-27)
 
-  Источник: [nnom_gru_cell.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:5969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5969) · [nnom_gru_cell.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:5969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5969)
+  Источник: [nnom_gru_cell.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-49) · [LMX adapter: ml.lm2:5969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5969) · [nnom_gru_cell.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-50) · [LMX adapter: ml.lm2:5969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5969)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2b8e9b65e34516af).
 
@@ -4585,7 +4587,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-694)
 
-  Источник: [kann.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-213) · [Адаптер LMX: ml.lm2:1037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1037)
+  Источник: [kann.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-213) · [LMX adapter: ml.lm2:1037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_ddaf17ea1b0d3ae3).
 
@@ -4603,7 +4605,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-619)
 
-  Источник: [kann.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-230) · [Адаптер LMX: ml.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-960)
+  Источник: [kann.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-230) · [LMX adapter: ml.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_cd5a75817eead49e).
 
@@ -4621,7 +4623,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-707)
 
-  Источник: [kann.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-212) · [Адаптер LMX: ml.lm2:1037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1037)
+  Источник: [kann.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-212) · [LMX adapter: ml.lm2:1037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_84523910109e65c8).
 
@@ -4639,7 +4641,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-686)
 
-  Источник: [kann.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-211) · [Адаптер LMX: ml.lm2:1037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1037)
+  Источник: [kann.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-211) · [LMX adapter: ml.lm2:1037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e9efbc4031a6bc95).
 
@@ -4657,7 +4659,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-601)
 
-  Источник: [kann.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-229) · [Адаптер LMX: ml.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-960)
+  Источник: [kann.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-229) · [LMX adapter: ml.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1b39da2d0e0285b7).
 
@@ -4675,7 +4677,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-218)
 
-  Источник: [kann.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-180) · [Адаптер LMX: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
+  Источник: [kann.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-180) · [LMX adapter: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9a5589fb03d23b7d).
 
@@ -4695,7 +4697,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-202)
 
-  Источник: [kann.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-173) · [Адаптер LMX: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680) · [kann.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-178) · [Адаптер LMX: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
+  Источник: [kann.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-173) · [LMX adapter: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680) · [kann.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-178) · [LMX adapter: ml.lm2:1680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1680)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_93e9f7f09fae7151).
 
@@ -4713,7 +4715,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_lstm_cell.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-57)
 
-  Источник: [nnom_lstm_cell.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
+  Источник: [nnom_lstm_cell.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-56) · [LMX adapter: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_f44b3b92028ee8aa).
 
@@ -4733,7 +4735,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_lstm_cell.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-87)
 
-  Источник: [nnom_lstm_cell.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-86) · [nnom_lstm_cell.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
+  Источник: [nnom_lstm_cell.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-86) · [nnom_lstm_cell.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-57) · [LMX adapter: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bce640b5ca2ea43a).
 
@@ -4753,7 +4755,7 @@ LinearOutput:
 
   **Реализация C — варианты исходников:** [nnom_lstm_cell.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-121) · [nnom_lstm_cell.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-230)
 
-  Источник: [nnom_lstm_cell.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-118) · [nnom_lstm_cell.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-58) · [Адаптер LMX: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
+  Источник: [nnom_lstm_cell.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-118) · [nnom_lstm_cell.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-58) · [LMX adapter: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_44b0f0afab157e7f).
 
@@ -4781,7 +4783,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_lstm_cell.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-30)
 
-  Источник: [nnom_lstm_cell.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-27) · [nnom_lstm_cell.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6009)
+  Источник: [nnom_lstm_cell.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-27) · [nnom_lstm_cell.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-53) · [LMX adapter: ml.lm2:6009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6009)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_235e70255d7117bf).
 
@@ -4799,7 +4801,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_rnn.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-85)
 
-  Источник: [nnom_rnn.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-78) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_rnn.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-78) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5fe943347f07293d).
 
@@ -4817,7 +4819,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_rnn.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-72)
 
-  Источник: [nnom_rnn.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-79) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_rnn.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-79) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5db5e62420f1d8c5).
 
@@ -4835,7 +4837,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_rnn.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-135)
 
-  Источник: [nnom_rnn.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_rnn.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-77) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9a63beb3031bf751).
 
@@ -4862,7 +4864,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_rnn.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-27)
 
-  Источник: [nnom_rnn.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-26) · [nnom_rnn.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:5286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5286)
+  Источник: [nnom_rnn.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-26) · [nnom_rnn.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-74) · [LMX adapter: ml.lm2:5286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3f3e7ecf1eef7dd3).
 
@@ -4895,7 +4897,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_baselayer.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-32)
 
-  Источник: [nnom_baselayer.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
+  Источник: [nnom_baselayer.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-37) · [LMX adapter: ml.lm2:5815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_879a6f3c3a9ac4b5).
 
@@ -4915,7 +4917,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_dense.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=ru#line-72)
 
-  Источник: [nnom_layers.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-118) · [Адаптер LMX: ml.lm2:5671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5671) · [nnom_dense.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:5671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5671)
+  Источник: [nnom_layers.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-118) · [LMX adapter: ml.lm2:5671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5671) · [nnom_dense.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-57) · [LMX adapter: ml.lm2:5671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5671)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b5a683238367e985).
 
@@ -4942,7 +4944,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_input.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=ru#line-73)
 
-  Источник: [nnom_layers.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-70) · [Адаптер LMX: ml.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4186) · [nnom_input.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4186)
+  Источник: [nnom_layers.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-70) · [LMX adapter: ml.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4186) · [nnom_input.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-50) · [LMX adapter: ml.lm2:4186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4186)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b3305d4318f040dc).
 
@@ -4960,7 +4962,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_output.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=ru#line-37)
 
-  Источник: [nnom_output.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:4198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4198)
+  Источник: [nnom_output.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-37) · [LMX adapter: ml.lm2:4198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4198)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7b968485d5f1165c).
 
@@ -4987,7 +4989,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_baselayer.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-24)
 
-  Источник: [nnom_baselayer.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-22) · [nnom_baselayer.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:5998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5998)
+  Источник: [nnom_baselayer.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-22) · [nnom_baselayer.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-35) · [LMX adapter: ml.lm2:5998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5998)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_85e99524301a214e).
 
@@ -5019,7 +5021,7 @@ LinearOutput:
 
   **Реализация C:** [nnom.c:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1091)
 
-  Источник: [nnom.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-401) · [Адаптер LMX: ml.lm2:6706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6706) · [nnom.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-402) · [Адаптер LMX: ml.lm2:6706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6706)
+  Источник: [nnom.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-401) · [LMX adapter: ml.lm2:6706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6706) · [nnom.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-402) · [LMX adapter: ml.lm2:6706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6706)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b59815fbe3f89038).
 
@@ -5047,7 +5049,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_baselayer.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-64)
 
-  Источник: [nnom_baselayer.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-61) · [nnom_baselayer.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-31) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_baselayer.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-61) · [nnom_baselayer.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-31) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ec892534d84d7f2d).
 
@@ -5065,7 +5067,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_dense.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=ru#line-138)
 
-  Источник: [nnom_dense.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_dense.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-52) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_261d3653ea76cab2).
 
@@ -5083,7 +5085,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_dense.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=ru#line-190)
 
-  Источник: [nnom_dense.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_dense.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-53) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_d88ace2fc91d6e4e).
 
@@ -5103,7 +5105,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_dense.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=ru#line-27)
 
-  Источник: [nnom_dense.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-55) · [Адаптер LMX: ml.lm2:5922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5922) · [nnom_dense.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:5922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5922)
+  Источник: [nnom_dense.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-55) · [LMX adapter: ml.lm2:5922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5922) · [nnom_dense.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-56) · [LMX adapter: ml.lm2:5922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_17718a848611767f).
 
@@ -5121,7 +5123,7 @@ LinearOutput:
 
   **Реализация C:** [neural_network.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-145)
 
-  Источник: [neural_network.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-125)
+  Источник: [neural_network.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-50) · [LMX adapter: ml.lm2:125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_ed0faad8871e1ca0).
 
@@ -5170,7 +5172,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_input.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=ru#line-111)
 
-  Источник: [nnom_input.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_input.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-45) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_input.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-44) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_input.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-45) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_eada87de9c55a63c).
 
@@ -5190,7 +5192,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_input.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=ru#line-126)
 
-  Источник: [nnom_layers.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-151) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_input.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_layers.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-151) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_input.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-46) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_365637df43c4e0d0).
 
@@ -5210,7 +5212,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_input.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=ru#line-22)
 
-  Источник: [nnom_input.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981) · [nnom_input.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981)
+  Источник: [nnom_input.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-48) · [LMX adapter: ml.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981) · [nnom_input.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-49) · [LMX adapter: ml.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_797ff6c24f1b6fac).
 
@@ -5228,7 +5230,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-682)
 
-  Источник: [kann.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-208) · [Адаптер LMX: ml.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1000)
+  Источник: [kann.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-208) · [LMX adapter: ml.lm2:1000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_5937fef36b75437e).
 
@@ -5246,7 +5248,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-568)
 
-  Источник: [kann.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-226) · [Адаптер LMX: ml.lm2:928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-928)
+  Источник: [kann.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-226) · [LMX adapter: ml.lm2:928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_f1ef295ef8008cfc).
 
@@ -5264,7 +5266,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-683)
 
-  Источник: [kann.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-209) · [Адаптер LMX: ml.lm2:988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-988)
+  Источник: [kann.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-209) · [LMX adapter: ml.lm2:988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9fa3884abd5fdc76).
 
@@ -5282,7 +5284,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-578)
 
-  Источник: [kann.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-227) · [Адаптер LMX: ml.lm2:911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-911)
+  Источник: [kann.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-227) · [LMX adapter: ml.lm2:911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-911)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d785943dd9d0e262).
 
@@ -5302,7 +5304,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-675)
 
-  Источник: [kann.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-206) · [Адаптер LMX: ml.lm2:475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-475) · [kann.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-207) · [Адаптер LMX: ml.lm2:475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-475)
+  Источник: [kann.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-206) · [LMX adapter: ml.lm2:475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-475) · [kann.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-207) · [LMX adapter: ml.lm2:475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_3b7ed1a0529eb21b).
 
@@ -5330,7 +5332,7 @@ LinearOutput:
 
   **Реализация C:** [nnom.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-923)
 
-  Источник: [nnom.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-920) · [nnom.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-395) · [Адаптер LMX: ml.lm2:5238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5238)
+  Источник: [nnom.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-920) · [nnom.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-395) · [LMX adapter: ml.lm2:5238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6f9957fd5ab7ac5b).
 
@@ -5348,7 +5350,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_utils.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-376)
 
-  Источник: [nnom_utils.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
+  Источник: [nnom_utils.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-85) · [LMX adapter: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4af639a35d49546d).
 
@@ -5375,7 +5377,7 @@ LinearOutput:
 
   **Реализация C:** [nnom.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1070)
 
-  Источник: [nnom.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1069) · [nnom.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-397) · [Адаптер LMX: ml.lm2:6449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449)
+  Источник: [nnom.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1069) · [nnom.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-397) · [LMX adapter: ml.lm2:6449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_bfc2dba0cdc0c6c2).
 
@@ -5402,7 +5404,7 @@ LinearOutput:
 
   **Реализация C:** [nnom.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1076)
 
-  Источник: [nnom.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1075) · [nnom.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-404) · [Адаптер LMX: ml.lm2:5204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5204)
+  Источник: [nnom.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1075) · [nnom.h:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-404) · [LMX adapter: ml.lm2:5204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5204)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_cfe9fa3a0141f2d4).
 
@@ -5420,7 +5422,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_utils.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-338)
 
-  Источник: [nnom_utils.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
+  Источник: [nnom_utils.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-83) · [LMX adapter: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_32bbf2f276fc0b62).
 
@@ -5447,7 +5449,7 @@ LinearOutput:
 
   **Реализация C:** [nnom.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-271)
 
-  Источник: [nnom.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-270) · [nnom.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-390) · [Адаптер LMX: ml.lm2:6439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6439)
+  Источник: [nnom.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-270) · [nnom.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-390) · [LMX adapter: ml.lm2:6439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6439)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_498bf0d217341b38).
 
@@ -5476,7 +5478,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_utils.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-258)
 
-  Источник: [nnom_utils.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-256) · [nnom_utils.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-75) · [Адаптер LMX: ml.lm2:5252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5252)
+  Источник: [nnom_utils.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-256) · [nnom_utils.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-75) · [LMX adapter: ml.lm2:5252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5252)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9bb8b97fe73956c4).
 
@@ -5508,7 +5510,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_output.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=ru#line-51)
 
-  Источник: [nnom_output.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_output.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-33) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a9a3ade886a2bd94).
 
@@ -5528,7 +5530,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_output.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=ru#line-23)
 
-  Источник: [nnom_output.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981) · [nnom_output.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981)
+  Источник: [nnom_output.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-35) · [LMX adapter: ml.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981) · [nnom_output.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-36) · [LMX adapter: ml.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ecbc3275ff6b24d8).
 
@@ -5548,7 +5550,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_utils.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-64)
 
-  Источник: [nnom_utils.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-60) · [nnom_utils.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:5220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5220)
+  Источник: [nnom_utils.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-60) · [nnom_utils.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-47) · [LMX adapter: ml.lm2:5220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b25a2c00478f9bf8).
 
@@ -5568,7 +5570,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_utils.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-166)
 
-  Источник: [nnom_utils.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-60) · [Адаптер LMX: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-61) · [Адаптер LMX: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
+  Источник: [nnom_utils.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-60) · [LMX adapter: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-61) · [LMX adapter: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_3089477e869b9d37).
 
@@ -5588,7 +5590,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_utils.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-178)
 
-  Источник: [nnom_utils.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-66) · [Адаптер LMX: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-67) · [Адаптер LMX: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
+  Источник: [nnom_utils.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-66) · [LMX adapter: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-67) · [LMX adapter: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_184b12dbf19edc84).
 
@@ -5608,7 +5610,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_utils.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-88)
 
-  Источник: [nnom_utils.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-84) · [nnom_utils.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-58) · [Адаптер LMX: ml.lm2:5267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5267)
+  Источник: [nnom_utils.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-84) · [nnom_utils.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-58) · [LMX adapter: ml.lm2:5267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5267)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_9d79686e9c412ecd).
 
@@ -5635,7 +5637,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_utils.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-209)
 
-  Источник: [nnom_utils.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-208) · [nnom_utils.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-69) · [Адаптер LMX: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
+  Источник: [nnom_utils.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-208) · [nnom_utils.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-69) · [LMX adapter: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ab902d08ea3043b2).
 
@@ -5653,7 +5655,7 @@ LinearOutput:
 
   **Реализация C:** [Tinn.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-97)
 
-  Источник: [Tinn.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-28) · [Адаптер LMX: ml.lm2:7512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7512)
+  Источник: [Tinn.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-28) · [LMX adapter: ml.lm2:7512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_443aee4db27f1894).
 
@@ -5727,7 +5729,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_lambda.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=ru#line-35)
 
-  Источник: [nnom_lambda.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=ru#line-34) · [nnom_layers.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-122) · [Адаптер LMX: ml.lm2:4062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4062)
+  Источник: [nnom_lambda.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=ru#line-34) · [nnom_layers.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-122) · [LMX adapter: ml.lm2:4062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4062)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_777da4b86c1089c7).
 
@@ -5745,7 +5747,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_layers.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-49)
 
-  Источник: [nnom_layers.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:6693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6693)
+  Источник: [nnom_layers.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-32) · [LMX adapter: ml.lm2:6693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6693)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_0a0a3d75f0798008).
 
@@ -5771,7 +5773,7 @@ LinearOutput:
 
   **Реализация C:** [neural_network.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-141)
 
-  Источник: [neural_network.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:54](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-54)
+  Источник: [neural_network.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-56) · [LMX adapter: ml.lm2:54](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-54)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_c55981e6d1e00d43).
 
@@ -5791,7 +5793,7 @@ LinearOutput:
 
   **Реализация C:** [neural_network.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-7)
 
-  Источник: [neural_network.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-1) · [neural_network.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:96](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-96)
+  Источник: [neural_network.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-1) · [neural_network.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-47) · [LMX adapter: ml.lm2:96](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-96)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_f72c89f5c15a80d2).
 
@@ -5811,7 +5813,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_baselayer.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-83)
 
-  Источник: [nnom_baselayer.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-82) · [nnom_baselayer.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_baselayer.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-82) · [nnom_baselayer.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-33) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_ed2c8d1a532ba749).
 
@@ -5829,7 +5831,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_layers.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-44)
 
-  Источник: [nnom_layers.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-31) · [Адаптер LMX: ml.lm2:6644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6644)
+  Источник: [nnom_layers.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-31) · [LMX adapter: ml.lm2:6644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2a1530d01bb3eea1).
 
@@ -5849,7 +5851,7 @@ LinearOutput:
 
   **Реализация C:** [genann.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-213)
 
-  Источник: [genann.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-88) · [Адаптер LMX: ml.lm2:333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-333) · [genann.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-89) · [Адаптер LMX: ml.lm2:333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-333)
+  Источник: [genann.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-88) · [LMX adapter: ml.lm2:333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-333) · [genann.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-89) · [LMX adapter: ml.lm2:333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-333)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_572c79736224574c).
 
@@ -5867,7 +5869,7 @@ LinearOutput:
 
   **Реализация C:** [neural_network.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
 
-  Источник: [neural_network.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-137) · [neural_network.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
+  Источник: [neural_network.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-49) · [LMX adapter: ml.lm2:137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-137) · [neural_network.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-47)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_6a8dea120ad65df6).
 
@@ -5887,7 +5889,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_layers.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-61)
 
-  Источник: [nnom_layers.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-59) · [nnom_layers.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:4258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4258)
+  Источник: [nnom_layers.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-59) · [nnom_layers.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-40) · [LMX adapter: ml.lm2:4258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4258)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_5b1bb39781799f1d).
 
@@ -5905,7 +5907,7 @@ LinearOutput:
 
   **Реализация C:** [kann.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-192)
 
-  Источник: [kann.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-135) · [Адаптер LMX: ml.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1387)
+  Источник: [kann.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-135) · [LMX adapter: ml.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_fefcdd6be914f756).
 
@@ -5923,7 +5925,7 @@ LinearOutput:
 
   **Реализация C — варианты исходников:** [kann.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-427) · [kann.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-468)
 
-  Источник: [kann.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-136) · [Адаптер LMX: ml.lm2:1671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1671)
+  Источник: [kann.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-136) · [LMX adapter: ml.lm2:1671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1671)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_56a585a92fab5895).
 
@@ -5941,7 +5943,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_layers.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-36)
 
-  Источник: [nnom_layers.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-29) · [Адаптер LMX: ml.lm2:6644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6644)
+  Источник: [nnom_layers.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-29) · [LMX adapter: ml.lm2:6644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1556cf05071b30c1).
 
@@ -5961,7 +5963,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1236)
 
-  Источник: [nnom_local.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-827) · [Адаптер LMX: ml.lm2:4684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-830) · [Адаптер LMX: ml.lm2:4684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684)
+  Источник: [nnom_local.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-827) · [LMX adapter: ml.lm2:4684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-830) · [LMX adapter: ml.lm2:4684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_8afbdfa0d3fbb5bd).
 
@@ -5979,7 +5981,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local_q15.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1118)
 
-  Источник: [nnom_local.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-842) · [Адаптер LMX: ml.lm2:4684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1264)
+  Источник: [nnom_local.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-842) · [LMX adapter: ml.lm2:4684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_68d40c0480e847a0).
 
@@ -5997,7 +5999,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1264)
 
-  Источник: [nnom_local.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-363) · [Адаптер LMX: ml.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-367) · [Адаптер LMX: ml.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133)
+  Источник: [nnom_local.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-363) · [LMX adapter: ml.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-367) · [LMX adapter: ml.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_2a6f974d7f1c7032).
 
@@ -6044,7 +6046,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_local.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1138)
 
-  Источник: [nnom_local.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-353) · [Адаптер LMX: ml.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-357) · [Адаптер LMX: ml.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133)
+  Источник: [nnom_local.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-353) · [LMX adapter: ml.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-357) · [LMX adapter: ml.lm2:5133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_befe592940661307).
 
@@ -6071,7 +6073,7 @@ LinearOutput:
 
   **Реализация C:** [nnom.c:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-999)
 
-  Источник: [nnom.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-997) · [nnom.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-393) · [Адаптер LMX: ml.lm2:6449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449)
+  Источник: [nnom.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-997) · [nnom.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-393) · [LMX adapter: ml.lm2:6449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_faa7662c5e79e3f4).
 
@@ -6102,7 +6104,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_simple_cell.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-115)
 
-  Источник: [nnom_simple_cell.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-100) · [nnom_simple_cell.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-79) · [Адаптер LMX: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
+  Источник: [nnom_simple_cell.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-100) · [nnom_simple_cell.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-79) · [LMX adapter: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dc6075cbe9470eea).
 
@@ -6135,7 +6137,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_layers.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-40)
 
-  Источник: [nnom_layers.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-30) · [Адаптер LMX: ml.lm2:6644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6644)
+  Источник: [nnom_layers.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-30) · [LMX adapter: ml.lm2:6644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6eac59a1f4032499).
 
@@ -6155,7 +6157,7 @@ LinearOutput:
 
   **Реализация C:** [nnom_upsample.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-88)
 
-  Источник: [nnom_upsample.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-87) · [nnom_upsample.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_upsample.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-87) · [nnom_upsample.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-48) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_43c8894fda28ba9b).
 
@@ -6213,7 +6215,7 @@ PredictionLoss:
 
   **Реализация C:** [nnom_dense.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=ru#line-177)
 
-  Источник: [nnom_dense.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_dense.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-51) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_dense.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-50) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_dense.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-51) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_20b4e6c59593f34b).
 
@@ -6231,7 +6233,7 @@ PredictionLoss:
 
   **Реализация C:** [neural_network.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-188)
 
-  Источник: [neural_network.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-180)
+  Источник: [neural_network.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-48) · [LMX adapter: ml.lm2:180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_c8c0c1b569cb694b).
 
@@ -6251,7 +6253,7 @@ PredictionLoss:
 
   **Реализация C:** [nnom.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-374)
 
-  Источник: [nnom.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-399) · [Адаптер LMX: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465) · [nnom.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-400) · [Адаптер LMX: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
+  Источник: [nnom.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-399) · [LMX adapter: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465) · [nnom.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-400) · [LMX adapter: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_4189e7286b35f95d).
 
@@ -6271,7 +6273,7 @@ PredictionLoss:
 
   **Реализация C:** [nnom.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1086)
 
-  Источник: [nnom.c:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1085) · [nnom.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-408) · [Адаптер LMX: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
+  Источник: [nnom.c:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1085) · [nnom.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-408) · [LMX adapter: ml.lm2:6465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1c37a8f442aa98db).
 
@@ -6291,7 +6293,7 @@ PredictionLoss:
 
   **Реализация C:** [nnom_utils.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-173)
 
-  Источник: [nnom_utils.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-63) · [Адаптер LMX: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-64) · [Адаптер LMX: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
+  Источник: [nnom_utils.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-63) · [LMX adapter: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-64) · [LMX adapter: ml.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_212adfbffe9e46c0).
 
@@ -6326,7 +6328,7 @@ PredictionLoss:
 
   **Реализация C:** [neural_network.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-231)
 
-  Источник: [neural_network.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-58) · [Адаптер LMX: ml.lm2:44](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-44)
+  Источник: [neural_network.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-58) · [LMX adapter: ml.lm2:44](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-44)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_6dd628d2b2abb103).
 
@@ -6344,7 +6346,7 @@ PredictionLoss:
 
   **Реализация C:** [neural_network.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-201)
 
-  Источник: [neural_network.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-113)
+  Источник: [neural_network.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-57) · [LMX adapter: ml.lm2:113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_f698e816fb4822c1).
 
@@ -6387,7 +6389,7 @@ PredictionLoss:
 
   **Реализация C:** [nnom_layers.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-28)
 
-  Источник: [nnom_layers.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-27) · [Адаптер LMX: ml.lm2:6666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6666) · [nnom_layers.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-28) · [Адаптер LMX: ml.lm2:6666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6666)
+  Источник: [nnom_layers.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-27) · [LMX adapter: ml.lm2:6666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6666) · [nnom_layers.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-28) · [LMX adapter: ml.lm2:6666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6666)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_273b1942fcbf1f15).
 
@@ -6407,7 +6409,7 @@ PredictionLoss:
 
   **Реализация C:** [nnom_layers.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-21)
 
-  Источник: [nnom_layers.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6125) · [nnom_layers.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:6125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6125)
+  Источник: [nnom_layers.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-33) · [LMX adapter: ml.lm2:6125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6125) · [nnom_layers.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-34) · [LMX adapter: ml.lm2:6125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_dc6db9b05e593795).
 
@@ -6463,7 +6465,7 @@ ImageElements:
 
   **Реализация C:** [neural_network.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-160)
 
-  Источник: [neural_network.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-51) · [Адаптер LMX: ml.lm2:151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-151)
+  Источник: [neural_network.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-51) · [LMX adapter: ml.lm2:151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_e56fc63f281e8470).
 
@@ -6481,7 +6483,7 @@ ImageElements:
 
   **Реализация C:** [neural_network.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
 
-  Источник: [neural_network.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-54) · [Адаптер LMX: ml.lm2:165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-165) · [neural_network.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
+  Источник: [neural_network.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-54) · [LMX adapter: ml.lm2:165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-165) · [neural_network.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-99)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_4c5c719b086d7fe8).
 
@@ -6512,7 +6514,7 @@ ImageElements:
 
   **Реализация C:** [neural_network.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.c&lang=ru#line-127)
 
-  Источник: [neural_network.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-55) · [Адаптер LMX: ml.lm2:83](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-83)
+  Источник: [neural_network.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fafan_neural_network%2Fneural_network.h&lang=ru#line-55) · [LMX adapter: ml.lm2:83](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-83)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_afan_neural_network.ru.md#method-capi_abaccd0c59cda47f).
 
@@ -6532,7 +6534,7 @@ ImageElements:
 
   **Реализация C:** [genann.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-291)
 
-  Источник: [genann.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-91) · [Адаптер LMX: ml.lm2:346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-346) · [genann.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-92) · [Адаптер LMX: ml.lm2:346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-346)
+  Источник: [genann.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-91) · [LMX adapter: ml.lm2:346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-346) · [genann.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-92) · [LMX adapter: ml.lm2:346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_eccad1895adfca02).
 
@@ -6589,7 +6591,7 @@ ImageElements:
 
   **Реализация C:** [kann.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-944)
 
-  Источник: [kann.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-234) · [Адаптер LMX: ml.lm2:1222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1222)
+  Источник: [kann.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-234) · [LMX adapter: ml.lm2:1222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1222)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a12f82b2fd77319c).
 
@@ -6618,7 +6620,7 @@ ImageElements:
 
   **Реализация C:** [kann.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-854)
 
-  Источник: [kann.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-850) · [kann.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-232) · [Адаптер LMX: ml.lm2:1245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1245)
+  Источник: [kann.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-850) · [kann.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-232) · [LMX adapter: ml.lm2:1245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1245)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_768441b83edb91f6).
 
@@ -6636,7 +6638,7 @@ ImageElements:
 
   **Реализация C:** [Tinn.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-104)
 
-  Источник: [Tinn.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-30) · [Адаптер LMX: ml.lm2:7524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7524)
+  Источник: [Tinn.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-30) · [LMX adapter: ml.lm2:7524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7524)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_4fb2d4d5251fa733).
 
@@ -6691,7 +6693,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-121) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-180) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-180) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_493263fca773885a).
 
@@ -6711,7 +6713,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-102) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-  Источник: [kautodiff.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-147) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594) · [kautodiff.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-148) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+  Источник: [kautodiff.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-147) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594) · [kautodiff.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-148) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_80dab22db0aeaf31).
 
@@ -6731,7 +6733,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-240)
 
-  Источник: [kautodiff.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-187) · [Адаптер LMX: ml.lm2:674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674) · [kautodiff.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-188) · [Адаптер LMX: ml.lm2:674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674)
+  Источник: [kautodiff.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-187) · [LMX adapter: ml.lm2:674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674) · [kautodiff.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-188) · [LMX adapter: ml.lm2:674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_6fc5b2ad9b567664).
 
@@ -6751,7 +6753,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-216)
 
-  Источник: [kautodiff.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-169) · [Адаптер LMX: ml.lm2:1090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1090)
+  Источник: [kautodiff.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-169) · [LMX adapter: ml.lm2:1090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1090)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_0d27fe4c69897794).
 
@@ -6771,7 +6773,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-108) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-  Источник: [kautodiff.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-158) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+  Источник: [kautodiff.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-158) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1f4d7d8662a7a2f8).
 
@@ -6791,7 +6793,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-109) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-  Источник: [kautodiff.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-159) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+  Источник: [kautodiff.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-159) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d1db985db8c3b958).
 
@@ -6811,7 +6813,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-107) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-  Источник: [kautodiff.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-157) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+  Источник: [kautodiff.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-157) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_a3b11324a4cc9e7e).
 
@@ -6829,7 +6831,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-125)
 
-  Источник: [kautodiff.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-160) · [Адаптер LMX: ml.lm2:1502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1502)
+  Источник: [kautodiff.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-160) · [LMX adapter: ml.lm2:1502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1502)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9d3550c78423a741).
 
@@ -6847,7 +6849,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:2407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2407)
 
-  Источник: [kautodiff.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-224) · [Адаптер LMX: ml.lm2:716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-716)
+  Источник: [kautodiff.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-224) · [LMX adapter: ml.lm2:716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_aae615381212e700).
 
@@ -6865,7 +6867,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-698)
 
-  Источник: [kautodiff.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-140) · [Адаптер LMX: ml.lm2:750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-750)
+  Источник: [kautodiff.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-140) · [LMX adapter: ml.lm2:750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1c6ca95c37cb29f1).
 
@@ -6885,7 +6887,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-105) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-  Источник: [kautodiff.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-153) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+  Источник: [kautodiff.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-153) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_95a3f31afcb314b8).
 
@@ -6930,7 +6932,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-432)
 
-  Источник: [kautodiff.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-431) · [kautodiff.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-89) · [Адаптер LMX: ml.lm2:895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-895)
+  Источник: [kautodiff.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-431) · [kautodiff.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-89) · [LMX adapter: ml.lm2:895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-895)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_edcf4e1e498559b6).
 
@@ -6966,7 +6968,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-194)
 
-  Источник: [kautodiff.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-167) · [Адаптер LMX: ml.lm2:1187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1187)
+  Источник: [kautodiff.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-167) · [LMX adapter: ml.lm2:1187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7b3d5a05d701bded).
 
@@ -6986,7 +6988,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-163)
 
-  Источник: [kautodiff.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-165) · [Адаптер LMX: ml.lm2:1203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1203)
+  Источник: [kautodiff.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-165) · [LMX adapter: ml.lm2:1203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1203)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8a9b2a5916660091).
 
@@ -7014,7 +7016,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-500)
 
-  Источник: [kautodiff.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-496) · [kautodiff.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-101) · [Адаптер LMX: ml.lm2:645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-645)
+  Источник: [kautodiff.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-496) · [kautodiff.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-101) · [LMX adapter: ml.lm2:645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7acc2c90845727a8).
 
@@ -7032,7 +7034,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1036)
 
-  Источник: [kautodiff.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-217) · [Адаптер LMX: ml.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1449)
+  Источник: [kautodiff.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-217) · [LMX adapter: ml.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_183edfa08931b8ec).
 
@@ -7050,7 +7052,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1043)
 
-  Источник: [kautodiff.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-218) · [Адаптер LMX: ml.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1449)
+  Источник: [kautodiff.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-218) · [LMX adapter: ml.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8ed8aa4bf8d2484a).
 
@@ -7077,7 +7079,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-275)
 
-  Источник: [kautodiff.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-273) · [kautodiff.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-171) · [Адаптер LMX: ml.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1583)
+  Источник: [kautodiff.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-273) · [kautodiff.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-171) · [LMX adapter: ml.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8e7c0206ace0253f).
 
@@ -7099,7 +7101,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-564)
 
-  Источник: [kautodiff.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-103) · [Адаптер LMX: ml.lm2:701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-701) · [kautodiff.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-113) · [Адаптер LMX: ml.lm2:701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-701)
+  Источник: [kautodiff.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-103) · [LMX adapter: ml.lm2:701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-701) · [kautodiff.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-113) · [LMX adapter: ml.lm2:701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_c064cb719c5aec17).
 
@@ -7117,7 +7119,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-554)
 
-  Источник: [kautodiff.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-115) · [Адаптер LMX: ml.lm2:645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-645)
+  Источник: [kautodiff.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-115) · [LMX adapter: ml.lm2:645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-645)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_537e70060657cbbf).
 
@@ -7137,7 +7139,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-115) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-181) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-181) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e09e074b7201c279).
 
@@ -7173,7 +7175,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-573)
 
-  Источник: [kautodiff.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-118) · [Адаптер LMX: ml.lm2:716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-716) · [kautodiff.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-125) · [Адаптер LMX: ml.lm2:716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-716)
+  Источник: [kautodiff.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-118) · [LMX adapter: ml.lm2:716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-716) · [kautodiff.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-125) · [LMX adapter: ml.lm2:716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bf54fd4d9e028445).
 
@@ -7224,9 +7226,9 @@ FixedPrediction:
   ml\kann\kad_len(input_p)
   ```
 
-  **Реализация в заголовке:** [kautodiff.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [Адаптер LMX: ml.lm2:1483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
+  **Реализация в заголовке:** [kautodiff.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [LMX adapter: ml.lm2:1483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
 
-  Источник: [kautodiff.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [Адаптер LMX: ml.lm2:1483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
+  Источник: [kautodiff.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [LMX adapter: ml.lm2:1483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7ad113e4ebee4519).
 
@@ -7244,7 +7246,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-654)
 
-  Источник: [kautodiff.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-211) · [Адаптер LMX: ml.lm2:823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-823)
+  Источник: [kautodiff.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-211) · [LMX adapter: ml.lm2:823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1e57c1dc4f7e1a5d).
 
@@ -7264,7 +7266,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-114) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-182) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-182) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_72358cb238599186).
 
@@ -7284,7 +7286,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-205)
 
-  Источник: [kautodiff.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-168) · [Адаптер LMX: ml.lm2:1090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1090)
+  Источник: [kautodiff.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-168) · [LMX adapter: ml.lm2:1090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1090)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_555b84f912adce3d).
 
@@ -7304,7 +7306,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-174)
 
-  Источник: [kautodiff.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-166) · [Адаптер LMX: ml.lm2:1132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1132)
+  Источник: [kautodiff.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-166) · [LMX adapter: ml.lm2:1132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b7b6ab957e334eed).
 
@@ -7324,7 +7326,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-110) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-  Источник: [kautodiff.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-155) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594) · [kautodiff.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-156) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+  Источник: [kautodiff.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-155) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594) · [kautodiff.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-156) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_397d0229a9f7e297).
 
@@ -7344,7 +7346,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-104) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-  Источник: [kautodiff.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-150) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+  Источник: [kautodiff.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-150) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_ce1f500ab4ff820d).
 
@@ -7362,7 +7364,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-785)
 
-  Источник: [kautodiff.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-138) · [Адаптер LMX: ml.lm2:634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-634)
+  Источник: [kautodiff.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-138) · [LMX adapter: ml.lm2:634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b3accdba75eb3d12).
 
@@ -7380,7 +7382,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:2369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2369)
 
-  Источник: [kautodiff.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-223) · [Адаптер LMX: ml.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-810)
+  Источник: [kautodiff.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-223) · [LMX adapter: ml.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_dccb406a03bf0fe2).
 
@@ -7398,7 +7400,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1034)
 
-  Источник: [kautodiff.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-216) · [Адаптер LMX: ml.lm2:1463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1463)
+  Источник: [kautodiff.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-216) · [LMX adapter: ml.lm2:1463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1463)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_54617fea29b749fb).
 
@@ -7418,7 +7420,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-120) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-178) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-178) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e3ace1753ea180a3).
 
@@ -7436,7 +7438,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-346)
 
-  Источник: [kautodiff.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-202) · [Адаптер LMX: ml.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011)
+  Источник: [kautodiff.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-202) · [LMX adapter: ml.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_533806aa41edf27e).
 
@@ -7456,7 +7458,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1025)
 
-  Источник: [kautodiff.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-213) · [Адаптер LMX: ml.lm2:1430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1430) · [kautodiff.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-214) · [Адаптер LMX: ml.lm2:1430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1430)
+  Источник: [kautodiff.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-213) · [LMX adapter: ml.lm2:1430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1430) · [kautodiff.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-214) · [LMX adapter: ml.lm2:1430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_7ebca89b3babe0f7).
 
@@ -7476,7 +7478,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-283)
 
-  Источник: [kautodiff.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-172) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-172) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b54805fbdc7aaa3a).
 
@@ -7496,7 +7498,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-644)
 
-  Источник: [kautodiff.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-209) · [Адаптер LMX: ml.lm2:796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-796) · [kautodiff.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-210) · [Адаптер LMX: ml.lm2:796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-796)
+  Источник: [kautodiff.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-209) · [LMX adapter: ml.lm2:796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-796) · [kautodiff.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-210) · [LMX adapter: ml.lm2:796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-796)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_8ca04975c53f90b0).
 
@@ -7514,7 +7516,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-941)
 
-  Источник: [kautodiff.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-219) · [Адаптер LMX: ml.lm2:574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-574)
+  Источник: [kautodiff.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-219) · [LMX adapter: ml.lm2:574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_f5acc2ba3448dc12).
 
@@ -7534,7 +7536,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-244)
 
-  Источник: [kautodiff.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-191) · [Адаптер LMX: ml.lm2:764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-764)
+  Источник: [kautodiff.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-191) · [LMX adapter: ml.lm2:764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-764)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9edc40f460c113ad).
 
@@ -7554,7 +7556,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-118) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-176) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-176) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_eef0bca8b0e898ae).
 
@@ -7574,7 +7576,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-116) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-183) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-183) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bd040247e2c7073a).
 
@@ -7594,7 +7596,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-522)
 
-  Источник: [kautodiff.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-207) · [Адаптер LMX: ml.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-614)
+  Источник: [kautodiff.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-207) · [LMX adapter: ml.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_487e691987a71e0b).
 
@@ -7625,7 +7627,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-513)
 
-  Источник: [kautodiff.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-205) · [Адаптер LMX: ml.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-614) · [kautodiff.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-206) · [Адаптер LMX: ml.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-614)
+  Источник: [kautodiff.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-205) · [LMX adapter: ml.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-614) · [kautodiff.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-206) · [LMX adapter: ml.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_227a6b14a1d4413d).
 
@@ -7645,7 +7647,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-117) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-174) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513) · [kautodiff.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-175) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-174) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513) · [kautodiff.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-175) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_9124310967e14942).
 
@@ -7663,7 +7665,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1017)
 
-  Источник: [kautodiff.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-215) · [Адаптер LMX: ml.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-847)
+  Источник: [kautodiff.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-215) · [LMX adapter: ml.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_851fa6042ed5b2f6).
 
@@ -7683,7 +7685,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-242)
 
-  Источник: [kautodiff.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-190) · [Адаптер LMX: ml.lm2:674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674)
+  Источник: [kautodiff.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-190) · [LMX adapter: ml.lm2:674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d2bdf71a24b82150).
 
@@ -7703,7 +7705,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-123) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-185) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-185) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_6b5aa5f227feafa6).
 
@@ -7723,7 +7725,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-103) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-  Источник: [kautodiff.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-149) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+  Источник: [kautodiff.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-149) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1bba56aa1b23597c).
 
@@ -7743,7 +7745,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-357)
 
-  Источник: [kautodiff.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-203) · [Адаптер LMX: ml.lm2:662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-662)
+  Источник: [kautodiff.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-203) · [LMX adapter: ml.lm2:662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d11d46cdc06bf60e).
 
@@ -7761,7 +7763,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-401)
 
-  Источник: [kautodiff.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-116) · [Адаптер LMX: ml.lm2:736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-736)
+  Источник: [kautodiff.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-116) · [LMX adapter: ml.lm2:736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bbe56b2d98652970).
 
@@ -7781,7 +7783,7 @@ FixedPrediction:
 
   **Реализация через макрос:** [kautodiff.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-119) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-177) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-177) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_93e5cb805bbdc6a6).
 
@@ -7810,7 +7812,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2362)
 
-  Источник: [kautodiff.c:2358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2358) · [kautodiff.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-221) · [Адаптер LMX: ml.lm2:1439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1439)
+  Источник: [kautodiff.c:2358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2358) · [kautodiff.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-221) · [LMX adapter: ml.lm2:1439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1439)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_19befc21ee3d9778).
 
@@ -7832,7 +7834,7 @@ FixedPrediction:
 
   **Реализация C:** [kautodiff.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-793)
 
-  Источник: [kautodiff.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-127) · [Адаптер LMX: ml.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-779) · [kautodiff.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-137) · [Адаптер LMX: ml.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-779)
+  Источник: [kautodiff.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-127) · [LMX adapter: ml.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-779) · [kautodiff.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-137) · [LMX adapter: ml.lm2:779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-779)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_d66a0ee11268cb80).
 
@@ -7926,7 +7928,7 @@ NodeElements:
 
   **Реализация C:** [kautodiff.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-306)
 
-  Источник: [kautodiff.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-200) · [Адаптер LMX: ml.lm2:589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-589)
+  Источник: [kautodiff.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-200) · [LMX adapter: ml.lm2:589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_4f0228f3ef56b3f1).
 
@@ -7946,7 +7948,7 @@ NodeElements:
 
   **Реализация C:** [kautodiff.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-333)
 
-  Источник: [kautodiff.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-201) · [Адаптер LMX: ml.lm2:1172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1172)
+  Источник: [kautodiff.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-201) · [LMX adapter: ml.lm2:1172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1172)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_4073921fff24b830).
 
@@ -7973,7 +7975,7 @@ NodeElements:
 
   **Реализация C:** [kautodiff.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-293)
 
-  Источник: [kautodiff.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-291) · [kautodiff.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-197) · [Адаптер LMX: ml.lm2:1076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1076)
+  Источник: [kautodiff.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-291) · [kautodiff.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-197) · [LMX adapter: ml.lm2:1076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_dd6ecbf6637bcea5).
 
@@ -8010,7 +8012,7 @@ NodeElements:
 
   **Реализация через макрос:** [kautodiff.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-106) · [тело макроса: kautodiff.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
 
-  Источник: [kautodiff.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-152) · [Адаптер LMX: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
+  Источник: [kautodiff.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-152) · [LMX adapter: ml.lm2:1594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1594)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_16dff0fed62da5a2).
 
@@ -8050,7 +8052,7 @@ NodeElements:
 
   **Реализация C:** [kautodiff.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-241)
 
-  Источник: [kautodiff.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-189) · [Адаптер LMX: ml.lm2:674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674)
+  Источник: [kautodiff.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-189) · [LMX adapter: ml.lm2:674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_817b4b6b9a439cb7).
 
@@ -8070,7 +8072,7 @@ NodeElements:
 
   **Реализация C:** [kautodiff.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-271)
 
-  Источник: [kautodiff.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-195) · [Адаптер LMX: ml.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011)
+  Источник: [kautodiff.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-195) · [LMX adapter: ml.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b47aaf864360e49c).
 
@@ -8090,7 +8092,7 @@ NodeElements:
 
   **Реализация C:** [kautodiff.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-270)
 
-  Источник: [kautodiff.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-193) · [Адаптер LMX: ml.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011) · [kautodiff.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-194) · [Адаптер LMX: ml.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011)
+  Источник: [kautodiff.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-193) · [LMX adapter: ml.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011) · [kautodiff.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-194) · [LMX adapter: ml.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_5fdf576e49f0284d).
 
@@ -8127,7 +8129,7 @@ NodeElements:
 
   **Реализация через макрос:** [kautodiff.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-122) · [тело макроса: kautodiff.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
 
-  Источник: [kautodiff.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-179) · [Адаптер LMX: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
+  Источник: [kautodiff.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-179) · [LMX adapter: ml.lm2:1513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_fb101f6e5bfe5032).
 
@@ -8171,7 +8173,7 @@ NodeElements:
 
   **Реализация C — варианты исходников:** [kann.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-375) · [kann.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-467)
 
-  Источник: [kann.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-124) · [Адаптер LMX: ml.lm2:1294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1294) · [kann.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-133) · [Адаптер LMX: ml.lm2:1294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1294)
+  Источник: [kann.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-124) · [LMX adapter: ml.lm2:1294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1294) · [kann.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-133) · [LMX adapter: ml.lm2:1294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1fe190d17f88d382).
 
@@ -8189,7 +8191,7 @@ NodeElements:
 
   **Реализация C:** [kann.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-949)
 
-  Источник: [kann.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-235) · [Адаптер LMX: ml.lm2:1333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1333)
+  Источник: [kann.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-235) · [LMX adapter: ml.lm2:1333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1333)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bff9290feda377d8).
 
@@ -8207,7 +8209,7 @@ NodeElements:
 
   **Реализация C:** [kann.c:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-837)
 
-  Источник: [kann.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-204) · [Адаптер LMX: ml.lm2:539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-539) · [kann.c:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-837)
+  Источник: [kann.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-204) · [LMX adapter: ml.lm2:539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-539) · [kann.c:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-837)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_bbe4ad8e3bc846f9).
 
@@ -8242,7 +8244,7 @@ NodeElements:
 
   **Реализация C:** [kann.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-763)
 
-  Источник: [kann.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-216) · [Адаптер LMX: ml.lm2:1063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1063)
+  Источник: [kann.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-216) · [LMX adapter: ml.lm2:1063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1063)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b375eb2557b3da84).
 
@@ -8280,7 +8282,7 @@ NodeElements:
 
   **Реализация C:** [nnom_upsample.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-31)
 
-  Источник: [nnom_upsample.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-30) · [nnom_layers.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:5779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5779)
+  Источник: [nnom_upsample.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-30) · [nnom_layers.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-85) · [LMX adapter: ml.lm2:5779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5779)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_26eaaf041b5be505).
 
@@ -8300,7 +8302,7 @@ NodeElements:
 
   **Реализация C:** [genann.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.c&lang=ru#line-197)
 
-  Источник: [genann.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-79) · [Адаптер LMX: ml.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393) · [genann.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-80) · [Адаптер LMX: ml.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
+  Источник: [genann.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-79) · [LMX adapter: ml.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393) · [genann.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=ru#line-80) · [LMX adapter: ml.lm2:393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-393)
 
   [Полная справка](../../docs/core_catalog/bindings/help/genann_genann.ru.md#method-capi_2b9e20c496f495a8).
 
@@ -8329,7 +8331,7 @@ NodeElements:
 
   **Реализация C — варианты исходников:** [kann.c:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-802) · [kann.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-826)
 
-  Источник: [kann.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-795) · [kann.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-190) · [Адаптер LMX: ml.lm2:553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-553)
+  Источник: [kann.c:795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-795) · [kann.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-190) · [LMX adapter: ml.lm2:553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_08c8ddbefc4d01b5).
 
@@ -8347,7 +8349,7 @@ NodeElements:
 
   **Реализация C:** [kann.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-989)
 
-  Источник: [kann.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-237) · [Адаптер LMX: ml.lm2:1348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1348)
+  Источник: [kann.h:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-237) · [LMX adapter: ml.lm2:1348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_b195ba9b508e75b0).
 
@@ -8365,7 +8367,7 @@ NodeElements:
 
   **Реализация C:** [kann.c:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-978)
 
-  Источник: [kann.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-236) · [Адаптер LMX: ml.lm2:1360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1360)
+  Источник: [kann.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-236) · [LMX adapter: ml.lm2:1360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1360)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_e213f6a3d82e06a9).
 
@@ -8383,7 +8385,7 @@ NodeElements:
 
   **Реализация C — варианты исходников:** [kann.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-442) · [kann.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-469)
 
-  Источник: [kann.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-137) · [Адаптер LMX: ml.lm2:858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-858)
+  Источник: [kann.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-137) · [LMX adapter: ml.lm2:858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-858)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_20ff420784bebd54).
 
@@ -8405,7 +8407,7 @@ NodeElements:
 
   **Реализация C:** [kann.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-172)
 
-  Источник: [kann.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-162) · [Адаптер LMX: ml.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870) · [kann.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-171) · [Адаптер LMX: ml.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870)
+  Источник: [kann.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-162) · [LMX adapter: ml.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870) · [kann.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-171) · [LMX adapter: ml.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_52b5d97be6564da2).
 
@@ -8427,7 +8429,7 @@ NodeElements:
 
   **Реализация C:** [kann.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-153)
 
-  Источник: [kann.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-151) · [Адаптер LMX: ml.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870) · [kann.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-160) · [Адаптер LMX: ml.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870)
+  Источник: [kann.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-151) · [LMX adapter: ml.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870) · [kann.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-160) · [LMX adapter: ml.lm2:870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-870)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_983d53368a84e5ba).
 
@@ -8454,7 +8456,7 @@ NodeElements:
 
   **Реализация C — варианты исходников:** [kann.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-319) · [kann.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-466)
 
-  Источник: [kann.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-99) · [Адаптер LMX: ml.lm2:1320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1320) · [kann.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-110) · [Адаптер LMX: ml.lm2:1320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1320)
+  Источник: [kann.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-99) · [LMX adapter: ml.lm2:1320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1320) · [kann.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-110) · [LMX adapter: ml.lm2:1320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1320)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_1745e1d1b7d64741).
 
@@ -8472,7 +8474,7 @@ NodeElements:
 
   **Реализация C:** [kann.c:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-785)
 
-  Источник: [kann.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-203) · [Адаптер LMX: ml.lm2:603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-603)
+  Источник: [kann.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-203) · [LMX adapter: ml.lm2:603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-603)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_3889aab2e4cf754a).
 
@@ -8492,7 +8494,7 @@ NodeElements:
 
   **Реализация C — варианты исходников:** [kann.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-454) · [kann.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-470)
 
-  Источник: [kann.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-182) · [Адаптер LMX: ml.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1282) · [kann.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-188) · [Адаптер LMX: ml.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1282)
+  Источник: [kann.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-182) · [LMX adapter: ml.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1282) · [kann.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-188) · [LMX adapter: ml.lm2:1282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_13efd091c3c24235).
 
@@ -8528,7 +8530,7 @@ NodeElements:
 
   **Реализация C:** [kann.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-104)
 
-  Источник: [kann.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-94) · [Адаптер LMX: ml.lm2:1375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1375)
+  Источник: [kann.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.h&lang=ru#line-94) · [LMX adapter: ml.lm2:1375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1375)
 
   [Полная справка](../../docs/core_catalog/bindings/help/kann_kann.ru.md#method-capi_80de6ae90386b4fc).
 
@@ -8555,7 +8557,7 @@ NodeElements:
 
   **Реализация C:** [nnom_local.c:1680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1680)
 
-  Источник: [nnom_local.c:1679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1679) · [nnom_local.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-883) · [Адаптер LMX: ml.lm2:4721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4721)
+  Источник: [nnom_local.c:1679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1679) · [nnom_local.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-883) · [LMX adapter: ml.lm2:4721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_af565c87001dd118).
 
@@ -8573,7 +8575,7 @@ NodeElements:
 
   **Реализация C:** [nnom_local.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1659)
 
-  Источник: [nnom_local.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-881) · [Адаптер LMX: ml.lm2:5169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169)
+  Источник: [nnom_local.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-881) · [LMX adapter: ml.lm2:5169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_909686fa87dd70c8).
 
@@ -8593,7 +8595,7 @@ NodeElements:
 
   **Реализация C:** [nnom_local.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1639)
 
-  Источник: [nnom_local.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-879) · [Адаптер LMX: ml.lm2:5169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169) · [nnom_local.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-880) · [Адаптер LMX: ml.lm2:5169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169)
+  Источник: [nnom_local.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-879) · [LMX adapter: ml.lm2:5169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169) · [nnom_local.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-880) · [LMX adapter: ml.lm2:5169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6a90022faed36907).
 
@@ -8613,7 +8615,7 @@ NodeElements:
 
   **Реализация C:** [nnom.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-90)
 
-  Источник: [nnom.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-379) · [Адаптер LMX: ml.lm2:5686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5686) · [nnom.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-380) · [Адаптер LMX: ml.lm2:5686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5686)
+  Источник: [nnom.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-379) · [LMX adapter: ml.lm2:5686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5686) · [nnom.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-380) · [LMX adapter: ml.lm2:5686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_b0bda159d97e663a).
 
@@ -8633,7 +8635,7 @@ NodeElements:
 
   **Реализация C:** [nnom.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-471)
 
-  Источник: [nnom.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-470) · [nnom.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-382) · [Адаптер LMX: ml.lm2:6158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6158)
+  Источник: [nnom.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-470) · [nnom.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-382) · [LMX adapter: ml.lm2:6158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_eccb218bda9e84a6).
 
@@ -8665,7 +8667,7 @@ NodeElements:
 
   **Реализация C:** [nnom.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-457)
 
-  Источник: [nnom.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-456) · [nnom.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-381) · [Адаптер LMX: ml.lm2:6169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6169)
+  Источник: [nnom.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-456) · [nnom.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-381) · [LMX adapter: ml.lm2:6169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7a49946b58b65c95).
 
@@ -8685,7 +8687,7 @@ NodeElements:
 
   **Реализация C:** [nnom.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-30)
 
-  Источник: [nnom.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-333) · [Адаптер LMX: ml.lm2:4272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4272) · [nnom.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-335) · [Адаптер LMX: ml.lm2:4272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4272)
+  Источник: [nnom.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-333) · [LMX adapter: ml.lm2:4272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4272) · [nnom.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-335) · [LMX adapter: ml.lm2:4272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_6f2c772ed5a15183).
 
@@ -8705,7 +8707,7 @@ NodeElements:
 
   **Реализация C:** [nnom_simple_cell.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-63)
 
-  Источник: [nnom_simple_cell.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-62) · [nnom_simple_cell.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-78) · [Адаптер LMX: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
+  Источник: [nnom_simple_cell.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-62) · [nnom_simple_cell.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-78) · [LMX adapter: ml.lm2:6530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_7fcc9a41c9868f98).
 
@@ -8734,7 +8736,7 @@ NodeElements:
 
   **Реализация C:** [nnom_simple_cell.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-30)
 
-  Источник: [nnom_simple_cell.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-27) · [nnom_simple_cell.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-71) · [Адаптер LMX: ml.lm2:6077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6077)
+  Источник: [nnom_simple_cell.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-27) · [nnom_simple_cell.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-71) · [LMX adapter: ml.lm2:6077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6077)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_a159e879889e6ce9).
 
@@ -8754,7 +8756,7 @@ NodeElements:
 
   **Реализация C:** [nnom_upsample.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-64)
 
-  Источник: [nnom_upsample.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_upsample.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+  Источник: [nnom_upsample.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-46) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_upsample.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-47) · [LMX adapter: ml.lm2:6191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_1046bf3cd132517e).
 
@@ -8774,7 +8776,7 @@ NodeElements:
 
   **Реализация C:** [nnom_upsample.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-22)
 
-  Источник: [nnom_upsample.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:6101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6101) · [nnom_upsample.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:6101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6101)
+  Источник: [nnom_upsample.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-42) · [LMX adapter: ml.lm2:6101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6101) · [nnom_upsample.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-43) · [LMX adapter: ml.lm2:6101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/nnom_nnom.ru.md#method-capi_c07555b84e2f3e15).
 
@@ -8792,7 +8794,7 @@ NodeElements:
 
   **Реализация C:** [Tinn.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-112)
 
-  Источник: [Tinn.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:7489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7489)
+  Источник: [Tinn.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-32) · [LMX adapter: ml.lm2:7489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7489)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_dc5efa89fe030619).
 
@@ -8812,7 +8814,7 @@ NodeElements:
 
   **Реализация C:** [Tinn.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-170)
 
-  Источник: [Tinn.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-169) · [Tinn.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:7539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7539)
+  Источник: [Tinn.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-169) · [Tinn.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-40) · [LMX adapter: ml.lm2:7539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7539)
 
   [Полная справка](../../docs/core_catalog/bindings/help/micro_mlp_tinn.ru.md#method-capi_6e5e534ece637e10).
 

@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="300" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">Bounds and actual shapes</title>
 <desc id="description">Intersecting bounds call for a closer test; they do not establish contact between the shapes.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">Bounds and actual shapes</tspan>
 </text>
-<rect x="160" y="145" width="330" height="240" rx="5" fill="none" stroke="#3476b5" stroke-width="5"/>
-<rect x="425" y="190" width="330" height="240" rx="5" fill="none" stroke="#d27527" stroke-width="5"/>
-<path d="M 185.00 165.00 L 465.00 165.00 L 190.00 365.00 Z" fill="#64c9e8" stroke="#24324a" stroke-width="6"/>
-<path d="M 735.00 210.00 L 735.00 405.00 L 455.00 405.00 Z" fill="#ffcf58" stroke="#24324a" stroke-width="6"/>
-<text x="325" y="120" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="160" y="145" width="330" height="240" rx="5" fill="none" stroke="#225f95" stroke-width="5"/>
+<rect x="425" y="190" width="330" height="240" rx="5" fill="none" stroke="#9b541f" stroke-width="5"/>
+<path d="M 185.00 165.00 L 465.00 165.00 L 190.00 365.00 Z" fill="#59b4ca" stroke="#172a43" stroke-width="6"/>
+<path d="M 735.00 210.00 L 735.00 405.00 L 455.00 405.00 Z" fill="#d8b365" stroke="#172a43" stroke-width="6"/>
+<text x="325" y="120" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="325" dy="0">Bounds A</tspan>
 </text>
-<text x="615" y="165" text-anchor="middle" font-size="23" fill="#24324a">
+<text x="615" y="165" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="615" dy="0">Bounds B</tspan>
 </text>
-<text x="460" y="475" text-anchor="middle" font-size="23" fill="#24324a">
+<text x="460" y="475" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="460" dy="0">Shapes</tspan>
 </text>
 </g>

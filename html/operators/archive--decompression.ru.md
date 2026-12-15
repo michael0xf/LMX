@@ -4,18 +4,18 @@
 
 [Все группы операторов](../operators.ru.md) · [Архивы и сжатие](archive.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `archive`.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L3151) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
-| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L13475) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
-| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_zlib.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L11900) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
-| heatshrink | [Справка](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L12) | Потоковое сжатие для ограниченных систем с состояниями sink, poll и finish. |
-| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L966) | Быстрое сжатие блоков без потерь. |
-| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/archive.lm2#L8259) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
+| LZMA SDK | [Справка](../../docs/core_catalog/bindings/archives_lzma_sdk.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L3151) | Кодирование LZMA/LZMA2, архивные операции и контрольные суммы. |
+| Zstandard | [Справка](../../docs/core_catalog/bindings/archives_zstd.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L13475) | Быстрое сжатие без потерь с однократными и потоковыми операциями. |
+| zlib | [Справка](../../docs/core_catalog/bindings/base_zlib.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_zlib.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L11900) | Сжатие DEFLATE/zlib, контрольные суммы и потоковое состояние. |
+| heatshrink | [Справка](../../docs/core_catalog/bindings/storage_extra_heatshrink.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L12) | Потоковое сжатие для ограниченных систем с состояниями sink, poll и finish. |
+| LZ4 | [Справка](../../docs/core_catalog/bindings/systems_lz4.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L966) | Быстрое сжатие блоков без потерь. |
+| miniz | [Справка](../../docs/core_catalog/bindings/systems_miniz.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/archive.lm2#L8259) | Deflate, zlib-совместимое сжатие, ZIP и самостоятельные операции контрольных сумм. |
 
 <a id="purpose-decompression"></a>
 ## Распаковка
@@ -40,7 +40,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
   ```
 
-  Источник: [Aes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-48) · [Адаптер LMX: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
+  Источник: [Aes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-48) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2ad73c6d2b3f9ad9).
 
@@ -56,7 +56,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
   ```
 
-  Источник: [Aes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-52) · [Адаптер LMX: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
+  Источник: [Aes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-52) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_942b95dff400e6b2).
 
@@ -72,7 +72,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
   ```
 
-  Источник: [Aes.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-55) · [Адаптер LMX: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
+  Источник: [Aes.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-55) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_7a269f099b0dce42).
 
@@ -108,7 +108,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [Bcj2.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=ru#line-28)
 
-  Источник: [Bcj2.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=ru#line-117) · [Адаптер LMX: archive.lm2:6741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6741) · [Bcj2.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=ru#line-122) · [Адаптер LMX: archive.lm2:6741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6741)
+  Источник: [Bcj2.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=ru#line-117) · [LMX adapter: archive.lm2:6741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6741) · [Bcj2.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=ru#line-122) · [LMX adapter: archive.lm2:6741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6741)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a7fbb0305abbd0f6).
 
@@ -135,7 +135,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [Bcj2.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=ru#line-16)
 
-  Источник: [Bcj2.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=ru#line-14) · [Bcj2.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=ru#line-110) · [Адаптер LMX: archive.lm2:6752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6752)
+  Источник: [Bcj2.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=ru#line-14) · [Bcj2.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.h&lang=ru#line-110) · [LMX adapter: archive.lm2:6752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_3e211903061412d0).
 
@@ -153,7 +153,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [Delta.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=ru#line-89)
 
-  Источник: [Delta.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=ru#line-15) · [Адаптер LMX: archive.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5105)
+  Источник: [Delta.h:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.h&lang=ru#line-15) · [LMX adapter: archive.lm2:5105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_144eadfc0744a1b0).
 
@@ -217,7 +217,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4.c:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2734)
 
-  Источник: [lz4.c:2723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2723) · [lz4.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-488) · [Адаптер LMX: archive.lm2:1247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1247)
+  Источник: [lz4.c:2723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2723) · [lz4.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-488) · [LMX adapter: archive.lm2:1247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1247)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_f34b805dd3ae6eeb).
 
@@ -235,7 +235,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
   ```
 
-  Источник: [Lzma2DecMt.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-24) · [Адаптер LMX: archive.lm2:6900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6900) · [Lzma2DecMt.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-25) · [Адаптер LMX: archive.lm2:6900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6900)
+  Источник: [Lzma2DecMt.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-24) · [LMX adapter: archive.lm2:6900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6900) · [Lzma2DecMt.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-25) · [LMX adapter: archive.lm2:6900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2564707aa1fc50d4).
 
@@ -253,7 +253,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
   ```
 
-  Источник: [Lzma86.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-75) · [Адаптер LMX: archive.lm2:6329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329) · [Lzma86.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-87) · [Адаптер LMX: archive.lm2:6329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329)
+  Источник: [Lzma86.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-75) · [LMX adapter: archive.lm2:6329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329) · [Lzma86.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-87) · [LMX adapter: archive.lm2:6329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_41feba63899392cc).
 
@@ -276,7 +276,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [LzmaDec.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1262)
 
-  Источник: [LzmaDec.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-37) · [Адаптер LMX: archive.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5392) · [LzmaDec.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-43) · [Адаптер LMX: archive.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5392)
+  Источник: [LzmaDec.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-37) · [LMX adapter: archive.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5392) · [LzmaDec.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-43) · [LMX adapter: archive.lm2:5392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_cba760168e78c782).
 
@@ -294,7 +294,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [7zArcIn.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-816)
 
-  Источник: [7z.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=ru#line-98) · [Адаптер LMX: archive.lm2:6404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6404)
+  Источник: [7z.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=ru#line-98) · [LMX adapter: archive.lm2:6404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6404)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_67e42cf1bc4e0005).
 
@@ -310,7 +310,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzDecMtProps_Init(input_p)
   ```
 
-  Источник: [Xz.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-457) · [Адаптер LMX: archive.lm2:7314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7314) · [Xz.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-455) · [Адаптер LMX: archive.lm2:7314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7314)
+  Источник: [Xz.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-457) · [LMX adapter: archive.lm2:7314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7314) · [Xz.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-455) · [LMX adapter: archive.lm2:7314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_71aa1a68b1dac5df).
 
@@ -336,7 +336,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   </details>
 
-  Источник: [Xz.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-380) · [Адаптер LMX: archive.lm2:7464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7464) · [Xz.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-392) · [Адаптер LMX: archive.lm2:7464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7464)
+  Источник: [Xz.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-380) · [LMX adapter: archive.lm2:7464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7464) · [Xz.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-392) · [LMX adapter: archive.lm2:7464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7464)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_cb841abc19aaeba2).
 
@@ -352,7 +352,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Xz_GetUnpackSize(input_p)
   ```
 
-  Источник: [Xz.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-130) · [Адаптер LMX: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-122) · [Адаптер LMX: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431)
+  Источник: [Xz.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-130) · [LMX adapter: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-122) · [LMX adapter: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9c9a3171f7884100).
 
@@ -368,7 +368,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
   ```
 
-  Источник: [Xz.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-150) · [Адаптер LMX: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [Адаптер LMX: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477)
+  Источник: [Xz.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-150) · [LMX adapter: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a4f6d97e7e1ed5b9).
 
@@ -388,7 +388,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:45195](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45195)
 
-  Источник: [zstd.h:3197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3197) · [Адаптер LMX: archive.lm2:16132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16132)
+  Источник: [zstd.h:3197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3197) · [LMX adapter: archive.lm2:16132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-16132)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_2cf106090bb714d1).
 
@@ -417,7 +417,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:43957](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43957)
 
-  Источник: [zstd.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1578) · [Адаптер LMX: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078) · [zstd.h:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1592) · [Адаптер LMX: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078)
+  Источник: [zstd.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1578) · [LMX adapter: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078) · [zstd.h:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1592) · [LMX adapter: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_1f25ccb11bc703ff).
 
@@ -449,7 +449,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:43786](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43786)
 
-  Источник: [zstd.h:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1555) · [Адаптер LMX: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078) · [zstd.h:1576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1576) · [Адаптер LMX: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078)
+  Источник: [zstd.h:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1555) · [LMX adapter: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078) · [zstd.h:1576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1576) · [LMX adapter: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14078)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b20cfa599edf96bd).
 
@@ -481,7 +481,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:44394](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44394)
 
-  Источник: [zstd.h:3210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3210) · [Адаптер LMX: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869)
+  Источник: [zstd.h:3210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3210) · [LMX adapter: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_4704d1af4174d333).
 
@@ -526,7 +526,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4frame.c:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2771)
 
-  Источник: [lz4frame.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2764) · [lz4frame.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-490) · [Адаптер LMX: archive.lm2:2488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2488)
+  Источник: [lz4frame.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2764) · [lz4frame.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-490) · [LMX adapter: archive.lm2:2488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2488)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_8b2d0118f6b5ca8a).
 
@@ -544,7 +544,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4frame.c:2754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2754)
 
-  Источник: [lz4frame.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-899) · [Адаптер LMX: archive.lm2:1292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1292)
+  Источник: [lz4frame.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-899) · [LMX adapter: archive.lm2:1292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_1576e5d628e1ea65).
 
@@ -562,7 +562,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4frame.c:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2783)
 
-  Источник: [lz4frame.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-501) · [Адаптер LMX: archive.lm2:2749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2749)
+  Источник: [lz4frame.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-501) · [LMX adapter: archive.lm2:2749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2749)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_350600653c9f475d).
 
@@ -589,7 +589,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4frame.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2804)
 
-  Источник: [lz4frame.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2803) · [lz4frame.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-631) · [Адаптер LMX: archive.lm2:2759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2759)
+  Источник: [lz4frame.c:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2803) · [lz4frame.h:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-631) · [LMX adapter: archive.lm2:2759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2759)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_832e0ca9a0a112cb).
 
@@ -621,7 +621,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2687)
 
-  Источник: [lz4.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2684) · [lz4.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-474) · [Адаптер LMX: archive.lm2:2657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2657)
+  Источник: [lz4.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2684) · [lz4.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-474) · [LMX adapter: archive.lm2:2657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_439c57dd8c21b6ec).
 
@@ -639,7 +639,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4.c:2693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2693)
 
-  Источник: [lz4.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-475) · [Адаптер LMX: archive.lm2:2783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2783)
+  Источник: [lz4.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-475) · [LMX adapter: archive.lm2:2783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2783)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_6d91a69eb6b9cacf).
 
@@ -657,7 +657,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
   ```
 
-  Источник: [Lzma2DecMt.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-43) · [Адаптер LMX: archive.lm2:4223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4223) · [Lzma2DecMt.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-45) · [Адаптер LMX: archive.lm2:4223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4223)
+  Источник: [Lzma2DecMt.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-43) · [LMX adapter: archive.lm2:4223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4223) · [Lzma2DecMt.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-45) · [LMX adapter: archive.lm2:4223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4223)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_74f1966981851baf).
 
@@ -673,7 +673,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
   ```
 
-  Источник: [Lzma2DecMt.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-46) · [Адаптер LMX: archive.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4115)
+  Источник: [Lzma2DecMt.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-46) · [LMX adapter: archive.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c6cceee999a5a539).
 
@@ -689,7 +689,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
   ```
 
-  Источник: [Lzma2DecMt.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-68) · [Адаптер LMX: archive.lm2:4285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4285) · [Lzma2DecMt.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-22) · [Адаптер LMX: archive.lm2:4285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4285)
+  Источник: [Lzma2DecMt.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-68) · [LMX adapter: archive.lm2:4285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4285) · [Lzma2DecMt.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-22) · [LMX adapter: archive.lm2:4285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_c7421b40f79c0dbc).
 
@@ -707,7 +707,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [Lzma2Dec.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-78)
 
-  Источник: [Lzma2Dec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-31) · [Адаптер LMX: archive.lm2:5206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5206)
+  Источник: [Lzma2Dec.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-31) · [LMX adapter: archive.lm2:5206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_4215bfaa6c8fa089).
 
@@ -725,7 +725,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [Lzma2Dec.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-71)
 
-  Источник: [Lzma2Dec.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-30) · [Адаптер LMX: archive.lm2:5206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5206)
+  Источник: [Lzma2Dec.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-30) · [LMX adapter: archive.lm2:5206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8e732bab9cfc1b56).
 
@@ -743,7 +743,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [Lzma2Dec.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-85)
 
-  Источник: [Lzma2Dec.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-32) · [Адаптер LMX: archive.lm2:6891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6891)
+  Источник: [Lzma2Dec.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-32) · [LMX adapter: archive.lm2:6891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6891)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_4454b1bca4fa2361).
 
@@ -761,7 +761,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [LzmaDec.c:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1312)
 
-  Источник: [LzmaDec.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-143) · [Адаптер LMX: archive.lm2:5365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5365)
+  Источник: [LzmaDec.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-143) · [LMX adapter: archive.lm2:5365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_38050a1c80788e0f).
 
@@ -790,7 +790,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [LzmaDec.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1303)
 
-  Источник: [LzmaDec.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-128) · [Адаптер LMX: archive.lm2:5365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5365) · [LzmaDec.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-140) · [Адаптер LMX: archive.lm2:5365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5365)
+  Источник: [LzmaDec.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-128) · [LMX adapter: archive.lm2:5365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5365) · [LzmaDec.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-140) · [LMX adapter: archive.lm2:5365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bfa5133ef6dbb568).
 
@@ -808,7 +808,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [LzmaDec.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1256)
 
-  Источник: [LzmaDec.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-144) · [Адаптер LMX: archive.lm2:5295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5295)
+  Источник: [LzmaDec.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-144) · [LMX adapter: archive.lm2:5295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5295)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_5a1efea6cb596ca7).
 
@@ -826,7 +826,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [LzmaDec.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1244)
 
-  Источник: [LzmaDec.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-141) · [Адаптер LMX: archive.lm2:5295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5295)
+  Источник: [LzmaDec.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-141) · [LMX adapter: archive.lm2:5295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5295)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_0d7cab883232dacf).
 
@@ -844,7 +844,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [LzmaDec.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-926)
 
-  Источник: [LzmaDec.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-79) · [Адаптер LMX: archive.lm2:6927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6927)
+  Источник: [LzmaDec.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-79) · [LMX adapter: archive.lm2:6927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f0a58eb6bf2125ca).
 
@@ -860,7 +860,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
   ```
 
-  Источник: [MtDec.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-56) · [Адаптер LMX: archive.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7099) · [MtDec.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-54) · [Адаптер LMX: archive.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7099)
+  Источник: [MtDec.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-56) · [LMX adapter: archive.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7099) · [MtDec.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-54) · [LMX adapter: archive.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a1105c1c6b05ecb5).
 
@@ -878,7 +878,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
   ```
 
-  Источник: [Ppmd7.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-160) · [Адаптер LMX: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187) · [Ppmd7.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-161) · [Адаптер LMX: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187)
+  Источник: [Ppmd7.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-160) · [LMX adapter: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187) · [Ppmd7.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-161) · [LMX adapter: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8db2325d20765e99).
 
@@ -906,7 +906,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [Ppmd7Dec.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=ru#line-16)
 
-  Источник: [Ppmd7Dec.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=ru#line-1) · [Ppmd7.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-165) · [Адаптер LMX: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187)
+  Источник: [Ppmd7Dec.c:1](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=ru#line-1) · [Ppmd7.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-165) · [LMX adapter: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_95482de3e29f1f83).
 
@@ -922,7 +922,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
   ```
 
-  Источник: [Xz.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-463) · [Адаптер LMX: archive.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4234) · [Xz.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-468) · [Адаптер LMX: archive.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4234)
+  Источник: [Xz.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-463) · [LMX adapter: archive.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4234) · [Xz.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-468) · [LMX adapter: archive.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4234)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_7670cfae59085ab3).
 
@@ -938,7 +938,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzDecMt_Destroy(input_p)
   ```
 
-  Источник: [Xz.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-469) · [Адаптер LMX: archive.lm2:4153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4153)
+  Источник: [Xz.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-469) · [LMX adapter: archive.lm2:4153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4153)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_a231f06416bea8dc).
 
@@ -954,7 +954,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzUnpacker_Free(input_p)
   ```
 
-  Источник: [Xz.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-285) · [Адаптер LMX: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
+  Источник: [Xz.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-285) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_98d916c80bdb3d6b).
 
@@ -970,7 +970,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzUnpacker_Init(input_p)
   ```
 
-  Источник: [Xz.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-283) · [Адаптер LMX: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
+  Источник: [Xz.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-283) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_6571961d03f23f20).
 
@@ -990,7 +990,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [heatshrink_decoder.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-49)
 
-  Источник: [heatshrink_decoder.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-70) · [Адаптер LMX: archive.lm2:150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-150) · [heatshrink_decoder.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-75) · [Адаптер LMX: archive.lm2:150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-150)
+  Источник: [heatshrink_decoder.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-70) · [LMX adapter: archive.lm2:150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-150) · [heatshrink_decoder.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-75) · [LMX adapter: archive.lm2:150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_480f41f89effe56e).
 
@@ -1010,7 +1010,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [heatshrink_decoder.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-72)
 
-  Источник: [heatshrink_decoder.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-78) · [Адаптер LMX: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-178) · [heatshrink_decoder.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-79) · [Адаптер LMX: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-178)
+  Источник: [heatshrink_decoder.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-78) · [LMX adapter: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-178) · [heatshrink_decoder.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-79) · [LMX adapter: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-178)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_2da6e039ce6421d0).
 
@@ -1030,7 +1030,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [heatshrink_decoder.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-80)
 
-  Источник: [heatshrink_decoder.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-82) · [Адаптер LMX: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-178) · [heatshrink_decoder.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-83) · [Адаптер LMX: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-178)
+  Источник: [heatshrink_decoder.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-82) · [LMX adapter: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-178) · [heatshrink_decoder.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-83) · [LMX adapter: archive.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-178)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_b285215ebad18dbd).
 
@@ -1057,7 +1057,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [infback.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=ru#line-25)
 
-  Источник: [infback.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=ru#line-18) · [zlib.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1923) · [Адаптер LMX: archive.lm2:12810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12810)
+  Источник: [infback.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=ru#line-18) · [zlib.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1923) · [LMX adapter: archive.lm2:12810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_9953739ba03a2b26).
 
@@ -1075,9 +1075,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\miniz\inflateInit(input_pStream)
   ```
 
-  **Реализация в заголовке:** [miniz.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-542) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  **Реализация в заголовке:** [miniz.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-542) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
 
-  Источник: [miniz.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-541) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841) · [miniz.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-542) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  Источник: [miniz.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-541) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841) · [miniz.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-542) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_3cf9c1a34b51209b).
 
@@ -1093,9 +1093,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\miniz\inflateInit2(input_pStream input_window_bits)
   ```
 
-  **Реализация в заголовке:** [miniz.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-547) · [Адаптер LMX: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8618)
+  **Реализация в заголовке:** [miniz.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-547) · [LMX adapter: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8618)
 
-  Источник: [miniz.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-547) · [Адаптер LMX: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8618)
+  Источник: [miniz.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-547) · [LMX adapter: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8618)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_5b4ec32cbf080efb).
 
@@ -1113,7 +1113,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-181)
 
-  Источник: [zlib.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1921) · [Адаптер LMX: archive.lm2:12711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12711)
+  Источник: [zlib.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1921) · [LMX adapter: archive.lm2:12711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12711)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_16a6e3d99ab36f24).
 
@@ -1131,7 +1131,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-222)
 
-  Источник: [zlib.h:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1915) · [Адаптер LMX: archive.lm2:12564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12564)
+  Источник: [zlib.h:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1915) · [LMX adapter: archive.lm2:12564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_621ee93a0b2addcd).
 
@@ -1158,7 +1158,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-144)
 
-  Источник: [zlib.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-990) · [Адаптер LMX: archive.lm2:12679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12679) · [zlib.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1000) · [Адаптер LMX: archive.lm2:12679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12679)
+  Источник: [zlib.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-990) · [LMX adapter: archive.lm2:12679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12679) · [zlib.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1000) · [LMX adapter: archive.lm2:12679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12679)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_b46cc13a6d16ac72).
 
@@ -1176,7 +1176,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-100)
 
-  Источник: [zlib.h:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2050) · [Адаптер LMX: archive.lm2:13037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13037) · [inflate.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-100)
+  Источник: [zlib.h:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2050) · [LMX adapter: archive.lm2:13037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13037) · [inflate.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_8e2859bd4f74975b).
 
@@ -1192,9 +1192,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\miniz\inflateReset(input_pStream)
   ```
 
-  **Реализация в заголовке:** [miniz.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-552) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  **Реализация в заголовке:** [miniz.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-552) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
 
-  Источник: [miniz.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-552) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  Источник: [miniz.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-552) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c59fc88027dc901d).
 
@@ -1214,7 +1214,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [miniz.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-407)
 
-  Источник: [miniz.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-412) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841) · [miniz.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-413) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  Источник: [miniz.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-412) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841) · [miniz.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-413) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_213613305d65ad73).
 
@@ -1234,7 +1234,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [miniz.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-371)
 
-  Источник: [miniz.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-416) · [Адаптер LMX: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8618) · [miniz.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-417) · [Адаптер LMX: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8618)
+  Источник: [miniz.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-416) · [LMX adapter: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8618) · [miniz.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-417) · [LMX adapter: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8618)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_fbbab96256893106).
 
@@ -1254,7 +1254,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [miniz.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-412)
 
-  Источник: [miniz.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-419) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841) · [miniz.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-420) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  Источник: [miniz.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-419) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841) · [miniz.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-420) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_6fd6c34ea861706f).
 
@@ -1274,7 +1274,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [miniz_tinfl.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-760)
 
-  Источник: [miniz_tinfl.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-50) · [Адаптер LMX: archive.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9948) · [miniz_tinfl.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-51) · [Адаптер LMX: archive.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9948)
+  Источник: [miniz_tinfl.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-50) · [LMX adapter: archive.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9948) · [miniz_tinfl.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-51) · [LMX adapter: archive.lm2:9948](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9948)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_1e8a58f36d12c21b).
 
@@ -1292,7 +1292,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [miniz_tinfl.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-768)
 
-  Источник: [miniz_tinfl.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-52) · [Адаптер LMX: archive.lm2:10149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10149)
+  Источник: [miniz_tinfl.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-52) · [LMX adapter: archive.lm2:10149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-10149)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_c8dfb5b4d6412cfc).
 
@@ -1321,7 +1321,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-125)
 
-  Источник: [zlib.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-973) · [Адаптер LMX: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091) · [zlib.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-989) · [Адаптер LMX: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091)
+  Источник: [zlib.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-973) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091) · [zlib.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-989) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_b378aa4274160a42).
 
@@ -1363,7 +1363,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4frame.c:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3583)
 
-  Источник: [lz4frame.c:3578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3578) · [lz4frame.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-677) · [Адаптер LMX: archive.lm2:1777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1777)
+  Источник: [lz4frame.c:3578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3578) · [lz4frame.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-677) · [LMX adapter: archive.lm2:1777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_06a5c94488ccffbb).
 
@@ -1397,7 +1397,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4.c:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2858)
 
-  Источник: [lz4.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-559) · [Адаптер LMX: archive.lm2:1446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1446) · [lz4.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-566) · [Адаптер LMX: archive.lm2:1446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1446)
+  Источник: [lz4.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-559) · [LMX adapter: archive.lm2:1446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1446) · [lz4.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-566) · [LMX adapter: archive.lm2:1446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_fdb66a6865f2b666).
 
@@ -1426,7 +1426,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2842)
 
-  Источник: [lz4.c:2835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2835) · [lz4.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-546) · [Адаптер LMX: archive.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1354)
+  Источник: [lz4.c:2835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2835) · [lz4.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-546) · [LMX adapter: archive.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_be7ef5ae67e767e7).
 
@@ -1444,7 +1444,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:44792](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44792)
 
-  Источник: [zstd.h:3208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3208) · [Адаптер LMX: archive.lm2:15103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15103)
+  Источник: [zstd.h:3208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3208) · [LMX adapter: archive.lm2:15103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_3820e06f91e5ef2a).
 
@@ -1462,7 +1462,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:44776](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44776)
 
-  Источник: [zstd.h:3207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3207) · [Адаптер LMX: archive.lm2:14890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14890)
+  Источник: [zstd.h:3207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3207) · [LMX adapter: archive.lm2:14890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_a3ef8128b5314c9a).
 
@@ -1502,7 +1502,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:44851](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44851)
 
-  Источник: [zstd.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1072) · [Адаптер LMX: archive.lm2:15056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15056) · [zstd.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1078) · [Адаптер LMX: archive.lm2:15056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15056)
+  Источник: [zstd.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1072) · [LMX adapter: archive.lm2:15056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15056) · [zstd.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1078) · [LMX adapter: archive.lm2:15056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9300c14320bcd1df).
 
@@ -1522,7 +1522,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:44330](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44330)
 
-  Источник: [zstd.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1003) · [Адаптер LMX: archive.lm2:15031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15031) · [zstd.h:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1011) · [Адаптер LMX: archive.lm2:15031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15031)
+  Источник: [zstd.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1003) · [LMX adapter: archive.lm2:15031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15031) · [zstd.h:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1011) · [LMX adapter: archive.lm2:15031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15031)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_b3552a02896e9e53).
 
@@ -1551,7 +1551,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1176)
 
-  Источник: [zlib.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-917) · [Адаптер LMX: archive.lm2:12831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12831) · [zlib.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-937) · [Адаптер LMX: archive.lm2:12831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12831)
+  Источник: [zlib.h:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-917) · [LMX adapter: archive.lm2:12831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12831) · [zlib.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-937) · [LMX adapter: archive.lm2:12831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12831)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_0d3f0be93261f3f3).
 
@@ -1609,7 +1609,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1196)
 
-  Источник: [zlib.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-860) · [Адаптер LMX: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12859) · [zlib.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-914) · [Адаптер LMX: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12859)
+  Источник: [zlib.h:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-860) · [LMX adapter: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12859) · [zlib.h:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-914) · [LMX adapter: archive.lm2:12859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12859)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_145ab89df2254791).
 
@@ -1687,7 +1687,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4.c:2754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2754)
 
-  Источник: [lz4.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2746) · [lz4.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-502) · [Адаптер LMX: archive.lm2:1924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1924)
+  Источник: [lz4.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2746) · [lz4.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-502) · [LMX adapter: archive.lm2:1924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_b7771acf889e315b).
 
@@ -1719,7 +1719,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [lz4.c:2707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2707)
 
-  Источник: [lz4.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2701) · [lz4.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-479) · [Адаптер LMX: archive.lm2:1905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1905)
+  Источник: [lz4.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2701) · [lz4.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-479) · [LMX adapter: archive.lm2:1905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1905)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_33fee554de88eff4).
 
@@ -1752,7 +1752,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
   ```
 
-  Источник: [Xz.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-333) · [Адаптер LMX: archive.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071) · [Xz.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-365) · [Адаптер LMX: archive.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071)
+  Источник: [Xz.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-333) · [LMX adapter: archive.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071) · [Xz.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-365) · [LMX adapter: archive.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ac9a919122bc76ea).
 
@@ -1768,7 +1768,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
   ```
 
-  Источник: [Xz.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-369) · [Адаптер LMX: archive.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6047)
+  Источник: [Xz.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-369) · [LMX adapter: archive.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6047)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_9ed6eba5267164cc).
 
@@ -1784,7 +1784,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
   ```
 
-  Источник: [Xz.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-281) · [Адаптер LMX: archive.lm2:6036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6036) · [Xz.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-282) · [Адаптер LMX: archive.lm2:6036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6036)
+  Источник: [Xz.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-281) · [LMX adapter: archive.lm2:6036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6036) · [Xz.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-282) · [LMX adapter: archive.lm2:6036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_adaa4ce9b72ea487).
 
@@ -1800,7 +1800,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
   ```
 
-  Источник: [Xz.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-408) · [Адаптер LMX: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448)
+  Источник: [Xz.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-408) · [LMX adapter: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_8d2bb4d4b69f56ca).
 
@@ -1818,7 +1818,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
   ```
 
-  Источник: [Xz.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-373) · [Адаптер LMX: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448) · [Xz.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-378) · [Адаптер LMX: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448)
+  Источник: [Xz.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-373) · [LMX adapter: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448) · [Xz.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-378) · [LMX adapter: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_623bf777b5095345).
 
@@ -1836,7 +1836,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
   ```
 
-  Источник: [Xz.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-395) · [Адаптер LMX: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363) · [Xz.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-407) · [Адаптер LMX: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
+  Источник: [Xz.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-395) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363) · [Xz.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-407) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_d97732b5346d8643).
 
@@ -1852,7 +1852,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
   ```
 
-  Источник: [Xz.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-284) · [Адаптер LMX: archive.lm2:6112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6112)
+  Источник: [Xz.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-284) · [LMX adapter: archive.lm2:6112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_36030e45b47d0a6a).
 
@@ -1872,7 +1872,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:44747](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44747)
 
-  Источник: [zstd.h:3199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3199) · [Адаптер LMX: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869) · [zstd.h:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3206) · [Адаптер LMX: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869)
+  Источник: [zstd.h:3199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3199) · [LMX adapter: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869) · [zstd.h:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3206) · [LMX adapter: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15869)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_5274d213365784b7).
 
@@ -1892,7 +1892,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:44447](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44447)
 
-  Источник: [zstd.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3212) · [Адаптер LMX: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998) · [zstd.h:3218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3218) · [Адаптер LMX: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998)
+  Источник: [zstd.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3212) · [LMX adapter: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998) · [zstd.h:3218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-3218) · [LMX adapter: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_9c211fad7df28e49).
 
@@ -1951,7 +1951,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:45293](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45293)
 
-  Источник: [zstd.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-956) · [Адаптер LMX: archive.lm2:15142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15142) · [zstd.h:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-981) · [Адаптер LMX: archive.lm2:15142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15142)
+  Источник: [zstd.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-956) · [LMX adapter: archive.lm2:15142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15142) · [zstd.h:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-981) · [LMX adapter: archive.lm2:15142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15142)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_679d14c1ce5224b2).
 
@@ -1971,7 +1971,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [zstd.c:45621](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45621)
 
-  Источник: [zstd.h:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2679) · [Адаптер LMX: archive.lm2:15079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15079) · [zstd.h:2685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2685) · [Адаптер LMX: archive.lm2:15079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15079)
+  Источник: [zstd.h:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2679) · [LMX adapter: archive.lm2:15079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15079) · [zstd.h:2685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-2685) · [LMX adapter: archive.lm2:15079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15079)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_de82321fd284fd28).
 
@@ -1991,7 +1991,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [heatshrink_decoder.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-337)
 
-  Источник: [heatshrink_decoder.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-95) · [Адаптер LMX: archive.lm2:166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-166) · [heatshrink_decoder.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-98) · [Адаптер LMX: archive.lm2:166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-166)
+  Источник: [heatshrink_decoder.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-95) · [LMX adapter: archive.lm2:166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-166) · [heatshrink_decoder.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-98) · [LMX adapter: archive.lm2:166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_0789c79a656d9661).
 
@@ -2011,7 +2011,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [heatshrink_decoder.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-135)
 
-  Источник: [heatshrink_decoder.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-90) · [Адаптер LMX: archive.lm2:94](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-94) · [heatshrink_decoder.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-92) · [Адаптер LMX: archive.lm2:94](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-94)
+  Источник: [heatshrink_decoder.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-90) · [LMX adapter: archive.lm2:94](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-94) · [heatshrink_decoder.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-92) · [LMX adapter: archive.lm2:94](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-94)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_e0f2a470998dfc9c).
 
@@ -2038,7 +2038,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [heatshrink_decoder.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-95)
 
-  Источник: [heatshrink_decoder.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-94) · [heatshrink_decoder.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-85) · [Адаптер LMX: archive.lm2:76](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-76)
+  Источник: [heatshrink_decoder.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-94) · [heatshrink_decoder.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.h&lang=ru#line-85) · [LMX adapter: archive.lm2:76](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-76)
 
   [Полная справка](../../docs/core_catalog/bindings/help/storage_extra_heatshrink.ru.md#method-capi_91ccb88d82ec9ee1).
 
@@ -2085,7 +2085,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [infback.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=ru#line-572)
 
-  Источник: [zlib.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1145) · [Адаптер LMX: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091) · [zlib.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1212) · [Адаптер LMX: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091)
+  Источник: [zlib.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1145) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091) · [zlib.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1212) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_4a01498f10b76792).
 
@@ -2103,7 +2103,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1438)
 
-  Источник: [zlib.h:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2049) · [Адаптер LMX: archive.lm2:13060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13060) · [inflate.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1438)
+  Источник: [zlib.h:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2049) · [LMX adapter: archive.lm2:13060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13060) · [inflate.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1438)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_d23ff18223153a5e).
 
@@ -2134,7 +2134,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1346)
 
-  Источник: [zlib.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-953) · [Адаптер LMX: archive.lm2:13069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13069) · [zlib.h:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-971) · [Адаптер LMX: archive.lm2:13069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13069)
+  Источник: [zlib.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-953) · [LMX adapter: archive.lm2:13069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13069) · [zlib.h:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-971) · [LMX adapter: archive.lm2:13069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13069)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_664606b37b67bffc).
 
@@ -2161,7 +2161,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-227)
 
-  Источник: [zlib.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1002) · [Адаптер LMX: archive.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12727) · [zlib.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1014) · [Адаптер LMX: archive.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12727)
+  Источник: [zlib.h:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1002) · [LMX adapter: archive.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12727) · [zlib.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1014) · [LMX adapter: archive.lm2:12727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12727)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_cf96981af11e46b2).
 
@@ -2177,9 +2177,9 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   archive\miniz\inflateEnd(input_pStream)
   ```
 
-  **Реализация в заголовке:** [miniz.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-562) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  **Реализация в заголовке:** [miniz.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-562) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
 
-  Источник: [miniz.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-562) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  Источник: [miniz.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-562) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_623881289b95a8ec).
 
@@ -2210,7 +2210,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [miniz.c:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-550)
 
-  Источник: [miniz.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-438) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841) · [miniz.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-439) · [Адаптер LMX: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
+  Источник: [miniz.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-438) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841) · [miniz.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-439) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_9709811cc931661c).
 
@@ -2271,7 +2271,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   **Реализация C:** [inflate.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1164)
 
-  Источник: [zlib.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-406) · [Адаптер LMX: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091) · [zlib.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-525) · [Адаптер LMX: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091)
+  Источник: [zlib.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-406) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091) · [zlib.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-525) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_2607f21c261c4951).
 
@@ -2377,7 +2377,7 @@ PendingOutput:
 
   **Реализация C:** [lz4frame.c:3170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3170)
 
-  Источник: [lz4frame.c:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3152) · [lz4frame.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-571) · [Адаптер LMX: archive.lm2:1805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1805)
+  Источник: [lz4frame.c:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-3152) · [lz4frame.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=ru#line-571) · [LMX adapter: archive.lm2:1805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1805)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_682724a25a80e59f).
 
@@ -2426,7 +2426,7 @@ PendingOutput:
 
   **Реализация C:** [lz4.c:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2569)
 
-  Источник: [lz4.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2566) · [lz4.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-197) · [Адаптер LMX: archive.lm2:1305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1305)
+  Источник: [lz4.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2566) · [lz4.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-197) · [LMX adapter: archive.lm2:1305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_2624c67b655554ba).
 
@@ -2467,7 +2467,7 @@ PendingOutput:
 
   **Реализация C:** [lz4.c:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2577)
 
-  Источник: [lz4.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-283) · [Адаптер LMX: archive.lm2:1415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1415) · [lz4.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-317) · [Адаптер LMX: archive.lm2:1415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1415)
+  Источник: [lz4.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-283) · [LMX adapter: archive.lm2:1415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1415) · [lz4.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=ru#line-317) · [LMX adapter: archive.lm2:1415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-1415)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_7805f144f9e885f8).
 
@@ -2487,7 +2487,7 @@ PendingOutput:
 
   **Реализация C:** [lz4hc.c:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1725)
 
-  Источник: [lz4hc.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-341) · [Адаптер LMX: archive.lm2:2034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2034) · [lz4hc.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-347) · [Адаптер LMX: archive.lm2:2034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2034)
+  Источник: [lz4hc.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-341) · [LMX adapter: archive.lm2:2034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2034) · [lz4hc.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.h&lang=ru#line-347) · [LMX adapter: archive.lm2:2034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-2034)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_lz4.ru.md#method-capi_191e3f77f1311bfb).
 
@@ -2503,7 +2503,7 @@ PendingOutput:
   archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
   ```
 
-  Источник: [Lzma2DecMt.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-48) · [Адаптер LMX: archive.lm2:4255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255) · [Lzma2DecMt.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-53) · [Адаптер LMX: archive.lm2:4255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255)
+  Источник: [Lzma2DecMt.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-48) · [LMX adapter: archive.lm2:4255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255) · [Lzma2DecMt.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-53) · [LMX adapter: archive.lm2:4255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_69d76e2ac2570be0).
 
@@ -2519,7 +2519,7 @@ PendingOutput:
   archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
   ```
 
-  Источник: [Lzma2DecMt.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-74) · [Адаптер LMX: archive.lm2:4307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4307)
+  Источник: [Lzma2DecMt.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-74) · [LMX adapter: archive.lm2:4307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4307)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_f776b3e127290b3f).
 
@@ -2537,7 +2537,7 @@ PendingOutput:
 
   **Реализация C:** [Lzma2Dec.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-430)
 
-  Источник: [Lzma2Dec.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-52) · [Адаптер LMX: archive.lm2:5271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5271)
+  Источник: [Lzma2Dec.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-52) · [LMX adapter: archive.lm2:5271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5271)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ad8be639ead7ed24).
 
@@ -2564,7 +2564,7 @@ PendingOutput:
 
   **Реализация C:** [Lzma2Dec.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-178)
 
-  Источник: [Lzma2Dec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-34) · [Адаптер LMX: archive.lm2:5227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5227) · [Lzma2Dec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-49) · [Адаптер LMX: archive.lm2:5227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5227)
+  Источник: [Lzma2Dec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-34) · [LMX adapter: archive.lm2:5227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5227) · [Lzma2Dec.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-49) · [LMX adapter: archive.lm2:5227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5227)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_33284b84197f5bcf).
 
@@ -2582,7 +2582,7 @@ PendingOutput:
 
   **Реализация C:** [Lzma2Dec.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-309)
 
-  Источник: [Lzma2Dec.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-79) · [Адаптер LMX: archive.lm2:5252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5252) · [Lzma2Dec.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-82) · [Адаптер LMX: archive.lm2:5252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5252)
+  Источник: [Lzma2Dec.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-79) · [LMX adapter: archive.lm2:5252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5252) · [Lzma2Dec.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-82) · [LMX adapter: archive.lm2:5252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5252)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_af80a79fc8a3bcc2).
 
@@ -2608,7 +2608,7 @@ PendingOutput:
 
   **Реализация C:** [Lzma2Dec.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-471)
 
-  Источник: [Lzma2Dec.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-99) · [Адаптер LMX: archive.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5020) · [Lzma2Dec.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-116) · [Адаптер LMX: archive.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5020)
+  Источник: [Lzma2Dec.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-99) · [LMX adapter: archive.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5020) · [Lzma2Dec.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.h&lang=ru#line-116) · [LMX adapter: archive.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5020)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b8abfc8ac2ef4898).
 
@@ -2626,7 +2626,7 @@ PendingOutput:
   archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
   ```
 
-  Источник: [Lzma86.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-89) · [Адаптер LMX: archive.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001) · [Lzma86.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-107) · [Адаптер LMX: archive.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001)
+  Источник: [Lzma86.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-89) · [LMX adapter: archive.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001) · [Lzma86.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-107) · [LMX adapter: archive.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_b1342c6a681d7eaa).
 
@@ -2656,7 +2656,7 @@ PendingOutput:
 
   **Реализация C:** [LzmaDec.c:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1204)
 
-  Источник: [LzmaDec.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-194) · [Адаптер LMX: archive.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5338) · [LzmaDec.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-205) · [Адаптер LMX: archive.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5338)
+  Источник: [LzmaDec.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-194) · [LMX adapter: archive.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5338) · [LzmaDec.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-205) · [LMX adapter: archive.lm2:5338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5338)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ee6c3eba5faf4fa7).
 
@@ -2697,7 +2697,7 @@ PendingOutput:
 
   **Реализация C:** [LzmaDec.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-956)
 
-  Источник: [LzmaDec.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-167) · [Адаптер LMX: archive.lm2:5312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5312) · [LzmaDec.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-188) · [Адаптер LMX: archive.lm2:5312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5312)
+  Источник: [LzmaDec.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-167) · [LMX adapter: archive.lm2:5312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5312) · [LzmaDec.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-188) · [LMX adapter: archive.lm2:5312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5312)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_ab84a067825a1aa5).
 
@@ -2735,7 +2735,7 @@ PendingOutput:
 
   **Реализация C:** [LzmaDec.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1344)
 
-  Источник: [LzmaDec.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-211) · [Адаптер LMX: archive.lm2:5050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5050) · [LzmaDec.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-231) · [Адаптер LMX: archive.lm2:5050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5050)
+  Источник: [LzmaDec.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-211) · [LMX adapter: archive.lm2:5050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5050) · [LzmaDec.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.h&lang=ru#line-231) · [LMX adapter: archive.lm2:5050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5050)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_10053ab7084b6456).
 
@@ -2753,7 +2753,7 @@ PendingOutput:
   archive\lzma_sdk\MtDec_Code(input_p)
   ```
 
-  Источник: [MtDec.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-186) · [Адаптер LMX: archive.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7056) · [MtDec.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-192) · [Адаптер LMX: archive.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7056)
+  Источник: [MtDec.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-186) · [LMX adapter: archive.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7056) · [MtDec.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-192) · [LMX adapter: archive.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_53230e60128dc070).
 
@@ -2769,7 +2769,7 @@ PendingOutput:
   archive\lzma_sdk\MtDec_Construct(input_p)
   ```
 
-  Источник: [MtDec.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-183) · [Адаптер LMX: archive.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7085)
+  Источник: [MtDec.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-183) · [LMX adapter: archive.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_721336b99185d769).
 
@@ -2785,7 +2785,7 @@ PendingOutput:
   archive\lzma_sdk\MtDec_Destruct(input_p)
   ```
 
-  Источник: [MtDec.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-184) · [Адаптер LMX: archive.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7085)
+  Источник: [MtDec.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-184) · [LMX adapter: archive.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7085)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_75ecb90ac962c66b).
 
@@ -2801,7 +2801,7 @@ PendingOutput:
   archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
   ```
 
-  Источник: [MtDec.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-193) · [Адаптер LMX: archive.lm2:7076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7076)
+  Источник: [MtDec.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-193) · [LMX adapter: archive.lm2:7076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_756fca6f956a5b3c).
 
@@ -2817,7 +2817,7 @@ PendingOutput:
   archive\lzma_sdk\MtDec_PrepareRead(input_p)
   ```
 
-  Источник: [MtDec.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-195) · [Адаптер LMX: archive.lm2:7067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7067)
+  Источник: [MtDec.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-195) · [LMX adapter: archive.lm2:7067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7067)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_bf4c6e3472bfa8b7).
 
@@ -2833,7 +2833,7 @@ PendingOutput:
   archive\lzma_sdk\MtDec_Read(input_p input_inLim)
   ```
 
-  Источник: [MtDec.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-196) · [Адаптер LMX: archive.lm2:5539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5539)
+  Источник: [MtDec.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-196) · [LMX adapter: archive.lm2:5539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5539)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_288615ba6cf109fe).
 
@@ -2849,7 +2849,7 @@ PendingOutput:
   archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
   ```
 
-  Источник: [Ppmd7.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-163) · [Адаптер LMX: archive.lm2:7136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7136)
+  Источник: [Ppmd7.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-163) · [LMX adapter: archive.lm2:7136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_245f2256db21757c).
 
@@ -2869,7 +2869,7 @@ PendingOutput:
 
   **Реализация C:** [Ppmd7Dec.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=ru#line-64)
 
-  Источник: [Ppmd7Dec.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=ru#line-62) · [Ppmd7.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-168) · [Адаптер LMX: archive.lm2:7136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7136)
+  Источник: [Ppmd7Dec.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=ru#line-62) · [Ppmd7.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-168) · [LMX adapter: archive.lm2:7136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_85c270961063ece7).
 
@@ -2887,7 +2887,7 @@ PendingOutput:
 
   **Реализация C:** [7zDec.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zDec.c&lang=ru#line-630)
 
-  Источник: [7z.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=ru#line-100) · [Адаптер LMX: archive.lm2:6417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6417)
+  Источник: [7z.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=ru#line-100) · [LMX adapter: archive.lm2:6417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_370a7833effae010).
 
@@ -2914,7 +2914,7 @@ PendingOutput:
 
   </details>
 
-  Источник: [Xz.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-504) · [Адаптер LMX: archive.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4467) · [Xz.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-527) · [Адаптер LMX: archive.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4467)
+  Источник: [Xz.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-504) · [LMX adapter: archive.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4467) · [Xz.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-527) · [LMX adapter: archive.lm2:4467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4467)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_299ee1d125f40022).
 
@@ -2957,7 +2957,7 @@ PendingOutput:
 
   **Реализация C:** [zstd.c:44373](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44373)
 
-  Источник: [zstd.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-164) · [Адаптер LMX: archive.lm2:15429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15429) · [zstd.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-173) · [Адаптер LMX: archive.lm2:15429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15429)
+  Источник: [zstd.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-164) · [LMX adapter: archive.lm2:15429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15429) · [zstd.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-173) · [LMX adapter: archive.lm2:15429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-15429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_ad16ae631e328c4a).
 
@@ -2991,7 +2991,7 @@ PendingOutput:
 
   **Реализация C:** [zstd.c:44358](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44358)
 
-  Источник: [zstd.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-329) · [Адаптер LMX: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998) · [zstd.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-337) · [Адаптер LMX: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998)
+  Источник: [zstd.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-329) · [LMX adapter: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998) · [zstd.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-337) · [LMX adapter: archive.lm2:14998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14998)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_bfaccc708e5dbecf).
 
@@ -3029,7 +3029,7 @@ PendingOutput:
 
   </details>
 
-  Источник: [zstd.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1605) · [Адаптер LMX: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021) · [zstd.h:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1628) · [Адаптер LMX: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021)
+  Источник: [zstd.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1605) · [LMX adapter: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021) · [zstd.h:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=ru#line-1628) · [LMX adapter: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-14021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_zstd.ru.md#method-capi_e6c5d428dab7e149).
 
@@ -3061,7 +3061,7 @@ PendingOutput:
 
   **Реализация C:** [infback.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=ru#line-191)
 
-  Источник: [infback.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=ru#line-164) · [zlib.h:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1142) · [Адаптер LMX: archive.lm2:12605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12605)
+  Источник: [infback.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=ru#line-164) · [zlib.h:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1142) · [LMX adapter: archive.lm2:12605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_57021f75b7730042).
 
@@ -3096,7 +3096,7 @@ PendingOutput:
 
   **Реализация C:** [inflate.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1229)
 
-  Источник: [zlib.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1046) · [Адаптер LMX: archive.lm2:12578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12578) · [zlib.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1073) · [Адаптер LMX: archive.lm2:12578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12578)
+  Источник: [zlib.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1046) · [LMX adapter: archive.lm2:12578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12578) · [zlib.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1073) · [LMX adapter: archive.lm2:12578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12578)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_05da648a2748092c).
 
@@ -3131,7 +3131,7 @@ PendingOutput:
 
   **Реализация C:** [inflate.c:1427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1427)
 
-  Источник: [zlib.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1017) · [Адаптер LMX: archive.lm2:13141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13141) · [zlib.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1045) · [Адаптер LMX: archive.lm2:13141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13141)
+  Источник: [zlib.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1017) · [LMX adapter: archive.lm2:13141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13141) · [zlib.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-1045) · [LMX adapter: archive.lm2:13141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13141)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_b68b4064ff145a96).
 
@@ -3158,7 +3158,7 @@ PendingOutput:
 
   **Реализация C:** [inflate.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1274)
 
-  Источник: [zlib.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-940) · [Адаптер LMX: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091) · [zlib.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-952) · [Адаптер LMX: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091)
+  Источник: [zlib.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-940) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091) · [zlib.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-952) · [LMX adapter: archive.lm2:13091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_ee375976dbb4d324).
 
@@ -3178,7 +3178,7 @@ PendingOutput:
 
   **Реализация C:** [inflate.c:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1338)
 
-  Источник: [inflate.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1330) · [zlib.h:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2045) · [Адаптер LMX: archive.lm2:13037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13037)
+  Источник: [inflate.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1330) · [zlib.h:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2045) · [LMX adapter: archive.lm2:13037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_3278cf11cf1a5cda).
 
@@ -3196,7 +3196,7 @@ PendingOutput:
 
   **Реализация C:** [inflate.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1396)
 
-  Источник: [zlib.h:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2047) · [Адаптер LMX: archive.lm2:12625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12625) · [inflate.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1396)
+  Источник: [zlib.h:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2047) · [LMX adapter: archive.lm2:12625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12625) · [inflate.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_9bb0967a4b8064e8).
 
@@ -3214,7 +3214,7 @@ PendingOutput:
 
   **Реализация C:** [inflate.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1411)
 
-  Источник: [zlib.h:2048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2048) · [Адаптер LMX: archive.lm2:12625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12625) · [inflate.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1411)
+  Источник: [zlib.h:2048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-2048) · [LMX adapter: archive.lm2:12625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12625) · [inflate.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1411)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_473ff69ba9e1e63f).
 
@@ -3230,9 +3230,9 @@ PendingOutput:
   archive\miniz\inflate(input_pStream input_flush)
   ```
 
-  **Реализация в заголовке:** [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-557) · [Адаптер LMX: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546)
+  **Реализация в заголовке:** [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-557) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546)
 
-  Источник: [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-557) · [Адаптер LMX: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546) · [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-557) · [Адаптер LMX: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546)
+  Источник: [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-557) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546) · [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-557) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_cd94906b923cea9d).
 
@@ -3252,7 +3252,7 @@ PendingOutput:
 
   **Реализация C:** [miniz.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-438)
 
-  Источник: [miniz.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-435) · [Адаптер LMX: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546) · [miniz.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-436) · [Адаптер LMX: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546)
+  Источник: [miniz.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-435) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546) · [miniz.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-436) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_0a7f37cc739377f8).
 
@@ -3272,7 +3272,7 @@ PendingOutput:
 
   **Реализация C:** [miniz_tinfl.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-187)
 
-  Источник: [miniz_tinfl.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-103) · [Адаптер LMX: archive.lm2:9720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9720) · [miniz_tinfl.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-104) · [Адаптер LMX: archive.lm2:9720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9720)
+  Источник: [miniz_tinfl.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-103) · [LMX adapter: archive.lm2:9720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9720) · [miniz_tinfl.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-104) · [LMX adapter: archive.lm2:9720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9720)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_226335b40e2a1184).
 
@@ -3290,7 +3290,7 @@ PendingOutput:
 
   **Реализация C:** [miniz_tinfl.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-729)
 
-  Источник: [miniz_tinfl.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-42) · [Адаптер LMX: archive.lm2:8454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8454)
+  Источник: [miniz_tinfl.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-42) · [LMX adapter: archive.lm2:8454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8454)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_b0f0f190f13e9c21).
 
@@ -3317,7 +3317,7 @@ PendingOutput:
 
   **Реализация C:** [miniz_tinfl.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-682)
 
-  Источник: [miniz_tinfl.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-681) · [miniz_tinfl.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-31) · [Адаптер LMX: archive.lm2:8492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8492)
+  Источник: [miniz_tinfl.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-681) · [miniz_tinfl.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-31) · [LMX adapter: archive.lm2:8492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_09ce39c7fe43d743).
 
@@ -3337,7 +3337,7 @@ PendingOutput:
 
   **Реализация C:** [miniz_tinfl.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-720)
 
-  Источник: [miniz_tinfl.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-35) · [Адаптер LMX: archive.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8752) · [miniz_tinfl.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-37) · [Адаптер LMX: archive.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8752)
+  Источник: [miniz_tinfl.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-35) · [LMX adapter: archive.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8752) · [miniz_tinfl.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.h&lang=ru#line-37) · [LMX adapter: archive.lm2:8752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8752)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_miniz.ru.md#method-capi_5dc36e2519671f9d).
 
@@ -3430,7 +3430,7 @@ PendingOutput:
 
   **Реализация C:** [inflate.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-482)
 
-  Источник: [inflate.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-400) · [zlib.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-381) · [Адаптер LMX: archive.lm2:12643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12643)
+  Источник: [inflate.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-400) · [zlib.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzlib.h&lang=ru#line-381) · [LMX adapter: archive.lm2:12643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12643)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_zlib.ru.md#method-capi_a554bff72fc1c357).
 
@@ -3451,7 +3451,7 @@ PendingOutput:
   archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
   ```
 
-  Источник: [LzmaLib.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-114) · [Адаптер LMX: archive.lm2:6440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440) · [LzmaLib.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-133) · [Адаптер LMX: archive.lm2:6440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440)
+  Источник: [LzmaLib.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-114) · [LMX adapter: archive.lm2:6440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440) · [LzmaLib.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-133) · [LMX adapter: archive.lm2:6440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440)
 
   [Полная справка](../../docs/core_catalog/bindings/help/archives_lzma_sdk.ru.md#method-capi_2c17b07ecf284df4).
 

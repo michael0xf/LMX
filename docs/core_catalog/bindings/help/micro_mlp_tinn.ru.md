@@ -61,7 +61,7 @@ ml\tinn\xtbuild(input_nips input_nhid input_nops)
 
 **Реализация C:** [Tinn.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-112)
 
-Источник: [Tinn.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:7489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7489)
+Источник: [Tinn.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-32) · [LMX adapter: ml.lm2:7489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7489)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -89,7 +89,7 @@ ml\tinn\xtfree(input_arg1)
 
 **Реализация C:** [Tinn.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-161)
 
-Источник: [Tinn.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:7470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7470)
+Источник: [Tinn.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-38) · [LMX adapter: ml.lm2:7470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7470)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -119,7 +119,7 @@ ml\tinn\xtload(input_path)
 
 **Реализация C:** [Tinn.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-143)
 
-Источник: [Tinn.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:7479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7479)
+Источник: [Tinn.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-36) · [LMX adapter: ml.lm2:7479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7479)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -150,7 +150,7 @@ ml\tinn\xtpredict(input_arg1 input_in)
 
 **Реализация C:** [Tinn.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-97)
 
-Источник: [Tinn.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-28) · [Адаптер LMX: ml.lm2:7512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7512)
+Источник: [Tinn.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-28) · [LMX adapter: ml.lm2:7512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7512)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -216,7 +216,7 @@ ml\tinn\xtprint(input_arr input_size)
 
 **Реализация C:** [Tinn.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-170)
 
-Источник: [Tinn.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-169) · [Tinn.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:7539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7539)
+Источник: [Tinn.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-169) · [Tinn.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-40) · [LMX adapter: ml.lm2:7539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7539)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -245,7 +245,7 @@ ml\tinn\xtsave(input_arg1 input_path)
 
 **Реализация C:** [Tinn.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-131)
 
-Источник: [Tinn.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:7501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7501)
+Источник: [Tinn.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-34) · [LMX adapter: ml.lm2:7501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7501)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
@@ -278,6 +278,6 @@ ml\tinn\xttrain(input_arg1 input_in input_tg input_rate)
 
 **Реализация C:** [Tinn.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.c&lang=ru#line-104)
 
-Источник: [Tinn.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-30) · [Адаптер LMX: ml.lm2:7524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7524)
+Источник: [Tinn.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinn%2FTinn.h&lang=ru#line-30) · [LMX adapter: ml.lm2:7524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-7524)
 
 [По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)

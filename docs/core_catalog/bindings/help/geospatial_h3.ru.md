@@ -64,7 +64,7 @@ geo\h3\areNeighborCells(input_origin input_destination input_out)
 
 **Реализация C:** [directedEdge.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-38)
 
-Источник: [h3api.h.in:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-699) · [Адаптер LMX: geo.lm2:2746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2746)
+Источник: [h3api.h.in:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-699) · [LMX adapter: geo.lm2:2746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2746)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -95,7 +95,7 @@ geo\h3\cellAreaKm2(input_h input_out)
 
 **Реализация C:** [area.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=ru#line-210)
 
-Источник: [h3api.h.in:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-405) · [Адаптер LMX: geo.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3129)
+Источник: [h3api.h.in:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-405) · [LMX adapter: geo.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3129)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -126,7 +126,7 @@ geo\h3\cellAreaM2(input_h input_out)
 
 **Реализация C:** [area.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=ru#line-225)
 
-Источник: [h3api.h.in:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-408) · [Адаптер LMX: geo.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3129)
+Источник: [h3api.h.in:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-408) · [LMX adapter: geo.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3129)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -157,7 +157,7 @@ geo\h3\cellAreaRads2(input_h input_out)
 
 **Реализация C:** [area.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=ru#line-120)
 
-Источник: [h3api.h.in:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-401) · [Адаптер LMX: geo.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3129)
+Источник: [h3api.h.in:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-401) · [LMX adapter: geo.lm2:3129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3129)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -208,7 +208,7 @@ geo\h3\cellToBoundary(input_h3 input_gp)
 
 **Реализация C:** [h3Index.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1211)
 
-Источник: [h3api.h.in:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-251) · [Адаптер LMX: geo.lm2:2970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2970) · [index.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=ru#line-40)
+Источник: [h3api.h.in:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-251) · [LMX adapter: geo.lm2:2970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2970) · [index.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=ru#line-40)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -240,7 +240,7 @@ geo\h3\cellToCenterChild(input_h input_childRes input_child)
 
 **Реализация C:** [h3Index.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-536)
 
-Источник: [h3api.h.in:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-616) · [Адаптер LMX: geo.lm2:2799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2799)
+Источник: [h3api.h.in:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-616) · [LMX adapter: geo.lm2:2799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2799)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -272,7 +272,7 @@ geo\h3\cellToChildPos(input_child input_parentRes input_out)
 
 **Реализация C:** [h3Index.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1387)
 
-Источник: [h3api.h.in:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-626) · [Адаптер LMX: geo.lm2:2932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2932)
+Источник: [h3api.h.in:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-626) · [LMX adapter: geo.lm2:2932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2932)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -304,7 +304,7 @@ geo\h3\cellToChildren(input_h input_childRes input_children)
 
 **Реализация C:** [h3Index.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-499)
 
-Источник: [h3api.h.in:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-606) · [Адаптер LMX: geo.lm2:2812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2812)
+Источник: [h3api.h.in:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-606) · [LMX adapter: geo.lm2:2812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2812)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -336,7 +336,7 @@ geo\h3\cellToChildrenSize(input_h input_childRes input_out)
 
 **Реализация C:** [h3Index.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-460)
 
-Источник: [h3api.h.in:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-602) · [Адаптер LMX: geo.lm2:2945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2945)
+Источник: [h3api.h.in:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-602) · [LMX adapter: geo.lm2:2945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2945)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -386,7 +386,7 @@ geo\h3\cellToLatLng(input_h3 input_g)
 
 **Реализация C:** [h3Index.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1195)
 
-Источник: [h3api.h.in:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-243) · [Адаптер LMX: geo.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3053) · [index.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=ru#line-54)
+Источник: [h3api.h.in:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-243) · [LMX adapter: geo.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3053) · [index.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=ru#line-54)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -419,7 +419,7 @@ geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
 
 **Реализация C:** [localij.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-536)
 
-Источник: [h3api.h.in:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-853) · [Адаптер LMX: geo.lm2:2784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2784)
+Источник: [h3api.h.in:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-853) · [LMX adapter: geo.lm2:2784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2784)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -451,7 +451,7 @@ geo\h3\cellToParent(input_h input_parentRes input_parent)
 
 **Реализация C:** [h3Index.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-416)
 
-Источник: [h3api.h.in:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-592) · [Адаптер LMX: geo.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2825)
+Источник: [h3api.h.in:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-592) · [LMX adapter: geo.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2825)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -511,7 +511,7 @@ geo\h3\cellToVertex(input_origin input_vertexNum input_out)
 
 **Реализация C:** [vertex.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-213)
 
-Источник: [h3api.h.in:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-788) · [Адаптер LMX: geo.lm2:2872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2872)
+Источник: [h3api.h.in:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-788) · [LMX adapter: geo.lm2:2872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2872)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -542,7 +542,7 @@ geo\h3\cellToVertexes(input_origin input_vertexes)
 
 **Реализация C:** [vertex.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-301)
 
-Источник: [h3api.h.in:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-797) · [Адаптер LMX: geo.lm2:3028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3028)
+Источник: [h3api.h.in:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-797) · [LMX adapter: geo.lm2:3028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3028)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -594,7 +594,7 @@ geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
 
 **Реализация C:** [directedEdge.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-132)
 
-Источник: [h3api.h.in:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-709) · [Адаптер LMX: geo.lm2:2721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2721) · [edge.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=ru#line-30)
+Источник: [h3api.h.in:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-709) · [LMX adapter: geo.lm2:2721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2721) · [edge.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=ru#line-30)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -626,7 +626,7 @@ geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
 
 **Реализация C:** [algos.c:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-1193)
 
-Источник: [h3api.h.in:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-343) · [Адаптер LMX: geo.lm2:3405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3405)
+Источник: [h3api.h.in:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-343) · [LMX adapter: geo.lm2:3405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3405)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -659,7 +659,7 @@ geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
 
 **Реализация C:** [h3Index.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1467)
 
-Источник: [h3api.h.in:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-636) · [Адаптер LMX: geo.lm2:3183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3183)
+Источник: [h3api.h.in:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-636) · [LMX adapter: geo.lm2:3183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3183)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -711,7 +711,7 @@ geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
 
 **Реализация C:** [h3Index.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-556)
 
-Источник: [h3api.h.in:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-645) · [Адаптер LMX: geo.lm2:3419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3419) · [compactCells.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=ru#line-38)
+Источник: [h3api.h.in:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-645) · [LMX adapter: geo.lm2:3419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3419) · [compactCells.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=ru#line-38)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -744,7 +744,7 @@ geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
 
 **Реализация C:** [h3Index.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-135)
 
-Источник: [h3api.h.in:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-545) · [Адаптер LMX: geo.lm2:3199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3199)
+Источник: [h3api.h.in:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-545) · [LMX adapter: geo.lm2:3199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3199)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -794,7 +794,7 @@ geo\h3\degsToRads(input_degrees)
 
 **Реализация C:** [latLng.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-101)
 
-Источник: [h3api.h.in:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-356) · [Адаптер LMX: geo.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2702) · [index.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=ru#line-28)
+Источник: [h3api.h.in:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-356) · [LMX adapter: geo.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2702) · [index.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=ru#line-28)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -824,7 +824,7 @@ geo\h3\describeH3Error(input_err)
 
 **Реализация C:** [h3Index.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-74)
 
-Источник: [h3api.h.in:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-121) · [Адаптер LMX: geo.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2639)
+Источник: [h3api.h.in:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-121) · [LMX adapter: geo.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2639)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -852,7 +852,7 @@ geo\h3\destroyLinkedMultiPolygon(input_polygon)
 
 **Реализация C:** [linkedGeo.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlinkedGeo.c&lang=ru#line-112)
 
-Источник: [h3api.h.in:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-348) · [Адаптер LMX: geo.lm2:3471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3471)
+Источник: [h3api.h.in:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-348) · [LMX adapter: geo.lm2:3471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3471)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -903,7 +903,7 @@ geo\h3\directedEdgeToBoundary(input_edge input_gb)
 
 **Реализация C:** [directedEdge.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-258)
 
-Источник: [h3api.h.in:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-770) · [Адаптер LMX: geo.lm2:2959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2959) · [edge.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=ru#line-34)
+Источник: [h3api.h.in:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-770) · [LMX adapter: geo.lm2:2959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2959) · [edge.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=ru#line-34)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -934,7 +934,7 @@ geo\h3\directedEdgeToCells(input_edge input_originDestination)
 
 **Реализация C:** [directedEdge.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-214)
 
-Источник: [h3api.h.in:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-750) · [Адаптер LMX: geo.lm2:2982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2982)
+Источник: [h3api.h.in:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-750) · [LMX adapter: geo.lm2:2982](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2982)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -965,7 +965,7 @@ geo\h3\edgeLengthKm(input_edge input_length)
 
 **Реализация C:** [latLng.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-318)
 
-Источник: [h3api.h.in:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-430) · [Адаптер LMX: geo.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3106)
+Источник: [h3api.h.in:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-430) · [LMX adapter: geo.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3106)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -996,7 +996,7 @@ geo\h3\edgeLengthM(input_edge input_length)
 
 **Реализация C:** [latLng.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-331)
 
-Источник: [h3api.h.in:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-433) · [Адаптер LMX: geo.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3106)
+Источник: [h3api.h.in:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-433) · [LMX adapter: geo.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3106)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1027,7 +1027,7 @@ geo\h3\edgeLengthRads(input_edge input_length)
 
 **Реализация C:** [latLng.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-294)
 
-Источник: [h3api.h.in:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-427) · [Адаптер LMX: geo.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3106)
+Источник: [h3api.h.in:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-427) · [LMX adapter: geo.lm2:3106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3106)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1059,7 +1059,7 @@ geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
 
 **Реализация C:** [vertex.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-327)
 
-Источник: [h3api.h.in:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-806) · [Адаптер LMX: geo.lm2:3040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3040)
+Источник: [h3api.h.in:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-806) · [LMX adapter: geo.lm2:3040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3040)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1100,7 +1100,7 @@ int: measured := geo\h3\getBaseCellNumber(h), atLeast16 := measured >= 16
 
 **Реализация C:** [h3Index.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-98)
 
-Источник: [h3api.h.in:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-524) · [Адаптер LMX: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
+Источник: [h3api.h.in:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-524) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1131,7 +1131,7 @@ geo\h3\getDirectedEdgeDestination(input_edge input_out)
 
 **Реализация C:** [directedEdge.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-172)
 
-Источник: [h3api.h.in:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-739) · [Адаптер LMX: geo.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2994)
+Источник: [h3api.h.in:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-739) · [LMX adapter: geo.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2994)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1162,7 +1162,7 @@ geo\h3\getDirectedEdgeOrigin(input_edge input_out)
 
 **Реализация C:** [directedEdge.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-156)
 
-Источник: [h3api.h.in:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-729) · [Адаптер LMX: geo.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2994)
+Источник: [h3api.h.in:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-729) · [LMX adapter: geo.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2994)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1193,7 +1193,7 @@ geo\h3\getHexagonAreaAvgKm2(input_res input_out)
 
 **Реализация C:** [latLng.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-223)
 
-Источник: [h3api.h.in:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-390) · [Адаптер LMX: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
+Источник: [h3api.h.in:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-390) · [LMX adapter: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1224,7 +1224,7 @@ geo\h3\getHexagonAreaAvgM2(input_res input_out)
 
 **Реализация C:** [latLng.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-238)
 
-Источник: [h3api.h.in:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-393) · [Адаптер LMX: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
+Источник: [h3api.h.in:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-393) · [LMX adapter: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1255,7 +1255,7 @@ geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
 
 **Реализация C:** [latLng.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-253)
 
-Источник: [h3api.h.in:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-416) · [Адаптер LMX: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
+Источник: [h3api.h.in:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-416) · [LMX adapter: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1302,7 +1302,7 @@ ReadGetHexagonEdgeLengthAvgM:
 
 **Реализация C:** [latLng.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-266)
 
-Источник: [h3api.h.in:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-419) · [Адаптер LMX: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
+Источник: [h3api.h.in:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-419) · [LMX adapter: geo.lm2:3226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3226)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1333,7 +1333,7 @@ geo\h3\getIcosahedronFaces(input_h3 input_out)
 
 **Реализация C:** [h3Index.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1249)
 
-Источник: [h3api.h.in:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-691) · [Адаптер LMX: geo.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3153)
+Источник: [h3api.h.in:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-691) · [LMX adapter: geo.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3153)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1365,7 +1365,7 @@ geo\h3\getIndexDigit(input_h input_res input_out)
 
 **Реализация C:** [h3Index.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-116)
 
-Источник: [h3api.h.in:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-535) · [Адаптер LMX: geo.lm2:2918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2918)
+Источник: [h3api.h.in:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-535) · [LMX adapter: geo.lm2:2918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2918)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1396,7 +1396,7 @@ geo\h3\getNumCells(input_res input_out)
 
 **Реализация C:** [latLng.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-279)
 
-Источник: [h3api.h.in:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-482) · [Адаптер LMX: geo.lm2:3273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3273)
+Источник: [h3api.h.in:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-482) · [LMX adapter: geo.lm2:3273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3273)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1427,7 +1427,7 @@ geo\h3\getPentagons(input_res input_out)
 
 **Реализация C:** [h3Index.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1337)
 
-Источник: [h3api.h.in:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-504) · [Адаптер LMX: geo.lm2:3214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3214)
+Источник: [h3api.h.in:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-504) · [LMX adapter: geo.lm2:3214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3214)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1457,7 +1457,7 @@ geo\h3\getRes0Cells(input_out)
 
 **Реализация C:** [baseCells.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=ru#line-931)
 
-Источник: [h3api.h.in:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-493) · [Адаптер LMX: geo.lm2:3461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3461)
+Источник: [h3api.h.in:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-493) · [LMX adapter: geo.lm2:3461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3461)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1487,7 +1487,7 @@ geo\h3\getResolution(input_h)
 
 **Реализация C:** [h3Index.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-87)
 
-Источник: [h3api.h.in:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-513) · [Адаптер LMX: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
+Источник: [h3api.h.in:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-513) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1518,7 +1518,7 @@ geo\h3\greatCircleDistanceKm(input_a input_b)
 
 **Реализация C:** [latLng.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-199)
 
-Источник: [h3api.h.in:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-377) · [Адаптер LMX: geo.lm2:3481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3481)
+Источник: [h3api.h.in:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-377) · [LMX adapter: geo.lm2:3481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3481)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1549,7 +1549,7 @@ geo\h3\greatCircleDistanceM(input_a input_b)
 
 **Реализация C:** [latLng.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-211)
 
-Источник: [h3api.h.in:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-381) · [Адаптер LMX: geo.lm2:3481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3481)
+Источник: [h3api.h.in:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-381) · [LMX adapter: geo.lm2:3481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3481)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1580,7 +1580,7 @@ geo\h3\greatCircleDistanceRads(input_a input_b)
 
 **Реализация C:** [latLng.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-171)
 
-Источник: [h3api.h.in:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-372) · [Адаптер LMX: geo.lm2:3481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3481)
+Источник: [h3api.h.in:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-372) · [LMX adapter: geo.lm2:3481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3481)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1632,7 +1632,7 @@ geo\h3\gridDisk(input_origin input_k input_out)
 
 **Реализация C:** [algos.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-201)
 
-Источник: [h3api.h.in:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-281) · [Адаптер LMX: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838) · [neighbors.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=ru#line-33)
+Источник: [h3api.h.in:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-281) · [LMX adapter: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838) · [neighbors.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=ru#line-33)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1665,7 +1665,7 @@ geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
 
 **Реализация C:** [algos.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-222)
 
-Источник: [h3api.h.in:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-290) · [Адаптер LMX: geo.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2886)
+Источник: [h3api.h.in:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-290) · [LMX adapter: geo.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2886)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1698,7 +1698,7 @@ geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
 
 **Реализация C:** [algos.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-328)
 
-Источник: [h3api.h.in:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-273) · [Адаптер LMX: geo.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2886)
+Источник: [h3api.h.in:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-273) · [LMX adapter: geo.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2886)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1731,7 +1731,7 @@ geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
 
 **Реализация C:** [algos.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-671)
 
-Источник: [h3api.h.in:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-267) · [Адаптер LMX: geo.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2886)
+Источник: [h3api.h.in:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-267) · [LMX adapter: geo.lm2:2886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2886)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1763,7 +1763,7 @@ geo\h3\gridDiskUnsafe(input_origin input_k input_out)
 
 **Реализация C:** [algos.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-649)
 
-Источник: [h3api.h.in:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-262) · [Адаптер LMX: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838)
+Источник: [h3api.h.in:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-262) · [LMX adapter: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1796,7 +1796,7 @@ geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
 
 **Реализация C:** [algos.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-767)
 
-Источник: [h3api.h.in:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-277) · [Адаптер LMX: geo.lm2:3285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3285)
+Источник: [h3api.h.in:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-277) · [LMX adapter: geo.lm2:3285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3285)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1848,7 +1848,7 @@ geo\h3\gridDistance(input_origin input_h3 input_distance)
 
 **Реализация C:** [localij.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-597)
 
-Источник: [h3api.h.in:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-831) · [Адаптер LMX: geo.lm2:2759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2759) · [distance.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=ru#line-65)
+Источник: [h3api.h.in:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-831) · [LMX adapter: geo.lm2:2759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2759) · [distance.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=ru#line-65)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1880,7 +1880,7 @@ geo\h3\gridPathCells(input_start input_end input_out)
 
 **Реализация C:** [localij.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-768)
 
-Источник: [h3api.h.in:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-844) · [Адаптер LMX: geo.lm2:2733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2733)
+Источник: [h3api.h.in:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-844) · [LMX adapter: geo.lm2:2733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2733)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1912,7 +1912,7 @@ geo\h3\gridPathCellsSize(input_start input_end input_size)
 
 **Реализация C:** [localij.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-624)
 
-Источник: [h3api.h.in:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-840) · [Адаптер LMX: geo.lm2:2771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2771)
+Источник: [h3api.h.in:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-840) · [LMX adapter: geo.lm2:2771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2771)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1944,7 +1944,7 @@ geo\h3\gridRing(input_origin input_k input_out)
 
 **Реализация C:** [algos.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-369)
 
-Источник: [h3api.h.in:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-305) · [Адаптер LMX: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838)
+Источник: [h3api.h.in:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-305) · [LMX adapter: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -1976,7 +1976,7 @@ geo\h3\gridRingUnsafe(input_origin input_k input_out)
 
 **Реализация C:** [algos.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-797)
 
-Источник: [h3api.h.in:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-302) · [Адаптер LMX: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838)
+Источник: [h3api.h.in:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-302) · [LMX adapter: geo.lm2:2838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2838)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2008,7 +2008,7 @@ geo\h3\h3ToString(input_h input_str input_sz)
 
 **Реализация C:** [h3Index.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-196)
 
-Источник: [h3api.h.in:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-562) · [Адаптер LMX: geo.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3076)
+Источник: [h3api.h.in:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-562) · [LMX adapter: geo.lm2:3076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3076)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2038,7 +2038,7 @@ geo\h3\isPentagon(input_h)
 
 **Реализация C:** [h3Index.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-845)
 
-Источник: [h3api.h.in:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-680) · [Адаптер LMX: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
+Источник: [h3api.h.in:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-680) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2068,7 +2068,7 @@ geo\h3\isResClassIII(input_h)
 
 **Реализация C:** [h3Index.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-838)
 
-Источник: [h3api.h.in:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-672) · [Адаптер LMX: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
+Источник: [h3api.h.in:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-672) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2098,7 +2098,7 @@ geo\h3\isValidCell(input_h)
 
 **Реализация C:** [h3Index.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-343)
 
-Источник: [h3api.h.in:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-572) · [Адаптер LMX: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
+Источник: [h3api.h.in:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-572) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2128,7 +2128,7 @@ geo\h3\isValidDirectedEdge(input_edge)
 
 **Реализация C:** [directedEdge.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-189)
 
-Источник: [h3api.h.in:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-719) · [Адаптер LMX: geo.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2649)
+Источник: [h3api.h.in:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-719) · [LMX adapter: geo.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2649)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2158,7 +2158,7 @@ geo\h3\isValidIndex(input_h)
 
 **Реализация C:** [h3Index.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-388)
 
-Источник: [h3api.h.in:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-583) · [Адаптер LMX: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
+Источник: [h3api.h.in:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-583) · [LMX adapter: geo.lm2:2658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2658)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2199,7 +2199,7 @@ int: observed := geo\h3\isValidVertex(vertex), matches := observed = expected
 
 **Реализация C:** [vertex.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-396)
 
-Источник: [h3api.h.in:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-823) · [Адаптер LMX: geo.lm2:2692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2692)
+Источник: [h3api.h.in:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-823) · [LMX adapter: geo.lm2:2692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2692)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2251,7 +2251,7 @@ geo\h3\latLngToCell(input_g input_res input_out)
 
 **Реализация C:** [h3Index.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1042)
 
-Источник: [h3api.h.in:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-234) · [Адаптер LMX: geo.lm2:3433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3433) · [index.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=ru#line-32)
+Источник: [h3api.h.in:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-234) · [LMX adapter: geo.lm2:3433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3433) · [index.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Findex.c&lang=ru#line-32)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2284,7 +2284,7 @@ geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
 
 **Реализация C:** [localij.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-570)
 
-Источник: [h3api.h.in:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-862) · [Адаптер LMX: geo.lm2:3090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3090)
+Источник: [h3api.h.in:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-862) · [LMX adapter: geo.lm2:3090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3090)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2315,7 +2315,7 @@ geo\h3\maxFaceCount(input_h3 input_out)
 
 **Реализация C:** [h3Index.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1233)
 
-Источник: [h3api.h.in:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-688) · [Адаптер LMX: geo.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3153)
+Источник: [h3api.h.in:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-688) · [LMX adapter: geo.lm2:3153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3153)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2366,7 +2366,7 @@ geo\h3\maxGridDiskSize(input_k input_out)
 
 **Реализация C:** [algos.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-169)
 
-Источник: [h3api.h.in:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-259) · [Адаптер LMX: geo.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3256) · [neighbors.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=ru#line-31)
+Источник: [h3api.h.in:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-259) · [LMX adapter: geo.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3256) · [neighbors.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fneighbors.c&lang=ru#line-31)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2397,7 +2397,7 @@ geo\h3\maxGridRingSize(input_k input_out)
 
 **Реализация C:** [algos.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-345)
 
-Источник: [h3api.h.in:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-299) · [Адаптер LMX: geo.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3256)
+Источник: [h3api.h.in:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-299) · [LMX adapter: geo.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3256)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2448,7 +2448,7 @@ ReadMaxPolygonToCellsSize:
 
 **Реализация C:** [algos.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-880)
 
-Источник: [h3api.h.in:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-313) · [Адаптер LMX: geo.lm2:3336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3336)
+Источник: [h3api.h.in:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-313) · [LMX adapter: geo.lm2:3336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3336)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2481,7 +2481,7 @@ geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags inp
 
 **Реализация C:** [polyfill.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=ru#line-732)
 
-Источник: [h3api.h.in:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-329) · [Адаптер LMX: geo.lm2:3352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3352)
+Источник: [h3api.h.in:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-329) · [LMX adapter: geo.lm2:3352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3352)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2512,7 +2512,7 @@ geo\h3\originToDirectedEdges(input_origin input_edges)
 
 **Реализация C:** [directedEdge.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-234)
 
-Источник: [h3api.h.in:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-761) · [Адаптер LMX: geo.lm2:3017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3017)
+Источник: [h3api.h.in:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-761) · [LMX adapter: geo.lm2:3017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3017)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2540,7 +2540,7 @@ geo\h3\pentagonCount()
 
 **Реализация C:** [h3Index.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1329)
 
-Источник: [h3api.h.in:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-501) · [Адаптер LMX: geo.lm2:3446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3446)
+Источник: [h3api.h.in:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-501) · [LMX adapter: geo.lm2:3446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3446)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2573,7 +2573,7 @@ geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
 
 **Реализация C:** [algos.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-1004)
 
-Источник: [h3api.h.in:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-318) · [Адаптер LMX: geo.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3319)
+Источник: [h3api.h.in:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-318) · [LMX adapter: geo.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3319)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2607,7 +2607,7 @@ geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size
 
 **Реализация C:** [polyfill.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=ru#line-700)
 
-Источник: [h3api.h.in:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-333) · [Адаптер LMX: geo.lm2:3300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3300)
+Источник: [h3api.h.in:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-333) · [LMX adapter: geo.lm2:3300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3300)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2668,7 +2668,7 @@ double: latitude := 0.785398163397, degrees := geo\h3\radsToDegs(latitude)
 
 **Реализация C:** [latLng.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-109)
 
-Источник: [h3api.h.in:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-364) · [Адаптер LMX: geo.lm2:2711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2711) · [edge.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=ru#line-37)
+Источник: [h3api.h.in:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-364) · [LMX adapter: geo.lm2:2711](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2711) · [edge.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fedge.c&lang=ru#line-37)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2696,7 +2696,7 @@ geo\h3\res0CellCount()
 
 **Реализация C:** [baseCells.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=ru#line-922)
 
-Источник: [h3api.h.in:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-490) · [Адаптер LMX: geo.lm2:3446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3446)
+Источник: [h3api.h.in:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-490) · [LMX adapter: geo.lm2:3446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3446)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2727,7 +2727,7 @@ geo\h3\reverseDirectedEdge(input_edge input_out)
 
 **Реализация C:** [directedEdge.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-301)
 
-Источник: [h3api.h.in:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-780) · [Адаптер LMX: geo.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2994)
+Источник: [h3api.h.in:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-780) · [LMX adapter: geo.lm2:2994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2994)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2778,7 +2778,7 @@ geo\h3\stringToH3(input_str input_out)
 
 **Реализация C:** [h3Index.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-179)
 
-Источник: [h3api.h.in:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-554) · [Адаптер LMX: geo.lm2:3171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3171) · [distance.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=ru#line-54)
+Источник: [h3api.h.in:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-554) · [LMX adapter: geo.lm2:3171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3171) · [distance.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2Fdistance.c&lang=ru#line-54)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2832,7 +2832,7 @@ geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_n
 
 **Реализация C:** [h3Index.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-779)
 
-Источник: [h3api.h.in:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-661) · [Адаптер LMX: geo.lm2:3386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3386) · [compactCells.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=ru#line-58)
+Источник: [h3api.h.in:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-661) · [LMX adapter: geo.lm2:3386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3386) · [compactCells.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=ru#line-58)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2885,7 +2885,7 @@ geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_
 
 **Реализация C:** [h3Index.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-806)
 
-Источник: [h3api.h.in:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-656) · [Адаптер LMX: geo.lm2:3369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3369) · [compactCells.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=ru#line-54)
+Источник: [h3api.h.in:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-656) · [LMX adapter: geo.lm2:3369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3369) · [compactCells.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fh3%2Fexamples%2FcompactCells.c&lang=ru#line-54)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
@@ -2916,6 +2916,6 @@ geo\h3\vertexToLatLng(input_vertex input_point)
 
 **Реализация C:** [vertex.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-364)
 
-Источник: [h3api.h.in:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-815) · [Адаптер LMX: geo.lm2:3064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3064)
+Источник: [h3api.h.in:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Finclude%2Fh3api.h.in&lang=ru#line-815) · [LMX adapter: geo.lm2:3064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3064)
 
 [По теме: Как spatial grids и R-trees находят близкие объекты](../../../../html/read.html?doc=html/reading/spatial-index.ru.md&lang=ru)

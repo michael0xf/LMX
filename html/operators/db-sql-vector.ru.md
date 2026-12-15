@@ -4,13 +4,13 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `db\sql\vector`.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/db.lm2#L31104) | Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite. |
+| sqlite-vec | [Справка](../../docs/core_catalog/bindings/sqlite_vec_sqlite_vec.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/db.lm2#L31104) | Добавление векторных функций и модулей виртуальных таблиц vec0/vec_each в соединение SQLite. |
 
 <a id="purpose-operations"></a>
 ## Векторный поиск в SQL
@@ -31,7 +31,7 @@
 
   **Реализация C:** [sqlite-vec.c:10064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=ru#line-10064)
 
-  Источник: [sqlite-vec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [Адаптер LMX: db.lm2:31108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31108)
+  Источник: [sqlite-vec.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.h&lang=ru#line-34) · [LMX adapter: db.lm2:31108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-31108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.ru.md#method-capi_ed587c8c4b279f1f).
 

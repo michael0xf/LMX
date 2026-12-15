@@ -4,15 +4,15 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `math.spline`.
 
 Сплайн задаётся степенью, размерностью, узлами и контрольными точками. Сначала создайте или интерполируйте сплайн, затем вычисляйте значения и производные; объект результата вычисления освобождается отдельно от самого сплайна.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| TinySpline | [Справка](../../docs/core_catalog/bindings/base_tinyspline.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L37204) | Построение и вычисление B-сплайнов, операции с узлами и контрольными точками. |
+| TinySpline | [Справка](../../docs/core_catalog/bindings/base_tinyspline.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L37204) | Построение и вычисление B-сплайнов, операции с узлами и контрольными точками. |
 
 ## Содержание
 
@@ -69,7 +69,7 @@
 
   **Реализация C:** [tinyspline.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1419)
 
-  Источник: [tinyspline.h:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1817) · [Адаптер LMX: math.lm2:37739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37739) · [tinyspline.h:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1873) · [Адаптер LMX: math.lm2:37739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37739)
+  Источник: [tinyspline.h:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1817) · [LMX adapter: math.lm2:37739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37739) · [tinyspline.h:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1873) · [LMX adapter: math.lm2:37739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37739)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_a837e2c0527b211c).
 
@@ -112,7 +112,7 @@
 
   **Реализация C:** [tinyspline.c:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1338)
 
-  Источник: [tinyspline.h:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1721) · [Адаптер LMX: math.lm2:37694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37694) · [tinyspline.h:1741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1741) · [Адаптер LMX: math.lm2:37694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37694)
+  Источник: [tinyspline.h:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1721) · [LMX adapter: math.lm2:37694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37694) · [tinyspline.h:1741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1741) · [LMX adapter: math.lm2:37694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37694)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_37afc99e7f92c7fc).
 
@@ -174,7 +174,7 @@
 
   **Реализация C:** [tinyspline.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1356)
 
-  Источник: [tinyspline.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1746) · [Адаптер LMX: math.lm2:37344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37344) · [tinyspline.h:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1777) · [Адаптер LMX: math.lm2:37344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37344)
+  Источник: [tinyspline.h:1746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1746) · [LMX adapter: math.lm2:37344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37344) · [tinyspline.h:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1777) · [LMX adapter: math.lm2:37344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37344)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_a0ea985dde9d99b2).
 
@@ -197,7 +197,7 @@
 
   **Реализация C:** [tinyspline.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-294)
 
-  Источник: [tinyspline.h:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-960) · [Адаптер LMX: math.lm2:37544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37544) · [tinyspline.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-977) · [Адаптер LMX: math.lm2:37544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37544)
+  Источник: [tinyspline.h:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-960) · [LMX adapter: math.lm2:37544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37544) · [tinyspline.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-977) · [LMX adapter: math.lm2:37544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37544)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_5170e724aa0e6df2).
 
@@ -229,7 +229,7 @@
 
   **Реализация C:** [tinyspline.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1393)
 
-  Источник: [tinyspline.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1783) · [Адаптер LMX: math.lm2:37507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37507) · [tinyspline.h:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1811) · [Адаптер LMX: math.lm2:37507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37507)
+  Источник: [tinyspline.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1783) · [LMX adapter: math.lm2:37507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37507) · [tinyspline.h:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1811) · [LMX adapter: math.lm2:37507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_fac91a60d66a3c93).
 
@@ -299,7 +299,7 @@
 
   **Реализация C:** [tinyspline.c:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1988)
 
-  Источник: [tinyspline.h:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2175) · [Адаптер LMX: math.lm2:37608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37608) · [tinyspline.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2228) · [Адаптер LMX: math.lm2:37608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37608)
+  Источник: [tinyspline.h:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2175) · [LMX adapter: math.lm2:37608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37608) · [tinyspline.h:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2228) · [LMX adapter: math.lm2:37608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37608)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_cc7b674cff9a5f6d).
 
@@ -348,7 +348,7 @@
 
   **Реализация C:** [tinyspline.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-368)
 
-  Источник: [tinyspline.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1039) · [Адаптер LMX: math.lm2:38143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38143) · [tinyspline.h:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1061) · [Адаптер LMX: math.lm2:38143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38143)
+  Источник: [tinyspline.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1039) · [LMX adapter: math.lm2:38143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38143) · [tinyspline.h:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1061) · [LMX adapter: math.lm2:38143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_af9820033ee8c061).
 
@@ -380,7 +380,7 @@
 
   **Реализация C:** [tinyspline.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-247)
 
-  Источник: [tinyspline.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-874) · [Адаптер LMX: math.lm2:38125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38125) · [tinyspline.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-894) · [Адаптер LMX: math.lm2:38125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38125)
+  Источник: [tinyspline.h:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-874) · [LMX adapter: math.lm2:38125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38125) · [tinyspline.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-894) · [LMX adapter: math.lm2:38125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_82a94117953eb0b9).
 
@@ -403,7 +403,7 @@
 
   **Реализация C:** [tinyspline.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-220)
 
-  Источник: [tinyspline.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-827) · [Адаптер LMX: math.lm2:37487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37487) · [tinyspline.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-850) · [Адаптер LMX: math.lm2:37487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37487)
+  Источник: [tinyspline.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-827) · [LMX adapter: math.lm2:37487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37487) · [tinyspline.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-850) · [LMX adapter: math.lm2:37487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37487)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_e19fa71767afcd8f).
 
@@ -426,7 +426,7 @@
 
   **Реализация C:** [tinyspline.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-208)
 
-  Источник: [tinyspline.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-807) · [Адаптер LMX: math.lm2:37408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37408) · [tinyspline.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-823) · [Адаптер LMX: math.lm2:37408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37408)
+  Источник: [tinyspline.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-807) · [LMX adapter: math.lm2:37408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37408) · [tinyspline.h:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-823) · [LMX adapter: math.lm2:37408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37408)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_6f87a8888e8bc9cd).
 
@@ -448,7 +448,7 @@
 
   **Реализация C:** [tinyspline.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-202)
 
-  Источник: [tinyspline.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-789) · [Адаптер LMX: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298) · [tinyspline.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-805) · [Адаптер LMX: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298)
+  Источник: [tinyspline.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-789) · [LMX adapter: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298) · [tinyspline.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-805) · [LMX adapter: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_84de9b6415bcccab).
 
@@ -478,7 +478,7 @@
 
   **Реализация C:** [tinyspline.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1896)
 
-  Источник: [tinyspline.h:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2094) · [Адаптер LMX: math.lm2:37562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37562) · [tinyspline.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2119) · [Адаптер LMX: math.lm2:37562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37562)
+  Источник: [tinyspline.h:2094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2094) · [LMX adapter: math.lm2:37562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37562) · [tinyspline.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2119) · [LMX adapter: math.lm2:37562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37562)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_3187c083f3c9565d).
 
@@ -505,7 +505,7 @@
 
   **Реализация C:** [tinyspline.c:2211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2211)
 
-  Источник: [tinyspline.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2234) · [Адаптер LMX: math.lm2:37713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37713) · [tinyspline.h:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2264) · [Адаптер LMX: math.lm2:37713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37713)
+  Источник: [tinyspline.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2234) · [LMX adapter: math.lm2:37713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37713) · [tinyspline.h:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2264) · [LMX adapter: math.lm2:37713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0e97972d6b897f17).
 
@@ -528,7 +528,7 @@
 
   **Реализация C:** [tinyspline.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-282)
 
-  Источник: [tinyspline.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-940) · [Адаптер LMX: math.lm2:37424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37424) · [tinyspline.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-956) · [Адаптер LMX: math.lm2:37424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37424)
+  Источник: [tinyspline.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-940) · [LMX adapter: math.lm2:37424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37424) · [tinyspline.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-956) · [LMX adapter: math.lm2:37424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37424)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_522631c370b9ea3e).
 
@@ -550,7 +550,7 @@
 
   **Реализация C:** [tinyspline.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-276)
 
-  Источник: [tinyspline.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-922) · [Адаптер LMX: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298) · [tinyspline.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-938) · [Адаптер LMX: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298)
+  Источник: [tinyspline.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-922) · [LMX adapter: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298) · [tinyspline.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-938) · [LMX adapter: math.lm2:38298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38298)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_d4dc7982c5ac9af7).
 
@@ -572,7 +572,7 @@
 
   **Реализация C:** [tinyspline.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-183)
 
-  Источник: [tinyspline.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-755) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-764) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+  Источник: [tinyspline.h:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-755) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-764) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_e52f4f9af1a708ed).
 
@@ -627,7 +627,7 @@
 
   **Реализация C:** [tinyspline.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-190)
 
-  Источник: [tinyspline.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-766) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-775) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+  Источник: [tinyspline.h:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-766) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-775) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7b197ea5261c1951).
 
@@ -661,7 +661,7 @@
 
   **Реализация C:** [tinyspline.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-264)
 
-  Источник: [tinyspline.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-899) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-908) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+  Источник: [tinyspline.h:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-899) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-908) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0e7bd610b395c7f5).
 
@@ -692,7 +692,7 @@
 
   **Реализация C:** [tinyspline.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-237)
 
-  Источник: [tinyspline.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-855) · [Адаптер LMX: math.lm2:38093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38093) · [tinyspline.h:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-870) · [Адаптер LMX: math.lm2:38093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38093)
+  Источник: [tinyspline.h:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-855) · [LMX adapter: math.lm2:38093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38093) · [tinyspline.h:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-870) · [LMX adapter: math.lm2:38093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_6940683127885d1b).
 
@@ -725,7 +725,7 @@
 
   **Реализация C:** [tinyspline.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-303)
 
-  Источник: [tinyspline.h:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-982) · [Адаптер LMX: math.lm2:38108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38108) · [tinyspline.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1001) · [Адаптер LMX: math.lm2:38108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38108)
+  Источник: [tinyspline.h:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-982) · [LMX adapter: math.lm2:38108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38108) · [tinyspline.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1001) · [LMX adapter: math.lm2:38108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38108)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8c03d25cc10c2567).
 
@@ -779,7 +779,7 @@
 
   **Реализация C:** [tinyspline.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-196)
 
-  Источник: [tinyspline.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-777) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-787) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+  Источник: [tinyspline.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-777) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-787) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7a6f044689f7e607).
 
@@ -801,7 +801,7 @@
 
   **Реализация C:** [tinyspline.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-270)
 
-  Источник: [tinyspline.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-910) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-920) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+  Источник: [tinyspline.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-910) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-920) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0c096a11049bf1f0).
 
@@ -826,7 +826,7 @@
 
   **Реализация C:** [tinyspline.c:2239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2239)
 
-  Источник: [tinyspline.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2270) · [Адаптер LMX: math.lm2:37651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37651) · [tinyspline.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2294) · [Адаптер LMX: math.lm2:37651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37651)
+  Источник: [tinyspline.h:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2270) · [LMX adapter: math.lm2:37651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37651) · [tinyspline.h:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2294) · [LMX adapter: math.lm2:37651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37651)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_01f096ef287d5061).
 
@@ -849,7 +849,7 @@
 
   **Реализация C:** [tinyspline.c:2306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2306)
 
-  Источник: [tinyspline.h:2368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2368) · [Адаптер LMX: math.lm2:37441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37441) · [tinyspline.h:2386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2386) · [Адаптер LMX: math.lm2:37441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37441)
+  Источник: [tinyspline.h:2368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2368) · [LMX adapter: math.lm2:37441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37441) · [tinyspline.h:2386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2386) · [LMX adapter: math.lm2:37441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37441)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_916c92613fb4dca3).
 
@@ -869,7 +869,7 @@
 
   **Реализация C:** [tinyspline.c:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1876)
 
-  Источник: [tinyspline.h:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2078) · [Адаптер LMX: math.lm2:37529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37529) · [tinyspline.h:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2090) · [Адаптер LMX: math.lm2:37529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37529)
+  Источник: [tinyspline.h:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2078) · [LMX adapter: math.lm2:37529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37529) · [tinyspline.h:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2090) · [LMX adapter: math.lm2:37529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37529)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7da49a458f204949).
 
@@ -910,7 +910,7 @@
 
   **Реализация C:** [tinyspline.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3418)
 
-  Источник: [tinyspline.h:3016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3016) · [Адаптер LMX: math.lm2:37924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37924) · [tinyspline.h:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3043) · [Адаптер LMX: math.lm2:37924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37924)
+  Источник: [tinyspline.h:3016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3016) · [LMX adapter: math.lm2:37924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37924) · [tinyspline.h:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3043) · [LMX adapter: math.lm2:37924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_ff2f536d6bf71f54).
 
@@ -947,7 +947,7 @@
 
   **Реализация C:** [tinyspline.c:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3336)
 
-  Источник: [tinyspline.h:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2935) · [Адаптер LMX: math.lm2:37946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37946) · [tinyspline.h:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2972) · [Адаптер LMX: math.lm2:37946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37946)
+  Источник: [tinyspline.h:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2935) · [LMX adapter: math.lm2:37946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37946) · [tinyspline.h:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2972) · [LMX adapter: math.lm2:37946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_41cfd8d301e8c6d3).
 
@@ -979,7 +979,7 @@
 
   **Реализация C:** [tinyspline.c:3399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3399)
 
-  Источник: [tinyspline.h:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2979) · [Адаптер LMX: math.lm2:37969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37969) · [tinyspline.h:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3009) · [Адаптер LMX: math.lm2:37969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37969)
+  Источник: [tinyspline.h:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2979) · [LMX adapter: math.lm2:37969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37969) · [tinyspline.h:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3009) · [LMX adapter: math.lm2:37969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37969)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_afc6e9ad862f41c0).
 
@@ -1015,7 +1015,7 @@
 
   **Реализация C:** [tinyspline.c:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3451)
 
-  Источник: [tinyspline.h:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3057) · [Адаптер LMX: math.lm2:38542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38542) · [tinyspline.h:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3072) · [Адаптер LMX: math.lm2:38542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38542)
+  Источник: [tinyspline.h:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3057) · [LMX adapter: math.lm2:38542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38542) · [tinyspline.h:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3072) · [LMX adapter: math.lm2:38542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_469ec2746db6e862).
 
@@ -1046,7 +1046,7 @@
 
   **Реализация C:** [tinyspline.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-582)
 
-  Источник: [tinyspline.h:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1310) · [Адаптер LMX: math.lm2:38486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38486) · [tinyspline.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1319) · [Адаптер LMX: math.lm2:38486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38486)
+  Источник: [tinyspline.h:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1310) · [LMX adapter: math.lm2:38486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38486) · [tinyspline.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1319) · [LMX adapter: math.lm2:38486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38486)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_c8ff36c353804dc7).
 
@@ -1080,7 +1080,7 @@
 
   **Реализация C:** [tinyspline.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-612)
 
-  Источник: [tinyspline.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1370) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1379) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1370) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1379) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_bd316808e8f29b56).
 
@@ -1102,7 +1102,7 @@
 
   **Реализация C:** [tinyspline.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-600)
 
-  Источник: [tinyspline.h:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1343) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1354) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1343) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1354) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_9dea3e64d3857fc3).
 
@@ -1124,7 +1124,7 @@
 
   **Реализация C:** [tinyspline.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-619)
 
-  Источник: [tinyspline.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1381) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1390) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1381) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1390) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_af70ee10e6bb6d9a).
 
@@ -1147,7 +1147,7 @@
 
   **Реализация C:** [tinyspline.c:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-637)
 
-  Источник: [tinyspline.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1420) · [Адаптер LMX: math.lm2:37794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37794) · [tinyspline.h:1436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1436) · [Адаптер LMX: math.lm2:37794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37794)
+  Источник: [tinyspline.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1420) · [LMX adapter: math.lm2:37794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37794) · [tinyspline.h:1436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1436) · [LMX adapter: math.lm2:37794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37794)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_21321713ff2d87ff).
 
@@ -1169,7 +1169,7 @@
 
   **Реализация C:** [tinyspline.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-631)
 
-  Источник: [tinyspline.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1404) · [Адаптер LMX: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385) · [tinyspline.h:1418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1418) · [Адаптер LMX: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385)
+  Источник: [tinyspline.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1404) · [LMX adapter: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385) · [tinyspline.h:1418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1418) · [LMX adapter: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_4ca3b621019c8fb2).
 
@@ -1191,7 +1191,7 @@
 
   **Реализация C:** [tinyspline.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-625)
 
-  Источник: [tinyspline.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1392) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1402) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1392) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1402) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_1fd79a9387494c7a).
 
@@ -1251,7 +1251,7 @@
 
   **Реализация C:** [tinyspline.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-946)
 
-  Источник: [tinyspline.h:1604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1604) · [Адаптер LMX: math.lm2:38021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38021) · [tinyspline.h:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1645) · [Адаптер LMX: math.lm2:38021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38021)
+  Источник: [tinyspline.h:1604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1604) · [LMX adapter: math.lm2:38021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38021) · [tinyspline.h:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1645) · [LMX adapter: math.lm2:38021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_22bf8697fa005b0a).
 
@@ -1287,7 +1287,7 @@
 
   **Реализация C:** [tinyspline.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1036)
 
-  Источник: [tinyspline.h:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1651) · [Адаптер LMX: math.lm2:38042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38042) · [tinyspline.h:1702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1702) · [Адаптер LMX: math.lm2:38042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38042)
+  Источник: [tinyspline.h:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1651) · [LMX adapter: math.lm2:38042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38042) · [tinyspline.h:1702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1702) · [LMX adapter: math.lm2:38042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_894237e6d03e2d01).
 
@@ -1310,7 +1310,7 @@
 
   **Реализация C:** [tinyspline.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2377)
 
-  Источник: [tinyspline.h:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2390) · [Адаптер LMX: math.lm2:37584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37584) · [tinyspline.h:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2418) · [Адаптер LMX: math.lm2:37584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37584)
+  Источник: [tinyspline.h:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2390) · [LMX adapter: math.lm2:37584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37584) · [tinyspline.h:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2418) · [LMX adapter: math.lm2:37584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37584)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_d523bff22a06794d).
 
@@ -1333,7 +1333,7 @@
 
   **Реализация C:** [tinyspline.c:2630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2630)
 
-  Источник: [tinyspline.h:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2424) · [Адаптер LMX: math.lm2:37266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37266) · [tinyspline.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2454) · [Адаптер LMX: math.lm2:37266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37266)
+  Источник: [tinyspline.h:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2424) · [LMX adapter: math.lm2:37266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37266) · [tinyspline.h:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2454) · [LMX adapter: math.lm2:37266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37266)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7b6db2ab32a288d0).
 
@@ -1366,7 +1366,7 @@
 
   **Реализация C:** [tinyspline.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1691)
 
-  Источник: [tinyspline.h:2005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2005) · [Адаптер LMX: math.lm2:37367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37367) · [tinyspline.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2037) · [Адаптер LMX: math.lm2:37367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37367)
+  Источник: [tinyspline.h:2005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2005) · [LMX adapter: math.lm2:37367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37367) · [tinyspline.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2037) · [LMX adapter: math.lm2:37367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_c5e2a8abe1aefce7).
 
@@ -1406,7 +1406,7 @@
 
   **Реализация C:** [tinyspline.c:1537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1537)
 
-  Источник: [tinyspline.h:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1922) · [Адаптер LMX: math.lm2:37318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37318) · [tinyspline.h:1998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1998) · [Адаптер LMX: math.lm2:37318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37318)
+  Источник: [tinyspline.h:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1922) · [LMX adapter: math.lm2:37318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37318) · [tinyspline.h:1998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1998) · [LMX adapter: math.lm2:37318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b32bba86cf117101).
 
@@ -1436,7 +1436,7 @@
 
   **Реализация C:** [tinyspline.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-544)
 
-  Источник: [tinyspline.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1179) · [Адаптер LMX: math.lm2:37458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37458) · [tinyspline.h:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1198) · [Адаптер LMX: math.lm2:37458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37458)
+  Источник: [tinyspline.h:1179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1179) · [LMX adapter: math.lm2:37458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37458) · [tinyspline.h:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1198) · [LMX adapter: math.lm2:37458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0eae1124a01e6d90).
 
@@ -1458,7 +1458,7 @@
 
   **Реализация C:** [tinyspline.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-165)
 
-  Источник: [tinyspline.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-720) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-729) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+  Источник: [tinyspline.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-720) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-729) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b9568333041150bd).
 
@@ -1480,7 +1480,7 @@
 
   **Реализация C:** [tinyspline.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-177)
 
-  Источник: [tinyspline.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-742) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-753) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+  Источник: [tinyspline.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-742) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-753) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8404a984ba4244d3).
 
@@ -1500,7 +1500,7 @@
 
   **Реализация C:** [tinyspline.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1482)
 
-  Источник: [tinyspline.h:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1883) · [Адаптер LMX: math.lm2:37474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37474) · [tinyspline.h:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1894) · [Адаптер LMX: math.lm2:37474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37474)
+  Источник: [tinyspline.h:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1883) · [LMX adapter: math.lm2:37474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37474) · [tinyspline.h:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1894) · [LMX adapter: math.lm2:37474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37474)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_72e6f7af0c67fd49).
 
@@ -1520,7 +1520,7 @@
 
   **Реализация C:** [tinyspline.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-568)
 
-  Источник: [tinyspline.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1217) · [Адаптер LMX: math.lm2:38498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38498) · [tinyspline.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1225) · [Адаптер LMX: math.lm2:38498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38498)
+  Источник: [tinyspline.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1217) · [LMX adapter: math.lm2:38498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38498) · [tinyspline.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1225) · [LMX adapter: math.lm2:38498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8657027055ba7ff5).
 
@@ -1542,7 +1542,7 @@
 
   **Реализация C:** [tinyspline.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-401)
 
-  Источник: [tinyspline.h:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1089) · [Адаптер LMX: math.lm2:38276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38276) · [tinyspline.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1096) · [Адаптер LMX: math.lm2:38276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38276)
+  Источник: [tinyspline.h:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1089) · [LMX adapter: math.lm2:38276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38276) · [tinyspline.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1096) · [LMX adapter: math.lm2:38276](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38276)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_f4652f5971a4ed11).
 
@@ -1565,7 +1565,7 @@
 
   **Реализация C:** [tinyspline.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1493)
 
-  Источник: [tinyspline.h:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1898) · [Адаптер LMX: math.lm2:37632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37632) · [tinyspline.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1917) · [Адаптер LMX: math.lm2:37632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37632)
+  Источник: [tinyspline.h:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1898) · [LMX adapter: math.lm2:37632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37632) · [tinyspline.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1917) · [LMX adapter: math.lm2:37632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37632)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_a4d026b7b3872551).
 
@@ -1599,7 +1599,7 @@
 
   **Реализация C:** [tinyspline.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3112)
 
-  Источник: [tinyspline.h:2597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2597) · [Адаптер LMX: math.lm2:37228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37228) · [tinyspline.h:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2629) · [Адаптер LMX: math.lm2:37228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37228)
+  Источник: [tinyspline.h:2597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2597) · [LMX adapter: math.lm2:37228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37228) · [tinyspline.h:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2629) · [LMX adapter: math.lm2:37228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37228)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_d30a210085c3ff5b).
 
@@ -1639,7 +1639,7 @@
 
   **Реализация C:** [tinyspline.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2730)
 
-  Источник: [tinyspline.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2461) · [Адаптер LMX: math.lm2:37292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37292) · [tinyspline.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2504) · [Адаптер LMX: math.lm2:37292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37292)
+  Источник: [tinyspline.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2461) · [LMX adapter: math.lm2:37292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37292) · [tinyspline.h:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2504) · [LMX adapter: math.lm2:37292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_1c956098b7f6f2cd).
 
@@ -1659,7 +1659,7 @@
 
   **Реализация C:** [tinyspline.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-559)
 
-  Источник: [tinyspline.h:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1202) · [Адаптер LMX: math.lm2:38507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38507) · [tinyspline.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1214) · [Адаптер LMX: math.lm2:38507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38507)
+  Источник: [tinyspline.h:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1202) · [LMX adapter: math.lm2:38507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38507) · [tinyspline.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1214) · [LMX adapter: math.lm2:38507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_503dc6452e631239).
 
@@ -1688,7 +1688,7 @@
 
   **Реализация C:** [tinyspline.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-459)
 
-  Источник: [tinyspline.h:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1098) · [Адаптер LMX: math.lm2:38255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38255) · [tinyspline.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1126) · [Адаптер LMX: math.lm2:38255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38255)
+  Источник: [tinyspline.h:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1098) · [LMX adapter: math.lm2:38255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38255) · [tinyspline.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1126) · [LMX adapter: math.lm2:38255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_9764fc9f72f28155).
 
@@ -1722,7 +1722,7 @@
 
   **Реализация C:** [tinyspline.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-171)
 
-  Источник: [tinyspline.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-731) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-740) · [Адаптер LMX: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
+  Источник: [tinyspline.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-731) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321) · [tinyspline.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-740) · [LMX adapter: math.lm2:38321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_69578d70d1f9f4d1).
 
@@ -1755,7 +1755,7 @@
 
   **Реализация C:** [tinyspline.c:3074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3074)
 
-  Источник: [tinyspline.h:2542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2542) · [Адаптер LMX: math.lm2:37208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37208) · [tinyspline.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2572) · [Адаптер LMX: math.lm2:37208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37208)
+  Источник: [tinyspline.h:2542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2542) · [LMX adapter: math.lm2:37208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37208) · [tinyspline.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2572) · [LMX adapter: math.lm2:37208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37208)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_c87a34de1164300d).
 
@@ -1780,7 +1780,7 @@
 
   **Реализация C:** [tinyspline.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3096)
 
-  Источник: [tinyspline.h:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2576) · [Адаптер LMX: math.lm2:37249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37249) · [tinyspline.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2593) · [Адаптер LMX: math.lm2:37249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37249)
+  Источник: [tinyspline.h:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2576) · [LMX adapter: math.lm2:37249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37249) · [tinyspline.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2593) · [LMX adapter: math.lm2:37249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_204054b3e0e0b02f).
 
@@ -1807,7 +1807,7 @@
 
   **Реализация C:** [tinyspline.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1743)
 
-  Источник: [tinyspline.h:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2043) · [Адаптер LMX: math.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37770) · [tinyspline.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2072) · [Адаптер LMX: math.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37770)
+  Источник: [tinyspline.h:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2043) · [LMX adapter: math.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37770) · [tinyspline.h:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2072) · [LMX adapter: math.lm2:37770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37770)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_cba29c1ba89ed05a).
 
@@ -1848,7 +1848,7 @@
 
   **Реализация C:** [tinyspline.c:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2273)
 
-  Источник: [tinyspline.h:2300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2300) · [Адаптер LMX: math.lm2:37674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37674) · [tinyspline.h:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2363) · [Адаптер LMX: math.lm2:37674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37674)
+  Источник: [tinyspline.h:2300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2300) · [LMX adapter: math.lm2:37674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37674) · [tinyspline.h:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2363) · [LMX adapter: math.lm2:37674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7f3c3fef0d0b83dd).
 
@@ -1871,7 +1871,7 @@
 
   **Реализация C:** [tinyspline.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3058)
 
-  Источник: [tinyspline.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2522) · [Адаптер LMX: math.lm2:37392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37392) · [tinyspline.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2538) · [Адаптер LMX: math.lm2:37392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37392)
+  Источник: [tinyspline.h:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2522) · [LMX adapter: math.lm2:37392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37392) · [tinyspline.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2538) · [LMX adapter: math.lm2:37392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b989097404b3469d).
 
@@ -1923,7 +1923,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3457)
 
-  Источник: [tinyspline.h:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3075) · [Адаптер LMX: math.lm2:38199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38199) · [tinyspline.h:3086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3086) · [Адаптер LMX: math.lm2:38199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38199)
+  Источник: [tinyspline.h:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3075) · [LMX adapter: math.lm2:38199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38199) · [tinyspline.h:3086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3086) · [LMX adapter: math.lm2:38199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_aefed93ad97c6831).
 
@@ -1945,7 +1945,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3466)
 
-  Источник: [tinyspline.h:3090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3090) · [Адаптер LMX: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876) · [tinyspline.h:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3103) · [Адаптер LMX: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876)
+  Источник: [tinyspline.h:3090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3090) · [LMX adapter: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876) · [tinyspline.h:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-3103) · [LMX adapter: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_11cf973f7a63348a).
 
@@ -1974,7 +1974,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3148)
 
-  Источник: [tinyspline.h:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2646) · [Адаптер LMX: math.lm2:38213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38213) · [tinyspline.h:2659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2659) · [Адаптер LMX: math.lm2:38213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38213)
+  Источник: [tinyspline.h:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2646) · [LMX adapter: math.lm2:38213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38213) · [tinyspline.h:2659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2659) · [LMX adapter: math.lm2:38213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_923e11b4323d2be7).
 
@@ -2003,7 +2003,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3181)
 
-  Источник: [tinyspline.h:2706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2706) · [Адаптер LMX: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163) · [tinyspline.h:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2722) · [Адаптер LMX: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163)
+  Источник: [tinyspline.h:2706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2706) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163) · [tinyspline.h:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2722) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_71da2152710458bf).
 
@@ -2030,7 +2030,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3278)
 
-  Источник: [tinyspline.h:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2854) · [Адаптер LMX: math.lm2:37843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37843) · [tinyspline.h:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2868) · [Адаптер LMX: math.lm2:37843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37843)
+  Источник: [tinyspline.h:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2854) · [LMX adapter: math.lm2:37843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37843) · [tinyspline.h:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2868) · [LMX adapter: math.lm2:37843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37843)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8519118d6296158d).
 
@@ -2059,7 +2059,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3157)
 
-  Источник: [tinyspline.h:2663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2663) · [Адаптер LMX: math.lm2:38226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38226) · [tinyspline.h:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2678) · [Адаптер LMX: math.lm2:38226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38226)
+  Источник: [tinyspline.h:2663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2663) · [LMX adapter: math.lm2:38226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38226) · [tinyspline.h:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2678) · [LMX adapter: math.lm2:38226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_f378123879926c64).
 
@@ -2088,7 +2088,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3192)
 
-  Источник: [tinyspline.h:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2726) · [Адаптер LMX: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163) · [tinyspline.h:2742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2742) · [Адаптер LMX: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163)
+  Источник: [tinyspline.h:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2726) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163) · [tinyspline.h:2742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2742) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8a20ae5ad8133ebe).
 
@@ -2117,7 +2117,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3168)
 
-  Источник: [tinyspline.h:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2683) · [Адаптер LMX: math.lm2:38240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38240) · [tinyspline.h:2700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2700) · [Адаптер LMX: math.lm2:38240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38240)
+  Источник: [tinyspline.h:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2683) · [LMX adapter: math.lm2:38240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38240) · [tinyspline.h:2700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2700) · [LMX adapter: math.lm2:38240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_dbe6ab8567f68cdb).
 
@@ -2146,7 +2146,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3203)
 
-  Источник: [tinyspline.h:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2746) · [Адаптер LMX: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163) · [tinyspline.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2762) · [Адаптер LMX: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163)
+  Источник: [tinyspline.h:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2746) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163) · [tinyspline.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2762) · [LMX adapter: math.lm2:38163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_5b2487291c05da22).
 
@@ -2166,7 +2166,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3214)
 
-  Источник: [tinyspline.h:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2766) · [Адаптер LMX: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900) · [tinyspline.h:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2780) · [Адаптер LMX: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900)
+  Источник: [tinyspline.h:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2766) · [LMX adapter: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900) · [tinyspline.h:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2780) · [LMX adapter: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b3777778aa982c37).
 
@@ -2198,7 +2198,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3253)
 
-  Источник: [tinyspline.h:2825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2825) · [Адаптер LMX: math.lm2:37856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37856) · [tinyspline.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2849) · [Адаптер LMX: math.lm2:37856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37856)
+  Источник: [tinyspline.h:2825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2825) · [LMX adapter: math.lm2:37856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37856) · [tinyspline.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2849) · [LMX adapter: math.lm2:37856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37856)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_2cf94013f85c7b9c).
 
@@ -2246,7 +2246,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3241)
 
-  Источник: [tinyspline.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2805) · [Адаптер LMX: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876) · [tinyspline.h:2821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2821) · [Адаптер LMX: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876)
+  Источник: [tinyspline.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2805) · [LMX adapter: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876) · [tinyspline.h:2821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2821) · [LMX adapter: math.lm2:37876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_ad6807bb3254aaed).
 
@@ -2275,7 +2275,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3307)
 
-  Источник: [tinyspline.h:2891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2891) · [Адаптер LMX: math.lm2:37994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37994) · [tinyspline.h:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2902) · [Адаптер LMX: math.lm2:37994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37994)
+  Источник: [tinyspline.h:2891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2891) · [LMX adapter: math.lm2:37994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37994) · [tinyspline.h:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2902) · [LMX adapter: math.lm2:37994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37994)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_f9d257dbf8abb87c).
 
@@ -2295,7 +2295,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3318)
 
-  Источник: [tinyspline.h:2905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2905) · [Адаптер LMX: math.lm2:38077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38077) · [tinyspline.h:2920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2920) · [Адаптер LMX: math.lm2:38077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38077)
+  Источник: [tinyspline.h:2905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2905) · [LMX adapter: math.lm2:38077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38077) · [tinyspline.h:2920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2920) · [LMX adapter: math.lm2:38077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38077)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_4cf8935b54fa8dfb).
 
@@ -2324,7 +2324,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3292)
 
-  Источник: [tinyspline.h:2872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2872) · [Адаптер LMX: math.lm2:38007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38007) · [tinyspline.h:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2887) · [Адаптер LMX: math.lm2:38007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38007)
+  Источник: [tinyspline.h:2872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2872) · [LMX adapter: math.lm2:38007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38007) · [tinyspline.h:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2887) · [LMX adapter: math.lm2:38007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38007)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_36c6b931971c960a).
 
@@ -2344,7 +2344,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3225)
 
-  Источник: [tinyspline.h:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2785) · [Адаптер LMX: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900) · [tinyspline.h:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2800) · [Адаптер LMX: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900)
+  Источник: [tinyspline.h:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2785) · [LMX adapter: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900) · [tinyspline.h:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-2800) · [LMX adapter: math.lm2:37900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37900)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_17a52aac4cc7c273).
 
@@ -2383,7 +2383,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-737)
 
-  Источник: [tinyspline.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1543) · [Адаптер LMX: math.lm2:37827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37827) · [tinyspline.h:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1562) · [Адаптер LMX: math.lm2:37827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37827)
+  Источник: [tinyspline.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1543) · [LMX adapter: math.lm2:37827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37827) · [tinyspline.h:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1562) · [LMX adapter: math.lm2:37827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0226c6eb97a130a3).
 
@@ -2405,7 +2405,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-606)
 
-  Источник: [tinyspline.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1356) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1368) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1356) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1368) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_4c3418ee73e68b5b).
 
@@ -2425,7 +2425,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-730)
 
-  Источник: [tinyspline.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1581) · [Адаптер LMX: math.lm2:38520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38520) · [tinyspline.h:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1589) · [Адаптер LMX: math.lm2:38520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38520)
+  Источник: [tinyspline.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1581) · [LMX adapter: math.lm2:38520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38520) · [tinyspline.h:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1589) · [LMX adapter: math.lm2:38520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_c122e749cb3877d8).
 
@@ -2447,7 +2447,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-588)
 
-  Источник: [tinyspline.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1321) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1330) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1321) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1330) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_89c6be87f7acbfb0).
 
@@ -2469,7 +2469,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-693)
 
-  Источник: [tinyspline.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1534) · [Адаптер LMX: math.lm2:38286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38286) · [tinyspline.h:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1541) · [Адаптер LMX: math.lm2:38286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38286)
+  Источник: [tinyspline.h:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1534) · [LMX adapter: math.lm2:38286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38286) · [tinyspline.h:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1541) · [LMX adapter: math.lm2:38286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38286)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b573617556259361).
 
@@ -2503,7 +2503,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-649)
 
-  Источник: [tinyspline.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1440) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1449) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1440) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1449) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_82f91564951781e9).
 
@@ -2523,7 +2523,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-752)
 
-  Источник: [tinyspline.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1566) · [Адаптер LMX: math.lm2:38529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38529) · [tinyspline.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1578) · [Адаптер LMX: math.lm2:38529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38529)
+  Источник: [tinyspline.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1566) · [LMX adapter: math.lm2:38529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38529) · [tinyspline.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1578) · [LMX adapter: math.lm2:38529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38529)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b9943cd4b522823b).
 
@@ -2545,7 +2545,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-594)
 
-  Источник: [tinyspline.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1332) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1341) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1332) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1341) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_327a15fa40419f0a).
 
@@ -2567,7 +2567,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-656)
 
-  Источник: [tinyspline.h:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1451) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1461) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1451) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1461) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_ae9eb1c9b5d8f34f).
 
@@ -2590,7 +2590,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-674)
 
-  Источник: [tinyspline.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1491) · [Адаптер LMX: math.lm2:37810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37810) · [tinyspline.h:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1507) · [Адаптер LMX: math.lm2:37810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37810)
+  Источник: [tinyspline.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1491) · [LMX adapter: math.lm2:37810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37810) · [tinyspline.h:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1507) · [LMX adapter: math.lm2:37810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-37810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_12a3d0efd1a73671).
 
@@ -2612,7 +2612,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-668)
 
-  Источник: [tinyspline.h:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1475) · [Адаптер LMX: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385) · [tinyspline.h:1489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1489) · [Адаптер LMX: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385)
+  Источник: [tinyspline.h:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1475) · [LMX adapter: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385) · [tinyspline.h:1489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1489) · [LMX adapter: math.lm2:38385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_ee9a252266b30df6).
 
@@ -2634,7 +2634,7 @@ SplineOrder:
 
   **Реализация C:** [tinyspline.c:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-662)
 
-  Источник: [tinyspline.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1463) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1473) · [Адаптер LMX: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
+  Источник: [tinyspline.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1463) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409) · [tinyspline.h:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.h&lang=ru#line-1473) · [LMX adapter: math.lm2:38409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38409)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_5b523ea906c4d164).
 

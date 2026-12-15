@@ -88,7 +88,7 @@ return value — это количество произведенных выбо
 
 **Реализация C:** [pffastconv.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-142)
 
-Источник: [pffastconv.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-149) · [Адаптер LMX: math.lm2:39466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39466) · [pffastconv.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-174) · [Адаптер LMX: math.lm2:39466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39466)
+Источник: [pffastconv.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-149) · [LMX adapter: math.lm2:39466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39466) · [pffastconv.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-174) · [LMX adapter: math.lm2:39466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39466)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -116,7 +116,7 @@ math\transform\pffft\pffastconv_destroy_setup(input_arg1)
 
 **Реализация C:** [pffastconv.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-128)
 
-Источник: [pffastconv.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-147) · [Адаптер LMX: math.lm2:39877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39877) · [pffastconv.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-128)
+Источник: [pffastconv.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-147) · [LMX adapter: math.lm2:39877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39877) · [pffastconv.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-128)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -144,7 +144,7 @@ math\transform\pffft\pffastconv_free(input_arg1)
 
 **Реализация C:** [pffastconv.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-32)
 
-Источник: [pffastconv.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-177) · [Адаптер LMX: math.lm2:39858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39858) · [pffastconv.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-32)
+Источник: [pffastconv.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-177) · [LMX adapter: math.lm2:39858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39858) · [pffastconv.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-32)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -176,7 +176,7 @@ math\transform\pffft\pffastconv_malloc(input_nb_bytes)
 
 **Реализация C:** [pffastconv.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-27)
 
-Источник: [pffastconv.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-18) · [pffastconv.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-176) · [Адаптер LMX: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905)
+Источник: [pffastconv.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-18) · [pffastconv.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-176) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -220,7 +220,7 @@ structure PFFASTCONV_Setup не может использоваться неск
 
 **Реализация C:** [pffastconv.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-57)
 
-Источник: [pffastconv.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-136) · [Адаптер LMX: math.lm2:39373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39373) · [pffastconv.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-145) · [Адаптер LMX: math.lm2:39373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39373)
+Источник: [pffastconv.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-136) · [LMX adapter: math.lm2:39373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39373) · [pffastconv.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffastconv.h&lang=ru#line-145) · [LMX adapter: math.lm2:39373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39373)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -274,7 +274,7 @@ math\transform\pffft\pffft_aligned_free(input_arg1)
 
 **Реализация C:** [pffft_common.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-48)
 
-Источник: [pffft.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-320) · [Адаптер LMX: math.lm2:39858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39858) · [pffft_common.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-48)
+Источник: [pffft.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-320) · [LMX adapter: math.lm2:39858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39858) · [pffft_common.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-48)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -306,7 +306,7 @@ math\transform\pffft\pffft_aligned_malloc(input_nb_bytes)
 
 **Реализация C:** [pffft_common.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-47)
 
-Источник: [pffft.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-314) · [Адаптер LMX: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905) · [pffft.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905)
+Источник: [pffft.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-314) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905) · [pffft.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-319) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -334,7 +334,7 @@ math\transform\pffft\pffft_destroy_setup(input_arg1)
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [Адаптер LMX: math.lm2:39896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39896)
 
-Источник: [pffft.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-135) · [Адаптер LMX: math.lm2:39896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39896)
+Источник: [pffft.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-135) · [LMX adapter: math.lm2:39896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39896)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -381,7 +381,7 @@ BlockLength:
 
 **Реализация C:** [pffft_common.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-50)
 
-Источник: [pffft.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-299) · [Адаптер LMX: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344) · [pffft.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344)
+Источник: [pffft.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-299) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344) · [pffft.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-300) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -414,7 +414,7 @@ math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
 
 **Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
 
-Источник: [pffft.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-302) · [Адаптер LMX: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394) · [pffft.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-306) · [Адаптер LMX: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
+Источник: [pffft.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-302) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394) · [pffft.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-306) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -459,7 +459,7 @@ int:
 
 **Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
 
-Источник: [pffft.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-291) · [Адаптер LMX: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841) · [pffft.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
+Источник: [pffft.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-291) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841) · [pffft.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-292) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -493,7 +493,7 @@ math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_highe
 
 **Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
 
-Источник: [pffft.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-308) · [Адаптер LMX: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441) · [pffft.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
+Источник: [pffft.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-308) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441) · [pffft.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-312) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -526,7 +526,7 @@ math\transform\pffft\pffft_new_setup(input_N input_transform)
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [Адаптер LMX: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427)
 
-Источник: [pffft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-129) · [Адаптер LMX: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427) · [pffft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427)
+Источник: [pffft.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-129) · [LMX adapter: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427) · [pffft.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-134) · [LMX adapter: math.lm2:39427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39427)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -558,7 +558,7 @@ math\transform\pffft\pffft_next_power_of_two(input_N)
 
 **Реализация C:** [pffft_common.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-49)
 
-Источник: [pffft.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-294) · [Адаптер LMX: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344) · [pffft.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344)
+Источник: [pffft.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-294) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344) · [pffft.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-297) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -588,7 +588,7 @@ math\transform\pffft\pffft_simd_arch()
 
 **Реализация в заголовке:** [pffft_priv_impl.h:116 (FUNC_SIMD_ARCH)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-116) · [Адаптер LMX: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821)
 
-Источник: [pffft.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-285) · [Адаптер LMX: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821) · [pffft.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821)
+Источник: [pffft.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-285) · [LMX adapter: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821) · [pffft.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-286) · [LMX adapter: math.lm2:39821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39821)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -618,7 +618,7 @@ math\transform\pffft\pffft_simd_size()
 
 **Реализация в заголовке:** [pffft_priv_impl.h:76 (FUNC_SIMD_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-76) · [Адаптер LMX: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830)
 
-Источник: [pffft.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-282) · [Адаптер LMX: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830) · [pffft.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830)
+Источник: [pffft.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-282) · [LMX adapter: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830) · [pffft.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-283) · [LMX adapter: math.lm2:39830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39830)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -671,7 +671,7 @@ input и output могут ссылаться на одну область memor
 
 **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [Адаптер LMX: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
 
-Источник: [pffft.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-136) · [Адаптер LMX: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787) · [pffft.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-169) · [Адаптер LMX: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
+Источник: [pffft.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-136) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787) · [pffft.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-169) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -712,7 +712,7 @@ math\transform\pffft\pffft_transform_ordered(input_setup input_input input_outpu
 
 **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [Адаптер LMX: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
 
-Источник: [pffft.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-171) · [Адаптер LMX: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787) · [pffft.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-178) · [Адаптер LMX: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
+Источник: [pffft.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-171) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787) · [pffft.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-178) · [LMX adapter: math.lm2:39787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39787)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -805,7 +805,7 @@ pffft_zconvolve_zp() -> transform(.., BACKWARD) дает круговую све
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [Адаптер LMX: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39746)
 
-Источник: [pffft.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-236) · [Адаптер LMX: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39746) · [pffft.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39746)
+Источник: [pffft.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-236) · [LMX adapter: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39746) · [pffft.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-261) · [LMX adapter: math.lm2:39746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39746)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -847,7 +847,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [Адаптер LMX: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39654)
 
-Источник: [pffft.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-222) · [Адаптер LMX: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39654) · [pffft.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-234) · [Адаптер LMX: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39654)
+Источник: [pffft.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-222) · [LMX adapter: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39654) · [pffft.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-234) · [LMX adapter: math.lm2:39654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39654)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -890,7 +890,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [Адаптер LMX: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
 
-Источник: [pffft.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-194) · [Адаптер LMX: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693) · [pffft.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-206) · [Адаптер LMX: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
+Источник: [pffft.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-194) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693) · [pffft.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-206) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -933,7 +933,7 @@ math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b
 
 **Реализация C:** [pffft.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=ru#line-140)
 
-Источник: [pffft.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=ru#line-139) · [pffft.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-277) · [Адаптер LMX: math.lm2:39727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39727) · [pffft.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-280) · [Адаптер LMX: math.lm2:39727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39727)
+Источник: [pffft.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=ru#line-139) · [pffft.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-277) · [LMX adapter: math.lm2:39727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39727) · [pffft.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-280) · [LMX adapter: math.lm2:39727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39727)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -976,7 +976,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [Адаптер LMX: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
 
-Источник: [pffft.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-208) · [Адаптер LMX: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693) · [pffft.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-220) · [Адаптер LMX: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
+Источник: [pffft.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-208) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693) · [pffft.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-220) · [LMX adapter: math.lm2:39693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39693)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1018,7 +1018,7 @@ math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp in
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [Адаптер LMX: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39672)
 
-Источник: [pffft.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-263) · [Адаптер LMX: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39672) · [pffft.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-275) · [Адаптер LMX: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39672)
+Источник: [pffft.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-263) · [LMX adapter: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39672) · [pffft.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-275) · [LMX adapter: math.lm2:39672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39672)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1060,7 +1060,7 @@ math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_d
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [Адаптер LMX: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39768)
 
-Источник: [pffft.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-180) · [Адаптер LMX: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39768) · [pffft.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-192) · [Адаптер LMX: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39768)
+Источник: [pffft.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-180) · [LMX adapter: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39768) · [pffft.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft.h&lang=ru#line-192) · [LMX adapter: math.lm2:39768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39768)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1088,7 +1088,7 @@ math\transform\pffft\pffftd_aligned_free(input_arg1)
 
 **Реализация C:** [pffft_common.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-53)
 
-Источник: [pffft_double.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-314) · [Адаптер LMX: math.lm2:39858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39858) · [pffft_common.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-53)
+Источник: [pffft_double.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-314) · [LMX adapter: math.lm2:39858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39858) · [pffft_common.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-53)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1120,7 +1120,7 @@ math\transform\pffft\pffftd_aligned_malloc(input_nb_bytes)
 
 **Реализация C:** [pffft_common.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-52)
 
-Источник: [pffft_double.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-307) · [Адаптер LMX: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905) · [pffft_double.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-312) · [Адаптер LMX: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905)
+Источник: [pffft_double.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-307) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905) · [pffft_double.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-312) · [LMX adapter: math.lm2:39905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39905)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1148,7 +1148,7 @@ math\transform\pffft\pffftd_destroy_setup(input_arg1)
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2200 (FUNC_DESTROY)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2200) · [Адаптер LMX: math.lm2:39887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39887)
 
-Источник: [pffft_double.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:39887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39887)
+Источник: [pffft_double.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-140) · [LMX adapter: math.lm2:39887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39887)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1180,7 +1180,7 @@ math\transform\pffft\pffftd_is_power_of_two(input_N)
 
 **Реализация C:** [pffft_common.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-55)
 
-Источник: [pffft_double.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-303) · [Адаптер LMX: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344) · [pffft_double.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-304) · [Адаптер LMX: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344)
+Источник: [pffft_double.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-303) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344) · [pffft_double.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-304) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1213,7 +1213,7 @@ math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 
 **Реализация в заголовке:** [pffft_priv_impl.h:91 (FUNC_IS_VALID_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
 
-Источник: [pffft_double.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-283) · [Адаптер LMX: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394) · [pffft_double.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-286) · [Адаптер LMX: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
+Источник: [pffft_double.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-283) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394) · [pffft_double.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-286) · [LMX adapter: math.lm2:39394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39394)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1245,7 +1245,7 @@ math\transform\pffft\pffftd_min_fft_size(input_transform)
 
 **Реализация в заголовке:** [pffft_priv_impl.h:78 (FUNC_MIN_FFT_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
 
-Источник: [pffft_double.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-280) · [Адаптер LMX: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841) · [pffft_double.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-281) · [Адаптер LMX: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
+Источник: [pffft_double.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-280) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841) · [pffft_double.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-281) · [LMX adapter: math.lm2:39841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39841)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1279,7 +1279,7 @@ math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_high
 
 **Реализация в заголовке:** [pffft_priv_impl.h:100 (FUNC_NEAREST_SIZE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
 
-Источник: [pffft_double.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-288) · [Адаптер LMX: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441) · [pffft_double.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-292) · [Адаптер LMX: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
+Источник: [pffft_double.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-288) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441) · [pffft_double.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-292) · [LMX adapter: math.lm2:39441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39441)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1312,7 +1312,7 @@ math\transform\pffft\pffftd_new_setup(input_N input_transform)
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2147 (FUNC_NEW_SETUP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2147) · [Адаптер LMX: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414)
 
-Источник: [pffft_double.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414) · [pffft_double.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414)
+Источник: [pffft_double.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-134) · [LMX adapter: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414) · [pffft_double.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-139) · [LMX adapter: math.lm2:39414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39414)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1359,7 +1359,7 @@ TransformLength:
 
 **Реализация C:** [pffft_common.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_common.c&lang=ru#line-54)
 
-Источник: [pffft_double.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-297) · [Адаптер LMX: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344) · [pffft_double.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344)
+Источник: [pffft_double.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-297) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344) · [pffft_double.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-300) · [LMX adapter: math.lm2:39344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39344)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1458,7 +1458,7 @@ pointer 'work' должен указывать на область из N (2*N �
 
 **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026) · [Адаптер LMX: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
 
-Источник: [pffft_double.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-141) · [Адаптер LMX: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619) · [pffft_double.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-161) · [Адаптер LMX: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
+Источник: [pffft_double.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-141) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619) · [pffft_double.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-161) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1499,7 +1499,7 @@ math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_outp
 
 **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030) · [Адаптер LMX: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
 
-Источник: [pffft_double.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-163) · [Адаптер LMX: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619) · [pffft_double.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-170) · [Адаптер LMX: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
+Источник: [pffft_double.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-163) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619) · [pffft_double.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-170) · [LMX adapter: math.lm2:39619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39619)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1548,7 +1548,7 @@ pffftd_zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивае�
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774) · [Адаптер LMX: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39578)
 
-Источник: [pffft_double.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-228) · [Адаптер LMX: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39578) · [pffft_double.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-253) · [Адаптер LMX: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39578)
+Источник: [pffft_double.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-228) · [LMX adapter: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39578) · [pffft_double.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-253) · [LMX adapter: math.lm2:39578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39578)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1590,7 +1590,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723) · [Адаптер LMX: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39486)
 
-Источник: [pffft_double.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-214) · [Адаптер LMX: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39486) · [pffft_double.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-226) · [Адаптер LMX: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39486)
+Источник: [pffft_double.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-214) · [LMX adapter: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39486) · [pffft_double.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-226) · [LMX adapter: math.lm2:39486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39486)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1633,7 +1633,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619) · [Адаптер LMX: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
 
-Источник: [pffft_double.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-186) · [Адаптер LMX: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525) · [pffft_double.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-198) · [Адаптер LMX: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
+Источник: [pffft_double.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-186) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525) · [pffft_double.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-198) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1676,7 +1676,7 @@ math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_
 
 **Реализация C:** [pffft_double.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=ru#line-151)
 
-Источник: [pffft_double.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=ru#line-150) · [pffft_double.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-269) · [Адаптер LMX: math.lm2:39559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39559) · [pffft_double.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-272) · [Адаптер LMX: math.lm2:39559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39559)
+Источник: [pffft_double.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=ru#line-150) · [pffft_double.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-269) · [LMX adapter: math.lm2:39559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39559) · [pffft_double.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-272) · [LMX adapter: math.lm2:39559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39559)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1719,7 +1719,7 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671) · [Адаптер LMX: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
 
-Источник: [pffft_double.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-200) · [Адаптер LMX: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525) · [pffft_double.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-212) · [Адаптер LMX: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
+Источник: [pffft_double.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-200) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525) · [pffft_double.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-212) · [LMX adapter: math.lm2:39525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39525)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1761,7 +1761,7 @@ math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp i
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812) · [Адаптер LMX: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39504)
 
-Источник: [pffft_double.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-255) · [Адаптер LMX: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39504) · [pffft_double.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-267) · [Адаптер LMX: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39504)
+Источник: [pffft_double.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-255) · [LMX adapter: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39504) · [pffft_double.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-267) · [LMX adapter: math.lm2:39504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39504)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
@@ -1803,6 +1803,6 @@ math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243) · [Адаптер LMX: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39600)
 
-Источник: [pffft_double.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-172) · [Адаптер LMX: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39600) · [pffft_double.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-184) · [Адаптер LMX: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39600)
+Источник: [pffft_double.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-172) · [LMX adapter: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39600) · [pffft_double.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Finclude%2Fpffft%2Fpffft_double.h&lang=ru#line-184) · [LMX adapter: math.lm2:39600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-39600)
 
 [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../../../../html/read.html?doc=html/reading/fourier.ru.md&lang=ru)

@@ -1,7 +1,7 @@
 """Static, complete parent links for the shared leaves of two reading trees.
 
-Every topic lists all of its immediate documentation and reading parents at
-both ends.  These links do not infer an arrival from history, storage, or URL
+Every topic lists its reading parents at both ends and all immediate
+documentation parents at the end. These links do not infer an arrival from history, storage, or URL
 context; the reader's existing navigation panel already provides that feature.
 """
 from __future__ import annotations
@@ -116,8 +116,8 @@ def _parent_group(origins, caption, from_document, language, collapse_after):
 
 
 def render_parent_links(reading_origins, documentation_origins, *, from_document,
-                        language="en", collapse_after=6):
-    """Render the two independent static parent groups; include the result twice."""
+                        language="en", collapse_after=6, include_documentation=True):
+    """Render reading parents, optionally followed by the complete reference list."""
     repository_document(from_document)
     _language(language)
     if not isinstance(collapse_after, int) or isinstance(collapse_after, bool) or collapse_after < 1:
@@ -129,21 +129,22 @@ def render_parent_links(reading_origins, documentation_origins, *, from_document
     captions = (("К разделам занимательного чтения", "К разделам полной справки")
                 if language == "ru" else
                 ("Back to Reading for the Curious", "Back to the full reference"))
+    groups=((reading, documentation) if include_documentation else (reading,))
     return "\n\n".join(_parent_group(origins, caption, from_document, language, collapse_after)
-                       for origins, caption in zip((reading, documentation), captions))
+                       for origins, caption in zip(groups, captions))
 
 
 def validate_parent_links(markdown, reading_origins, documentation_origins, *,
                           from_document, language="en", collapse_after=6):
     """Reject a missing, partial, contextual, or differently ordered parent set.
 
-    Root page rendering surrounds the first set with TOP_ANCHOR/CONTENT_ANCHOR
-    and places the second immediately after BOTTOM_ANCHOR at the end.  Source
-    and licence notices live between SOURCES_ANCHOR and the final navigation.
+    Root page rendering surrounds reading parents with TOP_ANCHOR/CONTENT_ANCHOR
+    and places both parent groups between BOTTOM_ANCHOR and SOURCES_ANCHOR. Source
+    and licence notices follow all reading content and navigation.
     """
     if not isinstance(markdown, str):
         raise ValueError("Expected the rendered Markdown document")
-    anchors = (TOP_ANCHOR, CONTENT_ANCHOR, SOURCES_ANCHOR, BOTTOM_ANCHOR)
+    anchors = (TOP_ANCHOR, CONTENT_ANCHOR, BOTTOM_ANCHOR, SOURCES_ANCHOR)
     if any(markdown.count(anchor) != 1 for anchor in anchors):
         raise ValueError("Reading page needs exactly one top/content/sources/bottom anchor")
     positions = [markdown.index(anchor) for anchor in anchors]
@@ -152,13 +153,16 @@ def validate_parent_links(markdown, reading_origins, documentation_origins, *,
     expected = render_parent_links(reading_origins, documentation_origins,
                                    from_document=from_document, language=language,
                                    collapse_after=collapse_after)
+    expected_top = render_parent_links(reading_origins, documentation_origins,
+                                       from_document=from_document, language=language,
+                                       collapse_after=collapse_after, include_documentation=False)
     top = markdown[positions[0] + len(TOP_ANCHOR):positions[1]].strip()
-    bottom = markdown[positions[3] + len(BOTTOM_ANCHOR):].strip()
-    if top != expected or bottom != expected:
-        raise ValueError("Both ends must contain the complete static parent groups")
+    bottom = markdown[positions[2] + len(BOTTOM_ANCHOR):positions[3]].strip()
+    if top != expected_top or bottom != expected:
+        raise ValueError("Reading parents belong at both ends; complete documentation parents belong only below")
     return {"reading_parents": len(normalize_origins(reading_origins)),
             "documentation_parents": len(normalize_origins(documentation_origins)),
-            "copies": 2}
+            "reading_copies": 2, "documentation_copies": 1}
 
 
 def validate_origin_targets(project_root, origins):

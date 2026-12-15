@@ -4,15 +4,15 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `code\jit`.
 
 JIT строит машинный код во время работы программы. Создайте объект компилятора, задайте входы и рабочие регистры, добавьте инструкции и переходы, затем получите готовый код. Память компилятора и память готового кода освобождаются отдельно.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| SLJIT | [Справка](../../docs/core_catalog/bindings/base_sljit.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_sljit.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/code.lm2#L696) | Переносимая низкоуровневая JIT-генерация через объект компилятора. |
+| SLJIT | [Справка](../../docs/core_catalog/bindings/base_sljit.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_sljit.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/code.lm2#L696) | Переносимая низкоуровневая JIT-генерация через объект компилятора. |
 
 ## Содержание
 
@@ -82,7 +82,7 @@ Emit-методы добавляют инструкции в текущий ко
 
   </details>
 
-  Источник: [sljitLir.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1681) · [Адаптер LMX: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977) · [sljitLir.h:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1711) · [Адаптер LMX: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977)
+  Источник: [sljitLir.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1681) · [LMX adapter: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977) · [sljitLir.h:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1711) · [LMX adapter: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_296c709d002e404d).
 
@@ -115,7 +115,7 @@ Emit-методы добавляют инструкции в текущий ко
 
   **Реализация C:** [sljitSerialize.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-45)
 
-  Источник: [sljitLir.h:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2604) · [Адаптер LMX: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
+  Источник: [sljitLir.h:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2604) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2d956b71920baa4d).
 
@@ -177,7 +177,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2378) · [Адаптер LMX: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042) · [sljitLir.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2401) · [Адаптер LMX: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042)
+  Источник: [sljitLir.h:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2378) · [LMX adapter: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042) · [sljitLir.h:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2401) · [LMX adapter: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6aa5a5f908f7baf1).
 
@@ -223,7 +223,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2405) · [Адаптер LMX: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135) · [sljitLir.h:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2422) · [Адаптер LMX: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135)
+  Источник: [sljitLir.h:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2405) · [LMX adapter: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135) · [sljitLir.h:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2422) · [LMX adapter: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_22365a0f0e1ca400).
 
@@ -267,7 +267,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2295) · [Адаптер LMX: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2313) · [Адаптер LMX: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
+  Источник: [sljitLir.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2295) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2313) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_24434f760eb220a0).
 
@@ -314,7 +314,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2234) · [Адаптер LMX: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218) · [sljitLir.h:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2261) · [Адаптер LMX: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218)
+  Источник: [sljitLir.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2234) · [LMX adapter: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218) · [sljitLir.h:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2261) · [LMX adapter: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_f4e79027b1601892).
 
@@ -358,7 +358,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2265) · [Адаптер LMX: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152) · [sljitLir.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2280) · [Адаптер LMX: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152)
+  Источник: [sljitLir.h:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2265) · [LMX adapter: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152) · [sljitLir.h:2280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2280) · [LMX adapter: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_35d416cd69e0bd0f).
 
@@ -423,7 +423,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2183) · [Адаптер LMX: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354) · [sljitLir.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2201) · [Адаптер LMX: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354)
+  Источник: [sljitLir.h:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2183) · [LMX adapter: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354) · [sljitLir.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2201) · [LMX adapter: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_fe406532e63186fd).
 
@@ -468,7 +468,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2346) · [Адаптер LMX: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201) · [sljitLir.h:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2361) · [Адаптер LMX: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201)
+  Источник: [sljitLir.h:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2346) · [LMX adapter: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201) · [sljitLir.h:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2361) · [LMX adapter: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_44249766b2c6bf1a).
 
@@ -516,7 +516,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2205) · [Адаптер LMX: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2223) · [Адаптер LMX: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
+  Источник: [sljitLir.h:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2205) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2223) · [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_62fad6277fa678c6).
 
@@ -559,7 +559,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2317) · [Адаптер LMX: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311) · [sljitLir.h:2331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2331) · [Адаптер LMX: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311)
+  Источник: [sljitLir.h:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2317) · [LMX adapter: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311) · [sljitLir.h:2331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2331) · [LMX adapter: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_df1a6fd74c14c05f).
 
@@ -599,7 +599,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3572) · [sljitNativeLOONGARCH_64.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=ru#line-2907) · [sljitNativeMIPS_common.c:3611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=ru#line-3611) · [sljitNativeRISCV_common.c:3561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=ru#line-3561)
 
-  Источник: [sljitLir.h:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1866) · [Адаптер LMX: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1875) · [Адаптер LMX: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
+  Источник: [sljitLir.h:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1866) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1875) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_bf11b4c3cd5e9b56).
 
@@ -653,7 +653,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2051) · [Адаптер LMX: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2079) · [Адаптер LMX: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
+  Источник: [sljitLir.h:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2051) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2079) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_ddc85f4a8ee2b31e).
 
@@ -691,7 +691,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2083) · [Адаптер LMX: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2100) · [Адаптер LMX: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
+  Источник: [sljitLir.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2083) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2100) · [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e53b20a91e5cd4b5).
 
@@ -741,7 +741,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1224) · [Адаптер LMX: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902) · [sljitLir.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1230) · [Адаптер LMX: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902)
+  Источник: [sljitLir.h:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1224) · [LMX adapter: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902) · [sljitLir.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1230) · [LMX adapter: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_3d0c4359f8810532).
 
@@ -786,7 +786,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitNativeS390X.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=ru#line-2118) · [sljitLir.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1313) · [Адаптер LMX: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
+  Источник: [sljitNativeS390X.c:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=ru#line-2118) · [sljitLir.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1313) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e9f435b919df9c97).
 
@@ -820,7 +820,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1394) · [Адаптер LMX: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1400) · [Адаптер LMX: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
+  Источник: [sljitLir.h:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1394) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1400) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_cee8276803d6605e).
 
@@ -863,7 +863,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1477) · [Адаптер LMX: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593) · [sljitLir.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1482) · [Адаптер LMX: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593)
+  Источник: [sljitLir.h:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1477) · [LMX adapter: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593) · [sljitLir.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1482) · [LMX adapter: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_cd75c21c3dc411b2).
 
@@ -893,7 +893,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3683) · [sljitLir.c:3700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3700)
 
-  Источник: [sljitLir.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1897) · [Адаптер LMX: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655) · [sljitLir.h:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1911) · [Адаптер LMX: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655)
+  Источник: [sljitLir.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1897) · [LMX adapter: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655) · [sljitLir.h:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1911) · [LMX adapter: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6544ad6fbf9e7e21).
 
@@ -927,7 +927,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1419) · [Адаптер LMX: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094) · [sljitLir.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1420) · [Адаптер LMX: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094)
+  Источник: [sljitLir.h:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1419) · [LMX adapter: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094) · [sljitLir.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1420) · [LMX adapter: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e65778ab4885b559).
 
@@ -961,7 +961,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1405) · [Адаптер LMX: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537) · [sljitLir.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1408) · [Адаптер LMX: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537)
+  Источник: [sljitLir.h:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1405) · [LMX adapter: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537) · [sljitLir.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1408) · [LMX adapter: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_7c9af844d1b221d1).
 
@@ -995,7 +995,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2463) · [Адаптер LMX: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428) · [sljitLir.h:2465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2465) · [Адаптер LMX: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428)
+  Источник: [sljitLir.h:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2463) · [LMX adapter: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428) · [sljitLir.h:2465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2465) · [LMX adapter: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b5375daf8329889f).
 
@@ -1040,7 +1040,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2529) · [Адаптер LMX: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872) · [sljitLir.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2540) · [Адаптер LMX: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872)
+  Источник: [sljitLir.h:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2529) · [LMX adapter: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872) · [sljitLir.h:2540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2540) · [LMX adapter: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_bada82f2c1c0695b).
 
@@ -1074,7 +1074,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1532) · [Адаптер LMX: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412) · [sljitLir.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1538) · [Адаптер LMX: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412)
+  Источник: [sljitLir.h:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1532) · [LMX adapter: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412) · [sljitLir.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1538) · [LMX adapter: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_505ea03dc1f47d16).
 
@@ -1118,7 +1118,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1939) · [Адаптер LMX: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485) · [sljitLir.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1951) · [Адаптер LMX: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485)
+  Источник: [sljitLir.h:1939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1939) · [LMX adapter: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485) · [sljitLir.h:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1951) · [LMX adapter: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_74952049f64c7b61).
 
@@ -1163,7 +1163,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1518) · [Адаптер LMX: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443) · [sljitLir.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1525) · [Адаптер LMX: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
+  Источник: [sljitLir.h:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1518) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443) · [sljitLir.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1525) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b018c06c5401ee25).
 
@@ -1216,7 +1216,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1961) · [Адаптер LMX: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391) · [sljitLir.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1995) · [Адаптер LMX: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391)
+  Источник: [sljitLir.h:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1961) · [LMX adapter: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391) · [sljitLir.h:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1995) · [LMX adapter: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_710286f6686cd228).
 
@@ -1250,7 +1250,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1459) · [Адаптер LMX: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115) · [sljitLir.h:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1464) · [Адаптер LMX: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115)
+  Источник: [sljitLir.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1459) · [LMX adapter: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115) · [sljitLir.h:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1464) · [LMX adapter: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_32703b839d146144).
 
@@ -1289,7 +1289,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3665)
 
-  Источник: [sljitLir.h:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1879) · [Адаптер LMX: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1889) · [Адаптер LMX: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
+  Источник: [sljitLir.h:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1879) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1889) · [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e0c4f88879c156c9).
 
@@ -1352,7 +1352,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1656) · [Адаптер LMX: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059) · [sljitLir.h:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1662) · [Адаптер LMX: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059)
+  Источник: [sljitLir.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1656) · [LMX adapter: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059) · [sljitLir.h:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1662) · [LMX adapter: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_57c4dfc0095f6ae5).
 
@@ -1393,7 +1393,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2104) · [Адаптер LMX: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2116) · [Адаптер LMX: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
+  Источник: [sljitLir.h:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2104) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2116) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_12710799cc4f94d4).
 
@@ -1422,7 +1422,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3760) · [sljitNativeARM_64.c:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=ru#line-2909) · [sljitNativePPC_common.c:3271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-3271)
 
-  Источник: [sljitLir.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2120) · [Адаптер LMX: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2130) · [Адаптер LMX: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
+  Источник: [sljitLir.h:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2120) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2130) · [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_58369f4d532d513e).
 
@@ -1456,7 +1456,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1578) · [Адаптер LMX: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505) · [sljitLir.h:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1582) · [Адаптер LMX: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
+  Источник: [sljitLir.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1578) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505) · [sljitLir.h:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1582) · [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_83b455229edfb9da).
 
@@ -1490,7 +1490,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1598) · [Адаптер LMX: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1602) · [Адаптер LMX: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
+  Источник: [sljitLir.h:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1598) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1602) · [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b340ec0317bbb8ec).
 
@@ -1510,7 +1510,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3552) · [sljitNativeLOONGARCH_64.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=ru#line-2650) · [sljitNativeS390X.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=ru#line-3590) · [sljitNativeX86_common.c:3525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=ru#line-3525)
 
-  Источник: [sljitLir.h:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1614) · [Адаптер LMX: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074) · [sljitLir.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1615) · [Адаптер LMX: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074)
+  Источник: [sljitLir.h:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1614) · [LMX adapter: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074) · [sljitLir.h:1615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1615) · [LMX adapter: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9f62ba062960d38).
 
@@ -1555,7 +1555,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2000) · [Адаптер LMX: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371) · [sljitLir.h:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2015) · [Адаптер LMX: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371)
+  Источник: [sljitLir.h:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2000) · [LMX adapter: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371) · [sljitLir.h:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2015) · [LMX adapter: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_731e65a0d6314bfa).
 
@@ -1587,9 +1587,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_first_jump(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [Адаптер LMX: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
+  **Реализация в заголовке:** [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [LMX adapter: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
 
-  Источник: [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [Адаптер LMX: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
+  Источник: [sljitLir.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [LMX adapter: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_5a839b5f4ebd55b6).
 
@@ -1607,9 +1607,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_first_label(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [Адаптер LMX: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
+  **Реализация в заголовке:** [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
 
-  Источник: [sljitLir.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2572) · [Адаптер LMX: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988) · [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [Адаптер LMX: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
+  Источник: [sljitLir.h:2572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2572) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988) · [sljitLir.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_d095412b00b097f6).
 
@@ -1627,9 +1627,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_jump_addr(input_jump)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [Адаптер LMX: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+  **Реализация в заголовке:** [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
 
-  Источник: [sljitLir.h:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2483) · [Адаптер LMX: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098) · [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [Адаптер LMX: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+  Источник: [sljitLir.h:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2483) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098) · [sljitLir.h:2487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_aee8914cb283a0d3).
 
@@ -1645,9 +1645,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_label_abs_addr(input_label)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [Адаптер LMX: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137) · [sljitLir.h:2480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2480) · [Адаптер LMX: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+  **Реализация в заголовке — варианты исходников:** [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137) · [sljitLir.h:2480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2480) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
 
-  Источник: [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [Адаптер LMX: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+  Источник: [sljitLir.h:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_0f1a0192338594a0).
 
@@ -1672,9 +1672,9 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  **Реализация в заголовке:** [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [Адаптер LMX: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+  **Реализация в заголовке:** [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
 
-  Источник: [sljitLir.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2468) · [Адаптер LMX: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137) · [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [Адаптер LMX: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+  Источник: [sljitLir.h:2468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2468) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137) · [sljitLir.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_1d168eeab7ab7dd9).
 
@@ -1701,7 +1701,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-30)
 
-  Источник: [sljitLir.h:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2585) · [Адаптер LMX: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125) · [sljitLir.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2594) · [Адаптер LMX: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125)
+  Источник: [sljitLir.h:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2585) · [LMX adapter: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125) · [sljitLir.h:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2594) · [LMX adapter: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_3e1db3cf0361fb88).
 
@@ -1717,9 +1717,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_next_jump(input_jump)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [Адаптер LMX: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
+  **Реализация в заголовке:** [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [LMX adapter: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
 
-  Источник: [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [Адаптер LMX: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
+  Источник: [sljitLir.h:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [LMX adapter: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2f7cc0cfca1c0862).
 
@@ -1735,9 +1735,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_next_label(input_label)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [Адаптер LMX: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
+  **Реализация в заголовке:** [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [LMX adapter: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
 
-  Источник: [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [Адаптер LMX: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
+  Источник: [sljitLir.h:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [LMX adapter: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_0f5e97140ac38178).
 
@@ -1753,9 +1753,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_jump_get_label(input_jump)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [Адаптер LMX: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
+  **Реализация в заголовке:** [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [LMX adapter: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
 
-  Источник: [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [Адаптер LMX: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
+  Источник: [sljitLir.h:2601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [LMX adapter: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_20f5537baa7c3a08).
 
@@ -1771,9 +1771,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_jump_get_target(input_jump)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [Адаптер LMX: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+  **Реализация в заголовке:** [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
 
-  Источник: [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [Адаптер LMX: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+  Источник: [sljitLir.h:2603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b4def31a1a0d27b6).
 
@@ -1793,7 +1793,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-35)
 
-  Источник: [sljitLir.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2596) · [Адаптер LMX: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067) · [sljitLir.h:2600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2600) · [Адаптер LMX: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
+  Источник: [sljitLir.h:2596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2596) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067) · [sljitLir.h:2600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2600) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2fd3eb74e4e623bc).
 
@@ -1811,7 +1811,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-40)
 
-  Источник: [sljitLir.h:2602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2602) · [Адаптер LMX: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
+  Источник: [sljitLir.h:2602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2602) · [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_32cc30e5e6f91921).
 
@@ -1848,7 +1848,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2490) · [Адаптер LMX: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824) · [sljitLir.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2492) · [Адаптер LMX: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824)
+  Источник: [sljitLir.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2490) · [LMX adapter: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824) · [sljitLir.h:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2492) · [LMX adapter: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_47e5e6375a190554).
 
@@ -1868,7 +1868,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-631)
 
-  Источник: [sljitLir.h:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1916) · [Адаптер LMX: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736) · [sljitLir.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1917) · [Адаптер LMX: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736)
+  Источник: [sljitLir.h:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1916) · [LMX adapter: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736) · [sljitLir.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1917) · [LMX adapter: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_4c91f95f854e2630).
 
@@ -1911,7 +1911,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1858) · [Адаптер LMX: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025) · [sljitLir.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1864) · [Адаптер LMX: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025)
+  Источник: [sljitLir.h:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1858) · [LMX adapter: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025) · [sljitLir.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1864) · [LMX adapter: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6b9ddf9c8f47f674).
 
@@ -1954,7 +1954,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1929) · [Адаптер LMX: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237) · [sljitLir.h:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1937) · [Адаптер LMX: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237)
+  Источник: [sljitLir.h:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1929) · [LMX adapter: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237) · [sljitLir.h:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1937) · [LMX adapter: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_49bae83f20a9a67e).
 
@@ -1995,7 +1995,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1921) · [Адаптер LMX: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468) · [sljitLir.h:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1927) · [Адаптер LMX: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468)
+  Источник: [sljitLir.h:1921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1921) · [LMX adapter: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468) · [sljitLir.h:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1927) · [LMX adapter: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_749a507ea3af7d07).
 
@@ -2036,7 +2036,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1851) · [Адаптер LMX: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930) · [sljitLir.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1856) · [Адаптер LMX: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930)
+  Источник: [sljitLir.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1851) · [LMX adapter: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930) · [sljitLir.h:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1856) · [LMX adapter: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_13cfe4257a58a99d).
 
@@ -2082,7 +2082,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1667) · [Адаптер LMX: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960) · [sljitLir.h:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1669) · [Адаптер LMX: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960)
+  Источник: [sljitLir.h:1667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1667) · [LMX adapter: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960) · [sljitLir.h:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1669) · [LMX adapter: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_d88ccb833f6ff19b).
 
@@ -2100,7 +2100,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:3533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3533)
 
-  Источник: [sljitLir.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-967) · [Адаптер LMX: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
+  Источник: [sljitLir.h:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-967) · [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_27c67c56ff6514d4).
 
@@ -2135,7 +2135,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-970) · [Адаптер LMX: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700) · [sljitLir.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-978) · [Адаптер LMX: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700)
+  Источник: [sljitLir.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-970) · [LMX adapter: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700) · [sljitLir.h:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-978) · [LMX adapter: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_37a2c9f6df6f1bf7).
 
@@ -2170,7 +2170,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-958) · [Адаптер LMX: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914) · [sljitLir.h:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-965) · [Адаптер LMX: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914)
+  Источник: [sljitLir.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-958) · [LMX adapter: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914) · [sljitLir.h:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-965) · [LMX adapter: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_f57e898c45e43f9c).
 
@@ -2214,7 +2214,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitUtils.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-190) · [sljitUtils.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-267)
 
-  Источник: [sljitLir.h:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2714) · [Адаптер LMX: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809) · [sljitLir.h:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2716) · [Адаптер LMX: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809)
+  Источник: [sljitLir.h:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2714) · [LMX adapter: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809) · [sljitLir.h:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2716) · [LMX adapter: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_c0d0ccc561e36951).
 
@@ -2232,7 +2232,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitUtils.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-220) · [sljitUtils.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-245) · [sljitUtils.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-255)
 
-  Источник: [sljitLir.h:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2717) · [Адаптер LMX: code.lm2:1762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1762)
+  Источник: [sljitLir.h:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2717) · [LMX adapter: code.lm2:1762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1762)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_4f0fb179182bcbb8).
 
@@ -2248,9 +2248,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_const_addr(input_const_)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [Адаптер LMX: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
+  **Реализация в заголовке:** [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [LMX adapter: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
 
-  Источник: [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [Адаптер LMX: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
+  Источник: [sljitLir.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [LMX adapter: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_15d73ba7aaf58862).
 
@@ -2266,9 +2266,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_first_const(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [Адаптер LMX: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
+  **Реализация в заголовке:** [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [LMX adapter: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
 
-  Источник: [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [Адаптер LMX: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
+  Источник: [sljitLir.h:2579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [LMX adapter: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_46300508dc8ab139).
 
@@ -2297,7 +2297,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitLir.c:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3893) · [sljitNativeARM_64.c:3669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=ru#line-3669) · [sljitNativeX86_common.c:5225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=ru#line-5225)
 
-  Источник: [sljitLir.h:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2427) · [Адаптер LMX: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718) · [sljitLir.h:2438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2438) · [Адаптер LMX: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718)
+  Источник: [sljitLir.h:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2427) · [LMX adapter: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718) · [sljitLir.h:2438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2438) · [LMX adapter: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a59a49327611f990).
 
@@ -2313,9 +2313,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_next_const(input_const_)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [Адаптер LMX: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
+  **Реализация в заголовке:** [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [LMX adapter: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
 
-  Источник: [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [Адаптер LMX: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
+  Источник: [sljitLir.h:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [LMX adapter: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_15e35a565499d4c7).
 
@@ -2365,7 +2365,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2512) · [Адаптер LMX: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163) · [sljitLir.h:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2527) · [Адаптер LMX: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163)
+  Источник: [sljitLir.h:2512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2512) · [LMX adapter: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163) · [sljitLir.h:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2527) · [LMX adapter: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_c1043f8d4f46cc27).
 
@@ -2399,7 +2399,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2493) · [Адаптер LMX: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792) · [sljitLir.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2494) · [Адаптер LMX: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792)
+  Источник: [sljitLir.h:2493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2493) · [LMX adapter: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792) · [sljitLir.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2494) · [LMX adapter: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_2cd05aab0b797262).
 
@@ -2443,7 +2443,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-941) · [Адаптер LMX: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-954) · [Адаптер LMX: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
+  Источник: [sljitLir.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-941) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-954) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_0e16c90d30ed64b3).
 
@@ -2470,7 +2470,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitNativePPC_common.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-295)
 
-  Источник: [sljitNativePPC_common.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-270) · [sljitLir.h:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2768) · [Адаптер LMX: code.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-810)
+  Источник: [sljitNativePPC_common.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-270) · [sljitLir.h:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2768) · [LMX adapter: code.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_97843b57a7cf1127).
 
@@ -2490,7 +2490,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-639)
 
-  Источник: [sljitLir.h:1918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1918) · [Адаптер LMX: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749) · [sljitLir.h:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1919) · [Адаптер LMX: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749)
+  Источник: [sljitLir.h:1918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1918) · [LMX adapter: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749) · [sljitLir.h:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1919) · [LMX adapter: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_d811d6781fc64e0e).
 
@@ -2544,7 +2544,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitUtils.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-227) · [sljitUtils.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-328)
 
-  Источник: [sljitLir.h:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2719) · [Адаптер LMX: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774) · [sljitLir.h:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2743) · [Адаптер LMX: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774)
+  Источник: [sljitLir.h:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2719) · [LMX adapter: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774) · [sljitLir.h:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2743) · [LMX adapter: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_118ab28167165076).
 
@@ -2590,7 +2590,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2440) · [Адаптер LMX: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682) · [sljitLir.h:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2450) · [Адаптер LMX: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682)
+  Источник: [sljitLir.h:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2440) · [LMX adapter: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682) · [sljitLir.h:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2450) · [LMX adapter: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_f8269fd3ab88345d).
 
@@ -2625,7 +2625,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-934) · [Адаптер LMX: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-937) · [Адаптер LMX: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
+  Источник: [sljitLir.h:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-934) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-937) · [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9e11618c06dbbf5).
 
@@ -2660,7 +2660,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1620) · [Адаптер LMX: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996) · [sljitLir.h:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1622) · [Адаптер LMX: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996)
+  Источник: [sljitLir.h:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1620) · [LMX adapter: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996) · [sljitLir.h:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1622) · [LMX adapter: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a9ad0efac3ae5827).
 
@@ -2696,7 +2696,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1624) · [Адаптер LMX: code.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1011)
+  Источник: [sljitLir.h:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1624) · [LMX adapter: code.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_6da5fc994adf04f6).
 
@@ -2736,7 +2736,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-715)
 
-  Источник: [sljitLir.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-690) · [Адаптер LMX: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915) · [sljitLir.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-699) · [Адаптер LMX: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915)
+  Источник: [sljitLir.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-690) · [LMX adapter: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915) · [sljitLir.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-699) · [LMX adapter: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e89b0a52ecf8cbb8).
 
@@ -2754,9 +2754,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [Адаптер LMX: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+  **Реализация в заголовке:** [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
 
-  Источник: [sljitLir.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-701) · [Адаптер LMX: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945) · [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [Адаптер LMX: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+  Источник: [sljitLir.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-701) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945) · [sljitLir.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_fe7cf6c412eca20e).
 
@@ -2772,9 +2772,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [Адаптер LMX: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+  **Реализация в заголовке:** [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
 
-  Источник: [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [Адаптер LMX: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+  Источник: [sljitLir.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b1e07e9c1248f388).
 
@@ -2792,9 +2792,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [Адаптер LMX: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
+  **Реализация в заголовке:** [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
 
-  Источник: [sljitLir.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-703) · [Адаптер LMX: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847) · [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [Адаптер LMX: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
+  Источник: [sljitLir.h:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-703) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847) · [sljitLir.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_48c07dc146d75ffa).
 
@@ -2814,7 +2814,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-1168)
 
-  Источник: [sljitLir.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-708) · [Адаптер LMX: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859) · [sljitLir.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-709) · [Адаптер LMX: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859)
+  Источник: [sljitLir.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-708) · [LMX adapter: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859) · [sljitLir.h:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-709) · [LMX adapter: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_06b5b0ec035a99da).
 
@@ -2841,7 +2841,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-486)
 
-  Источник: [sljitLir.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-663) · [Адаптер LMX: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890) · [sljitLir.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-670) · [Адаптер LMX: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890)
+  Источник: [sljitLir.h:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-663) · [LMX adapter: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890) · [sljitLir.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-670) · [LMX adapter: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a4af95035a7ed909).
 
@@ -2908,7 +2908,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-323)
 
-  Источник: [sljitLir.h:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2637) · [Адаптер LMX: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829) · [sljitLir.h:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2661) · [Адаптер LMX: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829)
+  Источник: [sljitLir.h:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2637) · [LMX adapter: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829) · [sljitLir.h:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2661) · [LMX adapter: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_872a5a2a475c00bb).
 
@@ -2928,7 +2928,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-624)
 
-  Источник: [sljitLir.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-733) · [Адаптер LMX: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902) · [sljitLir.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-735) · [Адаптер LMX: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902)
+  Источник: [sljitLir.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-733) · [LMX adapter: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902) · [sljitLir.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-735) · [LMX adapter: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_9501204662de9933).
 
@@ -2948,7 +2948,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-591)
 
-  Источник: [sljitLir.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-672) · [Адаптер LMX: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-673) · [Адаптер LMX: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
+  Источник: [sljitLir.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-672) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-673) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_7dfaf473734e3b73).
 
@@ -2968,7 +2968,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C — варианты исходников:** [sljitExecAllocatorCore.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitExecAllocatorCore.c&lang=ru#line-297) · [sljitWXExecAllocatorPosix.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorPosix.c&lang=ru#line-141) · [sljitWXExecAllocatorWindows.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorWindows.c&lang=ru#line-99)
 
-  Источник: [sljitLir.h:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2776) · [Адаптер LMX: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867) · [sljitLir.h:2781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2781) · [Адаптер LMX: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867)
+  Источник: [sljitLir.h:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2776) · [LMX adapter: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867) · [sljitLir.h:2781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2781) · [LMX adapter: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_56bef411404977c5).
 
@@ -3009,7 +3009,7 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  Источник: [sljitLir.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-724) · [Адаптер LMX: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944) · [sljitLir.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-731) · [Адаптер LMX: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944)
+  Источник: [sljitLir.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-724) · [LMX adapter: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944) · [sljitLir.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-731) · [LMX adapter: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_19caaac27d8c7c51).
 
@@ -3027,9 +3027,9 @@ SIMD обрабатывает несколько элементов регист
   code\jit\sljit\sljit_get_compiler_error(input_compiler)
   ```
 
-  **Реализация в заголовке:** [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [Адаптер LMX: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
+  **Реализация в заголовке:** [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
 
-  Источник: [sljitLir.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-675) · [Адаптер LMX: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000) · [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [Адаптер LMX: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
+  Источник: [sljitLir.h:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-675) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000) · [sljitLir.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_b9a63a4225f0c477).
 
@@ -3056,9 +3056,9 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  **Реализация в заголовке:** [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [Адаптер LMX: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
+  **Реализация в заголовке:** [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
 
-  Источник: [sljitLir.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-737) · [Адаптер LMX: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012) · [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [Адаптер LMX: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
+  Источник: [sljitLir.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-737) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012) · [sljitLir.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_37f7766a0f632dd7).
 
@@ -3098,9 +3098,9 @@ SIMD обрабатывает несколько элементов регист
 
   </details>
 
-  **Реализация в заголовке:** [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [Адаптер LMX: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
+  **Реализация в заголовке:** [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
 
-  Источник: [sljitLir.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-748) · [Адаптер LMX: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025) · [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [Адаптер LMX: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
+  Источник: [sljitLir.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-748) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025) · [sljitLir.h:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_406080f344b99a1e).
 
@@ -3135,7 +3135,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitSerialize.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-129)
 
-  Источник: [sljitLir.h:2612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2612) · [Адаптер LMX: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960) · [sljitLir.h:2634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2634) · [Адаптер LMX: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960)
+  Источник: [sljitLir.h:2612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2612) · [LMX adapter: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960) · [sljitLir.h:2634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2634) · [LMX adapter: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_e2201e439a5d8198).
 
@@ -3155,7 +3155,7 @@ SIMD обрабатывает несколько элементов регист
 
   **Реализация C:** [sljitLir.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-618)
 
-  Источник: [sljitLir.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-682) · [Адаптер LMX: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-688) · [Адаптер LMX: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
+  Источник: [sljitLir.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-682) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-688) · [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_7c032810fffdca05).
 
@@ -3230,7 +3230,7 @@ ReadyToCompile:
 
   </details>
 
-  Источник: [sljitLir.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-818) · [Адаптер LMX: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175) · [sljitLir.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-828) · [Адаптер LMX: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175)
+  Источник: [sljitLir.h:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-818) · [LMX adapter: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175) · [sljitLir.h:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-828) · [LMX adapter: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_242972bdfcc2c16c).
 
@@ -3264,7 +3264,7 @@ ReadyToCompile:
 
   </details>
 
-  Источник: [sljitLir.h:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2668) · [Адаптер LMX: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878) · [sljitLir.h:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2671) · [Адаптер LMX: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878)
+  Источник: [sljitLir.h:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2668) · [LMX adapter: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878) · [sljitLir.h:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2671) · [LMX adapter: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_33ffb3378d7e33f7).
 
@@ -3311,7 +3311,7 @@ ReadyToCompile:
 
   </details>
 
-  Источник: [sljitLir.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-816) · [Адаптер LMX: code.lm2:2154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2154)
+  Источник: [sljitLir.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-816) · [LMX adapter: code.lm2:2154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2154)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_fa5718aae5b7d38b).
 
@@ -3329,7 +3329,7 @@ ReadyToCompile:
 
   **Реализация C:** [sljitLir.c:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3918)
 
-  Источник: [sljitLir.h:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2499) · [Адаптер LMX: code.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1839)
+  Источник: [sljitLir.h:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2499) · [LMX adapter: code.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1839)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_a79ca1cd787517cf).
 
@@ -3349,7 +3349,7 @@ ReadyToCompile:
 
   **Реализация C:** [sljitLir.c:3909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3909)
 
-  Источник: [sljitLir.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2496) · [Адаптер LMX: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852) · [sljitLir.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2498) · [Адаптер LMX: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852)
+  Источник: [sljitLir.h:2496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2496) · [LMX adapter: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852) · [sljitLir.h:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2498) · [LMX adapter: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_ce2eda03dea317c4).
 
@@ -3376,7 +3376,7 @@ ReadyToCompile:
 
   **Реализация C:** [sljitLir.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-650)
 
-  Источник: [sljitLir.h:2558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2558) · [Адаптер LMX: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888) · [sljitLir.h:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2565) · [Адаптер LMX: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888)
+  Источник: [sljitLir.h:2558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2558) · [LMX adapter: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888) · [sljitLir.h:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2565) · [LMX adapter: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sljit.ru.md#method-capi_bfc39a8d1d233241).
 

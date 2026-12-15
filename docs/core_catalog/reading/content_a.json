@@ -14,7 +14,7 @@
           },
           "body": {
             "ru": "Allocation выдаёт программе участок bytes на некоторое время. Размер отвечает на вопрос «сколько», а lifetime — «до какого события». Pointer позволяет найти участок, но сам по себе не доказывает, что данные ещё существуют. Полезно явно представлять owner — того, кто отвечает за объект, — и все временные обращения к нему. Освобождение должно завершать именно это соглашение.",
-            "en": "Allocation gives a program a region of bytes for a period of time. Size answers “how much”; lifetime answers “until which event”. A pointer locates a region but does not by itself prove that the object still exists. Picture an owner and every temporary user. Releasing memory must respect that agreement."
+            "en": "Allocation gives a program a region of bytes for a period of time. Size answers “how much”; lifetime answers “until which event”. A pointer locates a region but does not by itself prove that the object still exists. Picture the owner—the part of the program responsible for the object’s lifetime—and every temporary user. Releasing memory must respect that agreement."
           }
         },
         {
@@ -33,8 +33,8 @@
             "en": "Copying has a cost too"
           },
           "body": {
-            "ru": "Растущий array иногда переезжает в больший участок, копируя содержимое. Старые адреса тогда могут стать недействительными. Поэтому при чтении справки о buffer ищите правила роста, alignment, владения и ошибок выделения. Эти сведения объясняют больше, чем одно имя операции: они определяют, какие соседние действия остаются допустимыми после неё.",
-            "en": "A growing array may move into a larger region and copy its contents. Previously saved addresses can then become invalid. When reading a buffer API, look for growth, alignment, ownership and allocation failure rules. These explain more than an operation name: they tell you which surrounding actions remain valid after the operation."
+            "ru": "Растущий array иногда переезжает в больший участок, копируя содержимое. Старые адреса тогда могут стать недействительными. При размещении важен и alignment: требование начинать данные с адреса, кратного определённому числу bytes. Поэтому при чтении справки о buffer ищите правила роста, alignment, ownership и ошибок выделения; ownership определяет, кто вправе освободить данные. Эти сведения объясняют больше, чем одно имя операции: они определяют, какие соседние действия остаются допустимыми после неё.",
+            "en": "A growing array may move into a larger region and copy its contents. Previously saved addresses can then become invalid. Placement also has an alignment requirement: data must begin at an address divisible by a specified number of bytes. When reading a buffer API, look for growth, alignment, ownership and allocation failure rules; ownership determines who is responsible for releasing the data. These explain more than an operation name: they tell you which surrounding actions remain valid after the operation."
           }
         }
       ],
@@ -125,8 +125,8 @@
             "en": "A shared vocabulary"
           },
           "body": {
-            "ru": "C standard library описывает распространённые задачи: числа, строки, память и ввод-вывод. Это договор о поведении операций, а не обязательный набор одинаковых машинных инструкций. Разные реализации могут выполнять один вызов по-разному. Переносимость появляется, когда программа использует обещанные свойства и не зависит от случайных особенностей одной реализации.",
-            "en": "The C standard library specifies common tasks involving numbers, strings, memory and input/output. It is a contract for operations, not a requirement to use identical machine instructions. Implementations can perform the same call differently. Portability comes from relying on promised properties rather than accidental features of one implementation."
+            "ru": "C standard library описывает распространённые задачи: числа, строки, память и ввод-вывод. Это договор о поведении операций, а не обязательный набор одинаковых машинных инструкций. Разные реализации могут выполнять один вызов по-разному. Переносимость появляется, когда программа использует обещанные свойства и не зависит от случайных особенностей одной реализации. Помимо стандарта языка есть POSIX — семейство стандартов интерфейсов операционной системы, например для работы с файлами и processes.",
+            "en": "The C standard library specifies common tasks involving numbers, strings, memory and input/output. It is a contract for operations, not a requirement to use identical machine instructions. Implementations can perform the same call differently. Portability comes from relying on promised properties rather than accidental features of one implementation. Alongside the language standard, POSIX is a family of standards for operating system interfaces, including files and processes."
           }
         },
         {
@@ -241,8 +241,8 @@
             "en": "Translation during execution"
           },
           "body": {
-            "ru": "JIT compiler создаёт исполняемый код во время работы программы. Между исходным выражением и процессором часто есть intermediate representation: дерево, список инструкций или bytecode. Оно позволяет сначала проверить структуру, затем выбрать операции целевой машины. Подготовка занимает время, поэтому выигрыш зависит от того, сколько раз результат будет использован.",
-            "en": "A JIT compiler creates executable code while the program is running. Between the original expression and the processor there is often an intermediate representation: a tree, instruction list or bytecode. This permits structural checks before target instructions are selected. Preparation takes time, so the benefit depends on how often the result is reused."
+            "ru": "JIT compiler (just-in-time compiler) создаёт исполняемый код во время работы программы. Между исходным выражением и процессором часто есть intermediate representation — промежуточная форма, удобная для анализа и преобразований: дерево, список инструкций или bytecode. Bytecode записывает команды для программной машины, а не непосредственно для процессора. Такая форма позволяет сначала проверить структуру, затем выбрать операции целевой машины. Подготовка занимает время, поэтому выигрыш зависит от того, сколько раз результат будет использован.",
+            "en": "A JIT (just-in-time) compiler creates executable code while the program is running. Between the original expression and the processor there is often an intermediate representation, a form suited to analysis and transformation: a tree, instruction list or bytecode. Bytecode describes operations for a software machine rather than directly for the processor. This permits structural checks before target instructions are selected. Preparation takes time, so the benefit depends on how often the result is reused."
           }
         },
         {
@@ -251,8 +251,8 @@
             "en": "The call boundary contract"
           },
           "body": {
-            "ru": "Machine code должен понимать, где искать аргументы, куда положить результат и какие регистры сохранить. Эти правила образуют часть ABI. Правильные арифметические инструкции не помогут, если вызывающая сторона и новый код по-разному передают данные. Адрес функции становится пригодным для вызова лишь вместе с таким соглашением.",
-            "en": "Machine code needs to know where arguments arrive, where results go and which registers must survive a call. These rules form part of an ABI. Correct arithmetic instructions are insufficient when the caller and generated code disagree about data transfer. A function address becomes callable only together with that agreement."
+            "ru": "Machine code должен понимать, где искать аргументы, куда положить результат и какие регистры сохранить. Эти правила образуют часть ABI (application binary interface) — соглашения, по которому отдельно подготовленные части машинного кода обмениваются данными. Правильные арифметические инструкции не помогут, если вызывающая сторона и новый код по-разному передают данные. Адрес функции становится пригодным для вызова лишь вместе с таким соглашением.",
+            "en": "Machine code needs to know where arguments arrive, where results go and which registers must survive a call. These rules form part of an ABI (application binary interface), the agreement that lets separately prepared machine-code components exchange data. Correct arithmetic instructions are insufficient when the caller and generated code disagree about data transfer. A function address becomes callable only together with that agreement."
           }
         },
         {
@@ -261,8 +261,8 @@
             "en": "Code occupies memory too"
           },
           "body": {
-            "ru": "Сгенерированные команды нужно хранить, учитывать разрешения памяти и освобождать после последнего использования. Отдельно решается связь с внешними именами и функциями. Исполняемый файл упаковывает код и служебные сведения для loader, а JIT организует похожую подготовку внутри живого процесса. Ни один способ сам по себе не доказывает корректность программы.",
-            "en": "Generated instructions need storage, appropriate memory permissions and a lifetime that covers every call. External names and functions must also be resolved. An executable file packages code and metadata for a loader; a JIT performs related preparation inside a running process. Neither approach by itself establishes that the program is correct."
+            "ru": "Сгенерированные команды нужно хранить, учитывать разрешения памяти и освобождать после последнего использования. Отдельно решается связь с внешними именами и функциями. Исполняемый файл упаковывает код и служебные сведения для loader — части системы, которая размещает программу в памяти и готовит её к запуску. JIT организует похожую подготовку внутри живого процесса. Ни один способ сам по себе не доказывает корректность программы.",
+            "en": "Generated instructions need storage, appropriate memory permissions and a lifetime that covers every call. External names and functions must also be resolved. An executable file packages code and metadata for a loader, the system component that places the program in memory and prepares it to run. A JIT performs related preparation inside a running process. Neither approach by itself establishes that the program is correct."
           }
         }
       ],
@@ -469,8 +469,8 @@
             "en": "A key connects name and value"
           },
           "body": {
-            "ru": "Associative array, также называемый map, связывает key с value: по ключу-имени он находит сохранённое значение. Key может быть string, числом или составной записью. Договор должен определять равенство keys: одинаковое написание, одинаковые bytes или особое сравнение. Изменение уже вставленного key может нарушить поиск, если структура опирается на его прежнее value.",
-            "en": "An associative array answers “what is stored under this key?” A key can be a string, number or compound record. Its contract must define equality: identical spelling, identical bytes or a specific comparison rule. Mutating an inserted key can break lookup when the structure relies on the value it originally had."
+            "ru": "Associative array, также называемый map, связывает key с value: по ключу-имени он находит сохранённое значение. Key может быть string, числом или составной записью. Договор должен определять равенство keys: одинаковое написание, одинаковые bytes или особое сравнение. Изменение уже вставленного key может нарушить поиск, если структура опирается на его прежнее value. Одна реализация — hash table: она вычисляет из key число и выбирает bucket, небольшую группу кандидатов для сравнения.",
+            "en": "An associative array, also called a map, associates each key with a stored value: it answers “what is stored under this key?” A key can be a string, number or compound record. Its contract must define equality: identical spelling, identical bytes or a specific comparison rule. Mutating an inserted key can break lookup when the structure relies on the value it originally had. One implementation is a hash table: it computes a number from the key to select a bucket, a small group of candidates to compare."
           }
         },
         {
@@ -479,8 +479,8 @@
             "en": "A hash chooses where to look"
           },
           "body": {
-            "ru": "Hash function превращает key в число, из которого выбирают ячейку или корзину. Разные keys могут попасть в одно место: это collision, а не чрезвычайное событие. Таблица разрешает её дополнительным сравнением и размещением. Поэтому совпадение hash не доказывает равенство keys, а качество распределения влияет на длину поиска.",
-            "en": "A hash function turns a key into a number used to select a slot or bucket. Different keys can choose the same place: a collision is an expected possibility. The table resolves it through further comparison and placement. Equal hashes therefore do not establish equal keys, and distribution quality affects lookup work."
+            "ru": "Это число вычисляет hash function. По нему таблица выбирает ячейку или bucket. Разные keys могут попасть в одно место: это collision, а не чрезвычайное событие. Таблица разрешает её дополнительным сравнением и размещением. Поэтому совпадение hash не доказывает равенство keys, а качество распределения влияет на длину поиска.",
+            "en": "The number is computed by a hash function and used to select a slot or bucket. Different keys can choose the same place: a collision is an expected possibility. The table resolves it through further comparison and placement. Equal hashes therefore do not establish equal keys, and distribution quality affects lookup work."
           }
         },
         {
@@ -489,8 +489,8 @@
             "en": "Order and update costs"
           },
           "body": {
-            "ru": "Hash table обычно не обещает удобный порядок обхода. Если нужны соседние keys и диапазоны, полезно рассмотреть ordered tree. Рост таблицы может перераспределить много записей сразу. При чтении интерфейса проверьте, сохраняются ли адреса элементов и действительность iterators после вставки или удаления. Это часть поведения коллекции, а не второстепенная деталь.",
-            "en": "A hash table usually does not promise a useful traversal order. Ordered trees can help when neighbouring keys and ranges matter. Table growth may redistribute many records at once. Check whether element addresses and iterators remain valid after insertion or removal. These rules are part of collection behaviour, not merely implementation trivia."
+            "ru": "Hash table обычно не обещает удобный порядок обхода. Если нужны соседние keys и диапазоны, полезно рассмотреть ordered tree. Рост таблицы может перераспределить много записей сразу. Iterator хранит текущее место обхода и позволяет перейти к следующему элементу. При чтении интерфейса проверьте, сохраняются ли адреса элементов и действительность iterators после вставки или удаления. Это часть поведения коллекции, а не второстепенная деталь.",
+            "en": "A hash table usually does not promise a useful traversal order. Ordered trees can help when neighbouring keys and ranges matter. Table growth may redistribute many records at once. An iterator represents a current traversal position and lets the program advance to another element. Check whether element addresses and iterators remain valid after insertion or removal. These rules are part of collection behaviour, not merely implementation trivia."
           }
         }
       ],
@@ -587,7 +587,7 @@
             "en": "Parallel or interleaved"
           },
           "body": {
-            "ru": "Thread — отдельная последовательность исполнения; несколько threads выполняют разные части общей работы. На одном ядре они могут чередоваться, на нескольких — действительно работать параллельно. Shared memory облегчает обмен, но делает порядок обращений важным. Операция, выглядящая одной строкой программы, может состоять из нескольких шагов, между которыми scheduler отдаёт выполнение другому thread.",
+            "ru": "Thread — отдельная последовательность исполнения; несколько threads выполняют разные части общей работы. На одном ядре они могут чередоваться, на нескольких — действительно работать параллельно. Shared memory облегчает обмен, но делает порядок обращений важным. Операция, выглядящая одной строкой программы, может состоять из нескольких шагов, между которыми scheduler — механизм выбора следующего исполнителя — отдаёт выполнение другому thread.",
             "en": "Threads divide work into several execution sequences. On one core they can take turns; on several cores they may run in parallel. Shared memory makes communication convenient but makes access order important. An operation that looks like one source line can contain several steps, with another thread running between them."
           }
         },
@@ -597,8 +597,8 @@
             "en": "A lock protects a rule"
           },
           "body": {
-            "ru": "Mutex ограничивает вход в участок, где должно сохраняться общее условие. Например, изъятие товара и уменьшение остатка нужно видеть как согласованное изменение. Защита одной записи при незащищённом чтении не обеспечивает договор целиком. При нескольких locks заранее выбирают порядок захвата, иначе работники способны бесконечно ждать друг друга.",
-            "en": "A mutex limits entry to a region where a shared invariant must hold. Removing an item and decreasing its stock count, for example, should appear as one coordinated change. Protecting writes while leaving related reads unprotected does not preserve the whole contract. Multiple locks need a consistent acquisition order to avoid circular waiting."
+            "ru": "Mutex — lock, который пропускает в защищённый участок только один thread за раз. Так несколько связанных изменений могут сохранять общее условие. Например, изъятие товара и уменьшение остатка нужно видеть как согласованное изменение. Защита одной записи при незащищённом чтении не обеспечивает договор целиком. При нескольких locks заранее выбирают порядок захвата, иначе работники способны бесконечно ждать друг друга.",
+            "en": "A mutex is a lock that admits only one thread at a time to a protected region. It helps preserve a shared invariant: a rule that related data must continue to satisfy. Removing an item and decreasing its stock count, for example, should appear as one coordinated change. Protecting writes while leaving related reads unprotected does not preserve the whole contract. Multiple locks need a consistent acquisition order to avoid circular waiting."
           }
         },
         {
@@ -607,8 +607,8 @@
             "en": "Waiting belongs to the protocol"
           },
           "body": {
-            "ru": "Condition variable сообщает, что стоит снова проверить условие, а не передаёт готовую истину навсегда. Message queue может уменьшить число общих изменяемых объектов. Завершение, отмена и предел ожидания требуют такого же внимания, как запуск. Хорошая схема показывает не только кто работает, но и кто имеет право завершить чужое ожидание.",
-            "en": "A condition variable signals that a condition should be checked again; it does not deliver an everlasting truth. Message queues can reduce shared mutable state. Shutdown, cancellation and waiting limits deserve the same attention as startup. A useful diagram shows not only who works, but also who can bring another participant’s wait to an end."
+            "ru": "Condition variable позволяет thread приостановить работу до уведомления, что нужное условие могло измениться. После пробуждения условие проверяют снова: уведомление не гарантирует, что оно всё ещё выполнено. Message queue может уменьшить число общих изменяемых объектов. Завершение, отмена и предел ожидания требуют такого же внимания, как запуск. Хорошая схема показывает не только кто работает, но и кто имеет право завершить чужое ожидание.",
+            "en": "A condition variable lets a thread wait for notification that a required condition may have changed. After waking, the thread checks the condition again: notification does not guarantee that it still holds. Message queues can reduce shared mutable state. Shutdown, cancellation and waiting limits deserve the same attention as startup. A useful diagram shows not only who works, but also who can bring another participant’s wait to an end."
           }
         }
       ],
@@ -703,8 +703,8 @@
             "en": "An event chooses the next action"
           },
           "body": {
-            "ru": "Event — событие вроде нажатия, завершённого чтения или срабатывания таймера. Event loop — цикл, который выбирает готовое сообщение и вызывает handler, функцию реакции на событие. Долгая работа внутри handler задерживает остальные события, даже если сетевой ввод-вывод asynchronous. Поэтому тяжёлый расчёт разбивают на части или передают другому исполнителю, сохраняя понятный путь возвращения результата.",
-            "en": "An event can be a click, a completed read or an expired timer. An event loop selects a ready message and invokes its handler. Long work inside a handler delays other events even when network input/output is asynchronous. Heavy computation is therefore split into pieces or passed to another executor with a clear result path."
+            "ru": "Event — событие вроде нажатия, завершённого чтения или срабатывания таймера. Event loop — цикл, который выбирает готовое сообщение и вызывает handler, функцию реакции на событие. Долгая работа внутри handler задерживает остальные события, даже если сетевой ввод-вывод asynchronous: начатая операция возвращает управление, а её результат поступает позже. Поэтому тяжёлый расчёт разбивают на части или передают другому исполнителю, сохраняя понятный путь возвращения результата.",
+            "en": "An event can be a click, a completed read or an expired timer. An event loop selects a ready message and invokes its handler, the function that reacts to that event. Long work inside a handler delays other events even when network input/output is asynchronous: starting the operation returns control, while its result arrives later. Heavy computation is therefore split into pieces or passed to another executor with a clear result path."
           }
         },
         {
@@ -811,8 +811,8 @@
     },
     "unicode-text": {
       "intro": {
-        "ru": "На экране одна буква, в строке две code points, в файле несколько bytes. Все три подсчёта могут одновременно быть правильными.",
-        "en": "The screen shows one letter, the string contains two code points, and the file uses several bytes. All three counts can be correct at once."
+        "ru": "На экране одна буква, но строка хранит её как две code points — числовые обозначения символов. В файле они занимают несколько bytes. Все три подсчёта могут одновременно быть правильными.",
+        "en": "The screen shows one letter, but the string stores it using two code points: numeric identifiers for characters. In the file, they occupy several bytes. All three counts can be correct at once."
       },
       "sections": [
         {
@@ -822,7 +822,7 @@
           },
           "body": {
             "ru": "Unicode назначает символам code points — числовые обозначения. Encoding, например UTF-8, превращает эти номера в bytes. Отображение собирает из символов видимые знаки, причём один воспринимаемый знак может включать несколько code points. Такое объединение называют grapheme cluster: например, буква и отдельный accent mark. Поэтому длина в bytes, число code points и число видимых элементов отвечают на разные вопросы. Font добавляет ещё один слой — форму рисунка.",
-            "en": "Unicode assigns code points to characters. An encoding such as UTF-8 turns those numbers into bytes. Rendering assembles visible marks, and one perceived character may involve several code points. Byte length, code point count and perceived character count therefore answer different questions. A font adds another layer: the shapes used to draw the text."
+            "en": "Unicode assigns code points to characters. An encoding such as UTF-8 turns those numbers into bytes. Rendering assembles visible marks, and one perceived character may involve several code points. A grapheme cluster groups such code points for text handling—for example, a letter together with a separate accent mark. Byte length, code point count and perceived character count therefore answer different questions. A font adds another layer: the shapes used to draw the text."
           }
         },
         {
@@ -925,8 +925,8 @@
     },
     "patterns-parsing": {
       "intro": {
-        "ru": "Найти в журнале номер заказа легко по образцу. Понять вложенный документ сложнее: здесь уже важны связи между найденными частями.",
-        "en": "A pattern can find an order number in a log. Understanding a nested document requires more: the relationships between the pieces also matter."
+        "ru": "Найти в журнале номер заказа легко по образцу. Понять вложенный документ сложнее: здесь уже важны связи между найденными частями. Parser обычно сначала выделяет tokens — отдельные единицы вроде имени, числа или разделителя, — а затем восстанавливает отношения между ними.",
+        "en": "A pattern can find an order number in a log. Understanding a nested document requires more: the relationships between the pieces also matter. A parser often first identifies tokens—units such as names, numbers or separators—then recovers the relationships between them."
       },
       "sections": [
         {
@@ -945,8 +945,8 @@
             "en": "From tokens to a tree"
           },
           "body": {
-            "ru": "Разбор часто начинают с небольших единиц: имени, числа, разделителя. Затем grammar объясняет, как они образуют выражения и вложенные конструкции. Скобки меняют группировку, а приоритет операций — смысл одной последовательности tokens. Parse tree сохраняет эту структуру для дальнейшей проверки и вычисления. Простого перечня найденных слов для этого недостаточно.",
-            "en": "Parsing often begins with small units such as names, numbers and separators. A grammar then describes how they form expressions and nested constructs. Parentheses alter grouping; operator precedence changes the meaning of a token sequence. A parse tree preserves that structure for checking and evaluation. A list of recognised words alone cannot do this."
+            "ru": "Grammar задаёт правила, по которым tokens образуют выражения и вложенные конструкции. Скобки меняют группировку, а приоритет операций — смысл одной последовательности tokens. Parse tree сохраняет эту структуру для дальнейшей проверки и вычисления. Простого перечня найденных слов для этого недостаточно.",
+            "en": "A grammar supplies the rules by which tokens form expressions and nested constructs. Parentheses alter grouping; operator precedence changes the meaning of a token sequence. A parse tree preserves that structure for checking and evaluation. A list of recognised words alone cannot do this."
           }
         },
         {
@@ -956,7 +956,7 @@
           },
           "body": {
             "ru": "Некоторые движки перебирают варианты совпадения с возвратами. Неудачный образец на длинном входе способен потребовать неожиданно много шагов. Полезно ограничивать вход, выбирать подходящий движок и проверять отрицательные примеры. Для сообщения об ошибке сохраняйте позицию и ожидаемую конструкцию: читателю важнее увидеть место сбоя, чем услышать общее «не распознано».",
-            "en": "Some engines explore alternatives by backtracking. An unsuccessful pattern on a long input can require unexpectedly many steps. Limit input where appropriate, choose an engine suited to the task, and examine negative examples. For parse errors, preserve the location and expected construct: a useful failure position tells the reader more than a generic “not recognised”."
+            "en": "Some engines use backtracking: when a match fails, they return to an earlier choice and try another alternative. An unsuccessful pattern on a long input can require unexpectedly many steps. Limit input where appropriate, choose an engine suited to the task, and examine negative examples. For parse errors, preserve the location and expected construct: a useful failure position tells the reader more than a generic “not recognised”."
           }
         }
       ],
@@ -1061,8 +1061,8 @@
             "en": "Parsing is not acceptance"
           },
           "body": {
-            "ru": "Parsing проверяет кавычки, разделители и структуру. Затем приложение проверяет содержание: обязательные поля, типы и отношения между значениями. Отсутствующее поле и поле со значением null могут означать разные вещи. Schema помогает выразить часть требований, но правила вроде «конец позже начала» всё равно требуют явного решения.",
-            "en": "Parsing checks quotation marks, separators and structure. The application then validates content: required fields, types and relationships between values. An absent field and a field containing null may have different meanings. A schema can express some requirements, but rules such as “end must follow start” still need an explicit decision."
+            "ru": "Parsing проверяет кавычки, разделители и структуру. Затем приложение проверяет содержание: обязательные поля, типы и отношения между значениями. Отсутствующее поле и поле со значением null могут означать разные вещи. Schema — описание допустимого устройства данных, которое можно проверить автоматически, — помогает выразить часть требований, но правила вроде «конец позже начала» всё равно требуют явного решения.",
+            "en": "Parsing checks quotation marks, separators and structure. The application then validates content: required fields, types and relationships between values. An absent field and a field containing null may have different meanings. A schema, a description of the allowed data structure that software can check, can express some requirements, but rules such as “end must follow start” still need an explicit decision."
           }
         },
         {
@@ -1177,8 +1177,8 @@
             "en": "A schema or tags inside"
           },
           "body": {
-            "ru": "Одни форматы опираются на заранее известную schema, другие несут больше сведений о типах рядом со значениями. Protocol Buffers, MessagePack, CBOR и BSON предлагают разные компромиссы. Компактность нужно оценивать вместе с возможностью пропускать незнакомые поля и читать отдельные части. Короткий файл бесполезен, если следующая версия уже не понимает его смысл.",
-            "en": "Some formats rely on a schema known beforehand; others carry more type information beside the values. Protocol Buffers, MessagePack, CBOR and BSON make different tradeoffs. Compactness should be considered alongside skipping unknown fields and accessing individual parts. A short file is unhelpful if the next version can no longer interpret its meaning."
+            "ru": "Одним форматам заранее нужна schema: описание полей, их типов и правил сочетания. Другие несут больше сведений о типах рядом со значениями. Protocol Buffers, MessagePack, CBOR и BSON предлагают разные компромиссы. Компактность нужно оценивать вместе с возможностью пропускать незнакомые поля и читать отдельные части. Короткий файл бесполезен, если следующая версия уже не понимает его смысл.",
+            "en": "Some formats rely on a schema known beforehand—a description of fields, their types and how they fit together; others carry more type information beside the values. Protocol Buffers, MessagePack, CBOR and BSON make different tradeoffs. Compactness should be considered alongside skipping unknown fields and accessing individual parts. A short file is unhelpful if the next version can no longer interpret its meaning."
           }
         },
         {
@@ -1301,8 +1301,8 @@
             "en": "Several layers of choice"
           },
           "body": {
-            "ru": "Обычная схема объединяет встроенные значения, общий файл, пользовательский файл и параметры запуска. Порядок перекрытия необходимо сделать видимым. При live reload сначала проверяют полный новый набор, затем согласованно применяют его. Иначе половина программы может получить новые настройки, а другая остаться со старыми. Хранение секрета тоже требует отдельного решения, независимо от удобства формата.",
-            "en": "A common arrangement combines built-in defaults, a shared file, a user file and launch options. Make their precedence visible. For live reload, validate the complete new set before applying it coherently. Otherwise different parts of the program can use different generations of settings. Secret storage also needs its own decision, regardless of how convenient the format is."
+            "ru": "Обычная схема объединяет встроенные значения, общий файл, пользовательский файл и параметры запуска. Порядок перекрытия необходимо сделать видимым. Live reload заменяет настройки уже работающей программы без перезапуска. Для этого сначала проверяют полный новый набор, затем согласованно применяют его. Иначе половина программы может получить новые настройки, а другая остаться со старыми. Хранение секрета тоже требует отдельного решения, независимо от удобства формата.",
+            "en": "A common arrangement combines built-in defaults, a shared file, a user file and launch options. Make their precedence visible. Live reload replaces a running program’s settings without restarting it. Validate the complete new set before applying it coherently. Otherwise different parts of the program can use different generations of settings. Secret storage also needs its own decision, regardless of how convenient the format is."
           }
         }
       ],
@@ -1397,8 +1397,8 @@
             "en": "Markup builds a tree"
           },
           "body": {
-            "ru": "Elements образуют вложенную структуру, attributes описывают свойства, а текст остаётся содержимым. В одном абзаце текст и вложенные elements могут чередоваться: это mixed content. Namespaces позволяют различить одинаково написанные имена из разных словарей. Сама последовательность tags ещё не объясняет предметную область; её определяет договор документа.",
-            "en": "Elements form a nested structure, attributes describe properties, and text supplies content. Text and child elements can alternate within one paragraph: this is mixed content. Namespaces distinguish identically spelled names from different vocabularies. A sequence of tags alone does not define a subject domain; that comes from the document’s contract."
+            "ru": "Element — именованная часть документа, отмеченная tags, например `<chapter>` и `</chapter>`. Elements образуют вложенную структуру, attributes задают именованные свойства в открывающем tag, а текст остаётся содержимым. В одном абзаце текст и вложенные elements могут чередоваться: это mixed content. Namespaces позволяют различить одинаково написанные имена из разных словарей. Сама последовательность tags ещё не объясняет предметную область; её определяет договор документа.",
+            "en": "An element is a named part of the document marked by tags such as `<chapter>` and `</chapter>`. Elements form a nested structure, attributes supply named properties in an opening tag, and text supplies content. Text and child elements can alternate within one paragraph: this is mixed content. Namespaces distinguish identically spelled names from different vocabularies. A sequence of tags alone does not define a subject domain; that comes from the document’s contract."
           }
         },
         {
@@ -1407,8 +1407,8 @@
             "en": "A whole tree or a stream"
           },
           "body": {
-            "ru": "Parser может построить дерево в памяти, удобное для обхода и изменения. Другой подход сообщает события по мере чтения, расходуя меньше памяти на большой документ. Выбор зависит от задачи: исправление произвольной главы и подсчёт записей требуют разных возможностей. XPath описывает выбор nodes по структуре, а не поиск похожего текста.",
-            "en": "A parser can build an in-memory tree that is convenient to navigate and modify. Another approach reports events as input is read, using less memory for a large document. The task determines the choice: editing an arbitrary chapter differs from counting records. XPath selects nodes by structure rather than searching for similar-looking text."
+            "ru": "Parser может построить дерево в памяти, удобное для обхода и изменения. Другой подход сообщает события по мере чтения, расходуя меньше памяти на большой документ. Выбор зависит от задачи: исправление произвольной главы и подсчёт записей требуют разных возможностей. XPath — язык выбора nodes, частей этого дерева, по их положению и свойствам, а не по внешнему сходству текста. Schema задаёт допустимые elements, типы и порядок: это набор правил для проверки полученной структуры.",
+            "en": "A parser can build an in-memory tree that is convenient to navigate and modify. Another approach reports events as input is read, using less memory for a large document. The task determines the choice: editing an arbitrary chapter differs from counting records. XPath is a language for selecting nodes, the parts of this tree, by position and properties rather than by similar-looking text. A schema defines allowed elements, types and ordering: it supplies rules for checking the resulting structure."
           }
         },
         {
@@ -1417,8 +1417,8 @@
             "en": "Well-formed and valid are different checks"
           },
           "body": {
-            "ru": "Согласованные открывающие и закрывающие tags делают запись структурно корректной. Schema добавляет требования к допустимым elements, типам и порядку. Внешние сущности и ссылки требуют отдельной политики загрузки: разбор локального файла не должен неожиданно означать чтение произвольных ресурсов. Размер, глубину вложенности и развёртывание содержимого тоже полезно ограничивать.",
-            "en": "Matching opening and closing tags establish structural well-formedness. A schema adds requirements for allowed elements, types and ordering. External entities and references need an explicit loading policy: parsing a local file should not unexpectedly mean reading arbitrary resources. Size, nesting depth and content expansion also deserve limits appropriate to the application."
+            "ru": "Согласованные открывающие и закрывающие tags делают запись структурно корректной. Проверка schema уточняет, соответствует ли эта структура выбранному формату документа. Внешние сущности и ссылки требуют отдельной политики загрузки: разбор локального файла не должен неожиданно означать чтение произвольных ресурсов. Размер, глубину вложенности и развёртывание содержимого тоже полезно ограничивать.",
+            "en": "Matching opening and closing tags establish structural well-formedness. Schema validation then checks whether that structure conforms to the chosen document format. External entities and references need an explicit loading policy: parsing a local file should not unexpectedly mean reading arbitrary resources. Size, nesting depth and content expansion also deserve limits appropriate to the application."
           }
         }
       ],
@@ -1523,8 +1523,8 @@
             "en": "Style turns structure into layout"
           },
           "body": {
-            "ru": "CSS выбирает элементы и задаёт правила оформления. Browser вычисляет стили, размеры и расположение блоков, после чего рисует результат. Изменение текста или размера окна может запустить новую layout. Поэтому положение объекта на экране не является его постоянным свойством: оно зависит от соседей, fonts и доступного места.",
-            "en": "CSS selects elements and supplies presentation rules. The browser computes styles, dimensions and positions before painting the result. A text change or window resize can trigger a new layout. An object’s screen position is therefore not an intrinsic constant: it depends on neighbours, fonts and available space."
+            "ru": "CSS выбирает элементы и задаёт правила оформления. Browser вычисляет стили, затем выполняет layout — определяет размеры и расположение блоков — и рисует результат. Изменение текста или размера окна может потребовать повторного layout. Поэтому положение объекта на экране не является его постоянным свойством: оно зависит от соседей, fonts и доступного места.",
+            "en": "CSS selects elements and supplies presentation rules. The browser computes styles, then performs layout: it determines the dimensions and positions of boxes before painting them. A text change or window resize can trigger another layout. An object’s screen position is therefore not an intrinsic constant: it depends on neighbours, fonts and available space."
           }
         },
         {
@@ -1533,8 +1533,8 @@
             "en": "Actions travel through the tree"
           },
           "body": {
-            "ru": "Событие на кнопке связано с конкретным node, но может проходить через его предков. Handler меняет состояние, а затем дерево или стили отражают новое состояние. При добавлении внешнего текста важно различать текстовое содержимое и исполняемую разметку. Для удобного документа нужны также настоящие ссылки, понятные заголовки и осмысленные описания изображений.",
-            "en": "A button event targets a particular node but can travel through its ancestors. A handler changes state, and the tree or styles then reflect that state. When inserting external text, distinguish textual content from executable markup. A usable document also needs real links, clear headings and meaningful image descriptions, not only a visually attractive arrangement."
+            "ru": "Событие на кнопке связано с конкретным node, но может проходить через его предков. Handler, функция реакции на событие, меняет состояние, а затем дерево или стили отражают новое состояние. При добавлении внешнего текста важно различать текстовое содержимое и исполняемую разметку. Для удобного документа нужны также настоящие ссылки, понятные заголовки и осмысленные описания изображений.",
+            "en": "A button event targets a particular node but can travel through its ancestors. A handler, the function that reacts to the event, changes state, and the tree or styles then reflect that state. When inserting external text, distinguish textual content from executable markup. A usable document also needs real links, clear headings and meaningful image descriptions, not only a visually attractive arrangement."
           }
         }
       ],
@@ -1735,8 +1735,8 @@
     },
     "pdf-print": {
       "intro": {
-        "ru": "На другом компьютере плакат должен сохранить подписи, рисунки и номера страниц. PDF описывает готовую layout, которую можно воспроизвести отдельно от редактора.",
-        "en": "On another computer, a poster should keep its captions, drawings and page numbers. PDF describes a finished layout that can be reproduced independently of the editor."
+        "ru": "На другом компьютере плакат должен сохранить подписи, рисунки и номера страниц. PDF описывает layout — расположение содержимого на каждой странице. Это размещение можно воспроизвести отдельно от редактора.",
+        "en": "On another computer, a poster should keep its captions, drawings and page numbers. PDF describes a finished layout—the placement of content on pages—that can be reproduced independently of the editor."
       },
       "sections": [
         {
@@ -1847,8 +1847,8 @@
     },
     "spreadsheets": {
       "intro": {
-        "ru": "В одной cell изменили цену, а итог заказа пересчитался. Spreadsheet объединяет сетку данных и сеть зависимостей между вычислениями.",
-        "en": "Changing a price in one cell recalculates an order total. A spreadsheet combines a grid of data with a network of computational dependencies."
+        "ru": "В одной cell изменили цену, а итог заказа пересчитался. Spreadsheet объединяет сетку данных и сеть зависимостей между вычислениями. Документ называют workbook; в нём может быть несколько worksheets, каждый со своей сеткой.",
+        "en": "Changing a price in one cell recalculates an order total. A spreadsheet combines a grid of data with a network of computational dependencies. The document is a workbook and can contain several worksheets, each with its own grid."
       },
       "sections": [
         {
@@ -1991,8 +1991,8 @@
             "en": "Streams need limits too"
           },
           "body": {
-            "ru": "Streaming позволяет обрабатывать данные частями, однако decoder может хранить окно истории или dictionary. Маленький вход иногда разворачивается в огромный результат. Поэтому заранее задают предел размера и учитывают стоимость восстановления. Compression не заменяет checksum, encryption или archive: эти механизмы отвечают за другие свойства и могут применяться вместе.",
-            "en": "Streaming processes input in pieces, although the decoder may retain a history window or dictionary. A small input can expand into a very large result, so set output limits and account for decompression work. Compression does not replace checksums, encryption or archiving. Those mechanisms provide different properties and can be combined with it."
+            "ru": "Streaming позволяет обрабатывать данные частями, однако decoder может хранить history window — недавно восстановленные bytes — или dictionary, таблицу соответствий между кодами и фрагментами данных. Маленький вход иногда разворачивается в огромный результат. Поэтому заранее задают предел размера и учитывают стоимость восстановления. Compression не заменяет checksum, encryption или archive: эти механизмы отвечают за другие свойства и могут применяться вместе.",
+            "en": "Streaming processes input in pieces, although the decoder may retain a history window of recently reconstructed bytes or a dictionary that associates codes with data fragments. A small input can expand into a very large result, so set output limits and account for decompression work. Compression does not replace checksums, encryption or archiving. Those mechanisms provide different properties and can be combined with it."
           }
         }
       ],
@@ -2095,8 +2095,8 @@
             "en": "Names become paths"
           },
           "body": {
-            "ru": "При извлечении имя записи превращается в путь на диске. Его нужно проверить до создания файла: переход к родительской папке или абсолютный путь не должен неожиданно вывести запись за выбранное место. Отдельного решения требуют symbolic links, совпадающие имена и права доступа. Сохранить байты и безопасно восстановить дерево файлов — разные этапы.",
-            "en": "During extraction, an entry name becomes a filesystem path. Check it before creating a file: parent traversal or an absolute path must not unexpectedly escape the chosen destination. Symbolic links, duplicate names and permissions need separate decisions. Preserving bytes and safely reconstructing a file tree are different stages of the operation."
+            "ru": "При извлечении имя записи превращается в путь на диске. Его нужно проверить до создания файла: переход к родительской папке или абсолютный путь не должен неожиданно вывести запись за выбранное место. Отдельного решения требуют symbolic links — записи, ссылающиеся на другой path, — совпадающие имена и права доступа. Сохранить байты и безопасно восстановить дерево файлов — разные этапы.",
+            "en": "During extraction, an entry name becomes a filesystem path. Check it before creating a file: parent traversal or an absolute path must not unexpectedly escape the chosen destination. Symbolic links, which refer to another path rather than containing the target’s data, need separate handling, as do duplicate names and permissions. Preserving bytes and safely reconstructing a file tree are different stages of the operation."
           }
         },
         {
@@ -2211,8 +2211,8 @@
             "en": "The algorithm determines sensitivity"
           },
           "body": {
-            "ru": "Простая сумма плохо замечает перестановки. Adler-32 накапливает две связанные суммы, а CRC использует другую математическую конструкцию для обнаружения определённых классов ошибок. Размер результата не рассказывает всё о качестве проверки. Важны длина сообщений, характер повреждений и требования протокола; случайный удобный алгоритм не всегда подходит для конкретного канала.",
-            "en": "A simple sum can miss reordered data. Adler-32 accumulates two related sums, while a CRC uses a different mathematical construction to detect specified error classes. Result length alone does not describe detection quality. Message length, error patterns and protocol requirements matter; an arbitrarily convenient algorithm may not suit a particular channel."
+            "ru": "Простая сумма плохо замечает перестановки. Adler-32 накапливает две связанные суммы. CRC (cyclic redundancy check) вычисляет остаток специального деления над bits, в котором сложение и вычитание заменяет XOR. Выбор делителя определяет, какие классы повреждений такой код обнаруживает. Размер результата не рассказывает всё о качестве проверки. Важны длина сообщений, характер повреждений и требования протокола; случайный удобный алгоритм не всегда подходит для конкретного канала.",
+            "en": "A simple sum can miss reordered data. Adler-32 accumulates two related sums. A CRC (cyclic redundancy check) computes a remainder using binary division in which XOR replaces addition and subtraction. The chosen divisor determines which classes of corruption the code detects. Result length alone does not describe detection quality. Message length, error patterns and protocol requirements matter; an arbitrarily convenient algorithm may not suit a particular channel."
           }
         },
         {
@@ -2221,8 +2221,8 @@
             "en": "Corruption and tampering"
           },
           "body": {
-            "ru": "Обычная checksum предназначена прежде всего для ошибок передачи или хранения. Человек, который меняет сообщение, часто может пересчитать и её. Для проверки происхождения нужны authenticated mechanisms, например MAC с секретным ключом или digital signature. Эти задачи стоит различать даже тогда, когда интерфейсы всех трёх механизмов возвращают похожий небольшой блок bytes.",
-            "en": "An ordinary checksum primarily addresses transmission or storage errors. Someone modifying a message can often recompute the checksum too. Establishing authenticity requires an authenticated mechanism such as a secret-key MAC or a digital signature. Keep these tasks distinct even when all three interfaces return a similar-looking short block of bytes."
+            "ru": "Обычная checksum предназначена прежде всего для ошибок передачи или хранения. Человек, который меняет сообщение, часто может пересчитать и её. Для проверки происхождения нужны authenticated mechanisms: MAC (message authentication code) вычисляет проверочную запись с общим secret key, а digital signature позволяет проверять подпись через известный public key. Эти задачи стоит различать даже тогда, когда интерфейсы всех трёх механизмов возвращают похожий небольшой блок bytes.",
+            "en": "An ordinary checksum primarily addresses transmission or storage errors. Someone modifying a message can often recompute the checksum too. Establishing authenticity requires an authenticated mechanism: a MAC (message authentication code) creates a check value using a shared secret key, while a digital signature can be verified with a known public key. Keep these tasks distinct even when all three interfaces return a similar-looking short block of bytes."
           }
         }
       ],
@@ -2315,8 +2315,8 @@
             "en": "Name, object and open access"
           },
           "body": {
-            "ru": "Path указывает, как найти объект через каталоги. File handle представляет уже открытое обращение к нему. Имя может измениться, пока handle продолжает существовать, а одинаково написанный относительный path зависит от исходной папки. Symbolic link добавляет ещё один переход. Поэтому путь и сам открытый файл нельзя считать полностью взаимозаменяемыми.",
-            "en": "A path describes how to find an object through directories. A file handle represents an already opened access to it. A name can change while a handle continues to exist, and the same relative path depends on the starting directory. A symbolic link adds another indirection. A path and an open file are therefore not interchangeable."
+            "ru": "Path указывает, как найти объект через каталоги. File handle представляет уже открытое обращение к нему. Имя может измениться, пока handle продолжает существовать, а одинаково написанный относительный path зависит от исходной папки. Symbolic link — запись, указывающая на другой path, — добавляет ещё один переход. Поэтому путь и сам открытый файл нельзя считать полностью взаимозаменяемыми.",
+            "en": "A path describes how to find an object through directories. A file handle represents an already opened access to it. A name can change while a handle continues to exist, and the same relative path depends on the starting directory. A symbolic link stores a reference to another path, adding another step in resolving the name. A path and an open file are therefore not interchangeable."
           }
         },
         {
@@ -2335,8 +2335,8 @@
             "en": "Saving as a completed operation"
           },
           "body": {
-            "ru": "Частичный результат не должен незаметно заменить хороший предыдущий файл. Часто используют временный файл и последующую замену имени, но атомарность и durability такого приёма требуют проверки на выбранной платформе. Полезно также учитывать короткое чтение, полный носитель и отказ доступа. Надёжное сохранение описывает поведение при сбое, а не только успешную запись.",
-            "en": "A partial result should not silently replace a good previous file. A temporary file followed by name replacement is a common approach, but its atomicity and durability must be checked on the target platform. Account for short reads, full storage and access failures. Reliable saving specifies failure behaviour as well as the successful write path."
+            "ru": "Частичный результат не должен незаметно заменить хороший предыдущий файл. Часто используют временный файл и последующую замену имени, но atomicity и durability такого приёма требуют проверки на выбранной платформе. Atomicity означает, что другие участники видят замену целиком, а не частично; durability — что подтверждённый результат переживает предусмотренные виды сбоя. Полезно также учитывать короткое чтение, полный носитель и отказ доступа. Надёжное сохранение описывает поведение при сбое, а не только успешную запись.",
+            "en": "A partial result should not silently replace a good previous file. A temporary file followed by name replacement is a common approach, but its atomicity and durability must be checked on the target platform. Atomicity means others observe the replacement as a whole rather than partly; durability means the confirmed result survives the specified kinds of failure. Account for short reads, full storage and access failures. Reliable saving specifies failure behaviour as well as the successful write path."
           }
         }
       ],
@@ -2441,8 +2441,8 @@
             "en": "A transaction ties changes together"
           },
           "body": {
-            "ru": "Transaction объединяет действия в единицу с правилами завершения и отмены. Isolation определяет, какие промежуточные изменения видят другие участники. Это не обещание одинакового поведения при всех настройках: уровни isolation различаются. Ограничения схемы помогают удерживать условия вроде уникальности имени, а обработка конфликтов остаётся частью поведения приложения.",
-            "en": "A transaction groups operations under rules for completion and rollback. Isolation determines which intermediate changes other participants can observe. This does not promise identical behaviour under every setting: isolation levels differ. Schema constraints help enforce conditions such as unique names, while handling conflicts remains part of application behaviour."
+            "ru": "Transaction объединяет действия в единицу с правилами завершения и отмены: commit подтверждает изменения, а rollback отменяет незавершённую transaction. Isolation определяет, какие промежуточные изменения видят другие участники. Это не обещание одинакового поведения при всех настройках: уровни isolation различаются. Ограничения схемы помогают удерживать условия вроде уникальности имени, а обработка конфликтов остаётся частью поведения приложения.",
+            "en": "A transaction groups operations under rules for completion and reversal: commit confirms the changes, while rollback abandons the unfinished transaction. Isolation determines which intermediate changes other participants can observe. This does not promise identical behaviour under every setting: isolation levels differ. Schema constraints help enforce conditions such as unique names, while handling conflicts remains part of application behaviour."
           }
         },
         {
@@ -2451,8 +2451,8 @@
             "en": "Preparation, logging and recovery"
           },
           "body": {
-            "ru": "Prepared statement отделяет структуру запроса от передаваемых значений. Это позволяет корректно передавать данные без склеивания текста запроса. WAL (write-ahead logging) хранит сведения об изменениях для согласованного восстановления, но конкретные гарантии зависят от настроек. SQLite и PostgreSQL также по-разному встраиваются в программу. Выбор API нужно читать вместе с правилами соединения, transaction и backup.",
-            "en": "A prepared statement separates query structure from supplied values, avoiding the need to construct query text by concatenation. Write-ahead logging records changes for coherent recovery, with exact guarantees depending on configuration. SQLite and PostgreSQL also integrate differently with applications. Read their APIs together with connection, transaction and backup rules rather than treating SQL syntax as the whole system."
+            "ru": "Prepared statement отделяет структуру запроса от передаваемых значений. Это позволяет корректно передавать данные без склеивания текста запроса. WAL (write-ahead logging) записывает изменения в журнал до того, как обновлённые страницы попадут в основные файлы базы. Журнал помогает согласованно восстановить работу после сбоя; конкретные гарантии зависят от настроек. SQLite и PostgreSQL также по-разному встраиваются в программу. Выбор API нужно читать вместе с правилами соединения, transaction и backup.",
+            "en": "A prepared statement separates query structure from supplied values, avoiding the need to construct query text by concatenation. Write-ahead logging (WAL) records changes in a log before updated pages reach the main database files. The log supports coherent recovery after a failure, with exact guarantees depending on configuration. SQLite and PostgreSQL also integrate differently with applications. Read their APIs together with connection, transaction and backup rules rather than treating SQL syntax as the whole system."
           }
         }
       ],
@@ -2543,8 +2543,8 @@
             "en": "The contract centres on the key"
           },
           "body": {
-            "ru": "Key связывается с value, которое можно получить или заменить. Структуру содержимого иногда понимает только приложение. Для устойчивого хранения нужны дополнительные свойства по сравнению с обычным map в памяти: persistence, согласованность чтения и правила обновления. Похожие команды разных систем не означают одинаковых гарантий после сбоя или при одновременной записи.",
-            "en": "A key is associated with a value that can be retrieved or replaced. Sometimes only the application understands the value’s internal structure. Durable storage needs properties beyond an in-memory map: persistence, read consistency and update rules. Similar commands in different systems do not imply identical guarantees after failure or during concurrent writes."
+            "ru": "Key связывается с value, которое можно получить или заменить. Структуру содержимого иногда понимает только приложение. Для устойчивого хранения нужны дополнительные свойства по сравнению с обычным map в памяти: persistence — сохранение данных между запусками, — согласованность чтения и правила обновления. Похожие команды разных систем не означают одинаковых гарантий после сбоя или при одновременной записи.",
+            "en": "A key is associated with a value that can be retrieved or replaced. Sometimes only the application understands the value’s internal structure. Durable storage needs properties beyond an in-memory map: persistence—keeping data across restarts—along with read consistency and update rules. Similar commands in different systems do not imply identical guarantees after failure or during concurrent writes."
           }
         },
         {
@@ -2553,8 +2553,8 @@
             "en": "Simple operations do not always compose"
           },
           "body": {
-            "ru": "Прочитать остаток и затем записать уменьшенный — две отдельные операции. Между ними другой участник может изменить значение. Для такого случая нужны предусмотренные системой atomic updates, comparison-and-swap или transaction. Expiration удобен для cache и временных записей, но истечение срока не должно случайно удалить единственный источник важных данных.",
-            "en": "Reading a count and then writing a smaller count are two separate operations. Another participant may change the value between them. Use the system’s atomic updates, compare-and-swap facilities or transactions when required. Expiration is useful for caches and temporary records, but an expiring entry should not accidentally become the sole authoritative copy of important data."
+            "ru": "Прочитать остаток и затем записать уменьшенный — две отдельные операции. Между ними другой участник может изменить значение. Для такого случая нужны предусмотренные системой atomic updates: изменения, которые другие участники видят как единое действие. Например, compare-and-swap заменяет value, только если оно всё ещё совпадает с ожидаемым; иначе сообщает о конфликте. Expiration, автоматическое удаление по истечении срока, удобен для cache и временных записей, но истечение срока не должно случайно удалить единственный источник важных данных.",
+            "en": "Reading a count and then writing a smaller count are two separate operations. Another participant may change the value between them. Use the system’s atomic updates, which appear to other participants as one indivisible action. For example, compare-and-swap replaces a value only if it still matches the expected value; otherwise it reports a conflict. Expiration, automatic removal after a time limit, is useful for caches and temporary records, but an expiring entry should not accidentally become the sole authoritative copy of important data."
           }
         },
         {
@@ -2563,8 +2563,8 @@
             "en": "Key design determines lookup"
           },
           "body": {
-            "ru": "Если позже понадобится найти все билеты на определённую дату, одного поиска по номеру может быть мало. Дополнительный index придётся поддерживать согласованно с основной записью. Prefix, порядок ключей и batching влияют на доступ к диапазонам. Redis, LMDB и LevelDB предлагают разные модели работы; выбирать следует по операциям и гарантиям, а не только по названию категории.",
-            "en": "If later you need every ticket for a particular date, lookup by ticket number may be insufficient. An additional index must stay consistent with the primary record. Prefixes, key ordering and batching affect range access. Redis, LMDB and LevelDB provide different operating models; choose according to required operations and guarantees, not merely the category name."
+            "ru": "Если позже понадобится найти все билеты на определённую дату, одного поиска по номеру может быть мало. Дополнительный index придётся поддерживать согласованно с основной записью. Общий prefix, начало нескольких keys, помогает выделить группу записей; batching объединяет несколько операций в одно обращение. Вместе с порядком keys это влияет на доступ к диапазонам. Redis, LMDB и LevelDB предлагают разные модели работы; выбирать следует по операциям и гарантиям, а не только по названию категории.",
+            "en": "If later you need every ticket for a particular date, lookup by ticket number may be insufficient. An additional index must stay consistent with the primary record. A shared prefix, the beginning of several keys, can identify a group of records; batching submits several operations together. Alongside key ordering, these choices affect access to ranges. Redis, LMDB and LevelDB provide different operating models; choose according to required operations and guarantees, not merely the category name."
           }
         }
       ],
@@ -2657,8 +2657,8 @@
             "en": "Nesting stays with the data"
           },
           "body": {
-            "ru": "Document объединяет именованные поля, массивы и вложенные записи. MongoDB хранит их в BSON, где представлены дополнительные типы по сравнению с обычным JSON. Гибкая структура удобна при различиях между записями, но не отменяет schema на уровне приложения. Неизвестный тип или разные значения одного поля всё равно требуют согласованного толкования.",
-            "en": "A document combines named fields, arrays and nested records. MongoDB stores documents in BSON, which represents additional types beyond ordinary JSON. Flexible structure accommodates differences between records, but does not remove the application’s schema. Unknown types or inconsistent uses of one field still require coherent interpretation."
+            "ru": "Document объединяет именованные поля, массивы и вложенные записи. MongoDB хранит их в BSON, формате записи структуры документа в bytes с дополнительными типами по сравнению с обычным JSON. Гибкая структура удобна при различиях между записями, но не отменяет schema — правил о допустимых полях и значениях на уровне приложения. Неизвестный тип или разные значения одного поля всё равно требуют согласованного толкования.",
+            "en": "A document combines named fields, arrays and nested records. MongoDB stores documents in BSON, a binary document format with additional types beyond ordinary JSON. Flexible structure accommodates differences between records, but does not remove the application’s schema: its rules for allowed fields and values. Unknown types or inconsistent uses of one field still require coherent interpretation."
           }
         },
         {
@@ -2677,8 +2677,8 @@
             "en": "Queries still need a plan"
           },
           "body": {
-            "ru": "Поиск по вложенному полю может использовать index, а может просматривать множество документов. Aggregation pipeline последовательно преобразует набор записей, например фильтрует и группирует их. Replication и sharding решают отдельные задачи доступности и распределения. Они не делают любой запрос дешёвым и не отменяют требований к atomicity, ограничениям размера и проверке данных.",
-            "en": "A nested-field query may use an index or scan many documents. An aggregation pipeline transforms a record set through stages such as filtering and grouping. Replication and sharding address separate availability and distribution concerns. They do not make every query inexpensive or eliminate requirements for atomicity, size limits and validation of incoming data."
+            "ru": "Поиск по вложенному полю может использовать index, а может просматривать множество документов. Aggregation pipeline последовательно преобразует набор записей, например фильтрует и группирует их. Replication поддерживает копии данных на нескольких участниках, а sharding распределяет разные части набора между ними. Это разные задачи доступности и распределения. Они не делают любой запрос дешёвым и не обеспечивают автоматически atomicity — видимость связанного изменения целиком. Ограничения размера и проверка данных тоже остаются необходимыми.",
+            "en": "A nested-field query may use an index or scan many documents. An aggregation pipeline transforms a record set through stages such as filtering and grouping. Replication maintains copies of data on several participants; sharding distributes different portions of the dataset among them. These address distinct availability and distribution concerns. Neither makes every query inexpensive or automatically supplies atomicity, where a related change is observed as a whole. Size limits and input validation still matter."
           }
         }
       ],
@@ -2895,8 +2895,8 @@
             "en": "Streams and datagrams"
           },
           "body": {
-            "ru": "TCP представляет упорядоченный stream bytes: границы отдельных записей отправителя не обязаны совпасть с чтениями получателя. Приложению нужен собственный framing, например длина сообщения. UDP сохраняет границы datagrams, но не обещает их доставку и порядок. Эти модели решают разные задачи; надёжность приложения зависит от выбранного protocol, а не от похожести имён send и receive.",
-            "en": "TCP presents an ordered byte stream: the sender’s write boundaries need not match the receiver’s reads. The application needs framing, such as a message length. UDP preserves datagram boundaries but does not promise delivery or order. These models serve different tasks; application reliability depends on the selected protocol, not on the similarity of send and receive function names."
+            "ru": "TCP представляет упорядоченный stream bytes: границы отдельных записей отправителя не обязаны совпасть с чтениями получателя. Приложению нужен собственный framing — правило выделения границ сообщений, например по записанной перед ними длине. UDP передаёт datagrams, отдельные сообщения с сохранёнными границами, но не обещает их доставку и порядок. Эти модели решают разные задачи; надёжность приложения зависит от выбранного protocol, а не от похожести имён send и receive.",
+            "en": "TCP presents an ordered byte stream: the sender’s write boundaries need not match the receiver’s reads. The application needs framing, a rule for finding message boundaries, such as a length stored before each message. UDP carries datagrams, separate messages whose boundaries are preserved, but does not promise delivery or order. These models serve different tasks; application reliability depends on the selected protocol, not on the similarity of send and receive function names."
           }
         },
         {
@@ -2999,8 +2999,8 @@
             "en": "Answers are distributed through a hierarchy"
           },
           "body": {
-            "ru": "DNS name состоит из частей, образующих иерархию. Ответственность за них делегируется authoritative servers. Resolver ищет нужную запись, часто используя сохранённые ответы. Запись может содержать IP address, имя другого узла или сведения о сервисе. Поэтому DNS — не единственная гигантская таблица соответствий имён одному адресу.",
-            "en": "A DNS name has components forming a hierarchy. Responsibility is delegated to authoritative servers. A resolver finds the required record, often using cached answers. A record can contain an IP address, another name or service information. DNS is therefore neither one giant central table nor necessarily a one-name-to-one-address mapping."
+            "ru": "DNS name состоит из частей, образующих иерархию. Часть этой иерархии под отдельным управлением называют zone. Authoritative server хранит официальные записи своей zone, а resolver — компонент, выполняющий поиск, — обращается за нужной записью или использует сохранённый ответ. Запись может содержать IP address, имя другого узла или сведения о сервисе. Поэтому DNS — не единственная гигантская таблица соответствий имён одному адресу.",
+            "en": "A DNS name has components forming a hierarchy. A zone is a portion of that hierarchy under one administration. An authoritative server holds the official records for its zone; a resolver is the component that looks up a requested record, often using a cached answer. A record can contain an IP address, another name or service information. DNS is therefore neither one giant central table nor necessarily a one-name-to-one-address mapping."
           }
         },
         {
@@ -3009,8 +3009,8 @@
             "en": "Caching saves requests"
           },
           "body": {
-            "ru": "TTL задаёт срок использования сохранённого ответа. Благодаря cache большинство обращений не требует проходить всю цепочку поиска заново. Обратная сторона — изменение записи становится видно не всем одновременно. При диагностике полезно различать authoritative data, cached answer и ошибку соединения с уже найденным адресом: это разные места возможного сбоя.",
-            "en": "A TTL limits how long a cached answer can be used. Caching means most lookups need not repeat the full discovery chain. The tradeoff is that a record change is not visible everywhere at once. During diagnosis, distinguish authoritative data, a cached answer and failure to connect to an already resolved address: they are different failure locations."
+            "ru": "TTL (time to live) задаёт срок использования сохранённого ответа. Благодаря cache большинство обращений не требует проходить всю цепочку поиска заново. Обратная сторона — изменение записи становится видно не всем одновременно. При диагностике полезно различать authoritative data, cached answer и ошибку соединения с уже найденным адресом: это разные места возможного сбоя.",
+            "en": "A TTL (time to live) limits how long a cached answer can be used. Caching means most lookups need not repeat the full discovery chain. The tradeoff is that a record change is not visible everywhere at once. During diagnosis, distinguish authoritative data, a cached answer and failure to connect to an already resolved address: they are different failure locations."
           }
         },
         {
@@ -3019,8 +3019,8 @@
             "en": "Neighbours and global names"
           },
           "body": {
-            "ru": "mDNS помогает обнаруживать имена в локальной сети, используя иной способ обращения, чем обычный поиск через DNS resolver. Service discovery добавляет вопрос «что здесь доступно?» к вопросу «где этот узел?». Найденный адрес ещё не подтверждает identity собеседника: для защищённого соединения нужны отдельные проверки. Имя, доступность и доверие нельзя объединять в один успешный lookup.",
-            "en": "mDNS helps discover names on a local network using a different query arrangement from ordinary resolver-based DNS. Service discovery adds “what is available here?” to “where is this host?” A resolved address does not establish the peer’s identity; secure communication needs additional checks. Naming, reachability and trust cannot be collapsed into one successful lookup."
+            "ru": "mDNS (multicast DNS) ищет имена в локальной сети, отправляя вопрос группе соседних устройств, вместо обычного обращения к DNS resolver. Service discovery добавляет вопрос «что здесь доступно?» к вопросу «где этот узел?». Найденный адрес ещё не подтверждает identity собеседника: для защищённого соединения нужны отдельные проверки. Имя, доступность и доверие нельзя объединять в один успешный lookup.",
+            "en": "mDNS (multicast DNS) discovers names on a local network by sending a question to a group of neighbouring devices instead of querying an ordinary DNS resolver. Service discovery adds “what is available here?” to “where is this host?” A resolved address does not establish the peer’s identity; secure communication needs additional checks. Naming, reachability and trust cannot be collapsed into one successful lookup."
           }
         }
       ],
@@ -3115,8 +3115,8 @@
             "en": "Requests and responses have parts"
           },
           "body": {
-            "ru": "Request содержит method, адрес ресурса, headers и иногда body. Response сообщает status, собственные headers и возможное содержимое. Method выражает намерение действия, а status — результат обработки. Получение HTML-страницы, отправка формы и обращение к API используют общую модель, но требуют разных правил содержимого и ошибок.",
-            "en": "A request contains a method, a resource target, headers and sometimes a body. A response supplies a status, its own headers and optional content. The method expresses intent; the status describes the outcome. Retrieving HTML, submitting a form and calling an API share this model but require different content and error rules."
+            "ru": "Request содержит method, адрес ресурса, headers — именованные служебные сведения, например тип содержимого, — и иногда body, сами передаваемые данные. Response сообщает status, собственные headers и возможное содержимое. Method выражает намерение действия, а status — результат обработки. Получение HTML-страницы, отправка формы и обращение к API используют общую модель, но требуют разных правил содержимого и ошибок.",
+            "en": "A request contains a method, a resource target, headers—named metadata such as content type—and sometimes a body, the data being transferred. A response supplies a status, its own headers and optional content. The method expresses intent; the status describes the outcome. Retrieving HTML, submitting a form and calling an API share this model but require different content and error rules."
           }
         },
         {
@@ -3135,8 +3135,8 @@
             "en": "Retrying can change the meaning"
           },
           "body": {
-            "ru": "После обрыва связи клиент не всегда знает, успел ли сервер выполнить действие. Idempotency помогает определить, какие повторы допустимы, но приложение должно соблюдать обещанный смысл method. Body может поступать частями, поэтому нужны пределы размера и времени. HTTPS добавляет защищённый transport и проверку identity; он не гарантирует корректность данных или бизнес-правил сервера.",
-            "en": "After disconnection, a client may not know whether an action completed. Idempotency helps determine acceptable retries, but the application must respect the promised method semantics. Bodies can arrive incrementally, requiring size and time limits. HTTPS adds protected transport and identity checking; it does not establish the correctness of server data or business rules."
+            "ru": "После обрыва связи клиент не всегда знает, успел ли сервер выполнить действие. Idempotency означает, что несколько одинаковых запросов имеют тот же предусмотренный эффект, что и один, хотя ответы могут различаться. Это помогает определить допустимые повторы, но приложение должно соблюдать обещанный смысл method. Body может поступать частями, поэтому нужны пределы размера и времени. HTTPS добавляет защищённый transport и проверку identity; он не гарантирует корректность данных или бизнес-правил сервера.",
+            "en": "After disconnection, a client may not know whether an action completed. Idempotency means that repeated identical requests have the same intended effect as one request, even if the responses differ. This helps determine acceptable retries, but the application must respect the promised method semantics. Bodies can arrive incrementally, requiring size and time limits. HTTPS adds protected transport and identity checking; it does not establish the correctness of server data or business rules."
           }
         }
       ],
@@ -3219,8 +3219,8 @@
     },
     "ssh-files": {
       "intro": {
-        "ru": "Установить шифрованный канал недостаточно: нужно убедиться, что на другом конце именно нужная машина. SSH и TLS решают это вместе с защитой обмена.",
-        "en": "Establishing an encrypted channel is insufficient: the other end must be the intended machine. SSH and TLS combine identity checks with protected communication."
+        "ru": "Установить шифрованный канал недостаточно: нужно убедиться, что на другом конце именно нужная машина. SSH и TLS решают это вместе с защитой обмена. SFTP добавляет поверх SSH операции с удалёнными файлами: чтение, запись и работу с каталогами.",
+        "en": "Establishing an encrypted channel is insufficient: the other end must be the intended machine. SSH and TLS combine identity checks with protected communication. SFTP adds remote file operations over SSH: reading, writing and directory access."
       },
       "sections": [
         {
@@ -3229,8 +3229,8 @@
             "en": "Establish the peer’s identity"
           },
           "body": {
-            "ru": "SSH связывает сервер с host key, известность и доверие к которому нужно проверить. TLS обычно использует certificate и проверку имени сервера в рамках выбранной trust model. Механизмы различаются, но вопрос общий: почему этот ключ принадлежит нужному собеседнику? Автоматически принимать любой неизвестный ключ означает отказаться от существенной части проверки.",
-            "en": "SSH associates a server with a host key whose recognition and trust must be checked. TLS commonly uses a certificate and server-name verification within a selected trust model. The mechanisms differ, but the question is shared: why does this key belong to the intended peer? Automatically accepting every unknown key abandons an essential part of that check."
+            "ru": "SSH связывает сервер с host key — ключом, по которому клиент узнаёт сервер. TLS обычно использует certificate: подписанную запись, связывающую имя сервера с его public key. Проверка имени и certificate опирается на trust model — правила, каким подтверждениям личности и их издателям доверяет клиент. Механизмы различаются, но вопрос общий: почему этот ключ принадлежит нужному собеседнику? Автоматически принимать любой неизвестный ключ означает отказаться от существенной части проверки.",
+            "en": "SSH associates a server with a host key, the key by which a client recognises that server. TLS commonly uses a certificate: a signed record binding the server name to its public key. Checking the name and certificate depends on a trust model, the rules for which identity claims and issuers the client trusts. The mechanisms differ, but the question is shared: why does this key belong to the intended peer? Automatically accepting every unknown key abandons an essential part of that check."
           }
         },
         {
@@ -3239,8 +3239,8 @@
             "en": "Channel protection and user permissions"
           },
           "body": {
-            "ru": "После установления защищённого соединения остаётся authentication пользователя и authorization конкретных действий. Право подключиться не обязательно даёт право читать любой файл или запускать любую команду. В SSH несколько channels могут использовать одно соединение. Отмена одного действия и закрытие всего transport поэтому не обязаны быть одной операцией.",
-            "en": "After establishing a protected connection, user authentication and authorisation for particular actions still remain. Permission to connect does not necessarily grant access to every file or command. SSH can carry several channels over one connection. Cancelling one action and closing the entire transport therefore need not be the same operation."
+            "ru": "После установления защищённого соединения остаётся authentication — подтверждение личности пользователя — и authorization, проверка разрешений на конкретные действия. Право подключиться не обязательно даёт право читать любой файл или запускать любую команду. В SSH несколько channels, отдельных логических потоков обмена, могут использовать одно соединение. Отмена одного действия и закрытие всего transport поэтому не обязаны быть одной операцией.",
+            "en": "After establishing a protected connection, authentication verifies the user’s identity and authorisation checks permission for particular actions. Permission to connect does not necessarily grant access to every file or command. SSH can carry several channels, separate logical communication streams, over one connection. Cancelling one action and closing the entire transport therefore need not be the same operation."
           }
         },
         {
@@ -3345,8 +3345,8 @@
             "en": "A broker connects interests"
           },
           "body": {
-            "ru": "Publisher отправляет сообщение с topic, broker направляет его подходящим subscribers. Один клиент может играть обе роли: передавать измерения и получать настройки. Topic задаёт адресацию публикации, а payload остаётся договором приложения. Осмысленная иерархия topics помогает отделить помещение, устройство и вид сообщения, не связывая отправителя со всеми получателями.",
-            "en": "A publisher sends a message with a topic, and a broker routes it to matching subscribers. One client can play both roles: reporting measurements and receiving settings. A topic addresses the publication, while the payload remains an application contract. A meaningful topic hierarchy separates locations, devices and message kinds without coupling the sender to every recipient."
+            "ru": "Publisher, отправитель публикации, снабжает сообщение topic. Broker — сервер-посредник — направляет его subscribers, клиентам, подписанным на подходящие topics. Один клиент может играть обе роли: передавать измерения и получать настройки. Topic задаёт адресацию публикации, а payload остаётся договором приложения. Осмысленная иерархия topics помогает отделить помещение, устройство и вид сообщения, не связывая отправителя со всеми получателями.",
+            "en": "A publisher is the sender of a message labelled with a topic. A broker is the intermediary server that routes it to subscribers, clients registered for matching topics. One client can play both roles: reporting measurements and receiving settings. A topic addresses the publication, while the payload remains an application contract. A meaningful topic hierarchy separates locations, devices and message kinds without coupling the sender to every recipient."
           }
         },
         {
@@ -3355,8 +3355,8 @@
             "en": "Delivery has levels"
           },
           "body": {
-            "ru": "QoS определяет protocol обмена подтверждениями и повторной доставкой. Его обещания нужно читать в границах MQTT-соединений, а не как универсальное доказательство выполнения бизнес-действия один раз. Retained message хранит последнее опубликованное значение для будущих подписчиков. Это удобно для состояния, но отличается от полного журнала событий и требует осторожности для команд.",
-            "en": "QoS specifies acknowledgement and redelivery behaviour. Read its promises within MQTT connection boundaries rather than as a universal guarantee that a business action executes exactly once. A retained message preserves the latest published value for future subscribers. This suits state, but differs from a complete event history and needs care when used for commands."
+            "ru": "QoS (quality of service) задаёт уровень гарантий доставки и protocol обмена подтверждениями и повторами. Его обещания нужно читать в границах MQTT-соединений, а не как универсальное доказательство выполнения бизнес-действия один раз. Retained message — последнее сообщение, которое publisher пометил для сохранения у broker и выдачи будущим подписчикам. Это удобно для состояния, но отличается от полного журнала событий и требует осторожности для команд.",
+            "en": "QoS (quality of service) selects delivery guarantees and the associated acknowledgement and redelivery behaviour. Read its promises within MQTT connection boundaries rather than as a universal guarantee that a business action executes exactly once. A retained message is the latest message the publisher marked for the broker to store and deliver to future subscribers. This suits state, but differs from a complete event history and needs care when used for commands."
           }
         },
         {
@@ -3365,8 +3365,8 @@
             "en": "Disconnection is an event too"
           },
           "body": {
-            "ru": "Устройство может исчезнуть из сети, а очередь для него — вырасти. Session settings, expiration и last will помогают описать поведение вокруг отключения. Authentication клиента и разрешения на topics ограничивают, кто может читать и публиковать. При проектировании полезно отдельно назвать текущее состояние, новую команду и факт произошедшего события: у них разные требования к повтору.",
-            "en": "A device can disappear while its pending message queue grows. Session settings, expiration and a last will describe behaviour around disconnection. Client authentication and topic permissions control who may read and publish. Distinguish current state, a new command and a record of an event: they have different replay and retention requirements."
+            "ru": "Устройство может исчезнуть из сети, а очередь для него — вырасти. Session settings определяют, что сохраняется между подключениями, а expiration ограничивает срок хранения. Last will — заранее заданное сообщение, которое broker публикует при предусмотренном protocol неожиданном отключении клиента. Authentication клиента и разрешения на topics ограничивают, кто может читать и публиковать. При проектировании полезно отдельно назвать текущее состояние, новую команду и факт произошедшего события: у них разные требования к повтору.",
+            "en": "A device can disappear while its pending message queue grows. Session settings determine what persists between connections, while expiration limits retention time. A last will is a message arranged in advance for the broker to publish when the client disconnects unexpectedly under the protocol’s rules. Client authentication and topic permissions control who may read and publish. Distinguish current state, a new command and a record of an event: they have different replay and retention requirements."
           }
         }
       ],
@@ -3463,8 +3463,8 @@
             "en": "A shared medium needs ordering"
           },
           "body": {
-            "ru": "CAN передаёт frames с identifiers и использует arbitration, чтобы участники согласовали доступ к общей шине. Более приоритетный identifier получает преимущество при одновременном начале передачи. Это свойство сообщения, а не оценка важности устройства человеком. Нагрузка и частота публикаций влияют на задержку; одна физическая линия не даёт бесконечной пропускной способности.",
-            "en": "CAN carries frames with identifiers and uses arbitration to coordinate access to a shared bus. A higher-priority identifier wins when transmissions begin together. This is a message property, not a human judgement of a device’s importance. Load and publication frequency affect delay; sharing one physical medium does not provide unlimited capacity."
+            "ru": "CAN — protocol общей шины — передаёт frames, ограниченные по размеру сообщения с identifiers. Arbitration выбирает, кто продолжит передачу, если несколько участников начали одновременно. Более приоритетный identifier получает преимущество при одновременном начале передачи. Это свойство сообщения, а не оценка важности устройства человеком. Нагрузка и частота публикаций влияют на задержку; одна физическая линия не даёт бесконечной пропускной способности.",
+            "en": "CAN is a shared-bus protocol that carries frames, bounded messages with identifiers. Arbitration determines which transmission continues when several participants begin at once. A higher-priority identifier wins when transmissions begin together. This is a message property, not a human judgement of a device’s importance. Load and publication frequency affect delay; sharing one physical medium does not provide unlimited capacity."
           }
         },
         {
@@ -3483,8 +3483,8 @@
             "en": "Timing and missing messages"
           },
           "body": {
-            "ru": "Управляющая программа должна заметить не только новое значение, но и слишком старое. Heartbeat, timeout и правила повторов помогают отличить спокойный датчик от пропавшего устройства. При перегрузке важны приоритеты и пределы очередей. Проверка лабораторного обмена нужна вместе с моделью отказов: кабель, питание и ошибочная конфигурация участвуют в поведении системы.",
-            "en": "A controller should notice not only new values but values that have become too old. Heartbeats, timeouts and retry rules help distinguish a quiet sensor from a missing device. Overload makes priorities and queue limits important. Laboratory communication checks need a failure model too: cabling, power and configuration all contribute to system behaviour."
+            "ru": "Управляющая программа должна заметить не только новое значение, но и слишком старое. Heartbeat — периодическое сообщение о том, что устройство работает. Вместе с timeout и правилами повторов оно помогает отличить спокойный датчик от пропавшего устройства. При перегрузке важны приоритеты и пределы очередей. Проверка лабораторного обмена нужна вместе с моделью отказов: кабель, питание и ошибочная конфигурация участвуют в поведении системы.",
+            "en": "A controller should notice not only new values but values that have become too old. A heartbeat is a periodic message indicating that a device is still running. Together with timeouts and retry rules, it helps distinguish a quiet sensor from a missing device. Overload makes priorities and queue limits important. Laboratory communication checks need a failure model too: cabling, power and configuration all contribute to system behaviour."
           }
         }
       ],
@@ -3577,8 +3577,8 @@
             "en": "A key controls the transformation"
           },
           "body": {
-            "ru": "Symmetric encryption преобразует plaintext (исходное сообщение) в ciphertext (зашифрованную запись) и обратно с помощью общего secret key. Алгоритм может быть публичным: секретом служит ключ. Длина зашифрованного сообщения и время обмена часто остаются видимыми. Поэтому confidentiality содержания не означает сокрытие всех сведений о разговоре или его участниках.",
-            "en": "Symmetric encryption uses a shared secret key to transform plaintext into ciphertext and recover it. The algorithm can be public; the key supplies the secret. Encrypted message lengths and communication timing often remain visible. Content confidentiality therefore does not mean hiding every fact about the conversation or its participants."
+            "ru": "Symmetric encryption преобразует plaintext (исходное сообщение) в ciphertext (зашифрованную запись) и обратно с помощью общего secret key. Алгоритм может быть публичным: секретом служит ключ. Длина зашифрованного сообщения и время обмена часто остаются видимыми. Поэтому confidentiality, сокрытие содержания от посторонних, не означает сокрытие всех сведений о разговоре или его участниках. На схеме также показаны nonce — дополнительное значение для отдельного шифрования — и authentication tag, короткая проверочная запись, с помощью которой получатель с key обнаруживает подмену.",
+            "en": "Symmetric encryption uses a shared secret key to transform plaintext, the original message, into ciphertext, its encrypted representation, and recover it. The algorithm can be public; the key supplies the secret. Encrypted message lengths and communication timing often remain visible. Confidentiality, keeping content hidden from outsiders, therefore does not hide every fact about the conversation or its participants. The diagram also shows a nonce, an additional value for an individual encryption, and an authentication tag, a short check value that lets a receiver with the key detect tampering."
           }
         },
         {
@@ -3587,7 +3587,7 @@
             "en": "A nonce has usage rules"
           },
           "body": {
-            "ru": "Многие схемы принимают nonce — дополнительное значение для конкретного применения алгоритма — вместе с key. Он не обязательно секретный, но его повтор при том же key способен разрушить гарантии конкретной схемы. AES-GCM и ChaCha20-Poly1305 имеют точные требования к nonce и размерам входа. Эти параметры нельзя выбирать по сходству имён функций: нужно соблюдать contract выбранного construction.",
+            "ru": "Многие схемы принимают nonce вместе с key. Он не обязательно секретный, но его повтор при том же key способен разрушить гарантии конкретной схемы. AES-GCM и ChaCha20-Poly1305 имеют точные требования к nonce и размерам входа. Эти параметры нельзя выбирать по сходству имён функций: нужно соблюдать contract выбранного construction.",
             "en": "Many schemes take a nonce together with the key. It need not be secret, but reuse under the same key can destroy a scheme’s guarantees. AES-GCM and ChaCha20-Poly1305 have specific nonce and input-size requirements. These parameters cannot be chosen by analogy between function names; follow the selected construction’s contract."
           }
         },
@@ -3597,8 +3597,8 @@
             "en": "Verify before using the plaintext"
           },
           "body": {
-            "ru": "Authenticated encryption объединяет confidentiality с проверкой целостности и происхождения в рамках общего key. Получатель должен обработать отказ проверки и не использовать неподтверждённый plaintext. Associated data можно защитить от изменения, оставив видимыми. Выбор готового API и ясный lifecycle ключей важнее изобретения собственной комбинации encryption и checksum.",
-            "en": "Authenticated encryption combines confidentiality with integrity and origin checking relative to the shared key. The receiver must handle verification failure and avoid using unverified plaintext. Associated data can remain visible while being protected against modification. A well-defined API and clear key lifecycle matter more than inventing a private combination of encryption and checksums."
+            "ru": "Authenticated encryption объединяет confidentiality с проверкой целостности и происхождения в рамках общего key. Получатель должен обработать отказ проверки и не использовать неподтверждённый plaintext. Associated data — данные вроде открытого заголовка сообщения, которые проверяются вместе с ciphertext, но не шифруются. Выбор готового API и ясный lifecycle ключей важнее изобретения собственной комбинации encryption и checksum.",
+            "en": "Authenticated encryption combines confidentiality with integrity and origin checking relative to the shared key. The receiver must handle verification failure and avoid using unverified plaintext. Associated data, such as a visible message header, is verified together with the ciphertext but is not encrypted. A well-defined API and clear key lifecycle matter more than inventing a private combination of encryption and checksums."
           }
         }
       ],
@@ -3691,8 +3691,8 @@
             "en": "Key agreement establishes a shared secret"
           },
           "body": {
-            "ru": "В Diffie–Hellman стороны обмениваются public values и вычисляют общий secret, не передавая его напрямую. Затем KDF обычно подготавливает ключи для конкретного protocol. Сам exchange не подтверждает identity собеседника. Без authentication посредник способен устроить два отдельных обмена, поэтому математическое совпадение secret ещё не доказывает связь с нужным человеком.",
-            "en": "In Diffie–Hellman, participants exchange public values and compute a shared secret without sending it directly. A KDF commonly derives protocol-specific keys afterwards. The exchange alone does not establish the peer’s identity. Without authentication, an intermediary can arrange two separate exchanges; mathematical agreement on a secret does not by itself prove contact with the intended person."
+            "ru": "В Diffie–Hellman стороны обмениваются public values и вычисляют общий secret, не передавая его напрямую. Затем KDF (key derivation function) преобразует полученный secret в ключи нужного размера и назначения для конкретного protocol. Сам exchange не подтверждает identity собеседника. Без authentication посредник способен устроить два отдельных обмена, поэтому математическое совпадение secret ещё не доказывает связь с нужным человеком.",
+            "en": "In Diffie–Hellman, participants exchange public values and compute a shared secret without sending it directly. A KDF (key derivation function) then transforms that shared secret into keys of the sizes and purposes required by the protocol. The exchange alone does not establish the peer’s identity. Without authentication, an intermediary can arrange two separate exchanges; mathematical agreement on a secret does not by itself prove contact with the intended person."
           }
         },
         {
@@ -3807,8 +3807,8 @@
             "en": "A hash summarises; it does not encrypt"
           },
           "body": {
-            "ru": "Cryptographic hash переводит вход произвольной длины в digest фиксированного размера. От него ожидают устойчивости к определённым способам поиска совпадений и восстановления входа. Это не обратимое encryption: ключа для расшифровки digest нет. При этом маленькое пространство возможных входов позволяет перебрать варианты, поэтому hash предсказуемого секрета не скрывает его автоматически.",
-            "en": "A cryptographic hash maps arbitrary-length input to a fixed-size digest. It is expected to resist specified ways of finding collisions and recovering inputs. This is not reversible encryption: there is no decryption key for the digest. Small input spaces can still be searched, so hashing a predictable secret does not automatically conceal it."
+            "ru": "Cryptographic hash переводит вход произвольной длины в digest — компактный результат фиксированного размера, используемый как fingerprint содержимого. От него ожидают устойчивости к определённым способам поиска совпадений и восстановления входа. Это не обратимое encryption: ключа для расшифровки digest нет. При этом маленькое пространство возможных входов позволяет перебрать варианты, поэтому hash предсказуемого секрета не скрывает его автоматически.",
+            "en": "A cryptographic hash maps arbitrary-length input to a digest, a fixed-size result used as a fingerprint of the content. It is expected to resist specified ways of finding collisions and recovering inputs. This is not reversible encryption: there is no decryption key for the digest. Small input spaces can still be searched, so hashing a predictable secret does not automatically conceal it."
           }
         },
         {
@@ -3817,8 +3817,8 @@
             "en": "A MAC adds a secret key"
           },
           "body": {
-            "ru": "Message authentication code связывает сообщение с общим key. Только участники, имеющие key, должны уметь создавать допустимый tag. HMAC строится из hash с определённым protocol применения ключа; произвольное склеивание key и сообщения не равно HMAC. Проверка tag отвечает на иной вопрос, чем простая сверка checksum повреждённого файла.",
-            "en": "A message authentication code ties a message to a shared key. Only participants holding that key should be able to produce valid tags. HMAC uses a hash with a defined keying construction; arbitrary concatenation of a key and message is not HMAC. Tag verification answers a different question from checking accidental file corruption."
+            "ru": "Message authentication code (MAC) связывает сообщение с общим key. Только участники, имеющие key, должны уметь создавать допустимый tag. HMAC строится из hash с определённым protocol применения ключа; произвольное склеивание key и сообщения не равно HMAC. Проверка tag отвечает на иной вопрос, чем простая сверка checksum повреждённого файла.",
+            "en": "A message authentication code (MAC) ties a message to a shared key. Only participants holding that key should be able to produce valid tags. HMAC uses a hash with a defined keying construction; arbitrary concatenation of a key and message is not HMAC. Tag verification answers a different question from checking accidental file corruption."
           }
         },
         {
@@ -3827,8 +3827,8 @@
             "en": "Algorithm and construction both matter"
           },
           "body": {
-            "ru": "Длина digest сама по себе не гарантирует безопасность алгоритма. Важно, для какой задачи он разрешён и какие атаки учитывает protocol. Password storage требует специального KDF, а unkeyed hash не подтверждает отправителя. При сравнении authentication tags используют предусмотренные библиотекой средства, чтобы не добавить утечку через время проверки.",
-            "en": "Digest length alone does not establish an algorithm’s security. The permitted application and protocol threat model matter. Password storage needs a dedicated KDF, and an unkeyed hash does not authenticate a sender. Use the library’s intended authentication-tag comparison facilities so the check does not introduce a timing leak."
+            "ru": "Длина digest сама по себе не гарантирует безопасность алгоритма. Важно, для какой задачи он разрешён и какие атаки учитывает protocol. Password storage требует специального KDF (key derivation function), который получает результат из пароля и намеренно делает каждую попытку вычисления затратной, а unkeyed hash не подтверждает отправителя. При сравнении authentication tags используют предусмотренные библиотекой средства, чтобы не добавить утечку через время проверки.",
+            "en": "Digest length alone does not establish an algorithm’s security. The permitted application and protocol threat model matter. Password storage needs a dedicated KDF (key derivation function) that derives a result from the password while deliberately making each attempt costly, and an unkeyed hash does not authenticate a sender. Use the library’s intended authentication-tag comparison facilities so the check does not introduce a timing leak."
           }
         }
       ],
@@ -3921,8 +3921,8 @@
             "en": "Unpredictability matters more than appearance"
           },
           "body": {
-            "ru": "Обычный PRNG удобен для simulation и повторяемых экспериментов. CSPRNG дополнительно предназначен для cryptographic задач при соблюдении его assumptions. Для ключей используют подходящий системный источник randomness, а не время запуска или короткий вручную выбранный seed. Проверки распределения чисел не доказывают стойкость к наблюдателю, который пытается восстановить внутреннее состояние.",
-            "en": "An ordinary PRNG suits simulations and reproducible experiments. A CSPRNG additionally targets cryptographic uses under its assumptions. Keys need an appropriate system randomness source, not startup time or a short manually chosen seed. Statistical distribution tests do not establish resistance to an observer attempting to recover the generator’s internal state."
+            "ru": "PRNG (pseudorandom number generator) вычисляет последовательность похожих на случайные значений из внутреннего состояния. Это удобно для simulation и повторяемых экспериментов. CSPRNG (cryptographically secure PRNG) дополнительно рассчитан на то, чтобы наблюдатель по уже выданным значениям не мог предсказать будущие при соблюдении условий алгоритма и его инициализации. Начальному состоянию нужна достаточная entropy — неопределённость для такого наблюдателя. Для ключей используют подходящий системный источник randomness, а не время запуска или короткий вручную выбранный seed. Проверки распределения чисел не доказывают стойкость к наблюдателю, который пытается восстановить внутреннее состояние.",
+            "en": "A PRNG (pseudorandom number generator) computes a sequence of apparently random values from an internal state. This suits simulations and reproducible experiments. A CSPRNG (cryptographically secure PRNG) additionally aims to prevent an observer from predicting future values from past output, under the algorithm’s assumptions and with suitable initialisation. Its starting state needs sufficient entropy: uncertainty from that observer’s perspective. Keys need an appropriate system randomness source, not startup time or a short manually chosen seed. Statistical distribution tests do not establish resistance to an observer attempting to recover the generator’s internal state."
           }
         },
         {
@@ -3931,8 +3931,8 @@
             "en": "A KDF transforms input material"
           },
           "body": {
-            "ru": "Key derivation function получает ключи из исходного секрета с заданными параметрами и назначением. HKDF помогает разделять ключи по контексту, а password-based KDF увеличивает стоимость перебора пароля. Salt не обязан быть секретным: он помогает разделять одинаковые пароли между записями. Ни один KDF не превращает известный противнику вход в неизвестный секрет.",
-            "en": "A key derivation function derives keys from input material with specified parameters and purposes. HKDF helps separate keys by context; a password-based KDF increases password-guessing cost. A salt need not be secret: it separates identical passwords across records. No KDF can turn an input already known to an adversary into an unknown secret."
+            "ru": "Key derivation function (KDF) получает ключи из исходного секрета с заданными параметрами и назначением. HKDF позволяет получать из одного исходного секрета разные ключи, помеченные контекстом использования, а password-based KDF увеличивает стоимость перебора пароля. Salt не обязан быть секретным: он помогает разделять одинаковые пароли между записями. Ни один KDF не превращает известный противнику вход в неизвестный секрет.",
+            "en": "A key derivation function (KDF) derives keys from input material with specified parameters and purposes. HKDF derives separate keys from one input secret using labels for their intended contexts; a password-based KDF increases password-guessing cost. A salt need not be secret: it separates identical passwords across records. No KDF can turn an input already known to an adversary into an unknown secret."
           }
         },
         {
@@ -4035,8 +4035,8 @@
             "en": "Three bytes become four characters"
           },
           "body": {
-            "ru": "Base64 группирует 24 bits трёх исходных bytes в четыре группы по 6 bits. Каждая выбирает один знак из alphabet из 64 элементов. Если последняя группа входа неполна, применяются правила окончания и иногда padding. Восстановление обращает это преобразование и возвращает исходные bytes без потери.",
-            "en": "Base64 splits the 24 bits of three input bytes into four groups of 6 bits. Each group selects a character from a 64-symbol alphabet. An incomplete final input group follows ending rules, sometimes using padding. Decoding reverses the transformation and recovers the original bytes without loss."
+            "ru": "Base64 группирует 24 bits трёх исходных bytes в четыре группы по 6 bits. Каждая выбирает один знак из alphabet из 64 элементов. Если последняя группа входа неполна, применяются правила окончания и иногда padding — завершающие знаки `=`, отмечающие неполную группу. Восстановление обращает это преобразование и возвращает исходные bytes без потери.",
+            "en": "Base64 splits the 24 bits of three input bytes into four groups of 6 bits. Each group selects a character from a 64-symbol alphabet. An incomplete final input group follows ending rules, sometimes using padding: trailing `=` characters that mark the incomplete group. Decoding reverses the transformation and recovers the original bytes without loss."
           }
         },
         {

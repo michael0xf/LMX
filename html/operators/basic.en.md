@@ -111,7 +111,7 @@ Modifiers are arena address sets containing only true entries; absence means fal
 | Form | Action |
 | --- | --- |
 | `L2: body` | Establish an L2 code region. |
-| `c.name(args)` | Call a native function through its adapter. |
+| `c.name(args)` | Call a native function through an **adapter**, an LMX method that passes arguments to it. |
 | `C: text` | Supply explicitly written C text. |
 | `cast: (T) value` | Perform a machine cast to T. |
 | `include`, `predef` | Include explicitly listed dependencies in the written order. |

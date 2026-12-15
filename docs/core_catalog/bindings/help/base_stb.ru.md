@@ -85,7 +85,7 @@ half_height  не закреплен zero_wait зафиксирован к 0..1
 
 **Реализация в заголовке:** [stb_hexwave.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-287) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
 
-Источник: [stb_hexwave.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-242) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-249) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-249) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
+Источник: [stb_hexwave.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-242) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-249) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-249) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -121,7 +121,7 @@ image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_heig
 
 **Реализация в заголовке:** [stb_hexwave.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-297) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
 
-Источник: [stb_hexwave.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-239) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-241) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-241) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
+Источник: [stb_hexwave.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-239) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-241) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-241) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -169,7 +169,7 @@ if: hasItem
 
 **Реализация в заголовке:** [stb_hexwave.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-418) · [Адаптер LMX: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913)
 
-Источник: [stb_hexwave.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-250) · [Адаптер LMX: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913) · [stb_hexwave.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-252) · [Адаптер LMX: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913) · [stb_hexwave.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-252) · [Адаптер LMX: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913)
+Источник: [stb_hexwave.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-250) · [LMX adapter: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913) · [stb_hexwave.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-252) · [LMX adapter: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913) · [stb_hexwave.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-252) · [LMX adapter: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -203,7 +203,7 @@ image\stb\hexwave_init(input_width input_oversample input_user_buffer)
 
 **Реализация в заголовке:** [stb_hexwave.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-557) · [Адаптер LMX: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458)
 
-Источник: [stb_hexwave.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-556) · [Адаптер LMX: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458) · [stb_hexwave.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-228) · [Адаптер LMX: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458) · [stb_hexwave.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-228) · [Адаптер LMX: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458)
+Источник: [stb_hexwave.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-556) · [LMX adapter: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458) · [stb_hexwave.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-228) · [LMX adapter: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458) · [stb_hexwave.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-228) · [LMX adapter: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -242,7 +242,7 @@ image\stb\hexwave_shutdown(input_user_buffer)
 
 **Реализация в заголовке:** [stb_hexwave.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-546) · [Адаптер LMX: image.lm2:76134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76134)
 
-Источник: [stb_hexwave.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-229) · [Адаптер LMX: image.lm2:76134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76134) · [stb_hexwave.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-238) · [Адаптер LMX: image.lm2:76134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76134)
+Источник: [stb_hexwave.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-229) · [LMX adapter: image.lm2:76134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76134) · [stb_hexwave.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-238) · [LMX adapter: image.lm2:76134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76134)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -281,7 +281,7 @@ image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 
 **Реализация в заголовке:** [stb_c_lexer.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-308) · [Адаптер LMX: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896)
 
-Источник: [stb_c_lexer.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896) · [stb_c_lexer.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-172) · [Адаптер LMX: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896) · [stb_c_lexer.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-172) · [Адаптер LMX: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896)
+Источник: [stb_c_lexer.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-164) · [LMX adapter: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896) · [stb_c_lexer.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-172) · [LMX adapter: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896) · [stb_c_lexer.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-172) · [LMX adapter: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -320,7 +320,7 @@ image\stb\stb_c_lexer_get_token(input_lexer)
 
 **Реализация в заголовке:** [stb_c_lexer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148)
 
-Источник: [stb_c_lexer.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-151) · [Адаптер LMX: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148) · [stb_c_lexer.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-163) · [Адаптер LMX: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148) · [stb_c_lexer.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-163) · [Адаптер LMX: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148)
+Источник: [stb_c_lexer.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-151) · [LMX adapter: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148) · [stb_c_lexer.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-163) · [LMX adapter: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148) · [stb_c_lexer.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-163) · [LMX adapter: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -354,7 +354,7 @@ image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end
 
 **Реализация в заголовке:** [stb_c_lexer.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-298) · [Адаптер LMX: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930)
 
-Источник: [stb_c_lexer.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-297) · [Адаптер LMX: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930) · [stb_c_lexer.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-150) · [Адаптер LMX: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930) · [stb_c_lexer.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-150) · [Адаптер LMX: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930)
+Источник: [stb_c_lexer.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-297) · [LMX adapter: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930) · [stb_c_lexer.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-150) · [LMX adapter: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930) · [stb_c_lexer.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-150) · [LMX adapter: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -385,7 +385,7 @@ image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
 
 **Реализация в заголовке:** [stb_dxt.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-619) · [Адаптер LMX: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75933)
 
-Источник: [stb_dxt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-60) · [Адаптер LMX: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75933) · [stb_dxt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-60) · [Адаптер LMX: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75933)
+Источник: [stb_dxt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-60) · [LMX adapter: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75933) · [stb_dxt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-60) · [LMX adapter: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75933)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -416,7 +416,7 @@ image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
 
 **Реализация в заголовке:** [stb_dxt.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-624) · [Адаптер LMX: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75945)
 
-Источник: [stb_dxt.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-61) · [Адаптер LMX: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75945) · [stb_dxt.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-61) · [Адаптер LMX: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75945)
+Источник: [stb_dxt.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-61) · [LMX adapter: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75945) · [stb_dxt.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-61) · [LMX adapter: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75945)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -449,7 +449,7 @@ image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel 
 
 **Реализация в заголовке:** [stb_dxt.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75958)
 
-Источник: [stb_dxt.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-59) · [Адаптер LMX: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75958) · [stb_dxt.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-59) · [Адаптер LMX: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75958)
+Источник: [stb_dxt.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-59) · [LMX adapter: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75958) · [stb_dxt.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-59) · [LMX adapter: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75958)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -480,7 +480,7 @@ image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
 
 **Реализация в заголовке:** [stb_divide.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-115) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
-Источник: [stb_divide.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-83) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+Источник: [stb_divide.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-83) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -511,7 +511,7 @@ image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
 
 **Реализация в заголовке:** [stb_divide.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-106) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
-Источник: [stb_divide.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-82) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+Источник: [stb_divide.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-82) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -542,7 +542,7 @@ image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
 
 **Реализация в заголовке:** [stb_divide.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-101) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
-Источник: [stb_divide.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-81) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+Источник: [stb_divide.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-81) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -577,7 +577,7 @@ image\stb\stb_include_file(input_filename input_inject input_path_to_includes in
 
 **Реализация в заголовке:** [stb_include.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-361) · [Адаптер LMX: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064)
 
-Источник: [stb_include.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-76) · [Адаптер LMX: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064) · [stb_include.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-78) · [Адаптер LMX: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064) · [stb_include.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-78) · [Адаптер LMX: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064)
+Источник: [stb_include.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-76) · [LMX adapter: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064) · [stb_include.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-78) · [LMX adapter: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064) · [stb_include.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-78) · [LMX adapter: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -607,7 +607,7 @@ image\stb\stb_include_free(input_p)
 
 **Реализация в заголовке:** [stb_include.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-108) · [Адаптер LMX: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124)
 
-Источник: [stb_include.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-80) · [Адаптер LMX: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124) · [stb_include.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-81) · [Адаптер LMX: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124) · [stb_include.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-81) · [Адаптер LMX: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124)
+Источник: [stb_include.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-80) · [LMX adapter: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124) · [stb_include.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-81) · [LMX adapter: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124) · [stb_include.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-81) · [LMX adapter: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -655,7 +655,7 @@ hasAddress :int (address != 0)
 
 **Реализация в заголовке:** [stb_include.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-266) · [Адаптер LMX: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080)
 
-Источник: [stb_include.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-70) · [Адаптер LMX: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080) · [stb_include.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-71) · [Адаптер LMX: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080) · [stb_include.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-71) · [Адаптер LMX: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080)
+Источник: [stb_include.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-70) · [LMX adapter: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080) · [stb_include.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-71) · [LMX adapter: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080) · [stb_include.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-71) · [LMX adapter: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -692,7 +692,7 @@ image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_
 
 **Реализация в заголовке:** [stb_include.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-342) · [Адаптер LMX: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285)
 
-Источник: [stb_include.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-73) · [Адаптер LMX: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285) · [stb_include.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-74) · [Адаптер LMX: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285) · [stb_include.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-74) · [Адаптер LMX: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285)
+Источник: [stb_include.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-73) · [LMX adapter: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285) · [stb_include.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-74) · [LMX adapter: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285) · [stb_include.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-74) · [LMX adapter: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -725,7 +725,7 @@ image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
 
 **Реализация в заголовке:** [stb_leakcheck.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-53) · [Адаптер LMX: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988)
 
-Источник: [stb_leakcheck.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988) · [stb_leakcheck.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-53) · [Адаптер LMX: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988)
+Источник: [stb_leakcheck.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-158) · [LMX adapter: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988) · [stb_leakcheck.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-53) · [LMX adapter: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -751,7 +751,7 @@ image\stb\stb_leakcheck_dumpmem()
 
 **Реализация в заголовке:** [stb_leakcheck.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-128) · [Адаптер LMX: image.lm2:76048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76048)
 
-Источник: [stb_leakcheck.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-161) · [Адаптер LMX: image.lm2:76048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76048)
+Источник: [stb_leakcheck.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-161) · [LMX adapter: image.lm2:76048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76048)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -779,7 +779,7 @@ image\stb\stb_leakcheck_free(input_ptr)
 
 **Реализация в заголовке:** [stb_leakcheck.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-62) · [Адаптер LMX: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057)
 
-Источник: [stb_leakcheck.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-160) · [Адаптер LMX: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057) · [stb_leakcheck.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-62) · [Адаптер LMX: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057)
+Источник: [stb_leakcheck.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-160) · [LMX adapter: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057) · [stb_leakcheck.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-62) · [LMX adapter: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -811,7 +811,7 @@ image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
 
 **Реализация в заголовке:** [stb_leakcheck.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-38) · [Адаптер LMX: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974)
 
-Источник: [stb_leakcheck.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-157) · [Адаптер LMX: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974) · [stb_leakcheck.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-38) · [Адаптер LMX: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974)
+Источник: [stb_leakcheck.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-157) · [LMX adapter: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974) · [stb_leakcheck.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-38) · [LMX adapter: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -844,7 +844,7 @@ image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
 
 **Реализация в заголовке:** [stb_leakcheck.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-80) · [Адаптер LMX: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835)
 
-Источник: [stb_leakcheck.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-159) · [Адаптер LMX: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835) · [stb_leakcheck.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-80) · [Адаптер LMX: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835)
+Источник: [stb_leakcheck.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-159) · [LMX adapter: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835) · [stb_leakcheck.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-80) · [LMX adapter: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -888,7 +888,7 @@ int:
 
 **Реализация в заголовке:** [stb_divide.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
-Источник: [stb_divide.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-86) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+Источник: [stb_divide.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-86) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -919,7 +919,7 @@ image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
 
 **Реализация в заголовке:** [stb_divide.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-129) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
-Источник: [stb_divide.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-85) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+Источник: [stb_divide.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-85) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -950,7 +950,7 @@ image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
 
 **Реализация в заголовке:** [stb_divide.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-124) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
-Источник: [stb_divide.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-84) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+Источник: [stb_divide.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-84) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -985,7 +985,7 @@ math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_ga
 
 **Реализация в заголовке:** [stb_perlin.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-445) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
 
-Источник: [stb_perlin.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884) · [stb_perlin.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
+Источник: [stb_perlin.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884) · [stb_perlin.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
 
 [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
@@ -1020,7 +1020,7 @@ math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap inp
 
 **Реализация в заголовке:** [stb_perlin.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-410) · [Адаптер LMX: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910)
 
-Источник: [stb_perlin.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [Адаптер LMX: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910) · [stb_perlin.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [Адаптер LMX: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910)
+Источник: [stb_perlin.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [LMX adapter: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910) · [stb_perlin.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [LMX adapter: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910)
 
 [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
@@ -1059,7 +1059,7 @@ math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap inpu
 
 **Реализация в заголовке:** [stb_perlin.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-367) · [Адаптер LMX: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943)
 
-Источник: [stb_perlin.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943) · [stb_perlin.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943)
+Источник: [stb_perlin.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [LMX adapter: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943) · [stb_perlin.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [LMX adapter: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943)
 
 [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
@@ -1095,7 +1095,7 @@ math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wra
 
 **Реализация в заголовке:** [stb_perlin.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-415) · [Адаптер LMX: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926)
 
-Источник: [stb_perlin.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [Адаптер LMX: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926) · [stb_perlin.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [Адаптер LMX: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926)
+Источник: [stb_perlin.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [LMX adapter: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926) · [stb_perlin.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [LMX adapter: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926)
 
 [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
@@ -1131,7 +1131,7 @@ math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap inp
 
 **Реализация в заголовке:** [stb_perlin.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-420) · [Адаптер LMX: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964)
 
-Источник: [stb_perlin.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [Адаптер LMX: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964) · [stb_perlin.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [Адаптер LMX: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964)
+Источник: [stb_perlin.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [LMX adapter: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964) · [stb_perlin.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [LMX adapter: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964)
 
 [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
@@ -1167,7 +1167,7 @@ math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_
 
 **Реализация в заголовке:** [stb_perlin.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-425) · [Адаптер LMX: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867)
 
-Источник: [stb_perlin.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [Адаптер LMX: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867) · [stb_perlin.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [Адаптер LMX: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867)
+Источник: [stb_perlin.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [LMX adapter: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867) · [stb_perlin.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [LMX adapter: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867)
 
 [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
@@ -1215,7 +1215,7 @@ float:
 
 **Реализация в заголовке:** [stb_perlin.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-460) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
 
-Источник: [stb_perlin.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884) · [stb_perlin.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
+Источник: [stb_perlin.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884) · [stb_perlin.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
 
 [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../../../../html/read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
@@ -1249,7 +1249,7 @@ image\stb\stbcc_get_unique_id(input_g input_x input_y)
 
 **Реализация в заголовке:** [stb_connected_components.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-297) · [Адаптер LMX: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960)
 
-Источник: [stb_connected_components.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-133) · [Адаптер LMX: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960) · [stb_connected_components.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [Адаптер LMX: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960) · [stb_connected_components.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [Адаптер LMX: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960)
+Источник: [stb_connected_components.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-133) · [LMX adapter: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960) · [stb_connected_components.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [LMX adapter: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960) · [stb_connected_components.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [LMX adapter: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1300,7 +1300,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация в заголовке:** [stb_connected_components.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039)
 
-Источник: [stb_connected_components.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-95) · [Адаптер LMX: image.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039) · [stb_connected_components.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-101) · [Адаптер LMX: image.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039)
+Источник: [stb_connected_components.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-95) · [LMX adapter: image.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039) · [stb_connected_components.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-101) · [LMX adapter: image.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1333,7 +1333,7 @@ image\stb\stbcc_init_grid(input_g input_map input_w input_h)
 
 **Реализация в заголовке:** [stb_connected_components.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005)
 
-Источник: [stb_connected_components.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-103) · [Адаптер LMX: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005) · [stb_connected_components.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [Адаптер LMX: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005) · [stb_connected_components.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [Адаптер LMX: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005)
+Источник: [stb_connected_components.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-103) · [LMX adapter: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005) · [stb_connected_components.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [LMX adapter: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005) · [stb_connected_components.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [LMX adapter: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1369,7 +1369,7 @@ image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 in
 
 **Реализация в заголовке:** [stb_connected_components.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-273) · [Адаптер LMX: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989)
 
-Источник: [stb_connected_components.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-116) · [Адаптер LMX: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989) · [stb_connected_components.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [Адаптер LMX: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989) · [stb_connected_components.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [Адаптер LMX: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989)
+Источник: [stb_connected_components.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-116) · [LMX adapter: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989) · [stb_connected_components.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [LMX adapter: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989) · [stb_connected_components.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [LMX adapter: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1403,7 +1403,7 @@ image\stb\stbcc_query_grid_open(input_g input_x input_y)
 
 **Реализация в заголовке:** [stb_connected_components.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-292) · [Адаптер LMX: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947)
 
-Источник: [stb_connected_components.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-130) · [Адаптер LMX: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947) · [stb_connected_components.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947) · [stb_connected_components.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947)
+Источник: [stb_connected_components.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-130) · [LMX adapter: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947) · [stb_connected_components.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [LMX adapter: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947) · [stb_connected_components.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [LMX adapter: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1442,7 +1442,7 @@ image\stb\stbcc_update_batch_begin(input_g)
 
 **Реализация в заголовке:** [stb_connected_components.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-570) · [Адаптер LMX: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
 
-Источник: [stb_connected_components.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-120) · [Адаптер LMX: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [Адаптер LMX: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [Адаптер LMX: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
+Источник: [stb_connected_components.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-120) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1470,7 +1470,7 @@ image\stb\stbcc_update_batch_end(input_g)
 
 **Реализация в заголовке:** [stb_connected_components.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
 
-Источник: [stb_connected_components.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [Адаптер LMX: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [Адаптер LMX: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
+Источник: [stb_connected_components.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1512,7 +1512,7 @@ image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
 
 **Реализация в заголовке:** [stb_connected_components.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-529) · [Адаптер LMX: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975)
 
-Источник: [stb_connected_components.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-107) · [Адаптер LMX: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975) · [stb_connected_components.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975) · [stb_connected_components.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975)
+Источник: [stb_connected_components.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-107) · [LMX adapter: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975) · [stb_connected_components.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [LMX adapter: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975) · [stb_connected_components.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [LMX adapter: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -1540,7 +1540,7 @@ seq\stb\stbds_arrfreef(input_a)
 
 **Реализация в заголовке:** [stb_ds.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-855) · [Адаптер LMX: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5600)
 
-Источник: [stb_ds.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-535) · [Адаптер LMX: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5600) · [stb_ds.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-535) · [Адаптер LMX: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5600)
+Источник: [stb_ds.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-535) · [LMX adapter: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5600) · [stb_ds.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-535) · [LMX adapter: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5600)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1583,7 +1583,7 @@ int num_prev;
 
 **Реализация в заголовке:** [stb_ds.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-819) · [Адаптер LMX: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540)
 
-Источник: [stb_ds.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-812) · [Адаптер LMX: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540) · [stb_ds.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-534) · [Адаптер LMX: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540) · [stb_ds.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-534) · [Адаптер LMX: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540)
+Источник: [stb_ds.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-812) · [LMX adapter: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540) · [stb_ds.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-534) · [LMX adapter: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540) · [stb_ds.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-534) · [LMX adapter: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1617,7 +1617,7 @@ seq\stb\stbds_hash_bytes(input_p input_len input_seed)
 
 **Реализация в заголовке:** [stb_ds.h:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1173) · [Адаптер LMX: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526)
 
-Источник: [stb_ds.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-517) · [Адаптер LMX: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526) · [stb_ds.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-518) · [Адаптер LMX: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526) · [stb_ds.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-518) · [Адаптер LMX: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526)
+Источник: [stb_ds.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-517) · [LMX adapter: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526) · [stb_ds.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-518) · [LMX adapter: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526) · [stb_ds.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-518) · [LMX adapter: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1648,7 +1648,7 @@ seq\stb\stbds_hash_string(input_str input_seed)
 
 **Реализация в заголовке:** [stb_ds.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1072) · [Адаптер LMX: seq.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5555)
 
-Источник: [stb_ds.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-519) · [Адаптер LMX: seq.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5555)
+Источник: [stb_ds.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-519) · [LMX adapter: seq.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5555)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1683,7 +1683,7 @@ seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_key
 
 **Реализация в заголовке:** [stb_ds.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1512) · [Адаптер LMX: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5507)
 
-Источник: [stb_ds.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-541) · [Адаптер LMX: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5507) · [stb_ds.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-541) · [Адаптер LMX: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5507)
+Источник: [stb_ds.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-541) · [LMX adapter: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5507) · [stb_ds.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-541) · [LMX adapter: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5507)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1712,7 +1712,7 @@ seq\stb\stbds_hmfree_func(input_p input_elemsize)
 
 **Реализация в заголовке:** [stb_ds.h:1273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1273) · [Адаптер LMX: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5449)
 
-Источник: [stb_ds.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-536) · [Адаптер LMX: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5449) · [stb_ds.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-536) · [Адаптер LMX: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5449)
+Источник: [stb_ds.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-536) · [LMX adapter: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5449) · [stb_ds.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-536) · [LMX adapter: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5449)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1746,7 +1746,7 @@ seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mod
 
 **Реализация в заголовке:** [stb_ds.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1362) · [Адаптер LMX: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
 
-Источник: [stb_ds.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-537) · [Адаптер LMX: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460) · [stb_ds.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-537) · [Адаптер LMX: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
+Источник: [stb_ds.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-537) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460) · [stb_ds.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-537) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1781,7 +1781,7 @@ seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_
 
 **Реализация в заголовке:** [stb_ds.h:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1327) · [Адаптер LMX: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5487)
 
-Источник: [stb_ds.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-538) · [Адаптер LMX: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5487) · [stb_ds.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-538) · [Адаптер LMX: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5487)
+Источник: [stb_ds.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-538) · [LMX adapter: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5487) · [stb_ds.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-538) · [LMX adapter: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5487)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1812,7 +1812,7 @@ seq\stb\stbds_hminit_impl(input_a input_elemsize)
 
 **Реализация в заголовке:** [stb_ds.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1349) · [Адаптер LMX: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
 
-Источник: [stb_ds.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-543) · [Адаптер LMX: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432) · [stb_ds.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-543) · [Адаптер LMX: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
+Источник: [stb_ds.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-543) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432) · [stb_ds.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-543) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1843,7 +1843,7 @@ seq\stb\stbds_hmput_default(input_a input_elemsize)
 
 **Реализация в заголовке:** [stb_ds.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1376) · [Адаптер LMX: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
 
-Источник: [stb_ds.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-539) · [Адаптер LMX: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432) · [stb_ds.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-539) · [Адаптер LMX: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
+Источник: [stb_ds.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-539) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432) · [stb_ds.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-539) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1877,7 +1877,7 @@ seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mod
 
 **Реализация в заголовке:** [stb_ds.h:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1393) · [Адаптер LMX: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
 
-Источник: [stb_ds.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-540) · [Адаптер LMX: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460) · [stb_ds.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-540) · [Адаптер LMX: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
+Источник: [stb_ds.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-540) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460) · [stb_ds.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-540) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1907,7 +1907,7 @@ seq\stb\stbds_rand_seed(input_seed)
 
 **Реализация в заголовке:** [stb_ds.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-907) · [Адаптер LMX: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618)
 
-Источник: [stb_ds.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-514) · [Адаптер LMX: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618) · [stb_ds.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-515) · [Адаптер LMX: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618)
+Источник: [stb_ds.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-514) · [LMX adapter: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618) · [stb_ds.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-515) · [LMX adapter: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1938,7 +1938,7 @@ seq\stb\stbds_shmode_func(input_elemsize input_mode)
 
 **Реализация в заголовке:** [stb_ds.h:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1501) · [Адаптер LMX: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5579)
 
-Источник: [stb_ds.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-542) · [Адаптер LMX: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5579) · [stb_ds.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-542) · [Адаптер LMX: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5579)
+Источник: [stb_ds.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-542) · [LMX adapter: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5579) · [stb_ds.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-542) · [LMX adapter: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5579)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1969,7 +1969,7 @@ seq\stb\stbds_stralloc(input_a input_str)
 
 **Реализация в заголовке:** [stb_ds.h:1591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1591) · [Адаптер LMX: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5567)
 
-Источник: [stb_ds.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-523) · [Адаптер LMX: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5567) · [stb_ds.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-523) · [Адаптер LMX: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5567)
+Источник: [stb_ds.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-523) · [LMX adapter: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5567) · [stb_ds.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-523) · [LMX adapter: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5567)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -1997,7 +1997,7 @@ seq\stb\stbds_strreset(input_a)
 
 **Реализация в заголовке:** [stb_ds.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1639) · [Адаптер LMX: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5609)
 
-Источник: [stb_ds.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-524) · [Адаптер LMX: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5609) · [stb_ds.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-524) · [Адаптер LMX: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5609)
+Источник: [stb_ds.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-524) · [LMX adapter: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5609) · [stb_ds.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-524) · [LMX adapter: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5609)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2025,7 +2025,7 @@ seq\stb\stbds_unit_tests()
 
 **Реализация в заголовке:** [stb_ds.h:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1682) · [Адаптер LMX: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5590)
 
-Источник: [stb_ds.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-526) · [Адаптер LMX: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5590) · [stb_ds.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-527) · [Адаптер LMX: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5590)
+Источник: [stb_ds.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-526) · [LMX adapter: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5590) · [stb_ds.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-527) · [LMX adapter: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5590)
 
 [По теме: Как выбирать между array, linked list, queue и tree](../../../../html/read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
@@ -2061,7 +2061,7 @@ image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_b
 
 **Реализация в заголовке:** [stb_herringbone_wang_tile.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-882) · [Адаптер LMX: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071)
 
-Источник: [stb_herringbone_wang_tile.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-179) · [Адаптер LMX: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071) · [stb_herringbone_wang_tile.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [Адаптер LMX: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071) · [stb_herringbone_wang_tile.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [Адаптер LMX: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071)
+Источник: [stb_herringbone_wang_tile.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-179) · [LMX adapter: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071) · [stb_herringbone_wang_tile.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [LMX adapter: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071) · [stb_herringbone_wang_tile.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [LMX adapter: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2091,7 +2091,7 @@ image\stb\stbhw_free_tileset(input_ts)
 
 **Реализация в заголовке:** [stb_herringbone_wang_tile.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-950) · [Адаптер LMX: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176)
 
-Источник: [stb_herringbone_wang_tile.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-186) · [Адаптер LMX: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176) · [stb_herringbone_wang_tile.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [Адаптер LMX: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176) · [stb_herringbone_wang_tile.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [Адаптер LMX: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176)
+Источник: [stb_herringbone_wang_tile.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-186) · [LMX adapter: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176) · [stb_herringbone_wang_tile.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [LMX adapter: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176) · [stb_herringbone_wang_tile.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [LMX adapter: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2128,7 +2128,7 @@ image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_strid
 
 **Реализация в заголовке:** [stb_herringbone_wang_tile.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-702) · [Адаптер LMX: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050)
 
-Источник: [stb_herringbone_wang_tile.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-189) · [Адаптер LMX: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050) · [stb_herringbone_wang_tile.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [Адаптер LMX: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050) · [stb_herringbone_wang_tile.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [Адаптер LMX: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050)
+Источник: [stb_herringbone_wang_tile.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-189) · [LMX adapter: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050) · [stb_herringbone_wang_tile.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [LMX adapter: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050) · [stb_herringbone_wang_tile.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [LMX adapter: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2158,7 +2158,7 @@ image\stb\stbhw_get_last_error()
 
 **Реализация в заголовке:** [stb_herringbone_wang_tile.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-357) · [Адаптер LMX: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
 
-Источник: [stb_herringbone_wang_tile.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002) · [stb_herringbone_wang_tile.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
+Источник: [stb_herringbone_wang_tile.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-176) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002) · [stb_herringbone_wang_tile.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-177) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2203,7 +2203,7 @@ if: hasItem
 
 **Реализация в заголовке:** [stb_herringbone_wang_tile.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-487) · [Адаптер LMX: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020)
 
-Источник: [stb_herringbone_wang_tile.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-247) · [Адаптер LMX: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020) · [stb_herringbone_wang_tile.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [Адаптер LMX: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020) · [stb_herringbone_wang_tile.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [Адаптер LMX: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020)
+Источник: [stb_herringbone_wang_tile.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-247) · [LMX adapter: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020) · [stb_herringbone_wang_tile.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [LMX adapter: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020) · [stb_herringbone_wang_tile.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [LMX adapter: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2239,7 +2239,7 @@ image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in
 
 **Реализация в заголовке:** [stb_herringbone_wang_tile.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-1184) · [Адаптер LMX: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033)
 
-Источник: [stb_herringbone_wang_tile.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-250) · [Адаптер LMX: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033) · [stb_herringbone_wang_tile.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [Адаптер LMX: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033) · [stb_herringbone_wang_tile.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [Адаптер LMX: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033)
+Источник: [stb_herringbone_wang_tile.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-250) · [LMX adapter: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033) · [stb_herringbone_wang_tile.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [LMX adapter: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033) · [stb_herringbone_wang_tile.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [LMX adapter: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -2269,7 +2269,7 @@ image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
 
 **Реализация в заголовке:** [stb_image.h:5082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5082) · [Адаптер LMX: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
 
-Источник: [stb_image.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-577) · [Адаптер LMX: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918) · [stb_image.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-579) · [Адаптер LMX: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918) · [stb_image.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-579) · [Адаптер LMX: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
+Источник: [stb_image.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-577) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918) · [stb_image.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-579) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918) · [stb_image.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-579) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2297,7 +2297,7 @@ image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_conver
 
 **Реализация в заголовке:** [stb_image.h:5100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5100) · [Адаптер LMX: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
 
-Источник: [stb_image.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918) · [stb_image.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
+Источник: [stb_image.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-588) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918) · [stb_image.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-588) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2329,7 +2329,7 @@ image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 
 **Реализация в заголовке:** [stb_image.h:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1389) · [Адаптер LMX: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
 
-Источник: [stb_image.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-479) · [Адаптер LMX: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875) · [stb_image.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-479) · [Адаптер LMX: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
+Источник: [stb_image.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-479) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875) · [stb_image.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-479) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2357,7 +2357,7 @@ image\stb\stbi_failure_reason()
 
 **Реализация в заголовке:** [stb_image.h:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1033) · [Адаптер LMX: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
 
-Источник: [stb_image.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-530) · [Адаптер LMX: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
+Источник: [stb_image.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-530) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2385,7 +2385,7 @@ image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
 
 **Реализация в заголовке:** [stb_image_write.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-296) · [Адаптер LMX: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73966)
 
-Источник: [stb_image_write.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-227) · [Адаптер LMX: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73966) · [stb_image_write.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-227) · [Адаптер LMX: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73966)
+Источник: [stb_image_write.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-227) · [LMX adapter: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73966) · [stb_image_write.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-227) · [LMX adapter: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73966)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2413,7 +2413,7 @@ image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
 
 **Реализация в заголовке:** [stb_image.h:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1644) · [Адаптер LMX: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
 
-Источник: [stb_image.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-510) · [Адаптер LMX: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
+Источник: [stb_image.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-510) · [LMX adapter: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2441,7 +2441,7 @@ image\stb\stbi_hdr_to_ldr_scale(input_scale)
 
 **Реализация в заголовке:** [stb_image.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1645) · [Адаптер LMX: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
 
-Источник: [stb_image.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-511) · [Адаптер LMX: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
+Источник: [stb_image.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-511) · [LMX adapter: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2471,7 +2471,7 @@ image\stb\stbi_image_free(input_retval_from_stbi_load)
 
 **Реализация в заголовке:** [stb_image.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1164) · [Адаптер LMX: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065)
 
-Источник: [stb_image.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065) · [stb_image.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-533) · [Адаптер LMX: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065) · [stb_image.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-533) · [Адаптер LMX: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065)
+Источник: [stb_image.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-532) · [LMX adapter: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065) · [stb_image.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-533) · [LMX adapter: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065) · [stb_image.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-533) · [LMX adapter: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2504,7 +2504,7 @@ image\stb\stbi_info(input_filename input_x input_y input_comp)
 
 **Реализация в заголовке:** [stb_image.h:7449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7449) · [Адаптер LMX: image.lm2:74305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74305)
 
-Источник: [stb_image.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-564) · [Адаптер LMX: image.lm2:74305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74305)
+Источник: [stb_image.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-564) · [LMX adapter: image.lm2:74305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74305)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2534,7 +2534,7 @@ image\stb\stbi_info2(input_filename)
 
 **Реализация в заголовке:** [stb_image.h:7470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7470) · [Адаптер LMX: image.lm2:73881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73881)
 
-Источник: [stb_image.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-553) · [Адаптер LMX: image.lm2:73881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73881)
+Источник: [stb_image.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-553) · [LMX adapter: image.lm2:73881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73881)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2565,7 +2565,7 @@ image\stb\stbi_info2_from_callbacks(input_clbk input_user)
 
 **Реализация в заголовке:** [stb_image.h:7542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7542) · [Адаптер LMX: image.lm2:75107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75107)
 
-Источник: [stb_image.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-550) · [Адаптер LMX: image.lm2:75107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75107)
+Источник: [stb_image.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-550) · [LMX adapter: image.lm2:75107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75107)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2595,7 +2595,7 @@ image\stb\stbi_info2_from_file(input_f)
 
 **Реализация в заголовке:** [stb_image.h:7484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7484) · [Адаптер LMX: image.lm2:76089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76089)
 
-Источник: [stb_image.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-554) · [Адаптер LMX: image.lm2:76089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76089)
+Источник: [stb_image.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-554) · [LMX adapter: image.lm2:76089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76089)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2626,7 +2626,7 @@ image\stb\stbi_info2_from_memory(input_buffer input_len)
 
 **Реализация в заголовке:** [stb_image.h:7535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7535) · [Адаптер LMX: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204)
 
-Источник: [stb_image.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-549) · [Адаптер LMX: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204) · [stb_image.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-549) · [Адаптер LMX: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204)
+Источник: [stb_image.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-549) · [LMX adapter: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204) · [stb_image.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-549) · [LMX adapter: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2660,7 +2660,7 @@ image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_c
 
 **Реализация в заголовке:** [stb_image.h:7525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7525) · [Адаптер LMX: image.lm2:75119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75119)
 
-Источник: [stb_image.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-559) · [Адаптер LMX: image.lm2:75119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75119)
+Источник: [stb_image.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-559) · [LMX adapter: image.lm2:75119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75119)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2693,7 +2693,7 @@ image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
 
 **Реализация в заголовке:** [stb_image.h:7459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7459) · [Адаптер LMX: image.lm2:74472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74472)
 
-Источник: [stb_image.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-565) · [Адаптер LMX: image.lm2:74472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74472)
+Источник: [stb_image.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-565) · [LMX adapter: image.lm2:74472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74472)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2729,7 +2729,7 @@ image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_com
 
 **Реализация в заголовке:** [stb_image.h:7518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7518) · [Адаптер LMX: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216)
 
-Источник: [stb_image.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-557) · [Адаптер LMX: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216) · [stb_image.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-558) · [Адаптер LMX: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216) · [stb_image.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-558) · [Адаптер LMX: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216)
+Источник: [stb_image.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-557) · [LMX adapter: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216) · [stb_image.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-558) · [LMX adapter: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216) · [stb_image.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-558) · [LMX adapter: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2759,7 +2759,7 @@ image\stb\stbi_is_16_bit(input_filename)
 
 **Реализация в заголовке:** [stb_image.h:7495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7495) · [Адаптер LMX: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
 
-Источник: [stb_image.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-566) · [Адаптер LMX: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
+Источник: [stb_image.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-566) · [LMX adapter: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2790,7 +2790,7 @@ image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
 
 **Реализация в заголовке:** [stb_image.h:7558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7558) · [Адаптер LMX: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
 
-Источник: [stb_image.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-561) · [Адаптер LMX: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
+Источник: [stb_image.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-561) · [LMX adapter: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2820,7 +2820,7 @@ image\stb\stbi_is_16_bit_from_file(input_f)
 
 **Реализация в заголовке:** [stb_image.h:7505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7505) · [Адаптер LMX: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
 
-Источник: [stb_image.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-567) · [Адаптер LMX: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
+Источник: [stb_image.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-567) · [LMX adapter: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2851,7 +2851,7 @@ image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
 
 **Реализация в заголовке:** [stb_image.h:7549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7549) · [Адаптер LMX: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
 
-Источник: [stb_image.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187) · [stb_image.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
+Источник: [stb_image.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-560) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187) · [stb_image.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-560) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2894,7 +2894,7 @@ if: flag
 
 **Реализация в заголовке:** [stb_image.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1592) · [Адаптер LMX: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
 
-Источник: [stb_image.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-523) · [Адаптер LMX: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
+Источник: [stb_image.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-523) · [LMX adapter: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2925,7 +2925,7 @@ image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
 
 **Реализация в заголовке:** [stb_image.h:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1619) · [Адаптер LMX: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
 
-Источник: [stb_image.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-520) · [Адаптер LMX: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
+Источник: [stb_image.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-520) · [LMX adapter: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2955,7 +2955,7 @@ image\stb\stbi_is_hdr_from_file(input_f)
 
 **Реализация в заголовке:** [stb_image.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1603) · [Адаптер LMX: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
 
-Источник: [stb_image.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-524) · [Адаптер LMX: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
+Источник: [stb_image.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-524) · [LMX adapter: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -2986,7 +2986,7 @@ image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
 
 **Реализация в заголовке:** [stb_image.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1578) · [Адаптер LMX: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
 
-Источник: [stb_image.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-521) · [Адаптер LMX: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187) · [stb_image.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-521) · [Адаптер LMX: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
+Источник: [stb_image.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-521) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187) · [stb_image.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-521) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3014,7 +3014,7 @@ image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
 
 **Реализация в заголовке:** [stb_image.h:1638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1638) · [Адаптер LMX: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
 
-Источник: [stb_image.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-515) · [Адаптер LMX: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
+Источник: [stb_image.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-515) · [LMX adapter: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3042,7 +3042,7 @@ image\stb\stbi_ldr_to_hdr_scale(input_scale)
 
 **Реализация в заголовке:** [stb_image.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1639) · [Адаптер LMX: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
 
-Источник: [stb_image.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-516) · [Адаптер LMX: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
+Источник: [stb_image.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-516) · [LMX adapter: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3076,7 +3076,7 @@ image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_
 
 **Реализация в заголовке:** [stb_image.h:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1424) · [Адаптер LMX: image.lm2:74334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74334)
 
-Источник: [stb_image.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-469) · [Адаптер LMX: image.lm2:74334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74334)
+Источник: [stb_image.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-469) · [LMX adapter: image.lm2:74334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74334)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3110,7 +3110,7 @@ image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file inp
 
 **Реализация в заголовке:** [stb_image.h:1454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1454) · [Адаптер LMX: image.lm2:74349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74349)
 
-Источник: [stb_image.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-491) · [Адаптер LMX: image.lm2:74349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74349)
+Источник: [stb_image.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-491) · [LMX adapter: image.lm2:74349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74349)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3145,7 +3145,7 @@ image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y inpu
 
 **Реализация в заголовке:** [stb_image.h:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1474) · [Адаптер LMX: image.lm2:75169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75169)
 
-Источник: [stb_image.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-488) · [Адаптер LMX: image.lm2:75169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75169)
+Источник: [stb_image.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-488) · [LMX adapter: image.lm2:75169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75169)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3189,7 +3189,7 @@ image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_
 
 **Реализация в заголовке:** [stb_image.h:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1467) · [Адаптер LMX: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269)
 
-Источник: [stb_image.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-482) · [Адаптер LMX: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269) · [stb_image.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-487) · [Адаптер LMX: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269) · [stb_image.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-487) · [Адаптер LMX: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269)
+Источник: [stb_image.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-482) · [LMX adapter: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269) · [stb_image.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-487) · [LMX adapter: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269) · [stb_image.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-487) · [LMX adapter: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3224,7 +3224,7 @@ image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_c
 
 **Реализация в заголовке:** [stb_image.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1491) · [Адаптер LMX: image.lm2:75152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75152)
 
-Источник: [stb_image.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-466) · [Адаптер LMX: image.lm2:75152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75152)
+Источник: [stb_image.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-466) · [LMX adapter: image.lm2:75152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75152)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3258,7 +3258,7 @@ image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file inp
 
 **Реализация в заголовке:** [stb_image.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1434) · [Адаптер LMX: image.lm2:74501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74501)
 
-Источник: [stb_image.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-470) · [Адаптер LMX: image.lm2:74501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74501)
+Источник: [stb_image.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-470) · [LMX adapter: image.lm2:74501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74501)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3292,7 +3292,7 @@ image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file 
 
 **Реализация в заголовке:** [stb_image.h:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1444) · [Адаптер LMX: image.lm2:74516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74516)
 
-Источник: [stb_image.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-492) · [Адаптер LMX: image.lm2:74516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74516)
+Источник: [stb_image.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-492) · [LMX adapter: image.lm2:74516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74516)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3336,7 +3336,7 @@ image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_cha
 
 **Реализация в заголовке:** [stb_image.h:1484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1484) · [Адаптер LMX: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251)
 
-Источник: [stb_image.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-460) · [Адаптер LMX: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251) · [stb_image.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-465) · [Адаптер LMX: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251) · [stb_image.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-465) · [Адаптер LMX: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251)
+Источник: [stb_image.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-460) · [LMX adapter: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251) · [stb_image.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-465) · [LMX adapter: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251) · [stb_image.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-465) · [LMX adapter: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3375,7 +3375,7 @@ image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x 
 
 **Реализация в заголовке:** [stb_image.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1502) · [Адаптер LMX: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288)
 
-Источник: [stb_image.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-471) · [Адаптер LMX: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288) · [stb_image.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-475) · [Адаптер LMX: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288) · [stb_image.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-475) · [Адаптер LMX: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288)
+Источник: [stb_image.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-471) · [LMX adapter: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288) · [stb_image.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-475) · [LMX adapter: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288) · [stb_image.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-475) · [LMX adapter: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3409,7 +3409,7 @@ image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input
 
 **Реализация в заголовке:** [stb_image.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1551) · [Адаптер LMX: image.lm2:74319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74319)
 
-Источник: [stb_image.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-504) · [Адаптер LMX: image.lm2:74319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74319)
+Источник: [stb_image.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-504) · [LMX adapter: image.lm2:74319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74319)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3444,7 +3444,7 @@ image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_
 
 **Реализация в заголовке:** [stb_image.h:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1540) · [Адаптер LMX: image.lm2:75135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75135)
 
-Источник: [stb_image.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-501) · [Адаптер LMX: image.lm2:75135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75135)
+Источник: [stb_image.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-501) · [LMX adapter: image.lm2:75135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75135)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3478,7 +3478,7 @@ image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file in
 
 **Реализация в заголовке:** [stb_image.h:1561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1561) · [Адаптер LMX: image.lm2:74486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74486)
 
-Источник: [stb_image.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-505) · [Адаптер LMX: image.lm2:74486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74486)
+Источник: [stb_image.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-505) · [LMX adapter: image.lm2:74486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74486)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3522,7 +3522,7 @@ float-поканальный интерфейс
 
 **Реализация в заголовке:** [stb_image.h:1533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1533) · [Адаптер LMX: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233)
 
-Источник: [stb_image.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-495) · [Адаптер LMX: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233) · [stb_image.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-500) · [Адаптер LMX: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233) · [stb_image.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-500) · [Адаптер LMX: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233)
+Источник: [stb_image.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-495) · [LMX adapter: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233) · [stb_image.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-500) · [LMX adapter: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233) · [stb_image.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-500) · [LMX adapter: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3552,7 +3552,7 @@ image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
 
 **Реализация в заголовке:** [stb_image.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1179) · [Адаптер LMX: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
 
-Источник: [stb_image.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-581) · [Адаптер LMX: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932) · [stb_image.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-582) · [Адаптер LMX: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932) · [stb_image.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-582) · [Адаптер LMX: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
+Источник: [stb_image.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-581) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932) · [stb_image.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-582) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932) · [stb_image.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-582) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3580,7 +3580,7 @@ image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip
 
 **Реализация в заголовке:** [stb_image.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1189) · [Адаптер LMX: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
 
-Источник: [stb_image.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-589) · [Адаптер LMX: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932) · [stb_image.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-589) · [Адаптер LMX: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
+Источник: [stb_image.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-589) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932) · [stb_image.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-589) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3610,7 +3610,7 @@ image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply
 
 **Реализация в заголовке:** [stb_image.h:5077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5077) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
 
-Источник: [stb_image.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-572) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-575) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-575) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
+Источник: [stb_image.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-572) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-575) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-575) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3640,7 +3640,7 @@ image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unprem
 
 **Реализация в заголовке:** [stb_image.h:5094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5094) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
 
-Источник: [stb_image.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-584) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-587) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-587) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
+Источник: [stb_image.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-584) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-587) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-587) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3674,7 +3674,7 @@ image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
 
 **Реализация в заголовке:** [stb_image_write.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-624) · [Адаптер LMX: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
 
-Источник: [stb_image_write.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-199) · [Адаптер LMX: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
+Источник: [stb_image_write.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-199) · [LMX adapter: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3709,7 +3709,7 @@ image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input
 
 **Реализация в заголовке:** [stb_image_write.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-613) · [Адаптер LMX: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
-Источник: [stb_image_write.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-204) · [Адаптер LMX: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
+Источник: [stb_image_write.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-204) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3745,7 +3745,7 @@ image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_
 
 **Реализация в заголовке:** [stb_image_write.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
-Источник: [stb_image_write.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-222) · [Адаптер LMX: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
+Источник: [stb_image_write.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-222) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3780,7 +3780,7 @@ image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_
 
 **Реализация в заголовке:** [stb_image_write.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-607) · [Адаптер LMX: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
 
-Источник: [stb_image_write.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-217) · [Адаптер LMX: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
+Источник: [stb_image_write.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-217) · [LMX adapter: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3814,7 +3814,7 @@ image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
 
 **Реализация в заголовке:** [stb_image_write.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-972) · [Адаптер LMX: image.lm2:74096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74096)
 
-Источник: [stb_image_write.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-201) · [Адаптер LMX: image.lm2:74096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74096)
+Источник: [stb_image_write.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-201) · [LMX adapter: image.lm2:74096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74096)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3849,7 +3849,7 @@ image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input
 
 **Реализация в заголовке:** [stb_image_write.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-961) · [Адаптер LMX: image.lm2:74112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74112)
 
-Источник: [stb_image_write.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-206) · [Адаптер LMX: image.lm2:74112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74112)
+Источник: [stb_image_write.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-206) · [LMX adapter: image.lm2:74112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74112)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3885,7 +3885,7 @@ image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_
 
 **Реализация в заголовке:** [stb_image_write.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-946) · [Адаптер LMX: image.lm2:75328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75328)
 
-Источник: [stb_image_write.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-224) · [Адаптер LMX: image.lm2:75328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75328)
+Источник: [stb_image_write.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-224) · [LMX adapter: image.lm2:75328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75328)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3920,7 +3920,7 @@ image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_
 
 **Реализация в заголовке:** [stb_image_write.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-954) · [Адаптер LMX: image.lm2:75310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75310)
 
-Источник: [stb_image_write.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-219) · [Адаптер LMX: image.lm2:75310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75310)
+Источник: [stb_image_write.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-219) · [LMX adapter: image.lm2:75310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75310)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3955,7 +3955,7 @@ image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data in
 
 **Реализация в заголовке:** [stb_image_write.h:1825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1825) · [Адаптер LMX: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74155)
 
-Источник: [stb_image_write.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-202) · [Адаптер LMX: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74155) · [stb_image_write.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-202) · [Адаптер LMX: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74155)
+Источник: [stb_image_write.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-202) · [LMX adapter: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74155) · [stb_image_write.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-202) · [LMX adapter: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74155)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -3991,7 +3991,7 @@ image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input
 
 **Реализация в заголовке:** [stb_image_write.h:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1814) · [Адаптер LMX: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74211)
 
-Источник: [stb_image_write.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-207) · [Адаптер LMX: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74211) · [stb_image_write.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-207) · [Адаптер LMX: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74211)
+Источник: [stb_image_write.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-207) · [LMX adapter: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74211) · [stb_image_write.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-207) · [LMX adapter: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74211)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4028,7 +4028,7 @@ image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_
 
 **Реализация в заголовке:** [stb_image_write.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1800) · [Адаптер LMX: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75438)
 
-Источник: [stb_image_write.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-225) · [Адаптер LMX: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75438) · [stb_image_write.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-225) · [Адаптер LMX: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75438)
+Источник: [stb_image_write.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-225) · [LMX adapter: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75438) · [stb_image_write.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-225) · [LMX adapter: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75438)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4064,7 +4064,7 @@ image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_
 
 **Реализация в заголовке:** [stb_image_write.h:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1808) · [Адаптер LMX: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75376)
 
-Источник: [stb_image_write.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-220) · [Адаптер LMX: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75376) · [stb_image_write.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-220) · [Адаптер LMX: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75376)
+Источник: [stb_image_write.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-220) · [LMX adapter: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75376) · [stb_image_write.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-220) · [LMX adapter: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75376)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4099,7 +4099,7 @@ image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data in
 
 **Реализация в заголовке:** [stb_image_write.h:1403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1403) · [Адаптер LMX: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
-Источник: [stb_image_write.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-198) · [Адаптер LMX: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
+Источник: [stb_image_write.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-198) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4135,7 +4135,7 @@ image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_
 
 **Реализация в заголовке:** [stb_image_write.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1419) · [Адаптер LMX: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
-Источник: [stb_image_write.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-216) · [Адаптер LMX: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
+Источник: [stb_image_write.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-216) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4169,7 +4169,7 @@ image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
 
 **Реализация в заголовке:** [stb_image_write.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-737) · [Адаптер LMX: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
 
-Источник: [stb_image_write.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-200) · [Адаптер LMX: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
+Источник: [stb_image_write.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-200) · [LMX adapter: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4204,7 +4204,7 @@ image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input
 
 **Реализация в заголовке:** [stb_image_write.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-726) · [Адаптер LMX: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
-Источник: [stb_image_write.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-205) · [Адаптер LMX: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
+Источник: [stb_image_write.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-205) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4240,7 +4240,7 @@ image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_
 
 **Реализация в заголовке:** [stb_image_write.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-712) · [Адаптер LMX: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
-Источник: [stb_image_write.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-223) · [Адаптер LMX: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
+Источник: [stb_image_write.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-223) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4275,7 +4275,7 @@ image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_
 
 **Реализация в заголовке:** [stb_image_write.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-720) · [Адаптер LMX: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
 
-Источник: [stb_image_write.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-218) · [Адаптер LMX: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
+Источник: [stb_image_write.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-218) · [LMX adapter: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4306,7 +4306,7 @@ STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * i
 image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
 ```
 
-Источник: [stb_image.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-596) · [Адаптер LMX: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851) · [stb_image.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-596) · [Адаптер LMX: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
+Источник: [stb_image.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-596) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851) · [stb_image.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-596) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4336,7 +4336,7 @@ STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * o
 image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 ```
 
-Источник: [stb_image.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-595) · [Адаптер LMX: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264) · [stb_image.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-595) · [Адаптер LMX: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264)
+Источник: [stb_image.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-595) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264) · [stb_image.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-595) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4383,7 +4383,7 @@ hasAddress :int (address != 0)
 
 **Реализация в заголовке:** [stb_image.h:4600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4600) · [Адаптер LMX: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231)
 
-Источник: [stb_image.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-591) · [Адаптер LMX: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231) · [stb_image.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-593) · [Адаптер LMX: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231) · [stb_image.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-593) · [Адаптер LMX: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231)
+Источник: [stb_image.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-591) · [LMX adapter: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231) · [stb_image.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-593) · [LMX adapter: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231) · [stb_image.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-593) · [LMX adapter: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4417,7 +4417,7 @@ image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len in
 
 **Реализация в заголовке:** [stb_image.h:4621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4621) · [Адаптер LMX: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247)
 
-Источник: [stb_image.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-594) · [Адаптер LMX: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247) · [stb_image.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-594) · [Адаптер LMX: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247)
+Источник: [stb_image.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-594) · [LMX adapter: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247) · [stb_image.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-594) · [LMX adapter: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4450,7 +4450,7 @@ image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffe
 
 **Реализация в заголовке:** [stb_image.h:4664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4664) · [Адаптер LMX: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
 
-Источник: [stb_image.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851) · [stb_image.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
+Источник: [stb_image.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-599) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851) · [stb_image.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-599) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4480,7 +4480,7 @@ STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len 
 image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
 ```
 
-Источник: [stb_image.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-598) · [Адаптер LMX: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264) · [stb_image.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-598) · [Адаптер LMX: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264)
+Источник: [stb_image.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-598) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264) · [stb_image.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-598) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4535,7 +4535,7 @@ int: observed := image\stb\stbir_build_samplers(resize), matches := observed = e
 
 **Реализация в заголовке:** [stb_image_resize2.h:10019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10019) · [Адаптер LMX: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
 
-Источник: [stb_image_resize2.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-746) · [Адаптер LMX: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099) · [stb_image_resize2.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-757) · [Адаптер LMX: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
+Источник: [stb_image_resize2.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-746) · [LMX adapter: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099) · [stb_image_resize2.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-757) · [LMX adapter: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4578,7 +4578,7 @@ image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 
 **Реализация в заголовке:** [stb_image_resize2.h:10003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10003) · [Адаптер LMX: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649)
 
-Источник: [stb_image_resize2.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-768) · [Адаптер LMX: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649) · [stb_image_resize2.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-781) · [Адаптер LMX: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649) · [stb_image_resize2.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-781) · [Адаптер LMX: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649)
+Источник: [stb_image_resize2.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-768) · [LMX adapter: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649) · [stb_image_resize2.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-781) · [LMX adapter: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649) · [stb_image_resize2.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-781) · [LMX adapter: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4608,7 +4608,7 @@ image\stb\stbir_free_samplers(input_resize)
 
 **Реализация в заголовке:** [stb_image_resize2.h:9993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9993) · [Адаптер LMX: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114)
 
-Источник: [stb_image_resize2.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-759) · [Адаптер LMX: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114) · [stb_image_resize2.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-760) · [Адаптер LMX: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114)
+Источник: [stb_image_resize2.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-759) · [LMX adapter: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114) · [stb_image_resize2.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-760) · [LMX adapter: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4651,7 +4651,7 @@ image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_inpu
 
 **Реализация в заголовке:** [stb_image_resize2.h:10186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10186) · [Адаптер LMX: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427)
 
-Источник: [stb_image_resize2.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427) · [stb_image_resize2.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-602) · [Адаптер LMX: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427) · [stb_image_resize2.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-602) · [Адаптер LMX: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427)
+Источник: [stb_image_resize2.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-601) · [LMX adapter: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427) · [stb_image_resize2.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-602) · [LMX adapter: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427) · [stb_image_resize2.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-602) · [LMX adapter: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4682,7 +4682,7 @@ image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
 
 **Реализация в заголовке:** [stb_image_resize2.h:10198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10198) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
 
-Источник: [stb_image_resize2.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-875) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-876) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-876) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
+Источник: [stb_image_resize2.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-875) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-876) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-876) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4723,7 +4723,7 @@ int: observed := image\stb\stbir_resize_extended(resize), matches := observed = 
 
 **Реализация в заголовке:** [stb_image_resize2.h:10024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10024) · [Адаптер LMX: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
 
-Источник: [stb_image_resize2.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-765) · [Адаптер LMX: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
+Источник: [stb_image_resize2.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-765) · [LMX adapter: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4754,7 +4754,7 @@ image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 
 **Реализация в заголовке:** [stb_image_resize2.h:10250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10250) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
 
-Источник: [stb_image_resize2.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-878) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-879) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-879) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
+Источник: [stb_image_resize2.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-878) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-879) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-879) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4798,7 +4798,7 @@ image\stb\stbir_resize_extended_split(input_resize input_split_start input_split
 
 **Реализация в заголовке:** [stb_image_resize2.h:10062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10062) · [Адаптер LMX: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664)
 
-Источник: [stb_image_resize2.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-783) · [Адаптер LMX: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664) · [stb_image_resize2.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-794) · [Адаптер LMX: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664) · [stb_image_resize2.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-794) · [Адаптер LMX: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664)
+Источник: [stb_image_resize2.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-783) · [LMX adapter: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664) · [stb_image_resize2.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-794) · [LMX adapter: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664) · [stb_image_resize2.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-794) · [LMX adapter: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4836,7 +4836,7 @@ image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input
 
 **Реализация в заголовке:** [stb_image_resize2.h:10176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10176) · [Адаптер LMX: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365)
 
-Источник: [stb_image_resize2.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-549) · [Адаптер LMX: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365) · [stb_image_resize2.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-549) · [Адаптер LMX: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365)
+Источник: [stb_image_resize2.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-549) · [LMX adapter: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365) · [stb_image_resize2.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-549) · [LMX adapter: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4883,7 +4883,7 @@ image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_
 
 **Реализация в заголовке:** [stb_image_resize2.h:9731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9731) · [Адаптер LMX: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593)
 
-Источник: [stb_image_resize2.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-684) · [Адаптер LMX: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-688) · [Адаптер LMX: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-688) · [Адаптер LMX: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-689) · [Адаптер LMX: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-690) · [Адаптер LMX: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593)
+Источник: [stb_image_resize2.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-684) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-688) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-688) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-689) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-690) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4916,7 +4916,7 @@ image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_spli
 
 **Реализация в заголовке:** [stb_image_resize2.h:10212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10212) · [Адаптер LMX: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578)
 
-Источник: [stb_image_resize2.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-881) · [Адаптер LMX: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578) · [stb_image_resize2.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-882) · [Адаптер LMX: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578) · [stb_image_resize2.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-882) · [Адаптер LMX: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578)
+Источник: [stb_image_resize2.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-881) · [LMX adapter: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578) · [stb_image_resize2.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-882) · [LMX adapter: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578) · [stb_image_resize2.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-882) · [LMX adapter: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -4954,7 +4954,7 @@ image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input
 
 **Реализация в заголовке:** [stb_image_resize2.h:10157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10157) · [Адаптер LMX: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
 
-Источник: [stb_image_resize2.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-545) · [Адаптер LMX: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389) · [stb_image_resize2.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-545) · [Адаптер LMX: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
+Источник: [stb_image_resize2.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-545) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389) · [stb_image_resize2.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-545) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5002,7 +5002,7 @@ image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h
 
 **Реализация в заголовке:** [stb_image_resize2.h:10166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10166) · [Адаптер LMX: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
 
-Источник: [stb_image_resize2.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-535) · [Адаптер LMX: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389) · [stb_image_resize2.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-541) · [Адаптер LMX: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389) · [stb_image_resize2.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-541) · [Адаптер LMX: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
+Источник: [stb_image_resize2.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-535) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389) · [stb_image_resize2.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-541) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389) · [stb_image_resize2.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-541) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5034,7 +5034,7 @@ image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stri
 
 **Реализация в заголовке:** [stb_image_resize2.h:9777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9777) · [Адаптер LMX: image.lm2:74621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74621)
 
-Источник: [stb_image_resize2.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-700) · [Адаптер LMX: image.lm2:74621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74621)
+Источник: [stb_image_resize2.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-700) · [LMX adapter: image.lm2:74621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74621)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5064,7 +5064,7 @@ image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
 
 **Реализация в заголовке:** [stb_image_resize2.h:9750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9750) · [Адаптер LMX: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769)
 
-Источник: [stb_image_resize2.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-697) · [Адаптер LMX: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769) · [stb_image_resize2.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-697) · [Адаптер LMX: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769)
+Источник: [stb_image_resize2.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-697) · [LMX adapter: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769) · [stb_image_resize2.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-697) · [LMX adapter: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5096,7 +5096,7 @@ image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_
 
 **Реализация в заголовке:** [stb_image_resize2.h:9788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9788) · [Адаптер LMX: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781)
 
-Источник: [stb_image_resize2.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-710) · [Адаптер LMX: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781) · [stb_image_resize2.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-710) · [Адаптер LMX: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781)
+Источник: [stb_image_resize2.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-710) · [LMX adapter: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781) · [stb_image_resize2.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-710) · [LMX adapter: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5132,7 +5132,7 @@ image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_
 
 **Реализация в заголовке:** [stb_image_resize2.h:9824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9824) · [Адаптер LMX: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736)
 
-Источник: [stb_image_resize2.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-734) · [Адаптер LMX: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736) · [stb_image_resize2.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-735) · [Адаптер LMX: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736) · [stb_image_resize2.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-735) · [Адаптер LMX: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736)
+Источник: [stb_image_resize2.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-734) · [LMX adapter: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736) · [stb_image_resize2.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-735) · [LMX adapter: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736) · [stb_image_resize2.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-735) · [LMX adapter: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5168,7 +5168,7 @@ image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter in
 
 **Реализация в заголовке:** [stb_image_resize2.h:9804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9804) · [Адаптер LMX: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714)
 
-Источник: [stb_image_resize2.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-732) · [Адаптер LMX: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714) · [stb_image_resize2.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-732) · [Адаптер LMX: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714)
+Источник: [stb_image_resize2.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-732) · [LMX adapter: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714) · [stb_image_resize2.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-732) · [LMX adapter: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5200,7 +5200,7 @@ image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_
 
 **Реализация в заголовке:** [stb_image_resize2.h:9796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9796) · [Адаптер LMX: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794)
 
-Источник: [stb_image_resize2.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-712) · [Адаптер LMX: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794) · [stb_image_resize2.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-712) · [Адаптер LMX: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794)
+Источник: [stb_image_resize2.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-712) · [LMX adapter: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794) · [stb_image_resize2.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-712) · [LMX adapter: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5234,7 +5234,7 @@ image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_
 
 **Реализация в заголовке:** [stb_image_resize2.h:9856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9856) · [Адаптер LMX: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820)
 
-Источник: [stb_image_resize2.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-738) · [Адаптер LMX: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820) · [stb_image_resize2.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-738) · [Адаптер LMX: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820)
+Источник: [stb_image_resize2.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-738) · [LMX adapter: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820) · [stb_image_resize2.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-738) · [LMX adapter: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5265,7 +5265,7 @@ image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_a
 
 **Реализация в заголовке:** [stb_image_resize2.h:9849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9849) · [Адаптер LMX: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638)
 
-Источник: [stb_image_resize2.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-745) · [Адаптер LMX: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638) · [stb_image_resize2.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-745) · [Адаптер LMX: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638)
+Источник: [stb_image_resize2.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-745) · [LMX adapter: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638) · [stb_image_resize2.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-745) · [LMX adapter: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5299,7 +5299,7 @@ image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby inpu
 
 **Реализация в заголовке:** [stb_image_resize2.h:9876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9876) · [Адаптер LMX: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
 
-Источник: [stb_image_resize2.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-739) · [Адаптер LMX: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679) · [stb_image_resize2.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-739) · [Адаптер LMX: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
+Источник: [stb_image_resize2.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-739) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679) · [stb_image_resize2.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-739) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5329,7 +5329,7 @@ image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
 
 **Реализация в заголовке:** [stb_image_resize2.h:9758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9758) · [Адаптер LMX: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756)
 
-Источник: [stb_image_resize2.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-698) · [Адаптер LMX: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756) · [stb_image_resize2.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-698) · [Адаптер LMX: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756)
+Источник: [stb_image_resize2.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-698) · [LMX adapter: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756) · [stb_image_resize2.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-698) · [LMX adapter: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5361,7 +5361,7 @@ image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_ou
 
 **Реализация в заголовке:** [stb_image_resize2.h:9840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9840) · [Адаптер LMX: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807)
 
-Источник: [stb_image_resize2.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-709) · [Адаптер LMX: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807) · [stb_image_resize2.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-709) · [Адаптер LMX: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807)
+Источник: [stb_image_resize2.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-709) · [LMX adapter: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807) · [stb_image_resize2.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-709) · [LMX adapter: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5395,7 +5395,7 @@ image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw 
 
 **Реализация в заголовке:** [stb_image_resize2.h:9891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9891) · [Адаптер LMX: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
 
-Источник: [stb_image_resize2.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-737) · [Адаптер LMX: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679) · [stb_image_resize2.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-737) · [Адаптер LMX: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
+Источник: [stb_image_resize2.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-737) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679) · [stb_image_resize2.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-737) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5424,7 +5424,7 @@ image\stb\stbir_set_user_data(input_resize input_user_data)
 
 **Реализация в заголовке:** [stb_image_resize2.h:9770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9770) · [Адаптер LMX: image.lm2:74703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74703)
 
-Источник: [stb_image_resize2.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-699) · [Адаптер LMX: image.lm2:74703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74703)
+Источник: [stb_image_resize2.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-699) · [LMX adapter: image.lm2:74703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74703)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5469,7 +5469,7 @@ int:
 
 **Реализация в заголовке:** [stb_image_write.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-338) · [Адаптер LMX: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
 
-Источник: [stb_image_write.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-210) · [Адаптер LMX: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875) · [stb_image_write.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-210) · [Адаптер LMX: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
+Источник: [stb_image_write.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-210) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875) · [stb_image_write.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-210) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
 
 [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
@@ -5501,7 +5501,7 @@ image\stb\stbrp_init_target(input_context input_width input_height input_nodes i
 
 **Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-262) · [Адаптер LMX: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485) · [stb_truetype.h:4032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4032) · [Адаптер LMX: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485)
 
-Источник: [stb_rect_pack.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485) · [stb_rect_pack.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485)
+Источник: [stb_rect_pack.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-131) · [LMX adapter: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485) · [stb_rect_pack.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-131) · [LMX adapter: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5535,7 +5535,7 @@ image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 
 **Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-547) · [Адаптер LMX: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_truetype.h:4043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4043) · [Адаптер LMX: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501)
 
-Источник: [stb_rect_pack.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-89) · [Адаптер LMX: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_rect_pack.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-91) · [Адаптер LMX: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_rect_pack.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-91) · [Адаптер LMX: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501)
+Источник: [stb_rect_pack.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-89) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_rect_pack.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-91) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_rect_pack.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-91) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5629,7 +5629,7 @@ function "shutdown" нет. memory 'nodes' должна оставаться д�
 
 **Реализация в заголовке:** [stb_rect_pack.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-242) · [Адаптер LMX: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460)
 
-Источник: [stb_rect_pack.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-132) · [Адаптер LMX: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460) · [stb_rect_pack.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-152) · [Адаптер LMX: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460) · [stb_rect_pack.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-152) · [Адаптер LMX: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460)
+Источник: [stb_rect_pack.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-132) · [LMX adapter: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460) · [stb_rect_pack.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-152) · [LMX adapter: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460) · [stb_rect_pack.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-152) · [LMX adapter: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5673,7 +5673,7 @@ if: settingsChanged
 
 **Реализация в заголовке:** [stb_rect_pack.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-230) · [Адаптер LMX: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472)
 
-Источник: [stb_rect_pack.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-153) · [Адаптер LMX: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472) · [stb_rect_pack.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472) · [stb_rect_pack.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472)
+Источник: [stb_rect_pack.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-153) · [LMX adapter: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472) · [stb_rect_pack.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-158) · [LMX adapter: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472) · [stb_rect_pack.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-158) · [LMX adapter: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5702,7 +5702,7 @@ text\stb\stbsp_set_separators(input_comma input_period)
 
 **Реализация в заголовке:** [stb_sprintf.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [Адаптер LMX: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265)
 
-Источник: [stb_sprintf.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-214) · [Адаптер LMX: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265) · [stb_sprintf.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [Адаптер LMX: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265)
+Источник: [stb_sprintf.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-214) · [LMX adapter: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265) · [stb_sprintf.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [LMX adapter: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5796,7 +5796,7 @@ text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
 
 **Реализация в заголовке:** [stb_sprintf.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [Адаптер LMX: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
 
-Источник: [stb_sprintf.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-209) · [Адаптер LMX: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307) · [stb_sprintf.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [Адаптер LMX: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
+Источник: [stb_sprintf.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-209) · [LMX adapter: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307) · [stb_sprintf.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [LMX adapter: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5828,7 +5828,7 @@ text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
 
 **Реализация в заголовке:** [stb_sprintf.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [Адаптер LMX: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293)
 
-Источник: [stb_sprintf.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-208) · [Адаптер LMX: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293) · [stb_sprintf.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [Адаптер LMX: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293)
+Источник: [stb_sprintf.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-208) · [LMX adapter: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293) · [stb_sprintf.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [LMX adapter: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5862,7 +5862,7 @@ text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va
 
 **Реализация в заголовке:** [stb_sprintf.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [Адаптер LMX: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275)
 
-Источник: [stb_sprintf.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-213) · [Адаптер LMX: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275) · [stb_sprintf.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [Адаптер LMX: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275)
+Источник: [stb_sprintf.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-213) · [LMX adapter: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275) · [stb_sprintf.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [LMX adapter: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5891,7 +5891,7 @@ image\stb\stbte_action(input_tm input_act)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:4083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4083) · [Адаптер LMX: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534)
 
-Источник: [stb_tilemap_editor.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [Адаптер LMX: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534) · [stb_tilemap_editor.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [Адаптер LMX: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534)
+Источник: [stb_tilemap_editor.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [LMX adapter: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534) · [stb_tilemap_editor.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [LMX adapter: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5921,7 +5921,7 @@ image\stb\stbte_clear_map(input_tm)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1213) · [Адаптер LMX: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
 
-Источник: [stb_tilemap_editor.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-467) · [Адаптер LMX: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186) · [stb_tilemap_editor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-470) · [Адаптер LMX: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
+Источник: [stb_tilemap_editor.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-467) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186) · [stb_tilemap_editor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-470) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -5965,7 +5965,7 @@ image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacin
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1007) · [Адаптер LMX: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984)
 
-Источник: [stb_tilemap_editor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-362) · [Адаптер LMX: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984) · [stb_tilemap_editor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [Адаптер LMX: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984) · [stb_tilemap_editor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [Адаптер LMX: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984)
+Источник: [stb_tilemap_editor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-362) · [LMX adapter: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984) · [stb_tilemap_editor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [LMX adapter: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984) · [stb_tilemap_editor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [LMX adapter: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6007,7 +6007,7 @@ image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1102) · [Адаптер LMX: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759)
 
-Источник: [stb_tilemap_editor.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-368) · [Адаптер LMX: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759) · [stb_tilemap_editor.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [Адаптер LMX: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759) · [stb_tilemap_editor.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [Адаптер LMX: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759)
+Источник: [stb_tilemap_editor.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-368) · [LMX adapter: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759) · [stb_tilemap_editor.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [LMX adapter: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759) · [stb_tilemap_editor.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [LMX adapter: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6046,7 +6046,7 @@ image\stb\stbte_draw(input_tm)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:4053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4053) · [Адаптер LMX: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
 
-Источник: [stb_tilemap_editor.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-388) · [Адаптер LMX: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186) · [stb_tilemap_editor.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-396) · [Адаптер LMX: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
+Источник: [stb_tilemap_editor.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-388) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186) · [stb_tilemap_editor.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-396) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6087,7 +6087,7 @@ format файла редактора не существует. Вам прид�
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1135) · [Адаптер LMX: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734)
 
-Источник: [stb_tilemap_editor.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734) · [stb_tilemap_editor.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [Адаптер LMX: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734) · [stb_tilemap_editor.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [Адаптер LMX: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734)
+Источник: [stb_tilemap_editor.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-440) · [LMX adapter: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734) · [stb_tilemap_editor.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [LMX adapter: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734) · [stb_tilemap_editor.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [LMX adapter: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6121,7 +6121,7 @@ image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1157) · [Адаптер LMX: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717)
 
-Источник: [stb_tilemap_editor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-459) · [Адаптер LMX: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717) · [stb_tilemap_editor.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [Адаптер LMX: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717) · [stb_tilemap_editor.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [Адаптер LMX: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717)
+Источник: [stb_tilemap_editor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-459) · [LMX adapter: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717) · [stb_tilemap_editor.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [LMX adapter: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717) · [stb_tilemap_editor.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [LMX adapter: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6155,7 +6155,7 @@ image\stb\stbte_get_properties(input_tm input_x input_y)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1149) · [Адаптер LMX: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584)
 
-Источник: [stb_tilemap_editor.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-455) · [Адаптер LMX: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584) · [stb_tilemap_editor.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [Адаптер LMX: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584) · [stb_tilemap_editor.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [Адаптер LMX: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584)
+Источник: [stb_tilemap_editor.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-455) · [LMX adapter: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584) · [stb_tilemap_editor.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [LMX adapter: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584) · [stb_tilemap_editor.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [LMX adapter: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6189,7 +6189,7 @@ image\stb\stbte_get_tile(input_tm input_x input_y)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1141) · [Адаптер LMX: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598)
 
-Источник: [stb_tilemap_editor.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-452) · [Адаптер LMX: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598) · [stb_tilemap_editor.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [Адаптер LMX: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598) · [stb_tilemap_editor.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [Адаптер LMX: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598)
+Источник: [stb_tilemap_editor.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-452) · [LMX adapter: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598) · [stb_tilemap_editor.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [LMX adapter: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598) · [stb_tilemap_editor.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [LMX adapter: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6223,7 +6223,7 @@ image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down inp
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:4067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4067) · [Адаптер LMX: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684)
 
-Источник: [stb_tilemap_editor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684) · [stb_tilemap_editor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684)
+Источник: [stb_tilemap_editor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [LMX adapter: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684) · [stb_tilemap_editor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [LMX adapter: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6257,7 +6257,7 @@ image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollke
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:4059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4059) · [Адаптер LMX: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669)
 
-Источник: [stb_tilemap_editor.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-409) · [Адаптер LMX: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669) · [stb_tilemap_editor.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [Адаптер LMX: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669) · [stb_tilemap_editor.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [Адаптер LMX: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669)
+Источник: [stb_tilemap_editor.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-409) · [LMX adapter: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669) · [stb_tilemap_editor.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [LMX adapter: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669) · [stb_tilemap_editor.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [LMX adapter: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6302,7 +6302,7 @@ image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale inp
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:4114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4114) · [Адаптер LMX: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516)
 
-Источник: [stb_tilemap_editor.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-400) · [Адаптер LMX: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516) · [stb_tilemap_editor.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [Адаптер LMX: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516) · [stb_tilemap_editor.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [Адаптер LMX: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516)
+Источник: [stb_tilemap_editor.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-400) · [LMX adapter: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516) · [stb_tilemap_editor.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [LMX adapter: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516) · [stb_tilemap_editor.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [LMX adapter: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6333,7 +6333,7 @@ image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:4078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4078) · [Адаптер LMX: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612)
 
-Источник: [stb_tilemap_editor.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [Адаптер LMX: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612) · [stb_tilemap_editor.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [Адаптер LMX: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612)
+Источник: [stb_tilemap_editor.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [LMX adapter: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612) · [stb_tilemap_editor.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [LMX adapter: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6373,7 +6373,7 @@ image\stb\stbte_set_background_tile(input_tm input_id)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1067) · [Адаптер LMX: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747)
 
-Источник: [stb_tilemap_editor.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-481) · [Адаптер LMX: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747) · [stb_tilemap_editor.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [Адаптер LMX: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747) · [stb_tilemap_editor.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [Адаптер LMX: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747)
+Источник: [stb_tilemap_editor.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-481) · [LMX adapter: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747) · [stb_tilemap_editor.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [LMX adapter: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747) · [stb_tilemap_editor.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [LMX adapter: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6405,7 +6405,7 @@ image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1203) · [Адаптер LMX: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571)
 
-Источник: [stb_tilemap_editor.h:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1200) · [Адаптер LMX: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571) · [stb_tilemap_editor.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [Адаптер LMX: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571) · [stb_tilemap_editor.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [Адаптер LMX: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571)
+Источник: [stb_tilemap_editor.h:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1200) · [LMX adapter: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571) · [stb_tilemap_editor.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [LMX adapter: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571) · [stb_tilemap_editor.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [LMX adapter: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6438,7 +6438,7 @@ image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1094) · [Адаптер LMX: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048)
 
-Источник: [stb_tilemap_editor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-379) · [Адаптер LMX: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048) · [stb_tilemap_editor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [Адаптер LMX: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048) · [stb_tilemap_editor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [Адаптер LMX: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048)
+Источник: [stb_tilemap_editor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-379) · [LMX adapter: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048) · [stb_tilemap_editor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [LMX adapter: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048) · [stb_tilemap_editor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [LMX adapter: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6470,7 +6470,7 @@ image\stb\stbte_set_layername(input_tm input_layer input_layername)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1123) · [Адаптер LMX: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556)
 
-Источник: [stb_tilemap_editor.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-498) · [Адаптер LMX: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556) · [stb_tilemap_editor.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [Адаптер LMX: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556) · [stb_tilemap_editor.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [Адаптер LMX: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556)
+Источник: [stb_tilemap_editor.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-498) · [LMX adapter: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556) · [stb_tilemap_editor.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [LMX adapter: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556) · [stb_tilemap_editor.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [LMX adapter: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6504,7 +6504,7 @@ image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1190) · [Адаптер LMX: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655)
 
-Источник: [stb_tilemap_editor.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-478) · [Адаптер LMX: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655) · [stb_tilemap_editor.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [Адаптер LMX: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655) · [stb_tilemap_editor.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [Адаптер LMX: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655)
+Источник: [stb_tilemap_editor.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-478) · [LMX adapter: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655) · [stb_tilemap_editor.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [LMX adapter: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655) · [stb_tilemap_editor.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [LMX adapter: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6538,7 +6538,7 @@ image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1174) · [Адаптер LMX: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625)
 
-Источник: [stb_tilemap_editor.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-475) · [Адаптер LMX: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625) · [stb_tilemap_editor.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [Адаптер LMX: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625) · [stb_tilemap_editor.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [Адаптер LMX: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625)
+Источник: [stb_tilemap_editor.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-475) · [LMX adapter: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625) · [stb_tilemap_editor.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [LMX adapter: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625) · [stb_tilemap_editor.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [LMX adapter: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6582,7 +6582,7 @@ if: settingsChanged
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1088) · [Адаптер LMX: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974)
 
-Источник: [stb_tilemap_editor.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-490) · [Адаптер LMX: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974) · [stb_tilemap_editor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [Адаптер LMX: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974) · [stb_tilemap_editor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [Адаптер LMX: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974)
+Источник: [stb_tilemap_editor.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-490) · [LMX adapter: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974) · [stb_tilemap_editor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [LMX adapter: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974) · [stb_tilemap_editor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [LMX adapter: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6616,7 +6616,7 @@ image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palet
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1080) · [Адаптер LMX: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641)
 
-Источник: [stb_tilemap_editor.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-494) · [Адаптер LMX: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641) · [stb_tilemap_editor.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [Адаптер LMX: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641) · [stb_tilemap_editor.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [Адаптер LMX: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641)
+Источник: [stb_tilemap_editor.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-494) · [LMX adapter: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641) · [stb_tilemap_editor.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [LMX adapter: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641) · [stb_tilemap_editor.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [LMX adapter: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6650,7 +6650,7 @@ image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1230) · [Адаптер LMX: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700)
 
-Источник: [stb_tilemap_editor.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-471) · [Адаптер LMX: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700) · [stb_tilemap_editor.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [Адаптер LMX: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700) · [stb_tilemap_editor.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [Адаптер LMX: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700)
+Источник: [stb_tilemap_editor.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-471) · [LMX adapter: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700) · [stb_tilemap_editor.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [LMX adapter: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700) · [stb_tilemap_editor.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [LMX adapter: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6679,7 +6679,7 @@ image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4106) · [Адаптер LMX: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545)
 
-Источник: [stb_tilemap_editor.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [Адаптер LMX: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545) · [stb_tilemap_editor.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [Адаптер LMX: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545)
+Источник: [stb_tilemap_editor.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [LMX adapter: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545) · [stb_tilemap_editor.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [LMX adapter: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -6717,7 +6717,7 @@ text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height in
 
 **Реализация в заголовке:** [stb_truetype.h:5179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5179) · [Адаптер LMX: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761)
 
-Источник: [stb_truetype.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-537) · [Адаптер LMX: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-537) · [Адаптер LMX: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-540) · [Адаптер LMX: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-539) · [Адаптер LMX: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-538) · [Адаптер LMX: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761)
+Источник: [stb_truetype.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-537) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-537) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-540) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-539) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-538) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -6750,7 +6750,7 @@ text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 in
 
 **Реализация в заголовке:** [stb_truetype.h:5206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5206) · [Адаптер LMX: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694)
 
-Источник: [stb_truetype.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1049) · [Адаптер LMX: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694) · [stb_truetype.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1049) · [Адаптер LMX: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694)
+Источник: [stb_truetype.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1049) · [LMX adapter: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694) · [stb_truetype.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1049) · [LMX adapter: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -6792,7 +6792,7 @@ CHARACTER TO GLYPH-INDEX CONVERSION
 
 **Реализация в заголовке:** [stb_truetype.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1525) · [Адаптер LMX: text.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996)
 
-Источник: [stb_truetype.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-738) · [Адаптер LMX: text.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996) · [stb_truetype.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-749) · [Адаптер LMX: text.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996)
+Источник: [stb_truetype.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-738) · [LMX adapter: text.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996) · [stb_truetype.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-749) · [LMX adapter: text.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -6865,7 +6865,7 @@ stbtt_GetFontNameString() , что позволит вам самостояте�
 
 **Реализация в заголовке:** [stb_truetype.h:5201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5201) · [Адаптер LMX: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710)
 
-Источник: [stb_truetype.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-967) · [Адаптер LMX: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710) · [stb_truetype.h:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1038) · [Адаптер LMX: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710) · [stb_truetype.h:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1038) · [Адаптер LMX: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710)
+Источник: [stb_truetype.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-967) · [LMX adapter: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710) · [stb_truetype.h:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1038) · [LMX adapter: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710) · [stb_truetype.h:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1038) · [LMX adapter: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -6898,7 +6898,7 @@ text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
 
 **Реализация в заголовке:** [stb_truetype.h:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2790) · [Адаптер LMX: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973)
 
-Источник: [stb_truetype.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-875) · [Адаптер LMX: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973) · [stb_truetype.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-877) · [Адаптер LMX: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973) · [stb_truetype.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-877) · [Адаптер LMX: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973)
+Источник: [stb_truetype.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-875) · [LMX adapter: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973) · [stb_truetype.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-877) · [LMX adapter: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973) · [stb_truetype.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-877) · [LMX adapter: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -6938,7 +6938,7 @@ BITMAP RENDERING
 
 **Реализация в заголовке:** [stb_truetype.h:3823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3823) · [Адаптер LMX: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
 
-Источник: [stb_truetype.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-880) · [Адаптер LMX: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723) · [stb_truetype.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-888) · [Адаптер LMX: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723) · [stb_truetype.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-888) · [Адаптер LMX: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
+Источник: [stb_truetype.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-880) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723) · [stb_truetype.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-888) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723) · [stb_truetype.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-888) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -6967,7 +6967,7 @@ text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 
 **Реализация в заголовке:** [stb_truetype.h:4889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4889) · [Адаптер LMX: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
 
-Источник: [stb_truetype.h:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-962) · [Адаптер LMX: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723) · [stb_truetype.h:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-962) · [Адаптер LMX: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
+Источник: [stb_truetype.h:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-962) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723) · [stb_truetype.h:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-962) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7005,7 +7005,7 @@ text\font\stb\stbtt_FreeShape(input_info input_vertices)
 
 **Реализация в заголовке:** [stb_truetype.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2785) · [Адаптер LMX: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376)
 
-Источник: [stb_truetype.h:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-864) · [Адаптер LMX: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376) · [stb_truetype.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-874) · [Адаптер LMX: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376) · [stb_truetype.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-874) · [Адаптер LMX: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376)
+Источник: [stb_truetype.h:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-864) · [LMX adapter: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376) · [stb_truetype.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-874) · [LMX adapter: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376) · [stb_truetype.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-874) · [LMX adapter: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7040,7 +7040,7 @@ text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_ind
 
 **Реализация в заголовке:** [stb_truetype.h:3974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3974) · [Адаптер LMX: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784)
 
-Источник: [stb_truetype.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-553) · [Адаптер LMX: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-554) · [Адаптер LMX: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-553) · [Адаптер LMX: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-556) · [Адаптер LMX: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-555) · [Адаптер LMX: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784)
+Источник: [stb_truetype.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-553) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-554) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-553) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-556) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-555) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7079,7 +7079,7 @@ text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y in
 
 **Реализация в заголовке:** [stb_truetype.h:3912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3912) · [Адаптер LMX: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884)
 
-Источник: [stb_truetype.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-889) · [Адаптер LMX: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884) · [stb_truetype.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-891) · [Адаптер LMX: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884) · [stb_truetype.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-891) · [Адаптер LMX: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884)
+Источник: [stb_truetype.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-889) · [LMX adapter: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884) · [stb_truetype.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-891) · [LMX adapter: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884) · [stb_truetype.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-891) · [LMX adapter: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7116,7 +7116,7 @@ text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale
 
 **Реализация в заголовке:** [stb_truetype.h:2862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2862) · [Адаптер LMX: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083)
 
-Источник: [stb_truetype.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-915) · [Адаптер LMX: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083) · [stb_truetype.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-918) · [Адаптер LMX: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083) · [stb_truetype.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-918) · [Адаптер LMX: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083)
+Источник: [stb_truetype.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-915) · [LMX adapter: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083) · [stb_truetype.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-918) · [LMX adapter: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083) · [stb_truetype.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-918) · [LMX adapter: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7155,7 +7155,7 @@ text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint inp
 
 **Реализация в заголовке:** [stb_truetype.h:2857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2857) · [Адаптер LMX: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039)
 
-Источник: [stb_truetype.h:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-919) · [Адаптер LMX: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039) · [stb_truetype.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-925) · [Адаптер LMX: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039) · [stb_truetype.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-925) · [Адаптер LMX: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039)
+Источник: [stb_truetype.h:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-919) · [LMX adapter: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039) · [stb_truetype.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-925) · [LMX adapter: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039) · [stb_truetype.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-925) · [LMX adapter: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7203,7 +7203,7 @@ xoff/yoff — это offset в пикселях от начала координ
 
 **Реализация в заголовке:** [stb_truetype.h:3897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3897) · [Адаптер LMX: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838)
 
-Источник: [stb_truetype.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-892) · [Адаптер LMX: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838) · [stb_truetype.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-900) · [Адаптер LMX: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838) · [stb_truetype.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-900) · [Адаптер LMX: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838)
+Источник: [stb_truetype.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-892) · [LMX adapter: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838) · [stb_truetype.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-900) · [LMX adapter: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838) · [stb_truetype.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-900) · [LMX adapter: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7240,7 +7240,7 @@ text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0
 
 **Реализация в заголовке:** [stb_truetype.h:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1687) · [Адаптер LMX: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191)
 
-Источник: [stb_truetype.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-810) · [Адаптер LMX: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191) · [stb_truetype.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-812) · [Адаптер LMX: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191) · [stb_truetype.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-812) · [Адаптер LMX: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191)
+Источник: [stb_truetype.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-810) · [LMX adapter: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191) · [stb_truetype.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-812) · [LMX adapter: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191) · [stb_truetype.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-812) · [LMX adapter: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7280,7 +7280,7 @@ text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanc
 
 **Реализация в заголовке:** [stb_truetype.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2714) · [Адаптер LMX: text.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149)
 
-Источник: [stb_truetype.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-800) · [Адаптер LMX: text.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149) · [stb_truetype.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-804) · [Адаптер LMX: text.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149)
+Источник: [stb_truetype.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-800) · [LMX adapter: text.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149) · [stb_truetype.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-804) · [LMX adapter: text.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7314,7 +7314,7 @@ text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
 
 **Реализация в заголовке:** [stb_truetype.h:2707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2707) · [Адаптер LMX: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121)
 
-Источник: [stb_truetype.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-805) · [Адаптер LMX: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121) · [stb_truetype.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-809) · [Адаптер LMX: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121) · [stb_truetype.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-809) · [Адаптер LMX: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121)
+Источник: [stb_truetype.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-805) · [LMX adapter: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121) · [stb_truetype.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-809) · [LMX adapter: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121) · [stb_truetype.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-809) · [LMX adapter: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7353,7 +7353,7 @@ text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input
 
 **Реализация в заголовке:** [stb_truetype.h:4884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4884) · [Адаптер LMX: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925)
 
-Источник: [stb_truetype.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-966) · [Адаптер LMX: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925) · [stb_truetype.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-966) · [Адаптер LMX: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925)
+Источник: [stb_truetype.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-966) · [LMX adapter: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925) · [stb_truetype.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-966) · [LMX adapter: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7385,7 +7385,7 @@ text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg
 
 **Реализация в заголовке:** [stb_truetype.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2824) · [Адаптер LMX: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025)
 
-Источник: [stb_truetype.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-878) · [Адаптер LMX: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025) · [stb_truetype.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-878) · [Адаптер LMX: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025)
+Источник: [stb_truetype.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-878) · [LMX adapter: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025) · [stb_truetype.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-878) · [LMX adapter: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7419,7 +7419,7 @@ text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_v
 
 **Реализация в заголовке:** [stb_truetype.h:1635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1635) · [Адаптер LMX: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238)
 
-Источник: [stb_truetype.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-860) · [Адаптер LMX: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238) · [stb_truetype.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-862) · [Адаптер LMX: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238) · [stb_truetype.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-862) · [Адаптер LMX: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238)
+Источник: [stb_truetype.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-860) · [LMX adapter: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238) · [stb_truetype.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-862) · [LMX adapter: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238) · [stb_truetype.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-862) · [LMX adapter: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7460,7 +7460,7 @@ text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 inp
 
 **Реализация в заголовке:** [stb_truetype.h:2749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2749) · [Адаптер LMX: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346)
 
-Источник: [stb_truetype.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-791) · [Адаптер LMX: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346) · [stb_truetype.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-796) · [Адаптер LMX: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346) · [stb_truetype.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-796) · [Адаптер LMX: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346)
+Источник: [stb_truetype.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-791) · [LMX adapter: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346) · [stb_truetype.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-796) · [LMX adapter: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346) · [stb_truetype.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-796) · [LMX adapter: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7493,7 +7493,7 @@ text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vert
 
 **Реализация в заголовке:** [stb_truetype.h:2731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2731) · [Адаптер LMX: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329)
 
-Источник: [stb_truetype.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-780) · [Адаптер LMX: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329) · [stb_truetype.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-787) · [Адаптер LMX: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329) · [stb_truetype.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-787) · [Адаптер LMX: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329)
+Источник: [stb_truetype.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-780) · [LMX adapter: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329) · [stb_truetype.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-787) · [LMX adapter: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329) · [stb_truetype.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-787) · [LMX adapter: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7536,7 +7536,7 @@ http://www.microsoft.com/typography/otspec/name.htm
 
 **Реализация в заголовке:** [stb_truetype.h:5041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5041) · [Адаптер LMX: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253)
 
-Источник: [stb_truetype.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1054) · [Адаптер LMX: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253) · [stb_truetype.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1061) · [Адаптер LMX: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253) · [stb_truetype.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1061) · [Адаптер LMX: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253)
+Источник: [stb_truetype.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1054) · [LMX adapter: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253) · [stb_truetype.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1061) · [LMX adapter: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253) · [stb_truetype.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1061) · [LMX adapter: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7573,7 +7573,7 @@ text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID i
 
 **Реализация в заголовке:** [stb_truetype.h:4946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4946) · [Адаптер LMX: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269)
 
-Источник: [stb_truetype.h:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1050) · [Адаптер LMX: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269) · [stb_truetype.h:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1053) · [Адаптер LMX: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269) · [stb_truetype.h:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1053) · [Адаптер LMX: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269)
+Источник: [stb_truetype.h:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1050) · [LMX adapter: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269) · [stb_truetype.h:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1053) · [LMX adapter: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269) · [stb_truetype.h:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1053) · [LMX adapter: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7606,7 +7606,7 @@ text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 
 **Реализация в заголовке:** [stb_truetype.h:5186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5186) · [Адаптер LMX: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728)
 
-Источник: [stb_truetype.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-702) · [Адаптер LMX: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728) · [stb_truetype.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-708) · [Адаптер LMX: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728) · [stb_truetype.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-708) · [Адаптер LMX: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728)
+Источник: [stb_truetype.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-702) · [LMX adapter: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728) · [stb_truetype.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-708) · [LMX adapter: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728) · [stb_truetype.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-708) · [LMX adapter: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7640,7 +7640,7 @@ text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thic
 
 **Реализация в заголовке:** [stb_truetype.h:2757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2757) · [Адаптер LMX: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288)
 
-Источник: [stb_truetype.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-797) · [Адаптер LMX: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288) · [stb_truetype.h:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-799) · [Адаптер LMX: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288) · [stb_truetype.h:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-799) · [Адаптер LMX: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288)
+Источник: [stb_truetype.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-797) · [LMX adapter: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288) · [stb_truetype.h:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-799) · [LMX adapter: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288) · [stb_truetype.h:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-799) · [LMX adapter: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7673,7 +7673,7 @@ text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_
 
 **Реализация в заголовке:** [stb_truetype.h:2724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2724) · [Адаптер LMX: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302)
 
-Источник: [stb_truetype.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-775) · [Адаптер LMX: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302) · [stb_truetype.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-779) · [Адаптер LMX: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302)
+Источник: [stb_truetype.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-775) · [LMX adapter: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302) · [stb_truetype.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-779) · [LMX adapter: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7706,7 +7706,7 @@ text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDes
 
 **Реализация в заголовке:** [stb_truetype.h:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2738) · [Адаптер LMX: text.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2316)
 
-Источник: [stb_truetype.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-790) · [Адаптер LMX: text.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2316)
+Источник: [stb_truetype.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-790) · [LMX adapter: text.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2316)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7752,7 +7752,7 @@ text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_
 
 **Реализация в заголовке:** [stb_truetype.h:3868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3868) · [Адаптер LMX: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904)
 
-Источник: [stb_truetype.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-926) · [Адаптер LMX: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904) · [stb_truetype.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-931) · [Адаптер LMX: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904) · [stb_truetype.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-931) · [Адаптер LMX: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904)
+Источник: [stb_truetype.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-926) · [LMX adapter: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904) · [stb_truetype.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-931) · [LMX adapter: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904) · [stb_truetype.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-931) · [LMX adapter: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7787,7 +7787,7 @@ text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input
 
 **Реализация в заголовке:** [stb_truetype.h:2852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2852) · [Адаптер LMX: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102)
 
-Источник: [stb_truetype.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-936) · [Адаптер LMX: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102) · [stb_truetype.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-936) · [Адаптер LMX: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102)
+Источник: [stb_truetype.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-936) · [LMX adapter: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102) · [stb_truetype.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-936) · [LMX adapter: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7824,7 +7824,7 @@ text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale
 
 **Реализация в заголовке:** [stb_truetype.h:2834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2834) · [Адаптер LMX: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062)
 
-Источник: [stb_truetype.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-937) · [Адаптер LMX: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062) · [stb_truetype.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-937) · [Адаптер LMX: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062)
+Источник: [stb_truetype.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-937) · [LMX adapter: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062) · [stb_truetype.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-937) · [LMX adapter: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7863,7 +7863,7 @@ text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_
 
 **Реализация в заголовке:** [stb_truetype.h:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3828) · [Адаптер LMX: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862)
 
-Источник: [stb_truetype.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-932) · [Адаптер LMX: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862) · [stb_truetype.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-932) · [Адаптер LMX: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862)
+Источник: [stb_truetype.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-932) · [LMX adapter: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862) · [stb_truetype.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-932) · [LMX adapter: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7898,7 +7898,7 @@ text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 i
 
 **Реализация в заголовке:** [stb_truetype.h:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1671) · [Адаптер LMX: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208)
 
-Источник: [stb_truetype.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-818) · [Адаптер LMX: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208) · [stb_truetype.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-818) · [Адаптер LMX: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208)
+Источник: [stb_truetype.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-818) · [LMX adapter: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208) · [stb_truetype.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-818) · [LMX adapter: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7931,7 +7931,7 @@ text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceW
 
 **Реализация в заголовке:** [stb_truetype.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2363) · [Адаптер LMX: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176)
 
-Источник: [stb_truetype.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-813) · [Адаптер LMX: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176) · [stb_truetype.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-815) · [Адаптер LMX: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176)
+Источник: [stb_truetype.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-813) · [LMX adapter: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176) · [stb_truetype.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-815) · [LMX adapter: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -7963,7 +7963,7 @@ text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 
 **Реализация в заголовке:** [stb_truetype.h:2694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2694) · [Адаптер LMX: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136)
 
-Источник: [stb_truetype.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-817) · [Адаптер LMX: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136) · [stb_truetype.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-817) · [Адаптер LMX: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136)
+Источник: [stb_truetype.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-817) · [LMX adapter: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136) · [stb_truetype.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-817) · [LMX adapter: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8004,7 +8004,7 @@ text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding
 
 **Реализация в заголовке:** [stb_truetype.h:4692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4692) · [Адаптер LMX: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948)
 
-Источник: [stb_truetype.h:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-963) · [Адаптер LMX: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948) · [stb_truetype.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-965) · [Адаптер LMX: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948) · [stb_truetype.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-965) · [Адаптер LMX: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948)
+Источник: [stb_truetype.h:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-963) · [LMX adapter: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948) · [stb_truetype.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-965) · [LMX adapter: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948) · [stb_truetype.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-965) · [LMX adapter: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8036,7 +8036,7 @@ text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
 
 **Реализация в заголовке:** [stb_truetype.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2807) · [Адаптер LMX: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012)
 
-Источник: [stb_truetype.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-879) · [Адаптер LMX: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012) · [stb_truetype.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-879) · [Адаптер LMX: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012)
+Источник: [stb_truetype.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-879) · [LMX adapter: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012) · [stb_truetype.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-879) · [LMX adapter: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8068,7 +8068,7 @@ text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
 
 **Реализация в заголовке:** [stb_truetype.h:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2355) · [Адаптер LMX: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225)
 
-Источник: [stb_truetype.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-863) · [Адаптер LMX: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225) · [stb_truetype.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-863) · [Адаптер LMX: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225)
+Источник: [stb_truetype.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-863) · [LMX adapter: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225) · [stb_truetype.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-863) · [LMX adapter: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8099,7 +8099,7 @@ text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceH
 
 **Реализация в заголовке:** [stb_truetype.h:2375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2375) · [Адаптер LMX: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163)
 
-Источник: [stb_truetype.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-816) · [Адаптер LMX: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163) · [stb_truetype.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-816) · [Адаптер LMX: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163)
+Источник: [stb_truetype.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-816) · [LMX adapter: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163) · [stb_truetype.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-816) · [LMX adapter: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8131,7 +8131,7 @@ text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
 
 **Реализация в заголовке:** [stb_truetype.h:2396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2396) · [Адаптер LMX: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362)
 
-Источник: [stb_truetype.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-829) · [Адаптер LMX: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362) · [stb_truetype.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-829) · [Адаптер LMX: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362)
+Источник: [stb_truetype.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-829) · [LMX adapter: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362) · [stb_truetype.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-829) · [LMX adapter: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8174,7 +8174,7 @@ int:
 
 **Реализация в заголовке:** [stb_truetype.h:2381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2381) · [Адаптер LMX: text.lm2:2741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2741)
 
-Источник: [stb_truetype.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-828) · [Адаптер LMX: text.lm2:2741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2741)
+Источник: [stb_truetype.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-828) · [LMX adapter: text.lm2:2741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2741)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8224,7 +8224,7 @@ FONT LOADING
 
 **Реализация в заголовке:** [stb_truetype.h:5191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5191) · [Адаптер LMX: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683)
 
-Источник: [stb_truetype.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-695) · [Адаптер LMX: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683) · [stb_truetype.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-701) · [Адаптер LMX: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683) · [stb_truetype.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-701) · [Адаптер LMX: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683)
+Источник: [stb_truetype.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-695) · [LMX adapter: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683) · [stb_truetype.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-701) · [LMX adapter: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683) · [stb_truetype.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-701) · [LMX adapter: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8261,7 +8261,7 @@ text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_in
 
 **Реализация в заголовке:** [stb_truetype.h:4480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4480) · [Адаптер LMX: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530)
 
-Источник: [stb_truetype.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-656) · [Адаптер LMX: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-661) · [Адаптер LMX: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-661) · [Адаптер LMX: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-662) · [Адаптер LMX: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-664) · [Адаптер LMX: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-663) · [Адаптер LMX: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530)
+Источник: [stb_truetype.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-656) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-661) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-661) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-662) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-664) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-663) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8294,7 +8294,7 @@ text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size 
 
 **Реализация в заголовке:** [stb_truetype.h:4467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4467) · [Адаптер LMX: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744)
 
-Источник: [stb_truetype.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-568) · [Адаптер LMX: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744) · [stb_truetype.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-568) · [Адаптер LMX: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744)
+Источник: [stb_truetype.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-568) · [LMX adapter: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744) · [stb_truetype.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-568) · [LMX adapter: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8326,7 +8326,7 @@ text\font\stb\stbtt_InitFont(input_info input_data input_offset)
 
 **Реализация в заголовке:** [stb_truetype.h:5196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5196) · [Адаптер LMX: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581)
 
-Источник: [stb_truetype.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-737) · [Адаптер LMX: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581) · [stb_truetype.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-737) · [Адаптер LMX: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581)
+Источник: [stb_truetype.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-737) · [LMX adapter: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581) · [stb_truetype.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-737) · [LMX adapter: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8357,7 +8357,7 @@ text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
 
 **Реализация в заголовке:** [stb_truetype.h:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1692) · [Адаптер LMX: text.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1985)
 
-Источник: [stb_truetype.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-859) · [Адаптер LMX: text.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1985)
+Источник: [stb_truetype.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-859) · [LMX adapter: text.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1985)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8394,7 +8394,7 @@ text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w inpu
 
 **Реализация в заголовке:** [stb_truetype.h:3917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3917) · [Адаптер LMX: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490)
 
-Источник: [stb_truetype.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-901) · [Адаптер LMX: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490) · [stb_truetype.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-904) · [Адаптер LMX: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490) · [stb_truetype.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-904) · [Адаптер LMX: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490)
+Источник: [stb_truetype.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-901) · [LMX adapter: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490) · [stb_truetype.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-904) · [LMX adapter: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490) · [stb_truetype.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-904) · [LMX adapter: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8433,7 +8433,7 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_ou
 
 **Реализация в заголовке:** [stb_truetype.h:3907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3907) · [Адаптер LMX: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444)
 
-Источник: [stb_truetype.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-905) · [Адаптер LMX: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444) · [stb_truetype.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-910) · [Адаптер LMX: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444) · [stb_truetype.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-910) · [Адаптер LMX: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444)
+Источник: [stb_truetype.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-905) · [LMX adapter: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444) · [stb_truetype.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-910) · [LMX adapter: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444) · [stb_truetype.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-910) · [LMX adapter: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8476,7 +8476,7 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output
 
 **Реализация в заголовке:** [stb_truetype.h:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3902) · [Адаптер LMX: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415)
 
-Источник: [stb_truetype.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-911) · [Адаптер LMX: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415) · [stb_truetype.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-914) · [Адаптер LMX: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415) · [stb_truetype.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-914) · [Адаптер LMX: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415)
+Источник: [stb_truetype.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-911) · [LMX adapter: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415) · [stb_truetype.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-914) · [LMX adapter: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415) · [stb_truetype.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-914) · [LMX adapter: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8511,7 +8511,7 @@ text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_ou
 
 **Реализация в заголовке:** [stb_truetype.h:3892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3892) · [Адаптер LMX: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510)
 
-Источник: [stb_truetype.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-933) · [Адаптер LMX: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510) · [stb_truetype.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-933) · [Адаптер LMX: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510)
+Источник: [stb_truetype.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-933) · [LMX adapter: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510) · [stb_truetype.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-933) · [LMX adapter: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8548,7 +8548,7 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w 
 
 **Реализация в заголовке:** [stb_truetype.h:3873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3873) · [Адаптер LMX: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468)
 
-Источник: [stb_truetype.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-934) · [Адаптер LMX: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468) · [stb_truetype.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-934) · [Адаптер LMX: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468)
+Источник: [stb_truetype.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-934) · [LMX adapter: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468) · [stb_truetype.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-934) · [LMX adapter: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8589,7 +8589,7 @@ text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output inp
 
 **Реализация в заголовке:** [stb_truetype.h:4299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4299) · [Адаптер LMX: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388)
 
-Источник: [stb_truetype.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-935) · [Адаптер LMX: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388) · [stb_truetype.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-935) · [Адаптер LMX: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388)
+Источник: [stb_truetype.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-935) · [LMX adapter: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388) · [stb_truetype.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-935) · [LMX adapter: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8625,7 +8625,7 @@ text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height in
 
 **Реализация в заголовке:** [stb_truetype.h:4072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4072) · [Адаптер LMX: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689)
 
-Источник: [stb_truetype.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-592) · [Адаптер LMX: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689) · [stb_truetype.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-592) · [Адаптер LMX: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689)
+Источник: [stb_truetype.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-592) · [LMX adapter: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689) · [stb_truetype.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-592) · [LMX adapter: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8675,7 +8675,7 @@ if: hasItem
 
 **Реализация в заголовке:** [stb_truetype.h:4104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4104) · [Адаптер LMX: text.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751)
 
-Источник: [stb_truetype.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-593) · [Адаптер LMX: text.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751) · [stb_truetype.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-603) · [Адаптер LMX: text.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751)
+Источник: [stb_truetype.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-593) · [LMX adapter: text.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751) · [stb_truetype.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-603) · [LMX adapter: text.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8713,7 +8713,7 @@ text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index inpu
 
 **Реализация в заголовке:** [stb_truetype.h:4455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4455) · [Адаптер LMX: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595)
 
-Источник: [stb_truetype.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-604) · [Адаптер LMX: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595) · [stb_truetype.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-608) · [Адаптер LMX: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595) · [stb_truetype.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-608) · [Адаптер LMX: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595)
+Источник: [stb_truetype.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-604) · [LMX adapter: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595) · [stb_truetype.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-608) · [LMX adapter: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595) · [stb_truetype.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-608) · [LMX adapter: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8747,7 +8747,7 @@ text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index inp
 
 **Реализация в заголовке:** [stb_truetype.h:4419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4419) · [Адаптер LMX: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618)
 
-Источник: [stb_truetype.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-633) · [Адаптер LMX: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618) · [stb_truetype.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-633) · [Адаптер LMX: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618)
+Источник: [stb_truetype.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-633) · [LMX adapter: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618) · [stb_truetype.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-633) · [LMX adapter: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8781,7 +8781,7 @@ text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges 
 
 **Реализация в заголовке:** [stb_truetype.h:4264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4264) · [Адаптер LMX: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
 
-Источник: [stb_truetype.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-667) · [Адаптер LMX: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649) · [stb_truetype.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-667) · [Адаптер LMX: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
+Источник: [stb_truetype.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-667) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649) · [stb_truetype.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-667) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8811,7 +8811,7 @@ text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rect
 
 **Реализация в заголовке:** [stb_truetype.h:4414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4414) · [Адаптер LMX: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676)
 
-Источник: [stb_truetype.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-668) · [Адаптер LMX: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676) · [stb_truetype.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-668) · [Адаптер LMX: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676)
+Источник: [stb_truetype.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-668) · [LMX adapter: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676) · [stb_truetype.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-668) · [LMX adapter: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8845,7 +8845,7 @@ text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ran
 
 **Реализация в заголовке:** [stb_truetype.h:4323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4323) · [Адаптер LMX: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
 
-Источник: [stb_truetype.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-669) · [Адаптер LMX: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649) · [stb_truetype.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-669) · [Адаптер LMX: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
+Источник: [stb_truetype.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-669) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649) · [stb_truetype.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-669) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8877,7 +8877,7 @@ text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_ove
 
 **Реализация в заголовке:** [stb_truetype.h:4110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4110) · [Адаптер LMX: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708)
 
-Источник: [stb_truetype.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-634) · [Адаптер LMX: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708) · [stb_truetype.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-639) · [Адаптер LMX: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708) · [stb_truetype.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-639) · [Адаптер LMX: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708)
+Источник: [stb_truetype.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-634) · [LMX adapter: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708) · [stb_truetype.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-639) · [LMX adapter: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708) · [stb_truetype.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-639) · [LMX adapter: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8918,7 +8918,7 @@ text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 
 **Реализация в заголовке:** [stb_truetype.h:4120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4120) · [Адаптер LMX: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636)
 
-Источник: [stb_truetype.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-640) · [Адаптер LMX: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636) · [stb_truetype.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-655) · [Адаптер LMX: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636) · [stb_truetype.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-655) · [Адаптер LMX: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636)
+Источник: [stb_truetype.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-640) · [LMX adapter: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636) · [stb_truetype.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-655) · [LMX adapter: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636) · [stb_truetype.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-655) · [LMX adapter: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8959,7 +8959,7 @@ text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertic
 
 **Реализация в заголовке:** [stb_truetype.h:3810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3810) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554)
 
-Источник: [stb_truetype.h:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-947) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-948) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-949) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-955) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-951) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-948) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-952) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-953) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-950) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-954) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554)
+Источник: [stb_truetype.h:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-947) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-948) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-949) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-955) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-951) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-948) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-952) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-953) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-950) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-954) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -8992,7 +8992,7 @@ text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 
 **Реализация в заголовке:** [stb_truetype.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2779) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
-Источник: [stb_truetype.h:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-771) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-774) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-774) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
+Источник: [stb_truetype.h:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-771) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-774) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-774) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -9034,7 +9034,7 @@ CHARACTER PROPERTIES
 
 **Реализация в заголовке:** [stb_truetype.h:2767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2767) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
-Источник: [stb_truetype.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-750) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-762) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-762) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
+Источник: [stb_truetype.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-750) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-762) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-762) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -9067,7 +9067,7 @@ text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 
 **Реализация в заголовке:** [stb_truetype.h:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2773) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
-Источник: [stb_truetype.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-763) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-770) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-770) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
+Источник: [stb_truetype.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-763) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-770) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-770) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
 [По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
@@ -9113,7 +9113,7 @@ if: hasItem
 
 **Реализация в заголовке:** [stb_voxel_render.h:3619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3619) · [Адаптер LMX: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778)
 
-Источник: [stb_voxel_render.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-481) · [Адаптер LMX: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778) · [stb_voxel_render.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-484) · [Адаптер LMX: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778) · [stb_voxel_render.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-484) · [Адаптер LMX: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778)
+Источник: [stb_voxel_render.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-481) · [LMX adapter: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778) · [stb_voxel_render.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-484) · [LMX adapter: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778) · [stb_voxel_render.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-484) · [LMX adapter: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9160,7 +9160,7 @@ image\stb\stbvox_get_buffer_count(input_mm)
 
 **Реализация в заголовке:** [stb_voxel_render.h:3532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3532) · [Адаптер LMX: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
 
-Источник: [stb_voxel_render.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-364) · [Адаптер LMX: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202) · [stb_voxel_render.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-388) · [Адаптер LMX: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
+Источник: [stb_voxel_render.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-364) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202) · [stb_voxel_render.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-388) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9209,7 +9209,7 @@ ReadStbvoxGetBufferSizePerQuad:
 
 **Реализация в заголовке:** [stb_voxel_render.h:3538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3538) · [Адаптер LMX: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837)
 
-Источник: [stb_voxel_render.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-389) · [Адаптер LMX: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837) · [stb_voxel_render.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [Адаптер LMX: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837) · [stb_voxel_render.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [Адаптер LMX: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837)
+Источник: [stb_voxel_render.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-389) · [LMX adapter: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837) · [stb_voxel_render.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [LMX adapter: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837) · [stb_voxel_render.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [LMX adapter: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9239,7 +9239,7 @@ image\stb\stbvox_get_fragment_shader()
 
 **Реализация в заголовке:** [stb_voxel_render.h:1976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1976) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
-Источник: [stb_voxel_render.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-517) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-519) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+Источник: [stb_voxel_render.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-517) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-519) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9269,7 +9269,7 @@ image\stb\stbvox_get_fragment_shader_alpha_only()
 
 **Реализация в заголовке:** [stb_voxel_render.h:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1981) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
-Источник: [stb_voxel_render.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-520) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-525) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+Источник: [stb_voxel_render.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-520) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-525) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9301,7 +9301,7 @@ image\stb\stbvox_get_input_description(input_mm)
 
 **Реализация в заголовке:** [stb_voxel_render.h:3577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3577) · [Адаптер LMX: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241)
 
-Источник: [stb_voxel_render.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-398) · [Адаптер LMX: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241) · [stb_voxel_render.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-402) · [Адаптер LMX: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241)
+Источник: [stb_voxel_render.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-398) · [LMX adapter: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241) · [stb_voxel_render.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-402) · [LMX adapter: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9343,7 +9343,7 @@ image\stb\stbvox_get_quad_count(input_mm input_mesh)
 
 **Реализация в заголовке:** [stb_voxel_render.h:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3572) · [Адаптер LMX: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808)
 
-Источник: [stb_voxel_render.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-447) · [Адаптер LMX: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808) · [stb_voxel_render.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [Адаптер LMX: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808) · [stb_voxel_render.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [Адаптер LMX: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808)
+Источник: [stb_voxel_render.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-447) · [LMX adapter: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808) · [stb_voxel_render.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [LMX adapter: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808) · [stb_voxel_render.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [LMX adapter: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9376,7 +9376,7 @@ image\stb\stbvox_get_transform(input_mm input_transform)
 
 **Реализация в заголовке:** [stb_voxel_render.h:3599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3599) · [Адаптер LMX: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792)
 
-Источник: [stb_voxel_render.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-485) · [Адаптер LMX: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792) · [stb_voxel_render.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [Адаптер LMX: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792) · [stb_voxel_render.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [Адаптер LMX: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792)
+Источник: [stb_voxel_render.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-485) · [LMX adapter: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792) · [stb_voxel_render.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [LMX adapter: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792) · [stb_voxel_render.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [LMX adapter: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9407,7 +9407,7 @@ image\stb\stbvox_get_uniform_info(input_info input_uniform)
 
 **Реализация в заголовке:** [stb_voxel_render.h:2007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-2007) · [Адаптер LMX: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921)
 
-Источник: [stb_voxel_render.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921) · [stb_voxel_render.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921)
+Источник: [stb_voxel_render.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [LMX adapter: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921) · [stb_voxel_render.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [LMX adapter: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9446,7 +9446,7 @@ RENDERING
 
 **Реализация в заголовке:** [stb_voxel_render.h:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1971) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
-Источник: [stb_voxel_render.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-506) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-516) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+Источник: [stb_voxel_render.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-506) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-516) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9546,7 +9546,7 @@ MESHING
 
 **Реализация в заголовке:** [stb_voxel_render.h:3523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3523) · [Адаптер LMX: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
 
-Источник: [stb_voxel_render.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-247) · [Адаптер LMX: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222) · [stb_voxel_render.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-358) · [Адаптер LMX: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
+Источник: [stb_voxel_render.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-247) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222) · [stb_voxel_render.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-358) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9595,7 +9595,7 @@ image\stb\stbvox_make_mesh(input_mm)
 
 **Реализация в заголовке:** [stb_voxel_render.h:3492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3492) · [Адаптер LMX: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
 
-Источник: [stb_voxel_render.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-416) · [Адаптер LMX: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202) · [stb_voxel_render.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-446) · [Адаптер LMX: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
+Источник: [stb_voxel_render.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-416) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202) · [stb_voxel_render.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-446) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9638,7 +9638,7 @@ image\stb\stbvox_reset_buffers(input_mm)
 
 **Реализация в заголовке:** [stb_voxel_render.h:3543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3543) · [Адаптер LMX: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
 
-Источник: [stb_voxel_render.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-493) · [Адаптер LMX: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222) · [stb_voxel_render.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-505) · [Адаптер LMX: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
+Источник: [stb_voxel_render.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-493) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222) · [stb_voxel_render.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-505) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9674,7 +9674,7 @@ image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_le
 
 **Реализация в заголовке:** [stb_voxel_render.h:3552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3552) · [Адаптер LMX: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902)
 
-Источник: [stb_voxel_render.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-359) · [Адаптер LMX: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902) · [stb_voxel_render.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [Адаптер LMX: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902) · [stb_voxel_render.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [Адаптер LMX: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902)
+Источник: [stb_voxel_render.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-359) · [LMX adapter: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902) · [stb_voxel_render.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [LMX adapter: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902) · [stb_voxel_render.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [LMX adapter: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9707,7 +9707,7 @@ image\stb\stbvox_set_default_mesh(input_mm input_mesh)
 
 **Реализация в заголовке:** [stb_voxel_render.h:3567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3567) · [Адаптер LMX: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823)
 
-Источник: [stb_voxel_render.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-392) · [Адаптер LMX: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823) · [stb_voxel_render.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [Адаптер LMX: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823) · [stb_voxel_render.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [Адаптер LMX: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823)
+Источник: [stb_voxel_render.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-392) · [LMX adapter: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823) · [stb_voxel_render.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [LMX adapter: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823) · [stb_voxel_render.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [LMX adapter: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9745,7 +9745,7 @@ image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 in
 
 **Реализация в заголовке:** [stb_voxel_render.h:3582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3582) · [Адаптер LMX: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883)
 
-Источник: [stb_voxel_render.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883) · [stb_voxel_render.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [Адаптер LMX: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883) · [stb_voxel_render.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [Адаптер LMX: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883)
+Источник: [stb_voxel_render.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-411) · [LMX adapter: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883) · [stb_voxel_render.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [LMX adapter: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883) · [stb_voxel_render.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [LMX adapter: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9786,7 +9786,7 @@ image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_st
 
 **Реализация в заголовке:** [stb_voxel_render.h:3636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3636) · [Адаптер LMX: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850)
 
-Источник: [stb_voxel_render.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-403) · [Адаптер LMX: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850) · [stb_voxel_render.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [Адаптер LMX: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850) · [stb_voxel_render.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [Адаптер LMX: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850)
+Источник: [stb_voxel_render.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-403) · [LMX adapter: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850) · [stb_voxel_render.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [LMX adapter: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850) · [stb_voxel_render.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [LMX adapter: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9831,7 +9831,7 @@ image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 
 **Реализация в заголовке:** [stb_voxel_render.h:3629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3629) · [Адаптер LMX: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866)
 
-Источник: [stb_voxel_render.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-465) · [Адаптер LMX: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866) · [stb_voxel_render.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [Адаптер LMX: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866) · [stb_voxel_render.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [Адаптер LMX: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866)
+Источник: [stb_voxel_render.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-465) · [LMX adapter: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866) · [stb_voxel_render.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [LMX adapter: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866) · [stb_voxel_render.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [LMX adapter: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
@@ -9873,6 +9873,6 @@ hasAddress :int (address != 0)
 
 **Реализация в заголовке:** [stb_ds.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1672) · [Адаптер LMX: image.lm2:73999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73999)
 
-Источник: [stb_ds.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1672) · [Адаптер LMX: image.lm2:73999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73999) · [stb_ds.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1672) · [Адаптер LMX: image.lm2:73999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73999)
+Источник: [stb_ds.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1672) · [LMX adapter: image.lm2:73999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73999) · [stb_ds.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1672) · [LMX adapter: image.lm2:73999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73999)
 
 [По теме: Что даёт C standard library и как переносить программу между системами](../../../../html/read.html?doc=html/reading/portable-c.ru.md&lang=ru)

@@ -1,33 +1,33 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">Несколько участников делят среду</title>
 <desc id="description">Доступ к общей среде регулируется protocol; сообщения конкурируют за конечное время передачи.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">Несколько участников делят среду</tspan>
 </text>
-<line x1="100" y1="330" x2="820" y2="330" stroke="#3476b5" stroke-width="11"/>
-<rect x="50" y="140" width="220" height="95" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
-<text x="160" y="195.42" text-anchor="middle" font-size="24" fill="#24324a">
+<line x1="100" y1="330" x2="820" y2="330" stroke="#225f95" stroke-width="11"/>
+<rect x="50" y="140" width="220" height="95" rx="15" fill="#59b4ca" stroke="#172a43" stroke-width="5"/>
+<text x="160" y="195.42" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="160" dy="0">Датчик</tspan>
 </text>
-<line x1="160" y1="240" x2="160" y2="330" stroke="#24324a" stroke-width="5"/>
-<circle cx="160" cy="330" r="9" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<rect x="350" y="140" width="220" height="95" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
-<text x="460" y="195.42" text-anchor="middle" font-size="24" fill="#24324a">
+<line x1="160" y1="240" x2="160" y2="330" stroke="#172a43" stroke-width="5"/>
+<circle cx="160" cy="330" r="9" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<rect x="350" y="140" width="220" height="95" rx="15" fill="#d8b365" stroke="#172a43" stroke-width="5"/>
+<text x="460" y="195.42" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="460" dy="0">Controller</tspan>
 </text>
-<line x1="460" y1="240" x2="460" y2="330" stroke="#24324a" stroke-width="5"/>
-<circle cx="460" cy="330" r="9" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<rect x="650" y="140" width="220" height="95" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
-<text x="760" y="195.42" text-anchor="middle" font-size="24" fill="#24324a">
+<line x1="460" y1="240" x2="460" y2="330" stroke="#172a43" stroke-width="5"/>
+<circle cx="460" cy="330" r="9" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<rect x="650" y="140" width="220" height="95" rx="15" fill="#8cb27b" stroke="#172a43" stroke-width="5"/>
+<text x="760" y="195.42" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="760" dy="0">Привод</tspan>
 </text>
-<line x1="760" y1="240" x2="760" y2="330" stroke="#24324a" stroke-width="5"/>
-<circle cx="760" cy="330" r="9" fill="#8bd47b" stroke="#24324a" stroke-width="3"/>
-<text x="460" y="410" text-anchor="middle" font-size="27" fill="#24324a">
+<line x1="760" y1="240" x2="760" y2="330" stroke="#172a43" stroke-width="5"/>
+<circle cx="760" cy="330" r="9" fill="#8cb27b" stroke="#172a43" stroke-width="3"/>
+<text x="460" y="410" text-anchor="middle" font-size="27" fill="#172a43">
 <tspan x="460" dy="0">Общая шина</tspan>
 </text>
 </g>

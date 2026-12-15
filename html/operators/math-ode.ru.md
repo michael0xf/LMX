@@ -4,7 +4,7 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `math.ode`.
 
@@ -12,9 +12,9 @@
 
 Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/math.lm2#L36392) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
+| liblsoda | [Справка](../../docs/core_catalog/bindings/science_extra_liblsoda.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/math.lm2#L36392) | Адаптивное интегрирование обыкновенных дифференциальных уравнений с автоматическим выбором метода для жёстких и нежёстких задач. |
 
 ## Содержание
 
@@ -90,7 +90,7 @@
 
   **Реализация C:** [lsoda.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-436)
 
-  Источник: [lsoda.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-427) · [lsoda.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-37) · [Адаптер LMX: math.lm2:36414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36414)
+  Источник: [lsoda.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-427) · [lsoda.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-37) · [LMX adapter: math.lm2:36414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36414)
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_a540549d3eed5b8a).
 
@@ -133,7 +133,7 @@
 
   **Реализация C:** [lsoda.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-493)
 
-  Источник: [lsoda.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-490) · [lsoda.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-39) · [Адаптер LMX: math.lm2:36396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36396)
+  Источник: [lsoda.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-490) · [lsoda.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-39) · [LMX adapter: math.lm2:36396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_beaed5e4b0c57a46).
 
@@ -239,7 +239,7 @@ ExponentialDecay:
 
   **Реализация C:** [lsoda.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-467)
 
-  Источник: [lsoda.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-463) · [lsoda.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-40) · [Адаптер LMX: math.lm2:36429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36429)
+  Источник: [lsoda.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-463) · [lsoda.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-40) · [LMX adapter: math.lm2:36429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_fce998da4c5b1e9d).
 
@@ -257,7 +257,7 @@ ExponentialDecay:
 
   **Реализация C:** [lsoda.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-895)
 
-  Источник: [lsoda.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-41) · [Адаптер LMX: math.lm2:36448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36448)
+  Источник: [lsoda.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-41) · [LMX adapter: math.lm2:36448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36448)
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_8a5ab182ea4a8ad6).
 
@@ -285,7 +285,7 @@ ExponentialDecay:
 
   **Реализация C:** [lsoda.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-457)
 
-  Источник: [lsoda.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-450) · [lsoda.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-38) · [Адаптер LMX: math.lm2:36429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36429)
+  Источник: [lsoda.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-450) · [lsoda.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.h&lang=ru#line-38) · [LMX adapter: math.lm2:36429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md#method-capi_d9932705793db47b).
 

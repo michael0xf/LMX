@@ -394,7 +394,7 @@ def collect_reading_contexts(project_root, *, records=None, taxonomy=None, previ
 
 
 def prepare_reading_replacements(project_root, *, records=None, taxonomy=None):
-    """Return complete Markdown outputs without writing or altering other text."""
+    """Project shared reading links and the common English adapter caption."""
     project = Path(project_root).resolve()
     taxonomy = load_reading_topics(project / "docs/core_catalog") if taxonomy is None else taxonomy
     records = (retained_reading_records(project, taxonomy) if records is None else
@@ -409,4 +409,11 @@ def prepare_reading_replacements(project_root, *, records=None, taxonomy=None):
                   if row["needs_anchor"] else "")
         lines[row["document"]][row["line"]] = anchor + indentation + render_reading_link(
             row["record"], row["language"], compact=row["compact"]) + ending
-    return {name: "".join(content) for name, content in lines.items()}
+    outputs={}
+    for name, content in lines.items():
+        text="".join(content)
+        if name.endswith('.ru.md'):
+            text=re.sub(r'(?m)^[ \t]*Источник: [^\n]*',
+                        lambda match: match[0].replace('[Адаптер LMX:', '[LMX adapter:'), text)
+        outputs[name]=text
+    return outputs

@@ -73,7 +73,7 @@ code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
 
 **Реализация C:** [sljitLir.c:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-715)
 
-Источник: [sljitLir.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-690) · [Адаптер LMX: code.lm2:915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915) · [sljitLir.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-699) · [Адаптер LMX: code.lm2:915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915)
+Источник: [sljitLir.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-690) · [LMX adapter: code.lm2:915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915) · [sljitLir.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-699) · [LMX adapter: code.lm2:915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -116,7 +116,7 @@ code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_alloca
 
 **Реализация C — варианты исходников:** [sljitUtils.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-190) · [sljitUtils.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-267)
 
-Источник: [sljitLir.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2714) · [Адаптер LMX: code.lm2:1809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809) · [sljitLir.h:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2716) · [Адаптер LMX: code.lm2:1809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809)
+Источник: [sljitLir.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2714) · [LMX adapter: code.lm2:1809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809) · [sljitLir.h:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2716) · [LMX adapter: code.lm2:1809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -170,7 +170,7 @@ code\jit\sljit\sljit_cmp_info(input_type)
 
 </details>
 
-Источник: [sljitLir.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-818) · [Адаптер LMX: code.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175) · [sljitLir.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-828) · [Адаптер LMX: code.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175)
+Источник: [sljitLir.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-818) · [LMX adapter: code.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175) · [sljitLir.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-828) · [LMX adapter: code.lm2:2175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -202,7 +202,7 @@ code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
 
 **Реализация в заголовке:** [sljitLir.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [Адаптер LMX: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
 
-Источник: [sljitLir.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-701) · [Адаптер LMX: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945) · [sljitLir.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [Адаптер LMX: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+Источник: [sljitLir.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-701) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945) · [sljitLir.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-702) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -232,7 +232,7 @@ code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
 
 **Реализация в заголовке:** [sljitLir.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [Адаптер LMX: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
 
-Источник: [sljitLir.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [Адаптер LMX: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
+Источник: [sljitLir.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-705) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -263,7 +263,7 @@ code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
 
 **Реализация в заголовке:** [sljitLir.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [Адаптер LMX: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
 
-Источник: [sljitLir.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-703) · [Адаптер LMX: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847) · [sljitLir.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [Адаптер LMX: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
+Источник: [sljitLir.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-703) · [LMX adapter: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847) · [sljitLir.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-704) · [LMX adapter: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -296,7 +296,7 @@ code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
 
 **Реализация C:** [sljitLir.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-1168)
 
-Источник: [sljitLir.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-708) · [Адаптер LMX: code.lm2:859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859) · [sljitLir.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-709) · [Адаптер LMX: code.lm2:859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859)
+Источник: [sljitLir.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-708) · [LMX adapter: code.lm2:859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859) · [sljitLir.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-709) · [LMX adapter: code.lm2:859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -335,7 +335,7 @@ code\jit\sljit\sljit_create_compiler(input_allocator_data)
 
 **Реализация C:** [sljitLir.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-486)
 
-Источник: [sljitLir.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-663) · [Адаптер LMX: code.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890) · [sljitLir.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-670) · [Адаптер LMX: code.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890)
+Источник: [sljitLir.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-663) · [LMX adapter: code.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890) · [sljitLir.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-670) · [LMX adapter: code.lm2:1890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -417,7 +417,7 @@ allocator_data . укажите данные, специфичные для allo
 
 **Реализация C:** [sljitSerialize.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-323)
 
-Источник: [sljitLir.h:2637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2637) · [Адаптер LMX: code.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829) · [sljitLir.h:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2661) · [Адаптер LMX: code.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829)
+Источник: [sljitLir.h:2637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2637) · [LMX adapter: code.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829) · [sljitLir.h:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2661) · [LMX adapter: code.lm2:829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -484,7 +484,7 @@ sljit_read_only_buffer_end_writing() .
 
 </details>
 
-Источник: [sljitLir.h:1681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1681) · [Адаптер LMX: code.lm2:977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977) · [sljitLir.h:1711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1711) · [Адаптер LMX: code.lm2:977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977)
+Источник: [sljitLir.h:1681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1681) · [LMX adapter: code.lm2:977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977) · [sljitLir.h:1711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1711) · [LMX adapter: code.lm2:977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -549,7 +549,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2378) · [Адаптер LMX: code.lm2:1042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042) · [sljitLir.h:2401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2401) · [Адаптер LMX: code.lm2:1042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042)
+Источник: [sljitLir.h:2378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2378) · [LMX adapter: code.lm2:1042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042) · [sljitLir.h:2401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2401) · [LMX adapter: code.lm2:1042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -611,7 +611,7 @@ flag: ATOMIC_STORED, если установлен flag ATOMIC_STORED, это о
 
 </details>
 
-Источник: [sljitLir.h:2405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2405) · [Адаптер LMX: code.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135) · [sljitLir.h:2422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2422) · [Адаптер LMX: code.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135)
+Источник: [sljitLir.h:2405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2405) · [LMX adapter: code.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135) · [sljitLir.h:2422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2422) · [LMX adapter: code.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -668,7 +668,7 @@ flag: уничтожить все flag.
 
 </details>
 
-Источник: [sljitLir.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1858) · [Адаптер LMX: code.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025) · [sljitLir.h:1864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1864) · [Адаптер LMX: code.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025)
+Источник: [sljitLir.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1858) · [LMX adapter: code.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025) · [sljitLir.h:1864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1864) · [LMX adapter: code.lm2:1025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -712,7 +712,7 @@ flag: может уничтожать flag.
 
 **Реализация C — варианты исходников:** [sljitLir.c:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3572) · [sljitNativeLOONGARCH_64.c:2907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=ru#line-2907) · [sljitNativeMIPS_common.c:3611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=ru#line-3611) · [sljitNativeRISCV_common.c:3561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=ru#line-3561)
 
-Источник: [sljitLir.h:1866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1866) · [Адаптер LMX: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1875) · [Адаптер LMX: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
+Источник: [sljitLir.h:1866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1866) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1875) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -774,7 +774,7 @@ Flags: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2440) · [Адаптер LMX: code.lm2:1682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682) · [sljitLir.h:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2450) · [Адаптер LMX: code.lm2:1682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682)
+Источник: [sljitLir.h:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2440) · [LMX adapter: code.lm2:1682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682) · [sljitLir.h:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2450) · [LMX adapter: code.lm2:1682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -826,7 +826,7 @@ code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types inp
 
 </details>
 
-Источник: [sljitLir.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-934) · [Адаптер LMX: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-937) · [Адаптер LMX: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
+Источник: [sljitLir.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-934) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-937) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -871,7 +871,7 @@ flag: уничтожить flag.
 
 **Реализация C:** [sljitLir.c:3665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3665)
 
-Источник: [sljitLir.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1879) · [Адаптер LMX: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1889) · [Адаптер LMX: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
+Источник: [sljitLir.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1879) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556) · [sljitLir.h:1889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1889) · [LMX adapter: code.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -949,7 +949,7 @@ op должен быть между SLJIT_COPY_TO_F64 и SLJIT_COPY32_FROM_F32 f
 
 </details>
 
-Источник: [sljitLir.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1656) · [Адаптер LMX: code.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059) · [sljitLir.h:1662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1662) · [Адаптер LMX: code.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059)
+Источник: [sljitLir.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1656) · [LMX adapter: code.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059) · [sljitLir.h:1662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1662) · [LMX adapter: code.lm2:1059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1006,7 +1006,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2104) · [Адаптер LMX: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2116) · [Адаптер LMX: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
+Источник: [sljitLir.h:2104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2104) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2116) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1051,7 +1051,7 @@ flag: - (не изменяет flag)
 
 **Реализация C — варианты исходников:** [sljitLir.c:3760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3760) · [sljitNativeARM_64.c:2909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=ru#line-2909) · [sljitNativePPC_common.c:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-3271)
 
-Источник: [sljitLir.h:2120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2120) · [Адаптер LMX: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2130) · [Адаптер LMX: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
+Источник: [sljitLir.h:2120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2120) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257) · [sljitLir.h:2130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2130) · [LMX adapter: code.lm2:1257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1102,7 +1102,7 @@ code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw inpu
 
 </details>
 
-Источник: [sljitLir.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1578) · [Адаптер LMX: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505) · [sljitLir.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1582) · [Адаптер LMX: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
+Источник: [sljitLir.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1578) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505) · [sljitLir.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1582) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1155,7 +1155,7 @@ code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw inpu
 
 </details>
 
-Источник: [sljitLir.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1598) · [Адаптер LMX: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1602) · [Адаптер LMX: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
+Источник: [sljitLir.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1598) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1602) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1193,7 +1193,7 @@ code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src
 
 **Реализация C — варианты исходников:** [sljitLir.c:3552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3552) · [sljitNativeLOONGARCH_64.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=ru#line-2650) · [sljitNativeS390X.c:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=ru#line-3590) · [sljitNativeX86_common.c:3525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=ru#line-3525)
 
-Источник: [sljitLir.h:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1614) · [Адаптер LMX: code.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074) · [sljitLir.h:1615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1615) · [Адаптер LMX: code.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074)
+Источник: [sljitLir.h:1614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1614) · [LMX adapter: code.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074) · [sljitLir.h:1615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1615) · [LMX adapter: code.lm2:1074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1255,7 +1255,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2000) · [Адаптер LMX: code.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371) · [sljitLir.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2015) · [Адаптер LMX: code.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371)
+Источник: [sljitLir.h:2000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2000) · [LMX adapter: code.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371) · [sljitLir.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2015) · [LMX adapter: code.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1304,7 +1304,7 @@ code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
 
 </details>
 
-Источник: [sljitLir.h:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1620) · [Адаптер LMX: code.lm2:996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996) · [sljitLir.h:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1622) · [Адаптер LMX: code.lm2:996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996)
+Источник: [sljitLir.h:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1620) · [LMX adapter: code.lm2:996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996) · [sljitLir.h:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1622) · [LMX adapter: code.lm2:996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1354,7 +1354,7 @@ code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
 
 </details>
 
-Источник: [sljitLir.h:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1624) · [Адаптер LMX: code.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1011)
+Источник: [sljitLir.h:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1624) · [LMX adapter: code.lm2:1011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1011)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1413,7 +1413,7 @@ flag: уничтожить все flag.
 
 </details>
 
-Источник: [sljitLir.h:1929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1929) · [Адаптер LMX: code.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237) · [sljitLir.h:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1937) · [Адаптер LMX: code.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237)
+Источник: [sljitLir.h:1929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1929) · [LMX adapter: code.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237) · [sljitLir.h:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1937) · [LMX adapter: code.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1469,7 +1469,7 @@ flag: не изменяет flag.
 
 </details>
 
-Источник: [sljitLir.h:1921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1921) · [Адаптер LMX: code.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468) · [sljitLir.h:1927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1927) · [Адаптер LMX: code.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468)
+Источник: [sljitLir.h:1921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1921) · [LMX adapter: code.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468) · [sljitLir.h:1927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1927) · [LMX adapter: code.lm2:1468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1523,7 +1523,7 @@ flag: не изменяет flag.
 
 </details>
 
-Источник: [sljitLir.h:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1851) · [Адаптер LMX: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930) · [sljitLir.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1856) · [Адаптер LMX: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930)
+Источник: [sljitLir.h:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1851) · [LMX adapter: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930) · [sljitLir.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1856) · [LMX adapter: code.lm2:930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1581,7 +1581,7 @@ hasAddress :int (address != 0)
 
 </details>
 
-Источник: [sljitLir.h:1667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1667) · [Адаптер LMX: code.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960) · [sljitLir.h:1669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1669) · [Адаптер LMX: code.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960)
+Источник: [sljitLir.h:1667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1667) · [LMX adapter: code.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960) · [sljitLir.h:1669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1669) · [LMX adapter: code.lm2:1960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1651,7 +1651,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2051) · [Адаптер LMX: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2079) · [Адаптер LMX: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
+Источник: [sljitLir.h:2051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2051) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2079) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1705,7 +1705,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2083) · [Адаптер LMX: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2100) · [Адаптер LMX: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
+Источник: [sljitLir.h:2083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2083) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283) · [sljitLir.h:2100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2100) · [LMX adapter: code.lm2:1283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1768,7 +1768,7 @@ ReadSljitEmitOp0:
 
 </details>
 
-Источник: [sljitLir.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1224) · [Адаптер LMX: code.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902) · [sljitLir.h:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1230) · [Адаптер LMX: code.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902)
+Источник: [sljitLir.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1224) · [LMX adapter: code.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902) · [sljitLir.h:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1230) · [LMX adapter: code.lm2:902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1830,7 +1830,7 @@ LEVAL будет определен позже с другими parameter по 
 
 </details>
 
-Источник: [sljitNativeS390X.c:2118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=ru#line-2118) · [sljitLir.h:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1313) · [Адаптер LMX: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505) · [sljitLir.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1319) · [Адаптер LMX: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
+Источник: [sljitNativeS390X.c:2118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=ru#line-2118) · [sljitLir.h:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1313) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505) · [sljitLir.h:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1319) · [LMX adapter: code.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1883,7 +1883,7 @@ code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input
 
 </details>
 
-Источник: [sljitLir.h:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1394) · [Адаптер LMX: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1400) · [Адаптер LMX: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
+Источник: [sljitLir.h:1394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1394) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618) · [sljitLir.h:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1400) · [LMX adapter: code.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1946,7 +1946,7 @@ flag: - (может уничтожить flag)
 
 </details>
 
-Источник: [sljitLir.h:1477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1477) · [Адаптер LMX: code.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593) · [sljitLir.h:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1482) · [Адаптер LMX: code.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593)
+Источник: [sljitLir.h:1477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1477) · [LMX adapter: code.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593) · [sljitLir.h:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1482) · [LMX adapter: code.lm2:1593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -1995,7 +1995,7 @@ flag: устанавливает flag переменной в зависимос
 
 **Реализация C — варианты исходников:** [sljitLir.c:3683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3683) · [sljitLir.c:3700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3700)
 
-Источник: [sljitLir.h:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1897) · [Адаптер LMX: code.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655) · [sljitLir.h:1911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1911) · [Адаптер LMX: code.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655)
+Источник: [sljitLir.h:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1897) · [LMX adapter: code.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655) · [sljitLir.h:1911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1911) · [LMX adapter: code.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2047,7 +2047,7 @@ code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 
 
 </details>
 
-Источник: [sljitLir.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1419) · [Адаптер LMX: code.lm2:1094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094) · [sljitLir.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1420) · [Адаптер LMX: code.lm2:1094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094)
+Источник: [sljitLir.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1419) · [LMX adapter: code.lm2:1094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094) · [sljitLir.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1420) · [LMX adapter: code.lm2:1094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2098,7 +2098,7 @@ code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w in
 
 </details>
 
-Источник: [sljitLir.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1405) · [Адаптер LMX: code.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537) · [sljitLir.h:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1408) · [Адаптер LMX: code.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537)
+Источник: [sljitLir.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1405) · [LMX adapter: code.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537) · [sljitLir.h:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1408) · [LMX adapter: code.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2147,7 +2147,7 @@ code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
 
 </details>
 
-Источник: [sljitLir.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2463) · [Адаптер LMX: code.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428) · [sljitLir.h:2465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2465) · [Адаптер LMX: code.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428)
+Источник: [sljitLir.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2463) · [LMX adapter: code.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428) · [sljitLir.h:2465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2465) · [LMX adapter: code.lm2:1428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2206,7 +2206,7 @@ s390x: размер может быть 2, 4,  или 6, argument инструк
 
 </details>
 
-Источник: [sljitLir.h:2529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2529) · [Адаптер LMX: code.lm2:872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872) · [sljitLir.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2540) · [Адаптер LMX: code.lm2:872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872)
+Источник: [sljitLir.h:2529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2529) · [LMX adapter: code.lm2:872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872) · [sljitLir.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2540) · [LMX adapter: code.lm2:872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2255,7 +2255,7 @@ code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
 
 </details>
 
-Источник: [sljitLir.h:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1532) · [Адаптер LMX: code.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412) · [sljitLir.h:1538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1538) · [Адаптер LMX: code.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412)
+Источник: [sljitLir.h:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1532) · [LMX adapter: code.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412) · [sljitLir.h:1538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1538) · [LMX adapter: code.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2315,7 +2315,7 @@ flag: Z (может уничтожить flag)
 
 </details>
 
-Источник: [sljitLir.h:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1939) · [Адаптер LMX: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485) · [sljitLir.h:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1951) · [Адаптер LMX: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485)
+Источник: [sljitLir.h:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1939) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485) · [sljitLir.h:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1951) · [LMX adapter: code.lm2:1485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2375,7 +2375,7 @@ code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
 
 </details>
 
-Источник: [sljitLir.h:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1518) · [Адаптер LMX: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443) · [sljitLir.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1525) · [Адаптер LMX: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
+Источник: [sljitLir.h:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1518) · [LMX adapter: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443) · [sljitLir.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1525) · [LMX adapter: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2408,7 +2408,7 @@ code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
 
 **Реализация C:** [sljitLir.c:3533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3533)
 
-Источник: [sljitLir.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-967) · [Адаптер LMX: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
+Источник: [sljitLir.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-967) · [LMX adapter: code.lm2:1443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2457,7 +2457,7 @@ code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
 
 </details>
 
-Источник: [sljitLir.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-970) · [Адаптер LMX: code.lm2:1700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700) · [sljitLir.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-978) · [Адаптер LMX: code.lm2:1700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700)
+Источник: [sljitLir.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-970) · [LMX adapter: code.lm2:1700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700) · [sljitLir.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-978) · [LMX adapter: code.lm2:1700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2504,7 +2504,7 @@ code\jit\sljit\sljit_emit_return_void(input_compiler)
 
 </details>
 
-Источник: [sljitLir.h:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-958) · [Адаптер LMX: code.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914) · [sljitLir.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-965) · [Адаптер LMX: code.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914)
+Источник: [sljitLir.h:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-958) · [LMX adapter: code.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914) · [sljitLir.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-965) · [LMX adapter: code.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2574,7 +2574,7 @@ flag:
 
 </details>
 
-Источник: [sljitLir.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1961) · [Адаптер LMX: code.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391) · [sljitLir.h:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1995) · [Адаптер LMX: code.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391)
+Источник: [sljitLir.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1961) · [LMX adapter: code.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391) · [sljitLir.h:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1995) · [LMX adapter: code.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2626,7 +2626,7 @@ code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input
 
 </details>
 
-Источник: [sljitLir.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1459) · [Адаптер LMX: code.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115) · [sljitLir.h:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1464) · [Адаптер LMX: code.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115)
+Источник: [sljitLir.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1459) · [LMX adapter: code.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115) · [sljitLir.h:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1464) · [LMX adapter: code.lm2:1115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2686,7 +2686,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2295) · [Адаптер LMX: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2313) · [Адаптер LMX: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
+Источник: [sljitLir.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2295) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2313) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2750,7 +2750,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2234) · [Адаптер LMX: code.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218) · [sljitLir.h:2261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2261) · [Адаптер LMX: code.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218)
+Источник: [sljitLir.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2234) · [LMX adapter: code.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218) · [sljitLir.h:2261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2261) · [LMX adapter: code.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2810,7 +2810,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2265) · [Адаптер LMX: code.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152) · [sljitLir.h:2280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2280) · [Адаптер LMX: code.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152)
+Источник: [sljitLir.h:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2265) · [LMX adapter: code.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152) · [sljitLir.h:2280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2280) · [LMX adapter: code.lm2:1152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2891,7 +2891,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2183) · [Адаптер LMX: code.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354) · [sljitLir.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2201) · [Адаптер LMX: code.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354)
+Источник: [sljitLir.h:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2183) · [LMX adapter: code.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354) · [sljitLir.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2201) · [LMX adapter: code.lm2:1354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -2953,7 +2953,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2346) · [Адаптер LMX: code.lm2:1201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201) · [sljitLir.h:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2361) · [Адаптер LMX: code.lm2:1201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201)
+Источник: [sljitLir.h:2346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2346) · [LMX adapter: code.lm2:1201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201) · [sljitLir.h:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2361) · [LMX adapter: code.lm2:1201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3017,7 +3017,7 @@ flag: - (не изменяются).
 
 </details>
 
-Источник: [sljitLir.h:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2205) · [Адаптер LMX: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2223) · [Адаптер LMX: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
+Источник: [sljitLir.h:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2205) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327) · [sljitLir.h:2223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2223) · [LMX adapter: code.lm2:1327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3076,7 +3076,7 @@ flag: - (не изменяет flag)
 
 </details>
 
-Источник: [sljitLir.h:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2317) · [Адаптер LMX: code.lm2:1311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311) · [sljitLir.h:2331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2331) · [Адаптер LMX: code.lm2:1311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311)
+Источник: [sljitLir.h:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2317) · [LMX adapter: code.lm2:1311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311) · [sljitLir.h:2331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2331) · [LMX adapter: code.lm2:1311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3109,7 +3109,7 @@ code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
 
 **Реализация C:** [sljitLir.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-624)
 
-Источник: [sljitLir.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-733) · [Адаптер LMX: code.lm2:1902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902) · [sljitLir.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-735) · [Адаптер LMX: code.lm2:1902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902)
+Источник: [sljitLir.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-733) · [LMX adapter: code.lm2:1902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902) · [sljitLir.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-735) · [LMX adapter: code.lm2:1902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3141,7 +3141,7 @@ code\jit\sljit\sljit_free_compiler(input_compiler)
 
 **Реализация C:** [sljitLir.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-591)
 
-Источник: [sljitLir.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-672) · [Адаптер LMX: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-673) · [Адаптер LMX: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
+Источник: [sljitLir.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-672) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-673) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3172,7 +3172,7 @@ code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
 
 **Реализация C — варианты исходников:** [sljitUtils.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-220) · [sljitUtils.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-245) · [sljitUtils.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-255)
 
-Источник: [sljitLir.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2717) · [Адаптер LMX: code.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1762)
+Источник: [sljitLir.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2717) · [LMX adapter: code.lm2:1762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1762)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3202,7 +3202,7 @@ code\jit\sljit\sljit_free_unused_memory_exec()
 
 **Реализация C — варианты исходников:** [sljitExecAllocatorCore.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitExecAllocatorCore.c&lang=ru#line-297) · [sljitWXExecAllocatorPosix.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorPosix.c&lang=ru#line-141) · [sljitWXExecAllocatorWindows.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorWindows.c&lang=ru#line-99)
 
-Источник: [sljitLir.h:2776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2776) · [Адаптер LMX: code.lm2:1867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867) · [sljitLir.h:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2781) · [Адаптер LMX: code.lm2:1867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867)
+Источник: [sljitLir.h:2776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2776) · [LMX adapter: code.lm2:1867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867) · [sljitLir.h:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2781) · [LMX adapter: code.lm2:1867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3257,7 +3257,7 @@ code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_alloc
 
 </details>
 
-Источник: [sljitLir.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-724) · [Адаптер LMX: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944) · [sljitLir.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-731) · [Адаптер LMX: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944)
+Источник: [sljitLir.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-724) · [LMX adapter: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944) · [sljitLir.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-731) · [LMX adapter: code.lm2:944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3289,7 +3289,7 @@ code\jit\sljit\sljit_get_compiler_error(input_compiler)
 
 **Реализация в заголовке:** [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [Адаптер LMX: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
 
-Источник: [sljitLir.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-675) · [Адаптер LMX: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000) · [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [Адаптер LMX: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
+Источник: [sljitLir.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-675) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000) · [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-680) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3319,7 +3319,7 @@ code\jit\sljit\sljit_get_const_addr(input_const_)
 
 **Реализация в заголовке:** [sljitLir.h:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [Адаптер LMX: code.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
 
-Источник: [sljitLir.h:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [Адаптер LMX: code.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
+Источник: [sljitLir.h:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2488) · [LMX adapter: code.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3360,7 +3360,7 @@ code\jit\sljit\sljit_get_executable_offset(input_compiler)
 
 **Реализация в заголовке:** [sljitLir.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [Адаптер LMX: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
 
-Источник: [sljitLir.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-737) · [Адаптер LMX: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012) · [sljitLir.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [Адаптер LMX: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
+Источник: [sljitLir.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-737) · [LMX adapter: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012) · [sljitLir.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-746) · [LMX adapter: code.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3390,7 +3390,7 @@ code\jit\sljit\sljit_get_first_const(input_compiler)
 
 **Реализация в заголовке:** [sljitLir.h:2579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [Адаптер LMX: code.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
 
-Источник: [sljitLir.h:2579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [Адаптер LMX: code.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
+Источник: [sljitLir.h:2579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2579) · [LMX adapter: code.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3420,7 +3420,7 @@ code\jit\sljit\sljit_get_first_jump(input_compiler)
 
 **Реализация в заголовке:** [sljitLir.h:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [Адаптер LMX: code.lm2:1979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
 
-Источник: [sljitLir.h:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [Адаптер LMX: code.lm2:1979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
+Источник: [sljitLir.h:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2578) · [LMX adapter: code.lm2:1979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3452,7 +3452,7 @@ code\jit\sljit\sljit_get_first_label(input_compiler)
 
 **Реализация в заголовке:** [sljitLir.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [Адаптер LMX: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
 
-Источник: [sljitLir.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2572) · [Адаптер LMX: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988) · [sljitLir.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [Адаптер LMX: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
+Источник: [sljitLir.h:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2572) · [LMX adapter: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988) · [sljitLir.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2577) · [LMX adapter: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3506,7 +3506,7 @@ ReadSljitGetGeneratedCodeSize:
 
 **Реализация в заголовке:** [sljitLir.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [Адаптер LMX: code.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
 
-Источник: [sljitLir.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-748) · [Адаптер LMX: code.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025) · [sljitLir.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [Адаптер LMX: code.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
+Источник: [sljitLir.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-748) · [LMX adapter: code.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025) · [sljitLir.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-752) · [LMX adapter: code.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3538,7 +3538,7 @@ code\jit\sljit\sljit_get_jump_addr(input_jump)
 
 **Реализация в заголовке:** [sljitLir.h:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [Адаптер LMX: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
 
-Источник: [sljitLir.h:2483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2483) · [Адаптер LMX: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098) · [sljitLir.h:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [Адаптер LMX: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+Источник: [sljitLir.h:2483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2483) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098) · [sljitLir.h:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2487) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3568,7 +3568,7 @@ code\jit\sljit\sljit_get_label_abs_addr(input_label)
 
 **Реализация в заголовке — варианты исходников:** [sljitLir.h:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [Адаптер LMX: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137) · [sljitLir.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2480) · [Адаптер LMX: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
 
-Источник: [sljitLir.h:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [Адаптер LMX: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+Источник: [sljitLir.h:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2478) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3607,7 +3607,7 @@ code\jit\sljit\sljit_get_label_addr(input_label)
 
 **Реализация в заголовке:** [sljitLir.h:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [Адаптер LMX: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
 
-Источник: [sljitLir.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2468) · [Адаптер LMX: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137) · [sljitLir.h:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [Адаптер LMX: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
+Источник: [sljitLir.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2468) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137) · [sljitLir.h:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2476) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3646,7 +3646,7 @@ code\jit\sljit\sljit_get_label_index(input_label)
 
 **Реализация C:** [sljitSerialize.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-30)
 
-Источник: [sljitLir.h:2585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2585) · [Адаптер LMX: code.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125) · [sljitLir.h:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2594) · [Адаптер LMX: code.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125)
+Источник: [sljitLir.h:2585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2585) · [LMX adapter: code.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125) · [sljitLir.h:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2594) · [LMX adapter: code.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3690,7 +3690,7 @@ flag: - (может уничтожить flag)
 
 **Реализация C — варианты исходников:** [sljitLir.c:3893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3893) · [sljitNativeARM_64.c:3669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=ru#line-3669) · [sljitNativeX86_common.c:5225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=ru#line-5225)
 
-Источник: [sljitLir.h:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2427) · [Адаптер LMX: code.lm2:1718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718) · [sljitLir.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2438) · [Адаптер LMX: code.lm2:1718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718)
+Источник: [sljitLir.h:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2427) · [LMX adapter: code.lm2:1718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718) · [sljitLir.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2438) · [LMX adapter: code.lm2:1718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3720,7 +3720,7 @@ code\jit\sljit\sljit_get_next_const(input_const_)
 
 **Реализация в заголовке:** [sljitLir.h:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [Адаптер LMX: code.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
 
-Источник: [sljitLir.h:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [Адаптер LMX: code.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
+Источник: [sljitLir.h:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2583) · [LMX adapter: code.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3750,7 +3750,7 @@ code\jit\sljit\sljit_get_next_jump(input_jump)
 
 **Реализация в заголовке:** [sljitLir.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [Адаптер LMX: code.lm2:2058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
 
-Источник: [sljitLir.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [Адаптер LMX: code.lm2:2058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
+Источник: [sljitLir.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2582) · [LMX adapter: code.lm2:2058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3780,7 +3780,7 @@ code\jit\sljit\sljit_get_next_label(input_label)
 
 **Реализация в заголовке:** [sljitLir.h:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [Адаптер LMX: code.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
 
-Источник: [sljitLir.h:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [Адаптер LMX: code.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
+Источник: [sljitLir.h:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2581) · [LMX adapter: code.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3824,7 +3824,7 @@ code\jit\sljit\sljit_get_platform_name()
 
 </details>
 
-Источник: [sljitLir.h:2668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2668) · [Адаптер LMX: code.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878) · [sljitLir.h:2671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2671) · [Адаптер LMX: code.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878)
+Источник: [sljitLir.h:2668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2668) · [LMX adapter: code.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878) · [sljitLir.h:2671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2671) · [LMX adapter: code.lm2:1878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3887,7 +3887,7 @@ reg, это должен быть регистр SLJIT_FR(i) или SLJIT_FS(i).
 
 </details>
 
-Источник: [sljitLir.h:2512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2512) · [Адаптер LMX: code.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163) · [sljitLir.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2527) · [Адаптер LMX: code.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163)
+Источник: [sljitLir.h:2512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2512) · [LMX adapter: code.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163) · [sljitLir.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2527) · [LMX adapter: code.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3946,7 +3946,7 @@ ReadSljitHasCpuFeature:
 
 </details>
 
-Источник: [sljitLir.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-816) · [Адаптер LMX: code.lm2:2154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2154)
+Источник: [sljitLir.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-816) · [LMX adapter: code.lm2:2154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2154)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -3976,7 +3976,7 @@ code\jit\sljit\sljit_jump_get_label(input_jump)
 
 **Реализация в заголовке:** [sljitLir.h:2601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [Адаптер LMX: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
 
-Источник: [sljitLir.h:2601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [Адаптер LMX: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
+Источник: [sljitLir.h:2601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2601) · [LMX adapter: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4006,7 +4006,7 @@ code\jit\sljit\sljit_jump_get_target(input_jump)
 
 **Реализация в заголовке:** [sljitLir.h:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [Адаптер LMX: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
 
-Источник: [sljitLir.h:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [Адаптер LMX: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
+Источник: [sljitLir.h:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2603) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4038,7 +4038,7 @@ code\jit\sljit\sljit_jump_has_label(input_jump)
 
 **Реализация C:** [sljitSerialize.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-35)
 
-Источник: [sljitLir.h:2596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2596) · [Адаптер LMX: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067) · [sljitLir.h:2600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2600) · [Адаптер LMX: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
+Источник: [sljitLir.h:2596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2596) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067) · [sljitLir.h:2600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2600) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4068,7 +4068,7 @@ code\jit\sljit\sljit_jump_has_target(input_jump)
 
 **Реализация C:** [sljitSerialize.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-40)
 
-Источник: [sljitLir.h:2602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2602) · [Адаптер LMX: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
+Источник: [sljitLir.h:2602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2602) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4113,7 +4113,7 @@ ReadSljitJumpIsMovAddr:
 
 **Реализация C:** [sljitSerialize.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-45)
 
-Источник: [sljitLir.h:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2604) · [Адаптер LMX: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
+Источник: [sljitLir.h:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2604) · [LMX adapter: code.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4145,7 +4145,7 @@ code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_ex
 
 **Реализация C:** [sljitLir.c:3918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3918)
 
-Источник: [sljitLir.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2499) · [Адаптер LMX: code.lm2:1839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1839)
+Источник: [sljitLir.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2499) · [LMX adapter: code.lm2:1839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1839)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4179,7 +4179,7 @@ code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_
 
 **Реализация C:** [sljitLir.c:3909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-3909)
 
-Источник: [sljitLir.h:2496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2496) · [Адаптер LMX: code.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852) · [sljitLir.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2498) · [Адаптер LMX: code.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852)
+Источник: [sljitLir.h:2496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2496) · [LMX adapter: code.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852) · [sljitLir.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2498) · [LMX adapter: code.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4228,7 +4228,7 @@ SLJIT_FREE(returned_buffer, sljit_get_allocator_data(compiler))
 
 **Реализация C:** [sljitSerialize.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=ru#line-129)
 
-Источник: [sljitLir.h:2612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2612) · [Адаптер LMX: code.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960) · [sljitLir.h:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2634) · [Адаптер LMX: code.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960)
+Источник: [sljitLir.h:2612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2612) · [LMX adapter: code.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960) · [sljitLir.h:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2634) · [LMX adapter: code.lm2:960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4260,7 +4260,7 @@ code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
 
 **Реализация C:** [sljitLir.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-618)
 
-Источник: [sljitLir.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-682) · [Адаптер LMX: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-688) · [Адаптер LMX: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
+Источник: [sljitLir.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-682) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927) · [sljitLir.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-688) · [LMX adapter: code.lm2:1927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4309,7 +4309,7 @@ code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_exec
 
 </details>
 
-Источник: [sljitLir.h:2493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2493) · [Адаптер LMX: code.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792) · [sljitLir.h:2494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2494) · [Адаптер LMX: code.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792)
+Источник: [sljitLir.h:2493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2493) · [LMX adapter: code.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792) · [sljitLir.h:2494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2494) · [LMX adapter: code.lm2:1792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4370,7 +4370,7 @@ sljit_set_context и sljit_emit_enter имеют одинаковые argument, 
 
 </details>
 
-Источник: [sljitLir.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-941) · [Адаптер LMX: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-954) · [Адаптер LMX: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
+Источник: [sljitLir.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-941) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168) · [sljitLir.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-954) · [LMX adapter: code.lm2:1168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4410,7 +4410,7 @@ current_flags должен быть допустимой комбинацией 
 
 **Реализация C:** [sljitLir.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-650)
 
-Источник: [sljitLir.h:2558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2558) · [Адаптер LMX: code.lm2:888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888) · [sljitLir.h:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2565) · [Адаптер LMX: code.lm2:888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888)
+Источник: [sljitLir.h:2558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2558) · [LMX adapter: code.lm2:888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888) · [sljitLir.h:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2565) · [LMX adapter: code.lm2:888](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4452,7 +4452,7 @@ code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_add
 
 **Реализация C:** [sljitNativePPC_common.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-295)
 
-Источник: [sljitNativePPC_common.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-270) · [sljitLir.h:2768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2768) · [Адаптер LMX: code.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-810) · [sljitLir.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2771) · [Адаптер LMX: code.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-810)
+Источник: [sljitNativePPC_common.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=ru#line-270) · [sljitLir.h:2768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2768) · [LMX adapter: code.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-810) · [sljitLir.h:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2771) · [LMX adapter: code.lm2:810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-810)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4503,7 +4503,7 @@ code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_
 
 </details>
 
-Источник: [sljitLir.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2490) · [Адаптер LMX: code.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824) · [sljitLir.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2492) · [Адаптер LMX: code.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824)
+Источник: [sljitLir.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2490) · [LMX adapter: code.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824) · [sljitLir.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2492) · [LMX adapter: code.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4536,7 +4536,7 @@ code\jit\sljit\sljit_set_label(input_jump input_label)
 
 **Реализация C:** [sljitLir.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-631)
 
-Источник: [sljitLir.h:1916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1916) · [Адаптер LMX: code.lm2:1736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736) · [sljitLir.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1917) · [Адаптер LMX: code.lm2:1736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736)
+Источник: [sljitLir.h:1916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1916) · [LMX adapter: code.lm2:1736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736) · [sljitLir.h:1917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1917) · [LMX adapter: code.lm2:1736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4569,7 +4569,7 @@ code\jit\sljit\sljit_set_target(input_jump input_target)
 
 **Реализация C:** [sljitLir.c:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=ru#line-639)
 
-Источник: [sljitLir.h:1918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1918) · [Адаптер LMX: code.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749) · [sljitLir.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1919) · [Адаптер LMX: code.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749)
+Источник: [sljitLir.h:1918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1918) · [LMX adapter: code.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749) · [sljitLir.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1919) · [LMX adapter: code.lm2:1749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)
 
@@ -4637,6 +4637,6 @@ start_location: max(alignDown(alignUp(new_start) - extra_allocation), min_start)
 
 **Реализация C — варианты исходников:** [sljitUtils.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-227) · [sljitUtils.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=ru#line-328)
 
-Источник: [sljitLir.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2719) · [Адаптер LMX: code.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774) · [sljitLir.h:2743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2743) · [Адаптер LMX: code.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774)
+Источник: [sljitLir.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2719) · [LMX adapter: code.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774) · [sljitLir.h:2743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-2743) · [LMX adapter: code.lm2:1774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774)
 
 [По теме: Как JIT превращает промежуточные операции в machine code](../../../../html/read.html?doc=html/reading/jit-executables.ru.md&lang=ru)

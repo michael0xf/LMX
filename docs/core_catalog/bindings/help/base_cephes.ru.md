@@ -77,7 +77,7 @@ math\cephes\acos(input_x)
 
 **Реализация C:** [asin.c:306 (acos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-306)
 
-Источник: [lmx_cephes.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-12) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-12) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -107,7 +107,7 @@ math\cephes\acosh(input_x)
 
 **Реализация C:** [acosh.c:137 (acosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Facosh.c&lang=ru#line-137)
 
-Источник: [lmx_cephes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-13) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-13) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -141,7 +141,7 @@ math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
 
 **Реализация C:** [airy.c:838 (airy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fairy.c&lang=ru#line-838)
 
-Источник: [lmx_cephes.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-661) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-14) · [LMX adapter: math.lm2:661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-661) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -171,7 +171,7 @@ math\cephes\asin(input_x)
 
 **Реализация C:** [asin.c:255 (asin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=ru#line-255)
 
-Источник: [lmx_cephes.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-15) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-15) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -201,7 +201,7 @@ math\cephes\asinh(input_xx)
 
 **Реализация C:** [asinh.c:123 (asinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasinh.c&lang=ru#line-123)
 
-Источник: [lmx_cephes.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-16) · [Адаптер LMX: math.lm2:489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-489) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-16) · [LMX adapter: math.lm2:489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-489) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -231,7 +231,7 @@ math\cephes\atan(input_x)
 
 **Реализация C:** [atan.c:191 (atan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-191)
 
-Источник: [lmx_cephes.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-17) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-17) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -262,7 +262,7 @@ math\cephes\atan2(input_y input_x)
 
 **Реализация C:** [atan.c:250 (atan2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=ru#line-250)
 
-Источник: [lmx_cephes.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-18) · [Адаптер LMX: math.lm2:532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-532) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-18) · [LMX adapter: math.lm2:532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-532) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -292,7 +292,7 @@ math\cephes\atanh(input_x)
 
 **Реализация C:** [atanh.c:125 (atanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatanh.c&lang=ru#line-125)
 
-Источник: [lmx_cephes.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-19) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-19) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -324,7 +324,7 @@ math\cephes\bdtr(input_k input_n input_p)
 
 **Реализация C:** [bdtr.c:198 (bdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-198)
 
-Источник: [lmx_cephes.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-20) · [Адаптер LMX: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-20) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -381,7 +381,7 @@ math\cephes\bdtrc(input_k input_n input_p)
 
 **Реализация C:** [bdtr.c:160 (bdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-160)
 
-Источник: [lmx_cephes.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-21) · [Адаптер LMX: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-21) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -413,7 +413,7 @@ math\cephes\bdtri(input_k input_n input_y)
 
 **Реализация C:** [bdtr.c:230 (bdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=ru#line-230)
 
-Источник: [lmx_cephes.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-22) · [Адаптер LMX: math.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-861) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-22) · [LMX adapter: math.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-861) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -459,7 +459,7 @@ UniformWeight:
 
 **Реализация C:** [beta.c:80 (beta)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=ru#line-80)
 
-Источник: [lmx_cephes.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-23) · [Адаптер LMX: math.lm2:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-23) · [LMX adapter: math.lm2:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -491,7 +491,7 @@ math\cephes\btdtr(input_a input_b input_x)
 
 **Реализация C:** [btdtr.c:59 (btdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbtdtr.c&lang=ru#line-59)
 
-Источник: [lmx_cephes.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-24) · [Адаптер LMX: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-24) · [LMX adapter: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -532,7 +532,7 @@ double: observed := math\cephes\cabs(z), difference := observed - reference
 
 **Реализация C:** [cmplx.c:276 (cabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-276)
 
-Источник: [lmx_cephes.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-25) · [Адаптер LMX: math.lm2:955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-955) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-25) · [LMX adapter: math.lm2:955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-955) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -561,7 +561,7 @@ math\cephes\cacos(input_z input_w)
 
 **Реализация C:** [clog.c:642 (cacos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-642)
 
-Источник: [lmx_cephes.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-26) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-26) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -590,7 +590,7 @@ math\cephes\cacosh(input_z input_w)
 
 **Реализация C:** [clog.c:887 (cacosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-887)
 
-Источник: [lmx_cephes.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-27) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-27) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -620,7 +620,7 @@ math\cephes\cadd(input_a input_b input_c)
 
 **Реализация C:** [cmplx.c:109 (cadd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-109)
 
-Источник: [lmx_cephes.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-28) · [Адаптер LMX: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-145)
+Источник: [lmx_cephes.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-28) · [LMX adapter: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-145)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -649,7 +649,7 @@ math\cephes\casin(input_z input_w)
 
 **Реализация C:** [clog.c:524 (casin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-524)
 
-Источник: [lmx_cephes.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-29) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -678,7 +678,7 @@ math\cephes\casinh(input_z input_w)
 
 **Реализация C:** [clog.c:805 (casinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-805)
 
-Источник: [lmx_cephes.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-30) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-30) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -707,7 +707,7 @@ math\cephes\catan(input_z input_w)
 
 **Реализация C:** [clog.c:697 (catan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-697)
 
-Источник: [lmx_cephes.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-31) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-31) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -736,7 +736,7 @@ math\cephes\catanh(input_z input_w)
 
 **Реализация C:** [clog.c:971 (catanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-971)
 
-Источник: [lmx_cephes.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-32) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-32) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -781,7 +781,7 @@ CubeEdge:
 
 **Реализация C:** [cbrt.c:61 (cbrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcbrt.c&lang=ru#line-61)
 
-Источник: [lmx_cephes.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-33) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-33) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -810,7 +810,7 @@ math\cephes\ccos(input_z input_w)
 
 **Реализация C:** [clog.c:255 (ccos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-255)
 
-Источник: [lmx_cephes.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-34) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-34) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -839,7 +839,7 @@ math\cephes\ccosh(input_z input_w)
 
 **Реализация C:** [clog.c:847 (ccosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-847)
 
-Источник: [lmx_cephes.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-35) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-35) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -868,7 +868,7 @@ math\cephes\ccot(input_z input_w)
 
 **Реализация C:** [clog.c:365 (ccot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-365)
 
-Источник: [lmx_cephes.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-36) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-36) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -898,7 +898,7 @@ math\cephes\cdiv(input_a input_b input_c)
 
 **Реализация C:** [cmplx.c:147 (cdiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-147)
 
-Источник: [lmx_cephes.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-37) · [Адаптер LMX: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-145)
+Источник: [lmx_cephes.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-37) · [LMX adapter: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-145)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -928,7 +928,7 @@ math\cephes\ceil(input_x)
 
 **Реализация C:** [floor.c:109 (ceil)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-109)
 
-Источник: [lmx_cephes.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-38) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-38) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -957,7 +957,7 @@ math\cephes\cexp(input_z input_w)
 
 **Реализация C:** [clog.c:142 (cexp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-142)
 
-Источник: [lmx_cephes.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-39) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-39) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -989,7 +989,7 @@ math\cephes\chbevl(input_x input_array input_n)
 
 **Реализация C:** [chbevl.c:60 (chbevl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fchbevl.c&lang=ru#line-60)
 
-Источник: [lmx_cephes.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-40) · [Адаптер LMX: math.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-627) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-40) · [LMX adapter: math.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-627) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1020,7 +1020,7 @@ math\cephes\chdtr(input_df input_x)
 
 **Реализация C:** [chdtr.c:173 (chdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-173)
 
-Источник: [lmx_cephes.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-41) · [Адаптер LMX: math.lm2:153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-153) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-41) · [LMX adapter: math.lm2:153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-153) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1051,7 +1051,7 @@ math\cephes\chdtrc(input_df input_x)
 
 **Реализация C:** [chdtr.c:159 (chdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-159)
 
-Источник: [lmx_cephes.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-42) · [Адаптер LMX: math.lm2:153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-153) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-42) · [LMX adapter: math.lm2:153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-153) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1082,7 +1082,7 @@ math\cephes\chdtri(input_df input_y)
 
 **Реализация C:** [chdtr.c:187 (chdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=ru#line-187)
 
-Источник: [lmx_cephes.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-169) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-43) · [LMX adapter: math.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-169) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1111,7 +1111,7 @@ math\cephes\clog(input_z input_w)
 
 **Реализация C:** [clog.c:86 (clog)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-86)
 
-Источник: [lmx_cephes.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-44) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-44) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1140,7 +1140,7 @@ math\cephes\cmov(input_a input_b)
 
 **Реализация C:** [cmplx.c:177 (cmov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-177)
 
-Источник: [lmx_cephes.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-45) · [Адаптер LMX: math.lm2:886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-886) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-45) · [LMX adapter: math.lm2:886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-886) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1170,7 +1170,7 @@ math\cephes\cmul(input_a input_b input_c)
 
 **Реализация C:** [cmplx.c:132 (cmul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-132)
 
-Источник: [lmx_cephes.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-46) · [Адаптер LMX: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-145)
+Источник: [lmx_cephes.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-46) · [LMX adapter: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-145)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1198,7 +1198,7 @@ math\cephes\cneg(input_a)
 
 **Реализация C:** [cmplx.c:192 (cneg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-192)
 
-Источник: [lmx_cephes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-47) · [Адаптер LMX: math.lm2:906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-906) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-47) · [LMX adapter: math.lm2:906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-906) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1228,7 +1228,7 @@ math\cephes\cos(input_x)
 
 **Реализация C:** [sin.c:297 (cos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-297)
 
-Источник: [lmx_cephes.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-48) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-48) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1273,7 +1273,7 @@ GroundDistance:
 
 **Реализация C:** [sindg.c:251 (cosdg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=ru#line-251)
 
-Источник: [lmx_cephes.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-49) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-49) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1303,7 +1303,7 @@ math\cephes\cosh(input_x)
 
 **Реализация C:** [cosh.c:58 (cosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcosh.c&lang=ru#line-58)
 
-Источник: [lmx_cephes.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-50) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-50) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1333,7 +1333,7 @@ math\cephes\cosm1(input_x)
 
 **Реализация C:** [unity.c:128 (cosm1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-128)
 
-Источник: [lmx_cephes.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-51) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-51) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1363,7 +1363,7 @@ math\cephes\cot(input_x)
 
 **Реализация C:** [tan.c:219 (cot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-219)
 
-Источник: [lmx_cephes.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-52) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-52) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1393,7 +1393,7 @@ math\cephes\cotdg(input_x)
 
 **Реализация C:** [tandg.c:171 (cotdg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=ru#line-171)
 
-Источник: [lmx_cephes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-53) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-53) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1423,7 +1423,7 @@ math\cephes\cpow(input_a input_z input_w)
 
 **Реализация C:** [clog.c:1018 (cpow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-1018)
 
-Источник: [lmx_cephes.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-54) · [Адаптер LMX: math.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-945) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-54) · [LMX adapter: math.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-945) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1452,7 +1452,7 @@ math\cephes\csin(input_z input_w)
 
 **Реализация C:** [clog.c:187 (csin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-187)
 
-Источник: [lmx_cephes.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-55) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-55) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1481,7 +1481,7 @@ math\cephes\csinh(input_z input_w)
 
 **Реализация C:** [clog.c:765 (csinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-765)
 
-Источник: [lmx_cephes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-56) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-56) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1510,7 +1510,7 @@ math\cephes\csqrt(input_z input_w)
 
 **Реализация C:** [cmplx.c:390 (csqrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-390)
 
-Источник: [lmx_cephes.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-57) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-57) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1540,7 +1540,7 @@ math\cephes\csub(input_a input_b input_c)
 
 **Реализация C:** [cmplx.c:121 (csub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-121)
 
-Источник: [lmx_cephes.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-58) · [Адаптер LMX: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-121)
+Источник: [lmx_cephes.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-58) · [LMX adapter: math.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-914) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127) · [cmplx.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-121)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1569,7 +1569,7 @@ math\cephes\ctan(input_z input_w)
 
 **Реализация C:** [clog.c:304 (ctan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-304)
 
-Источник: [lmx_cephes.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-59) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-59) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1598,7 +1598,7 @@ math\cephes\ctanh(input_z input_w)
 
 **Реализация C:** [clog.c:929 (ctanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=ru#line-929)
 
-Источник: [lmx_cephes.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-60) · [Адаптер LMX: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-60) · [LMX adapter: math.lm2:964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-964) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1628,7 +1628,7 @@ math\cephes\drand(input_a)
 
 **Реализация C:** [drand.c:106 (drand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fdrand.c&lang=ru#line-106)
 
-Источник: [lmx_cephes.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-61) · [Адаптер LMX: math.lm2:896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-896) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-61) · [LMX adapter: math.lm2:896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-896) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1666,7 +1666,7 @@ math\cephes\erf(input_x)
 
 **Реализация C:** [ndtr.c:513 (erf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-513)
 
-Источник: [lmx_cephes.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-62) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-62) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1696,7 +1696,7 @@ math\cephes\erfc(input_a)
 
 **Реализация C:** [ndtr.c:435 (erfc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-435)
 
-Источник: [lmx_cephes.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-63) · [Адаптер LMX: math.lm2:26](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-63) · [LMX adapter: math.lm2:26](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1726,7 +1726,7 @@ math\cephes\exp(input_x)
 
 **Реализация C:** [exp.c:154 (exp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp.c&lang=ru#line-154)
 
-Источник: [lmx_cephes.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-64) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-64) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1771,7 +1771,7 @@ KilometreInMetres:
 
 **Реализация C:** [exp10.c:173 (exp10)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp10.c&lang=ru#line-173)
 
-Источник: [lmx_cephes.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-65) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-65) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1816,7 +1816,7 @@ ColorCount:
 
 **Реализация C:** [exp2.c:137 (exp2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp2.c&lang=ru#line-137)
 
-Источник: [lmx_cephes.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-66) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-66) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1846,7 +1846,7 @@ math\cephes\expm1(input_x)
 
 **Реализация C:** [unity.c:89 (expm1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-89)
 
-Источник: [lmx_cephes.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-67) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-67) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -1877,7 +1877,7 @@ math\cephes\expx2(input_x input_sign)
 
 **Реализация C:** [expx2.c:61 (expx2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fexpx2.c&lang=ru#line-61)
 
-Источник: [lmx_cephes.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-68) · [Адаптер LMX: math.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-615) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-68) · [LMX adapter: math.lm2:615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-615) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1907,7 +1907,7 @@ math\cephes\fabs(input_x)
 
 **Реализация C:** [fabs.c:32 (fabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffabs.c&lang=ru#line-32)
 
-Источник: [lmx_cephes.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-69) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-69) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1939,7 +1939,7 @@ math\cephes\fdtr(input_ia input_ib input_x)
 
 **Реализация C:** [fdtr.c:190 (fdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-190)
 
-Источник: [lmx_cephes.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-790) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-70) · [LMX adapter: math.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-790) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -1971,7 +1971,7 @@ math\cephes\fdtrc(input_ia input_ib input_x)
 
 **Реализация C:** [fdtr.c:171 (fdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-171)
 
-Источник: [lmx_cephes.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-71) · [Адаптер LMX: math.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-790) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-71) · [LMX adapter: math.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-790) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2003,7 +2003,7 @@ math\cephes\fdtri(input_ia input_ib input_y)
 
 **Реализация C:** [fdtr.c:209 (fdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=ru#line-209)
 
-Источник: [lmx_cephes.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-809) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-72) · [LMX adapter: math.lm2:809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-809) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2033,7 +2033,7 @@ math\cephes\floor(input_x)
 
 **Реализация C:** [floor.c:166 (floor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-166)
 
-Источник: [lmx_cephes.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-73) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-73) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -2064,7 +2064,7 @@ math\cephes\frexp(input_x input_pw2)
 
 **Реализация C:** [floor.c:252 (frexp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-252)
 
-Источник: [lmx_cephes.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-74) · [Адаптер LMX: math.lm2:676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-676) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-74) · [LMX adapter: math.lm2:676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-676) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -2109,7 +2109,7 @@ Permutations:
 
 **Реализация C:** [gamma.c:324 (gamma)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=ru#line-324)
 
-Источник: [lmx_cephes.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-75) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-75) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2166,7 +2166,7 @@ math\cephes\gdtr(input_a input_b input_x)
 
 **Реализация C:** [gdtr.c:106 (gdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-106)
 
-Источник: [lmx_cephes.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-76) · [Адаптер LMX: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-76) · [LMX adapter: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2198,7 +2198,7 @@ math\cephes\gdtrc(input_a input_b input_x)
 
 **Реализация C:** [gdtr.c:120 (gdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=ru#line-120)
 
-Источник: [lmx_cephes.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-77) · [Адаптер LMX: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-77) · [LMX adapter: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2232,7 +2232,7 @@ math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
 
 **Реализация C:** [hyperg.c:288 (hyp2f0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-288)
 
-Источник: [lmx_cephes.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-78) · [Адаптер LMX: math.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-573) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-78) · [LMX adapter: math.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-573) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2265,7 +2265,7 @@ math\cephes\hyp2f1(input_a input_b input_c input_x)
 
 **Реализация C:** [hyp2f1.c:111 (hyp2f1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyp2f1.c&lang=ru#line-111)
 
-Источник: [lmx_cephes.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-79) · [Адаптер LMX: math.lm2:88](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-88) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-79) · [LMX adapter: math.lm2:88](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-88) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2297,7 +2297,7 @@ math\cephes\hyperg(input_a input_b input_x)
 
 **Реализация C:** [hyperg.c:87 (hyperg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=ru#line-87)
 
-Источник: [lmx_cephes.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-80) · [Адаптер LMX: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-80) · [LMX adapter: math.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-103) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2343,7 +2343,7 @@ ScreenDiagonal:
 
 **Реализация C:** [cmplx.c:453 (hypot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=ru#line-453)
 
-Источник: [lmx_cephes.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-81) · [Адаптер LMX: math.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-498) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-81) · [LMX adapter: math.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-498) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2373,7 +2373,7 @@ math\cephes\i0(input_x)
 
 **Реализация C:** [i0.c:362 (i0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-362)
 
-Источник: [lmx_cephes.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-82) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-82) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2403,7 +2403,7 @@ math\cephes\i0e(input_x)
 
 **Реализация C:** [i0.c:382 (i0e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=ru#line-382)
 
-Источник: [lmx_cephes.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-83) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-83) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2433,7 +2433,7 @@ math\cephes\i1(input_x)
 
 **Реализация C:** [i1.c:362 (i1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-362)
 
-Источник: [lmx_cephes.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-84) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-84) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2463,7 +2463,7 @@ math\cephes\i1e(input_x)
 
 **Реализация C:** [i1.c:384 (i1e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=ru#line-384)
 
-Источник: [lmx_cephes.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-85) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-85) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2494,7 +2494,7 @@ math\cephes\igam(input_a input_x)
 
 **Реализация C:** [igam.c:176 (igam)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-176)
 
-Источник: [lmx_cephes.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-86) · [Адаптер LMX: math.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-137) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-86) · [LMX adapter: math.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-137) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2525,7 +2525,7 @@ math\cephes\igamc(input_a input_x)
 
 **Реализация C:** [igam.c:101 (igamc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=ru#line-101)
 
-Источник: [lmx_cephes.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-87) · [Адаптер LMX: math.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-137) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-87) · [LMX adapter: math.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-137) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2556,7 +2556,7 @@ math\cephes\igami(input_a input_y0)
 
 **Реализация C:** [igami.c:66 (igami)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figami.c&lang=ru#line-66)
 
-Источник: [lmx_cephes.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-88) · [Адаптер LMX: math.lm2:40](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-88) · [LMX adapter: math.lm2:40](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-40) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2588,7 +2588,7 @@ math\cephes\incbet(input_aa input_bb input_xx)
 
 **Реализация C:** [incbet.c:90 (incbet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbet.c&lang=ru#line-90)
 
-Источник: [lmx_cephes.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-89) · [Адаптер LMX: math.lm2:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-50) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-89) · [LMX adapter: math.lm2:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-50) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2620,7 +2620,7 @@ math\cephes\incbi(input_aa input_bb input_yy0)
 
 **Реализация C:** [incbi.c:62 (incbi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbi.c&lang=ru#line-62)
 
-Источник: [lmx_cephes.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-90) · [Адаптер LMX: math.lm2:61](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-61) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-90) · [LMX adapter: math.lm2:61](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-61) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2665,7 +2665,7 @@ ValidReading:
 
 **Реализация C:** [isnan.c:188 (isfinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-188)
 
-Источник: [lmx_cephes.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-91) · [Адаптер LMX: math.lm2:470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-91) · [LMX adapter: math.lm2:470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2695,7 +2695,7 @@ math\cephes\isnan(input_x)
 
 **Реализация C:** [isnan.c:119 (isnan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-119)
 
-Источник: [lmx_cephes.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-92) · [Адаптер LMX: math.lm2:470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-92) · [LMX adapter: math.lm2:470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2726,7 +2726,7 @@ math\cephes\iv(input_v input_x)
 
 **Реализация C:** [iv.c:68 (iv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fiv.c&lang=ru#line-68)
 
-Источник: [lmx_cephes.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-93) · [Адаптер LMX: math.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-93) · [LMX adapter: math.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2756,7 +2756,7 @@ math\cephes\j0(input_x)
 
 **Реализация C:** [j0.c:475 (j0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-475)
 
-Источник: [lmx_cephes.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-94) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-94) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2811,7 +2811,7 @@ math\cephes\j1(input_x)
 
 **Реализация C:** [j1.c:461 (j1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-461)
 
-Источник: [lmx_cephes.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-95) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-95) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2842,7 +2842,7 @@ math\cephes\jn(input_n input_x)
 
 **Реализация C:** [jn.c:58 (jn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjn.c&lang=ru#line-58)
 
-Источник: [lmx_cephes.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-96) · [Адаптер LMX: math.lm2:772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-772) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-96) · [LMX adapter: math.lm2:772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-772) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2873,7 +2873,7 @@ math\cephes\jv(input_n input_x)
 
 **Реализация C:** [jv.c:92 (jv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjv.c&lang=ru#line-92)
 
-Источник: [lmx_cephes.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-97) · [Адаптер LMX: math.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-190) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-97) · [LMX adapter: math.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-190) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2903,7 +2903,7 @@ math\cephes\k0(input_x)
 
 **Реализация C:** [k0.c:288 (k0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-288)
 
-Источник: [lmx_cephes.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-98) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-98) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2933,7 +2933,7 @@ math\cephes\k0e(input_x)
 
 **Реализация C:** [k0.c:313 (k0e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=ru#line-313)
 
-Источник: [lmx_cephes.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-99) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-99) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2963,7 +2963,7 @@ math\cephes\k1(input_x)
 
 **Реализация C:** [k1.c:291 (k1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-291)
 
-Источник: [lmx_cephes.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-100) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-100) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -2993,7 +2993,7 @@ math\cephes\k1e(input_x)
 
 **Реализация C:** [k1.c:316 (k1e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=ru#line-316)
 
-Источник: [lmx_cephes.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-101) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-101) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3024,7 +3024,7 @@ math\cephes\kn(input_nn input_x)
 
 **Реализация C:** [kn.c:94 (kn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fkn.c&lang=ru#line-94)
 
-Источник: [lmx_cephes.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-102) · [Адаптер LMX: math.lm2:750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-750) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-102) · [LMX adapter: math.lm2:750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-750) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3054,7 +3054,7 @@ math\cephes\kolmogi(input_p)
 
 **Реализация C:** [kolmogorov.c:160 (kolmogi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-160)
 
-Источник: [lmx_cephes.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-103) · [Адаптер LMX: math.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-200) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-103) · [LMX adapter: math.lm2:200](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-200) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3084,7 +3084,7 @@ math\cephes\kolmogorov(input_y)
 
 **Реализация C:** [kolmogorov.c:93 (kolmogorov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-93)
 
-Источник: [lmx_cephes.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-104) · [Адаптер LMX: math.lm2:514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-514) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-104) · [LMX adapter: math.lm2:514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-514) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3115,7 +3115,7 @@ math\cephes\lbeta(input_a input_b)
 
 **Реализация C:** [beta.c:140 (lbeta)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=ru#line-140)
 
-Источник: [lmx_cephes.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-105) · [Адаптер LMX: math.lm2:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-105) · [LMX adapter: math.lm2:72](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-72) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3162,7 +3162,7 @@ EnlargeFraction:
 
 **Реализация C:** [floor.c:359 (ldexp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=ru#line-359)
 
-Источник: [lmx_cephes.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-106) · [Адаптер LMX: math.lm2:603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-603) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-106) · [LMX adapter: math.lm2:603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-603) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -3192,7 +3192,7 @@ math\cephes\lgam(input_x)
 
 **Реализация C:** [gamma.c:577 (lgam)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=ru#line-577)
 
-Источник: [lmx_cephes.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-107) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-107) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3222,7 +3222,7 @@ math\cephes\log(input_x)
 
 **Реализация C:** [log.c:209 (log)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog.c&lang=ru#line-209)
 
-Источник: [lmx_cephes.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-108) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-108) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -3267,7 +3267,7 @@ ScaleOrders:
 
 **Реализация C:** [log10.c:157 (log10)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog10.c&lang=ru#line-157)
 
-Источник: [lmx_cephes.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-109) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-109) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -3297,7 +3297,7 @@ math\cephes\log1p(input_x)
 
 **Реализация C:** [unity.c:56 (log1p)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=ru#line-56)
 
-Источник: [lmx_cephes.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-110) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-110) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3368,7 +3368,7 @@ ChoiceBits:
 
 **Реализация C:** [log2.c:218 (log2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog2.c&lang=ru#line-218)
 
-Источник: [lmx_cephes.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-111) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-111) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -3410,7 +3410,7 @@ int: observed := math\cephes\mtherr(name code), matches := observed = expected
 
 **Реализация C:** [mtherr.c:77 (mtherr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fmtherr.c&lang=ru#line-77)
 
-Источник: [lmx_cephes.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-112) · [Адаптер LMX: math.lm2:874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-874) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-112) · [LMX adapter: math.lm2:874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-874) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3442,7 +3442,7 @@ math\cephes\nbdtr(input_k input_n input_p)
 
 **Реализация C:** [nbdtr.c:147 (nbdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-147)
 
-Источник: [lmx_cephes.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-113) · [Адаптер LMX: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-113) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3474,7 +3474,7 @@ math\cephes\nbdtrc(input_k input_n input_p)
 
 **Реализация C:** [nbdtr.c:125 (nbdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-125)
 
-Источник: [lmx_cephes.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-114) · [Адаптер LMX: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-114) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3506,7 +3506,7 @@ math\cephes\nbdtri(input_k input_n input_p)
 
 **Реализация C:** [nbdtr.c:168 (nbdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=ru#line-168)
 
-Источник: [lmx_cephes.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-115) · [Адаптер LMX: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-115) · [LMX adapter: math.lm2:821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-821) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3551,7 +3551,7 @@ BelowAverage:
 
 **Реализация C:** [ndtr.c:404 (ndtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=ru#line-404)
 
-Источник: [lmx_cephes.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-116) · [Адаптер LMX: math.lm2:26](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-116) · [LMX adapter: math.lm2:26](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3620,7 +3620,7 @@ MedianPosition:
 
 **Реализация C:** [ndtri.c:372 (ndtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtri.c&lang=ru#line-372)
 
-Источник: [lmx_cephes.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-117) · [Адаптер LMX: math.lm2:523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-523) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-117) · [LMX adapter: math.lm2:523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-523) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3679,7 +3679,7 @@ math\cephes\onef2(input_a input_b input_c input_x input_err)
 
 **Реализация C:** [struve.c:60 (onef2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-60)
 
-Источник: [lmx_cephes.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-118) · [Адаптер LMX: math.lm2:543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-543) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-118) · [LMX adapter: math.lm2:543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-543) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3724,7 +3724,7 @@ value :double math\cephes\p1evl(x coefficients degree)
 
 **Реализация C:** [polevl.c:79 (p1evl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=ru#line-79)
 
-Источник: [lmx_cephes.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-119) · [Адаптер LMX: math.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-640) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-119) · [LMX adapter: math.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-640) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3755,7 +3755,7 @@ math\cephes\pdtr(input_k input_m)
 
 **Реализация C:** [pdtr.c:154 (pdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-154)
 
-Источник: [lmx_cephes.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-120) · [Адаптер LMX: math.lm2:689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-689) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-120) · [LMX adapter: math.lm2:689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-689) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3786,7 +3786,7 @@ math\cephes\pdtrc(input_k input_m)
 
 **Реализация C:** [pdtr.c:137 (pdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-137)
 
-Источник: [lmx_cephes.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-121) · [Адаптер LMX: math.lm2:689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-689) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-121) · [LMX adapter: math.lm2:689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-689) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3842,7 +3842,7 @@ math\cephes\pdtri(input_k input_y)
 
 **Реализация C:** [pdtr.c:170 (pdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=ru#line-170)
 
-Источник: [lmx_cephes.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-122) · [Адаптер LMX: math.lm2:728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-728) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-122) · [LMX adapter: math.lm2:728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-728) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3874,7 +3874,7 @@ math\cephes\polevl(input_x input_coef input_N)
 
 **Реализация C:** [polevl.c:53 (polevl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=ru#line-53)
 
-Источник: [lmx_cephes.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-123) · [Адаптер LMX: math.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-640) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-123) · [LMX adapter: math.lm2:640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-640) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -3928,7 +3928,7 @@ math\cephes\pow(input_x input_y)
 
 **Реализация C:** [pow.c:366 (pow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpow.c&lang=ru#line-366)
 
-Источник: [lmx_cephes.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-124) · [Адаптер LMX: math.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-498) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-124) · [LMX adapter: math.lm2:498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-498) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -3975,7 +3975,7 @@ GridCells:
 
 **Реализация C:** [powi.c:57 (powi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpowi.c&lang=ru#line-57)
 
-Источник: [lmx_cephes.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-125) · [Адаптер LMX: math.lm2:592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-592) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-125) · [LMX adapter: math.lm2:592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-592) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -4005,7 +4005,7 @@ math\cephes\psi(input_x)
 
 **Реализация C:** [psi.c:122 (psi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fpsi.c&lang=ru#line-122)
 
-Источник: [lmx_cephes.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-126) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-126) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4055,7 +4055,7 @@ QuarterTurn:
 
 **Реализация C:** [sin.c:382 (radian)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-382)
 
-Источник: [lmx_cephes.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-127) · [Адаптер LMX: math.lm2:179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-179) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-127) · [LMX adapter: math.lm2:179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-179) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4085,7 +4085,7 @@ math\cephes\round(input_x)
 
 **Реализация C:** [round.c:42 (round)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fround.c&lang=ru#line-42)
 
-Источник: [lmx_cephes.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-128) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-128) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../../../../html/read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
@@ -4115,7 +4115,7 @@ math\cephes\signbit(input_x)
 
 **Реализация C:** [isnan.c:78 (signbit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=ru#line-78)
 
-Источник: [lmx_cephes.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-129) · [Адаптер LMX: math.lm2:470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-129) · [LMX adapter: math.lm2:470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-470) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4145,7 +4145,7 @@ math\cephes\sin(input_x)
 
 **Реализация C:** [sin.c:217 (sin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=ru#line-217)
 
-Источник: [lmx_cephes.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-130) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-130) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -4190,7 +4190,7 @@ LadderHeight:
 
 **Реализация C:** [sindg.c:186 (sindg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsindg.c&lang=ru#line-186)
 
-Источник: [lmx_cephes.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-131) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-131) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4220,7 +4220,7 @@ math\cephes\sinh(input_x)
 
 **Реализация C:** [sinh.c:111 (sinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsinh.c&lang=ru#line-111)
 
-Источник: [lmx_cephes.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-132) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-132) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -4251,7 +4251,7 @@ math\cephes\smirnov(input_n input_e)
 
 **Реализация C:** [kolmogorov.c:41 (smirnov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-41)
 
-Источник: [lmx_cephes.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-133) · [Адаптер LMX: math.lm2:739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-739) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-133) · [LMX adapter: math.lm2:739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-739) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4282,7 +4282,7 @@ math\cephes\smirnovi(input_n input_p)
 
 **Реализация C:** [kolmogorov.c:118 (smirnovi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=ru#line-118)
 
-Источник: [lmx_cephes.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-134) · [Адаптер LMX: math.lm2:761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-761) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-134) · [LMX adapter: math.lm2:761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-761) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4327,7 +4327,7 @@ SquareSide:
 
 **Реализация C:** [sqrt.c:57 (sqrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsqrt.c&lang=ru#line-57)
 
-Источник: [lmx_cephes.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-135) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-135) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -4358,7 +4358,7 @@ math\cephes\stdtr(input_k input_t)
 
 **Реализация C:** [stdtr.c:100 (stdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-100)
 
-Источник: [lmx_cephes.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-136) · [Адаптер LMX: math.lm2:717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-717) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-136) · [LMX adapter: math.lm2:717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-717) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4389,7 +4389,7 @@ math\cephes\stdtri(input_k input_p)
 
 **Реализация C:** [stdtr.c:187 (stdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=ru#line-187)
 
-Источник: [lmx_cephes.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-137) · [Адаптер LMX: math.lm2:706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-706) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-137) · [LMX adapter: math.lm2:706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-706) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4431,7 +4431,7 @@ double: observed := math\cephes\struve(v x), difference := observed - reference
 
 **Реализация C:** [struve.c:217 (struve)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-217)
 
-Источник: [lmx_cephes.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-138) · [Адаптер LMX: math.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-138) · [LMX adapter: math.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4461,7 +4461,7 @@ math\cephes\tan(input_x)
 
 **Реализация C:** [tan.c:199 (tan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=ru#line-199)
 
-Источник: [lmx_cephes.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-139) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-139) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -4506,7 +4506,7 @@ RampRise:
 
 **Реализация C:** [tandg.c:163 (tandg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=ru#line-163)
 
-Источник: [lmx_cephes.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-140) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-140) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4536,7 +4536,7 @@ math\cephes\tanh(input_x)
 
 **Реализация C:** [tanh.c:107 (tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftanh.c&lang=ru#line-107)
 
-Источник: [lmx_cephes.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-141) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-141) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Как elementary functions связывают рост, масштаб и углы](../../../../html/read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
@@ -4570,7 +4570,7 @@ math\cephes\threef0(input_a input_b input_c input_x input_err)
 
 **Реализация C:** [struve.c:129 (threef0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-129)
 
-Источник: [lmx_cephes.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-142) · [Адаптер LMX: math.lm2:543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-543) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-142) · [LMX adapter: math.lm2:543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-543) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4600,7 +4600,7 @@ math\cephes\y0(input_x)
 
 **Реализация C:** [j0.c:518 (y0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=ru#line-518)
 
-Источник: [lmx_cephes.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-143) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-143) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4630,7 +4630,7 @@ math\cephes\y1(input_x)
 
 **Реализация C:** [j1.c:490 (y1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=ru#line-490)
 
-Источник: [lmx_cephes.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-144) · [Адаптер LMX: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-144) · [LMX adapter: math.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-231) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4661,7 +4661,7 @@ math\cephes\yn(input_n input_x)
 
 **Реализация C:** [yn.c:65 (yn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fyn.c&lang=ru#line-65)
 
-Источник: [lmx_cephes.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-145) · [Адаптер LMX: math.lm2:772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-772) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-145) · [LMX adapter: math.lm2:772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-772) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
@@ -4692,6 +4692,6 @@ math\cephes\yv(input_v input_x)
 
 **Реализация C:** [struve.c:280 (yv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=ru#line-280)
 
-Источник: [lmx_cephes.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-146) · [Адаптер LMX: math.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
+Источник: [lmx_cephes.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_cephes.h&lang=ru#line-146) · [LMX adapter: math.lm2:209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-209) · [Scientific.cmake:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/cmake/Scientific.cmake#L127)
 
 [По теме: Зачем нужны special functions и где они возникают](../../../../html/read.html?doc=html/reading/special-functions.ru.md&lang=ru)

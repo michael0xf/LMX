@@ -4,13 +4,13 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `document\table`.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L104075) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L104075) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Содержание
 
@@ -64,7 +64,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2842)
 
-  Источник: [H5TB.c:2830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2830) · [H5TBpublic.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-723) · [Адаптер LMX: document.lm2:104289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104289)
+  Источник: [H5TB.c:2830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2830) · [H5TBpublic.h:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-723) · [LMX adapter: document.lm2:104289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104289)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca358577df2c63d6).
 
@@ -114,7 +114,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:2820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2820)
 
-  Источник: [H5TB.c:2808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2808) · [H5TBpublic.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-705) · [Адаптер LMX: document.lm2:104569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104569)
+  Источник: [H5TB.c:2808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2808) · [H5TBpublic.h:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-705) · [LMX adapter: document.lm2:104569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104569)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_922e0df6f22b67f8).
 
@@ -156,7 +156,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2362)
 
-  Источник: [H5TB.c:2350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2350) · [H5TBpublic.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-676) · [Адаптер LMX: document.lm2:104164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104164)
+  Источник: [H5TB.c:2350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2350) · [H5TBpublic.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-676) · [LMX adapter: document.lm2:104164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b5aebd550a1f3dde).
 
@@ -194,7 +194,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2989)
 
-  Источник: [H5TB.c:2977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2977) · [H5TBpublic.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-493) · [Адаптер LMX: document.lm2:104137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104137)
+  Источник: [H5TB.c:2977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2977) · [H5TBpublic.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-493) · [LMX adapter: document.lm2:104137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e449f75908d025a9).
 
@@ -232,7 +232,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:2908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2908)
 
-  Источник: [H5TB.c:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2896) · [H5TBpublic.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-472) · [Адаптер LMX: document.lm2:104525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104525)
+  Источник: [H5TB.c:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2896) · [H5TBpublic.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-472) · [LMX adapter: document.lm2:104525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c9e6b3eaf3ba7654).
 
@@ -274,7 +274,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1940)
 
-  Источник: [H5TB.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1928) · [H5TBpublic.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-647) · [Адаптер LMX: document.lm2:104183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104183)
+  Источник: [H5TB.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1928) · [H5TBpublic.h:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-647) · [LMX adapter: document.lm2:104183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104183)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_62b79a00ec5250d1).
 
@@ -314,7 +314,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1005)
 
-  Источник: [H5TB.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-993) · [H5TBpublic.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-392) · [Адаптер LMX: document.lm2:104311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104311)
+  Источник: [H5TB.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-993) · [H5TBpublic.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-392) · [LMX adapter: document.lm2:104311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6aaf18747b6e8cbf).
 
@@ -354,7 +354,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-852)
 
-  Источник: [H5TB.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-840) · [H5TBpublic.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-358) · [Адаптер LMX: document.lm2:104209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104209)
+  Источник: [H5TB.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-840) · [H5TBpublic.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-358) · [LMX adapter: document.lm2:104209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104209)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e8fd141e0202b2ae).
 
@@ -394,7 +394,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-790)
 
-  Источник: [H5TB.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-778) · [H5TBpublic.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-431) · [Адаптер LMX: document.lm2:104471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104471)
+  Источник: [H5TB.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-778) · [H5TBpublic.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-431) · [LMX adapter: document.lm2:104471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_62bcf05ec8209220).
 
@@ -434,7 +434,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-721)
 
-  Источник: [H5TB.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-709) · [H5TBpublic.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-327) · [Адаптер LMX: document.lm2:104544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104544)
+  Источник: [H5TB.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-709) · [H5TBpublic.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-327) · [LMX adapter: document.lm2:104544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104544)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d9610425e9a03995).
 
@@ -498,7 +498,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-313)
 
-  Источник: [H5TB.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-301) · [H5TBpublic.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-213) · [Адаптер LMX: document.lm2:104418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104418)
+  Источник: [H5TB.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-301) · [H5TBpublic.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-213) · [LMX adapter: document.lm2:104418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9075c7fb5f39c955).
 
@@ -538,7 +538,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-560)
 
-  Источник: [H5TB.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-548) · [H5TBpublic.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-281) · [Адаптер LMX: document.lm2:104342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104342)
+  Источник: [H5TB.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-548) · [H5TBpublic.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-281) · [LMX adapter: document.lm2:104342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104342)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e313e7de1973f7b3).
 
@@ -578,7 +578,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-401)
 
-  Источник: [H5TB.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-389) · [H5TBpublic.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-246) · [Адаптер LMX: document.lm2:104237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104237)
+  Источник: [H5TB.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-389) · [H5TBpublic.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-246) · [LMX adapter: document.lm2:104237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104237)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_83cc1476aa59ffaf).
 
@@ -628,7 +628,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1463)
 
-  Источник: [H5TB.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1451) · [H5TBpublic.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-590) · [Адаптер LMX: document.lm2:104394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104394)
+  Источник: [H5TB.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1451) · [H5TBpublic.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-590) · [LMX adapter: document.lm2:104394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4e8afa64ba4396b9).
 
@@ -668,7 +668,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-252)
 
-  Источник: [H5TB.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-240) · [H5TBpublic.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:104498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104498)
+  Источник: [H5TB.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-240) · [H5TBpublic.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-181) · [LMX adapter: document.lm2:104498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_62f4506d51860708).
 
@@ -706,7 +706,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1588)
 
-  Источник: [H5TB.c:1576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1576) · [H5TBpublic.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-617) · [Адаптер LMX: document.lm2:104266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104266)
+  Источник: [H5TB.c:1576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1576) · [H5TBpublic.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-617) · [LMX adapter: document.lm2:104266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104266)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_075453d797ecb596).
 
@@ -754,7 +754,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1157)
 
-  Источник: [H5TB.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1147) · [H5TBpublic.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-536) · [Адаптер LMX: document.lm2:104374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104374)
+  Источник: [H5TB.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1147) · [H5TBpublic.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-536) · [LMX adapter: document.lm2:104374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_14386abbf30561c6).
 
@@ -794,7 +794,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:1315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1315)
 
-  Источник: [H5TB.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1303) · [H5TBpublic.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-557) · [Адаптер LMX: document.lm2:104446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104446)
+  Источник: [H5TB.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1303) · [H5TBpublic.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-557) · [LMX adapter: document.lm2:104446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_22f3e9d5099115f0).
 
@@ -831,7 +831,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   **Реализация C:** [H5TB.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-47)
 
-  Источник: [H5TB.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-38) · [H5TBpublic.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-130) · [Адаптер LMX: document.lm2:104099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104099)
+  Источник: [H5TB.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-38) · [H5TBpublic.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TBpublic.h&lang=ru#line-130) · [LMX adapter: document.lm2:104099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-104099)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_30f69b296f4d21c5).
 

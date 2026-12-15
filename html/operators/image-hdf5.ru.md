@@ -4,13 +4,13 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `image\hdf5`.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L63828) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L63828) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 ## Содержание
 
@@ -61,7 +61,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-200)
 
-  Источник: [H5IM.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-186) · [H5IMpublic.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:64011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64011)
+  Источник: [H5IM.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-186) · [H5IMpublic.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-164) · [LMX adapter: image.lm2:64011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64011)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c6f8c147afed5cdb).
 
@@ -112,7 +112,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1078)
 
-  Источник: [H5IM.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1064) · [H5IMpublic.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-331) · [Адаптер LMX: image.lm2:63842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63842)
+  Источник: [H5IM.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1064) · [H5IMpublic.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-331) · [LMX adapter: image.lm2:63842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63842)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_93f9ecfbec992cf9).
 
@@ -159,7 +159,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-80)
 
-  Источник: [H5IM.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-62) · [H5IMpublic.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-124) · [Адаптер LMX: image.lm2:63901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63901)
+  Источник: [H5IM.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-62) · [H5IMpublic.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-124) · [LMX adapter: image.lm2:63901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63901)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0ade78b2fc615dd0).
 
@@ -198,7 +198,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-30)
 
-  Источник: [H5IM.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-16) · [H5IMpublic.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-97) · [Адаптер LMX: image.lm2:63927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63927)
+  Источник: [H5IM.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-16) · [H5IMpublic.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-97) · [LMX adapter: image.lm2:63927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e7e8d2ae6af030b7).
 
@@ -237,7 +237,7 @@ HDF5 хранит изображение как dataset с соглашения�
 
   **Реализация C:** [H5IM.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-362)
 
-  Источник: [H5IM.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-348) · [H5IMpublic.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-189) · [Адаптер LMX: image.lm2:64053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64053)
+  Источник: [H5IM.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-348) · [H5IMpublic.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-189) · [LMX adapter: image.lm2:64053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64053)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_441d85ed98a0c408).
 
@@ -296,7 +296,7 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-704)
 
-  Источник: [H5IM.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-691) · [H5IMpublic.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-270) · [Адаптер LMX: image.lm2:64035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64035)
+  Источник: [H5IM.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-691) · [H5IMpublic.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-270) · [LMX adapter: image.lm2:64035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64035)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_82be4e1d59d7de7a).
 
@@ -335,7 +335,7 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-887)
 
-  Источник: [H5IM.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-873) · [H5IMpublic.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-309) · [Адаптер LMX: image.lm2:63970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63970)
+  Источник: [H5IM.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-873) · [H5IMpublic.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-309) · [LMX adapter: image.lm2:63970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63970)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_33ab86ca06620dbb).
 
@@ -374,7 +374,7 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-784)
 
-  Источник: [H5IM.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-770) · [H5IMpublic.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-288) · [Адаптер LMX: image.lm2:63949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63949)
+  Источник: [H5IM.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-770) · [H5IMpublic.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-288) · [LMX adapter: image.lm2:63949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63949)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_60999b6b8980e7b8).
 
@@ -413,7 +413,7 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1097)
 
-  Источник: [H5IM.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1083) · [H5IMpublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-350) · [Адаптер LMX: image.lm2:63842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63842)
+  Источник: [H5IM.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1083) · [H5IMpublic.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-350) · [LMX adapter: image.lm2:63842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63842)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8a10d797a735c6e4).
 
@@ -454,7 +454,7 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-453)
 
-  Источник: [H5IM.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-435) · [H5IMpublic.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-231) · [Адаптер LMX: image.lm2:63870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63870)
+  Источник: [H5IM.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-435) · [H5IMpublic.h:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-231) · [LMX adapter: image.lm2:63870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63870)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2e0dcca600760f4b).
 
@@ -493,7 +493,7 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-403)
 
-  Источник: [H5IM.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-389) · [H5IMpublic.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-208) · [Адаптер LMX: image.lm2:63990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63990)
+  Источник: [H5IM.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-389) · [H5IMpublic.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-208) · [LMX adapter: image.lm2:63990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63990)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9e808d7952fd6799).
 
@@ -544,7 +544,7 @@ IndexedImage:
 
   **Реализация C:** [H5IM.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-614)
 
-  Источник: [H5IM.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-600) · [H5IMpublic.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-252) · [Адаптер LMX: image.lm2:63870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63870)
+  Источник: [H5IM.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-600) · [H5IMpublic.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IMpublic.h&lang=ru#line-252) · [LMX adapter: image.lm2:63870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-63870)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0a3a5a9b334a19e2).
 

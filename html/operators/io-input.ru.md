@@ -4,15 +4,15 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `io\input`.
 
 События сообщают об изменениях ввода, а запрос состояния возвращает текущее положение, кнопку или ось. Выберите устройство, обработайте события и используйте его шкалы и идентификаторы; gamepad предоставляет стандартную раскладку поверх конкретного joystick.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/io.lm2#L409) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
+| SDL 3 | [Справка](../../docs/core_catalog/bindings/platform_extra_sdl3.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/io.lm2#L409) | Платформенные службы, ввод, звук, графика и переносимые операции стандартной библиотеки. |
 
 ## Содержание
 
@@ -74,7 +74,7 @@ Window — окно, в котором очищается ещё не завер
 
   **Реализация C:** [SDL_video.c:5913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5913)
 
-  Источник: [SDL_keyboard.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-520) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-534) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
+  Источник: [SDL_keyboard.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-520) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-534) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6dbbc8528d27c9c3).
 
@@ -115,7 +115,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1163)
 
-  Источник: [SDL_keyboard.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-342) · [Адаптер LMX: io.lm2:1376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1376) · [SDL_keyboard.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-357) · [Адаптер LMX: io.lm2:1376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1376)
+  Источник: [SDL_keyboard.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-342) · [LMX adapter: io.lm2:1376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1376) · [SDL_keyboard.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-357) · [LMX adapter: io.lm2:1376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1376)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb789bddde65498a).
 
@@ -166,7 +166,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1105)
 
-  Источник: [SDL_keyboard.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-322) · [Адаптер LMX: io.lm2:1208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1208) · [SDL_keyboard.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-340) · [Адаптер LMX: io.lm2:1208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1208)
+  Источник: [SDL_keyboard.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-322) · [LMX adapter: io.lm2:1208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1208) · [SDL_keyboard.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-340) · [LMX adapter: io.lm2:1208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1208)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4e0b7d6bcd10dce3).
 
@@ -214,7 +214,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-491)
 
-  Источник: [SDL_keyboard.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-216) · [Адаптер LMX: io.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1598) · [SDL_keyboard.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-238) · [Адаптер LMX: io.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1598)
+  Источник: [SDL_keyboard.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-216) · [LMX adapter: io.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1598) · [SDL_keyboard.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-238) · [LMX adapter: io.lm2:1598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ac0a8507096d5ca).
 
@@ -245,7 +245,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-327)
 
-  Источник: [SDL_keyboard.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-117) · [Адаптер LMX: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2726) · [SDL_keyboard.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-126) · [Адаптер LMX: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2726)
+  Источник: [SDL_keyboard.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-117) · [LMX adapter: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2726) · [SDL_keyboard.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-126) · [LMX adapter: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2726)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_72b07aac0378632b).
 
@@ -280,7 +280,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-201)
 
-  Источник: [SDL_keyboard.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-100) · [Адаптер LMX: io.lm2:1196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1196) · [SDL_keyboard.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-115) · [Адаптер LMX: io.lm2:1196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1196)
+  Источник: [SDL_keyboard.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-100) · [LMX adapter: io.lm2:1196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1196) · [SDL_keyboard.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-115) · [LMX adapter: io.lm2:1196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_360fe4cc7c93bdcc).
 
@@ -326,7 +326,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-935)
 
-  Источник: [SDL_keyboard.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-128) · [Адаптер LMX: io.lm2:3519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3519) · [SDL_keyboard.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-166) · [Адаптер LMX: io.lm2:3519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3519)
+  Источник: [SDL_keyboard.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-128) · [LMX adapter: io.lm2:3519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3519) · [SDL_keyboard.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-166) · [LMX adapter: io.lm2:3519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8358dbf09a9888e).
 
@@ -362,7 +362,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-177)
 
-  Источник: [SDL_keyboard.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-77) · [Адаптер LMX: io.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3471) · [SDL_keyboard.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-98) · [Адаптер LMX: io.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3471)
+  Источник: [SDL_keyboard.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-77) · [LMX adapter: io.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3471) · [SDL_keyboard.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-98) · [LMX adapter: io.lm2:3471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df4ba46500c736ab).
 
@@ -398,7 +398,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-521)
 
-  Источник: [SDL_keyboard.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-240) · [Адаптер LMX: io.lm2:1568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1568) · [SDL_keyboard.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-259) · [Адаптер LMX: io.lm2:1568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1568)
+  Источник: [SDL_keyboard.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-240) · [LMX adapter: io.lm2:1568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1568) · [SDL_keyboard.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-259) · [LMX adapter: io.lm2:1568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1568)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a6f244090084ffa0).
 
@@ -433,7 +433,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1083)
 
-  Источник: [SDL_keyboard.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-305) · [Адаптер LMX: io.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1387) · [SDL_keyboard.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-320) · [Адаптер LMX: io.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1387)
+  Источник: [SDL_keyboard.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-305) · [LMX adapter: io.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1387) · [SDL_keyboard.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-320) · [LMX adapter: io.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1387)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6431c9f46da24435).
 
@@ -470,7 +470,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1066)
 
-  Источник: [SDL_keyboard.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-279) · [Адаптер LMX: io.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1255) · [SDL_keyboard.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-303) · [Адаптер LMX: io.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1255)
+  Источник: [SDL_keyboard.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-279) · [LMX adapter: io.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1255) · [SDL_keyboard.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-303) · [LMX adapter: io.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1255)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9505d0cd4f11c22).
 
@@ -505,7 +505,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5900)
 
-  Источник: [SDL_keyboard.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-559) · [Адаптер LMX: io.lm2:2506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2506) · [SDL_keyboard.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-578) · [Адаптер LMX: io.lm2:2506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2506)
+  Источник: [SDL_keyboard.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-559) · [LMX adapter: io.lm2:2506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2506) · [SDL_keyboard.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-578) · [LMX adapter: io.lm2:2506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2506)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_840d8d2c71697fc3).
 
@@ -552,7 +552,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-172)
 
-  Источник: [SDL_keyboard.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-64) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_keyboard.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-75) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_keyboard.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-64) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_keyboard.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-75) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f7a1620a0dc5748).
 
@@ -586,7 +586,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5923)
 
-  Источник: [SDL_keyboard.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-580) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_keyboard.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-593) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_keyboard.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-580) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_keyboard.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-593) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7072fcd51df93aaa).
 
@@ -619,7 +619,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-224)
 
-  Источник: [SDL_keyboard.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-168) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_keyboard.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-179) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
+  Источник: [SDL_keyboard.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-168) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_keyboard.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-179) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c77a6b81ccfa87d2).
 
@@ -652,7 +652,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5931)
 
-  Источник: [SDL_keyboard.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-595) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-607) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
+  Источник: [SDL_keyboard.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-595) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-607) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c0ecf0161fe6a269).
 
@@ -685,7 +685,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keymap.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1056)
 
-  Источник: [SDL_keyboard.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-261) · [Адаптер LMX: io.lm2:1614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1614) · [SDL_keyboard.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-277) · [Адаптер LMX: io.lm2:1614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1614)
+  Источник: [SDL_keyboard.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-261) · [LMX adapter: io.lm2:1614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1614) · [SDL_keyboard.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-277) · [LMX adapter: io.lm2:1614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a09aeab3a81af3c).
 
@@ -721,7 +721,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5880)
 
-  Источник: [SDL_keyboard.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-536) · [Адаптер LMX: io.lm2:2522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2522) · [SDL_keyboard.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-557) · [Адаптер LMX: io.lm2:2522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2522)
+  Источник: [SDL_keyboard.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-536) · [LMX adapter: io.lm2:2522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2522) · [SDL_keyboard.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-557) · [LMX adapter: io.lm2:2522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2522)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c8d853dc1163a97).
 
@@ -763,7 +763,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5805)
 
-  Источник: [SDL_keyboard.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-359) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-385) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
+  Источник: [SDL_keyboard.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-359) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-385) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bf5495e7317546e).
 
@@ -816,7 +816,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5810)
 
-  Источник: [SDL_keyboard.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-430) · [Адаптер LMX: io.lm2:2465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2465) · [SDL_keyboard.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-480) · [Адаптер LMX: io.lm2:2465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2465)
+  Источник: [SDL_keyboard.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-430) · [LMX adapter: io.lm2:2465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2465) · [SDL_keyboard.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-480) · [LMX adapter: io.lm2:2465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2465)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_918091dbb44f9e57).
 
@@ -851,7 +851,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5859)
 
-  Источник: [SDL_keyboard.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-502) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-518) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
+  Источник: [SDL_keyboard.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-502) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-518) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff9db53d69aa1e94).
 
@@ -884,7 +884,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_video.c:5852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5852)
 
-  Источник: [SDL_keyboard.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-488) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-500) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
+  Источник: [SDL_keyboard.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-488) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_keyboard.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-500) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bd121a7dbc5c20a7).
 
@@ -938,7 +938,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   **Реализация C:** [SDL_keyboard.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-945)
 
-  Источник: [SDL_keyboard.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-181) · [Адаптер LMX: io.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2602) · [SDL_keyboard.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-193) · [Адаптер LMX: io.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2602)
+  Источник: [SDL_keyboard.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-181) · [LMX adapter: io.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2602) · [SDL_keyboard.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-193) · [LMX adapter: io.lm2:2602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2602)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c4dd0821b877ea31).
 
@@ -992,7 +992,7 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
   **Реализация C:** [SDL_keyboard.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-952)
 
-  Источник: [SDL_keyboard.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-195) · [Адаптер LMX: io.lm2:1220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1220) · [SDL_keyboard.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-214) · [Адаптер LMX: io.lm2:1220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1220)
+  Источник: [SDL_keyboard.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-195) · [LMX adapter: io.lm2:1220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1220) · [SDL_keyboard.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_keyboard.h&lang=ru#line-214) · [LMX adapter: io.lm2:1220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae0437e300527836).
 
@@ -1051,7 +1051,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1482)
 
-  Источник: [SDL_mouse.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-492) · [Адаптер LMX: io.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2576) · [SDL_mouse.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-538) · [Адаптер LMX: io.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2576)
+  Источник: [SDL_mouse.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-492) · [LMX adapter: io.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2576) · [SDL_mouse.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-538) · [LMX adapter: io.lm2:2576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5b64df7b2c0c91f).
 
@@ -1085,7 +1085,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1951)
 
-  Источник: [SDL_mouse.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-792) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_mouse.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-805) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_mouse.h:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-792) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_mouse.h:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-805) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_97116dbd30d7627b).
 
@@ -1132,7 +1132,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-393)
 
-  Источник: [SDL_mouse.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-215) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_mouse.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-226) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_mouse.h:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-215) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_mouse.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-226) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bff44e04e67d691).
 
@@ -1166,7 +1166,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1940)
 
-  Источник: [SDL_mouse.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-777) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_mouse.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-790) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_mouse.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-777) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_mouse.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-790) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_51f0ab7c36d43939).
 
@@ -1200,7 +1200,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1924)
 
-  Источник: [SDL_mouse.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-762) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_mouse.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-775) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_mouse.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-762) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_mouse.h:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-775) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6fe18f9ca4658dcf).
 
@@ -1239,7 +1239,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1347)
 
-  Источник: [SDL_mouse.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-408) · [Адаптер LMX: io.lm2:1436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1436) · [SDL_mouse.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-430) · [Адаптер LMX: io.lm2:1436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1436)
+  Источник: [SDL_mouse.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-408) · [LMX adapter: io.lm2:1436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1436) · [SDL_mouse.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-430) · [LMX adapter: io.lm2:1436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1436)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c8ed05408431e634).
 
@@ -1274,7 +1274,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1339)
 
-  Источник: [SDL_mouse.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-384) · [Адаптер LMX: io.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2479) · [SDL_mouse.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-405) · [Адаптер LMX: io.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2479)
+  Источник: [SDL_mouse.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-384) · [LMX adapter: io.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2479) · [SDL_mouse.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-405) · [LMX adapter: io.lm2:2479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2479)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a101f5e59286f219).
 
@@ -1333,7 +1333,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1631)
 
-  Источник: [SDL_mouse.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-626) · [Адаптер LMX: io.lm2:1656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1656) · [SDL_mouse.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-672) · [Адаптер LMX: io.lm2:1656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1656)
+  Источник: [SDL_mouse.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-626) · [LMX adapter: io.lm2:1656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1656) · [SDL_mouse.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-672) · [LMX adapter: io.lm2:1656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1656)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cbc68503925a1364).
 
@@ -1375,7 +1375,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1735)
 
-  Источник: [SDL_mouse.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-590) · [Адаптер LMX: io.lm2:2450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2450) · [SDL_mouse.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-622) · [Адаптер LMX: io.lm2:2450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2450)
+  Источник: [SDL_mouse.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-590) · [LMX adapter: io.lm2:2450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2450) · [SDL_mouse.h:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-622) · [LMX adapter: io.lm2:2450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2450)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6af18f3e93d96b93).
 
@@ -1429,7 +1429,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1509)
 
-  Источник: [SDL_mouse.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-540) · [Адаптер LMX: io.lm2:2555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2555) · [SDL_mouse.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-585) · [Адаптер LMX: io.lm2:2555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2555)
+  Источник: [SDL_mouse.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-540) · [LMX adapter: io.lm2:2555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2555) · [SDL_mouse.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-585) · [LMX adapter: io.lm2:2555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2555)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9745ec2ea8f15b9a).
 
@@ -1474,7 +1474,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   **Реализация C:** [SDL_mouse.c:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1781)
 
-  Источник: [SDL_mouse.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-677) · [Адаптер LMX: io.lm2:1268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1268) · [SDL_mouse.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-690) · [Адаптер LMX: io.lm2:1268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1268)
+  Источник: [SDL_mouse.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-677) · [LMX adapter: io.lm2:1268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1268) · [SDL_mouse.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-690) · [LMX adapter: io.lm2:1268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1268)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_969d47d23db58ec1).
 
@@ -1530,7 +1530,7 @@ Cursor — созданный SDL-курсор, память которого о
 
   **Реализация C:** [SDL_mouse.c:1885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1885)
 
-  Источник: [SDL_mouse.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-743) · [Адаптер LMX: io.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2794) · [SDL_mouse.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-760) · [Адаптер LMX: io.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2794)
+  Источник: [SDL_mouse.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-743) · [LMX adapter: io.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2794) · [SDL_mouse.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-760) · [LMX adapter: io.lm2:2794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2794)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e61edc4629b4fbe4).
 
@@ -1577,7 +1577,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1865)
 
-  Источник: [SDL_mouse.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-712) · [Адаптер LMX: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2699) · [SDL_mouse.h:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-726) · [Адаптер LMX: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2699)
+  Источник: [SDL_mouse.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-712) · [LMX adapter: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2699) · [SDL_mouse.h:726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-726) · [LMX adapter: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2699)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f524abb6fc123315).
 
@@ -1610,7 +1610,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1875)
 
-  Источник: [SDL_mouse.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-728) · [Адаптер LMX: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2699) · [SDL_mouse.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-741) · [Адаптер LMX: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2699)
+  Источник: [SDL_mouse.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-728) · [LMX adapter: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2699) · [SDL_mouse.h:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-741) · [LMX adapter: io.lm2:2699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2699)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_541dcd8c2b6b9899).
 
@@ -1653,7 +1653,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1228)
 
-  Источник: [SDL_mouse.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-312) · [Адаптер LMX: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406) · [SDL_mouse.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-347) · [Адаптер LMX: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406)
+  Источник: [SDL_mouse.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-312) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406) · [SDL_mouse.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-347) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b3ba5e3dcfcea516).
 
@@ -1690,7 +1690,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-398)
 
-  Источник: [SDL_mouse.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-228) · [Адаптер LMX: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3483) · [SDL_mouse.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-249) · [Адаптер LMX: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3483)
+  Источник: [SDL_mouse.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-228) · [LMX adapter: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3483) · [SDL_mouse.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-249) · [LMX adapter: io.lm2:3483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3483)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9af0af1e71b0efb3).
 
@@ -1721,7 +1721,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-543)
 
-  Источник: [SDL_mouse.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-268) · [Адаптер LMX: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2726) · [SDL_mouse.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-277) · [Адаптер LMX: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2726)
+  Источник: [SDL_mouse.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-268) · [LMX adapter: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2726) · [SDL_mouse.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-277) · [LMX adapter: io.lm2:2726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2726)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17e6fd41e3e61288).
 
@@ -1763,7 +1763,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1200)
 
-  Источник: [SDL_mouse.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-279) · [Адаптер LMX: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406) · [SDL_mouse.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-310) · [Адаптер LMX: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406)
+  Источник: [SDL_mouse.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-279) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406) · [SDL_mouse.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-310) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5860432ed39cff35).
 
@@ -1805,7 +1805,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_mouse.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1213)
 
-  Источник: [SDL_mouse.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-349) · [Адаптер LMX: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406) · [SDL_mouse.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-382) · [Адаптер LMX: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406)
+  Источник: [SDL_mouse.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-349) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406) · [SDL_mouse.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-382) · [LMX adapter: io.lm2:3406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4287e808bf873bf0).
 
@@ -1852,7 +1852,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   **Реализация C:** [SDL_video.c:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-4165)
 
-  Источник: [SDL_mouse.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-478) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_mouse.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-490) · [Адаптер LMX: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
+  Источник: [SDL_mouse.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-478) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335) · [SDL_mouse.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-490) · [LMX adapter: io.lm2:3335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea8cb65139f5e9b1).
 
@@ -1905,7 +1905,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_mouse.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-422)
 
-  Источник: [SDL_mouse.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-251) · [Адаптер LMX: io.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1230) · [SDL_mouse.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-266) · [Адаптер LMX: io.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1230)
+  Источник: [SDL_mouse.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-251) · [LMX adapter: io.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1230) · [SDL_mouse.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-266) · [LMX adapter: io.lm2:1230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f79a00a7a5e2320).
 
@@ -1956,7 +1956,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_haptic.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-281)
 
-  Источник: [SDL_haptic.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1056) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_haptic.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1065) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_haptic.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1056) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_haptic.h:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1065) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cdba7ce382addab6).
 
@@ -1988,7 +1988,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_haptic.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-289)
 
-  Источник: [SDL_haptic.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1067) · [Адаптер LMX: io.lm2:2716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2716) · [SDL_haptic.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1078) · [Адаптер LMX: io.lm2:2716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2716)
+  Источник: [SDL_haptic.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1067) · [LMX adapter: io.lm2:2716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2716) · [SDL_haptic.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1078) · [LMX adapter: io.lm2:2716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2716)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_bb0ae4a57a276b22).
 
@@ -2049,7 +2049,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_mouse.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1829)
 
-  Источник: [SDL_mouse.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1825) · [SDL_mouse.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-692) · [Адаптер LMX: io.lm2:2783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2783)
+  Источник: [SDL_mouse.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1825) · [SDL_mouse.h:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-692) · [LMX adapter: io.lm2:2783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2783)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b18f37ac420274a8).
 
@@ -2083,7 +2083,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_mouse.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1189)
 
-  Источник: [SDL_mouse.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-432) · [Адаптер LMX: io.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1583) · [SDL_mouse.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-448) · [Адаптер LMX: io.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1583)
+  Источник: [SDL_mouse.h:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-432) · [LMX adapter: io.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1583) · [SDL_mouse.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-448) · [LMX adapter: io.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1583)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5958eb8d683252e0).
 
@@ -2122,7 +2122,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   **Реализация C:** [SDL_video.c:4134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-4134)
 
-  Источник: [SDL_mouse.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-450) · [Адаптер LMX: io.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2492) · [SDL_mouse.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-476) · [Адаптер LMX: io.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2492)
+  Источник: [SDL_mouse.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-450) · [LMX adapter: io.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2492) · [SDL_mouse.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_mouse.h&lang=ru#line-476) · [LMX adapter: io.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8b53cc282b2de6a2).
 
@@ -2194,7 +2194,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2727)
 
-  Источник: [SDL_gamepad.c:2724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2724) · [SDL_gamepad.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-306) · [Адаптер LMX: io.lm2:1364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1364)
+  Источник: [SDL_gamepad.c:2724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2724) · [SDL_gamepad.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-306) · [LMX adapter: io.lm2:1364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1364)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_83bde5aa130dcfb5).
 
@@ -2241,7 +2241,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2461)
 
-  Источник: [SDL_gamepad.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-389) · [Адаптер LMX: io.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1353) · [SDL_gamepad.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-421) · [Адаптер LMX: io.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1353)
+  Источник: [SDL_gamepad.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-389) · [LMX adapter: io.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1353) · [SDL_gamepad.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-421) · [LMX adapter: io.lm2:1353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1353)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3a79610f93b8f855).
 
@@ -2292,7 +2292,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2409)
 
-  Источник: [SDL_gamepad.c:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2406) · [SDL_gamepad.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-349) · [Адаптер LMX: io.lm2:2159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2159)
+  Источник: [SDL_gamepad.c:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2406) · [SDL_gamepad.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-349) · [LMX adapter: io.lm2:2159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_56e7fb9e58c47b1d).
 
@@ -2325,7 +2325,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4229)
 
-  Источник: [SDL_gamepad.c:4226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4226) · [SDL_gamepad.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1125) · [Адаптер LMX: io.lm2:1994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1994)
+  Источник: [SDL_gamepad.c:4226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4226) · [SDL_gamepad.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1125) · [LMX adapter: io.lm2:1994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1994)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b797b0b7f493e5a).
 
@@ -2365,7 +2365,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2896)
 
-  Источник: [SDL_gamepad.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2893) · [SDL_gamepad.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-470) · [Адаптер LMX: io.lm2:2996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2996)
+  Источник: [SDL_gamepad.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2893) · [SDL_gamepad.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-470) · [LMX adapter: io.lm2:2996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2996)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1fe038ec07478b38).
 
@@ -2401,7 +2401,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2874)
 
-  Источник: [SDL_gamepad.c:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2871) · [SDL_gamepad.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-453) · [Адаптер LMX: io.lm2:883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-883)
+  Источник: [SDL_gamepad.c:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2871) · [SDL_gamepad.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-453) · [LMX adapter: io.lm2:883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a3b5e18172586a3f).
 
@@ -2437,7 +2437,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3186)
 
-  Источник: [SDL_gamepad.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-722) · [Адаптер LMX: io.lm2:1183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1183) · [SDL_gamepad.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-738) · [Адаптер LMX: io.lm2:1183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1183)
+  Источник: [SDL_gamepad.h:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-722) · [LMX adapter: io.lm2:1183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1183) · [SDL_gamepad.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-738) · [LMX adapter: io.lm2:1183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1183)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d92922e73eeb63b0).
 
@@ -2468,7 +2468,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2795)
 
-  Источник: [SDL_gamepad.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-437) · [Адаптер LMX: io.lm2:3507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3507) · [SDL_gamepad.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-451) · [Адаптер LMX: io.lm2:3507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3507)
+  Источник: [SDL_gamepad.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-437) · [LMX adapter: io.lm2:3507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3507) · [SDL_gamepad.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-451) · [LMX adapter: io.lm2:3507](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3507)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0fa49ee585e253f0).
 
@@ -2501,7 +2501,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2470)
 
-  Источник: [SDL_gamepad.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-423) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_gamepad.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-435) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_gamepad.h:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-423) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_gamepad.h:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-435) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f229890880a27a80).
 
@@ -2553,7 +2553,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   **Реализация C:** [SDL_gamepad.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2914)
 
-  Источник: [SDL_gamepad.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2911) · [SDL_gamepad.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-491) · [Адаптер LMX: io.lm2:1554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1554)
+  Источник: [SDL_gamepad.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2911) · [SDL_gamepad.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-491) · [LMX adapter: io.lm2:1554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1554)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_47b98ec99688f664).
 
@@ -2610,7 +2610,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1478)
 
-  Источник: [SDL_joystick.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-508) · [Адаптер LMX: io.lm2:3394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3394) · [SDL_joystick.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-539) · [Адаптер LMX: io.lm2:3394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3394)
+  Источник: [SDL_joystick.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-508) · [LMX adapter: io.lm2:3394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3394) · [SDL_joystick.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-539) · [LMX adapter: io.lm2:3394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_63e363e39d75d35a).
 
@@ -2643,7 +2643,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1493)
 
-  Источник: [SDL_joystick.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-541) · [Адаптер LMX: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119) · [SDL_joystick.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-555) · [Адаптер LMX: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119)
+  Источник: [SDL_joystick.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-541) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119) · [SDL_joystick.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-555) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0739d246355a0b6c).
 
@@ -2678,7 +2678,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4159)
 
-  Источник: [SDL_gamepad.c:4155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4155) · [SDL_gamepad.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1056) · [Адаптер LMX: io.lm2:2973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2973)
+  Источник: [SDL_gamepad.c:4155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4155) · [SDL_gamepad.h:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1056) · [LMX adapter: io.lm2:2973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_90fa50de0a477687).
 
@@ -2713,7 +2713,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4485)
 
-  Источник: [SDL_gamepad.h:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1109) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_gamepad.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1123) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_gamepad.h:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1109) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_gamepad.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1123) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_19fbb77aefd90b2a).
 
@@ -2760,7 +2760,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3055)
 
-  Источник: [SDL_gamepad.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-511) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_gamepad.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-522) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_gamepad.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-511) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_gamepad.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-522) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_22a16fe1820bb5ff).
 
@@ -2793,7 +2793,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-923)
 
-  Источник: [SDL_joystick.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-201) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_joystick.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-212) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_joystick.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-201) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_joystick.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-212) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_30dbd3d72992f13a).
 
@@ -2829,7 +2829,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:3228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3228)
 
-  Источник: [SDL_gamepad.c:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3225) · [SDL_gamepad.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-542) · [Адаптер LMX: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119)
+  Источник: [SDL_gamepad.c:3225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3225) · [SDL_gamepad.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-542) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_32605296ba0162c8).
 
@@ -2860,7 +2860,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1507)
 
-  Источник: [SDL_joystick.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-557) · [Адаптер LMX: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119) · [SDL_joystick.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-567) · [Адаптер LMX: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119)
+  Источник: [SDL_joystick.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-557) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119) · [SDL_joystick.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-567) · [LMX adapter: io.lm2:1119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6e0d1ab03b47d382).
 
@@ -2895,7 +2895,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:1872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1872)
 
-  Источник: [SDL_joystick.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1868) · [SDL_joystick.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-974) · [Адаптер LMX: io.lm2:3294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3294)
+  Источник: [SDL_joystick.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1868) · [SDL_joystick.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-974) · [LMX adapter: io.lm2:3294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fc91aa5308943b50).
 
@@ -2930,7 +2930,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:2846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2846)
 
-  Источник: [SDL_joystick.h:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1099) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_joystick.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1114) · [Адаптер LMX: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
+  Источник: [SDL_joystick.h:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1099) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612) · [SDL_joystick.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1114) · [LMX adapter: io.lm2:2612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2612)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14d75c7fa35f8b75).
 
@@ -2961,7 +2961,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-657)
 
-  Источник: [SDL_joystick.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-178) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_joystick.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-189) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
+  Источник: [SDL_joystick.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-178) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_joystick.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-189) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_14164905d7de74ae).
 
@@ -2990,7 +2990,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-666)
 
-  Источник: [SDL_joystick.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-191) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_joystick.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-199) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
+  Источник: [SDL_joystick.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-191) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_joystick.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-199) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_feaa4c7e0fdb9850).
 
@@ -3023,7 +3023,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_gamepad.c:3408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3408)
 
-  Источник: [SDL_gamepad.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3405) · [SDL_gamepad.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1141) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
+  Источник: [SDL_gamepad.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3405) · [SDL_gamepad.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1141) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8685352cb8a52d0a).
 
@@ -3054,7 +3054,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   **Реализация C:** [SDL_joystick.c:2741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2741)
 
-  Источник: [SDL_joystick.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1116) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_joystick.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1126) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
+  Источник: [SDL_joystick.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1116) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_joystick.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1126) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ef989e4fb0784ac).
 
@@ -3104,7 +3104,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:4303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4303)
 
-  Источник: [SDL_gamepad.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1605) · [Адаптер LMX: io.lm2:3008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3008) · [SDL_gamepad.h:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1617) · [Адаптер LMX: io.lm2:3008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3008)
+  Источник: [SDL_gamepad.h:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1605) · [LMX adapter: io.lm2:3008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3008) · [SDL_gamepad.h:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1617) · [LMX adapter: io.lm2:3008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3008)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1b6588c4d04638ee).
 
@@ -3137,7 +3137,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2178)
 
-  Источник: [SDL_joystick.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2175) · [SDL_joystick.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1329) · [Адаптер LMX: io.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3325)
+  Источник: [SDL_joystick.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2175) · [SDL_joystick.h:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1329) · [LMX adapter: io.lm2:3325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dc5725e5472f41c9).
 
@@ -3186,7 +3186,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3417)
 
-  Источник: [SDL_gamepad.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3414) · [SDL_gamepad.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1230) · [Адаптер LMX: io.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1747)
+  Источник: [SDL_gamepad.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3414) · [SDL_gamepad.h:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1230) · [LMX adapter: io.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9702b01ab60dcc28).
 
@@ -3219,7 +3219,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4535)
 
-  Источник: [SDL_gamepad.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1635) · [Адаптер LMX: io.lm2:1734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1734) · [SDL_gamepad.h:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1648) · [Адаптер LMX: io.lm2:1734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1734)
+  Источник: [SDL_gamepad.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1635) · [LMX adapter: io.lm2:1734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1734) · [SDL_gamepad.h:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1648) · [LMX adapter: io.lm2:1734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1734)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_650fbe8c8c54c1df).
 
@@ -3263,7 +3263,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3443)
 
-  Источник: [SDL_gamepad.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3440) · [SDL_gamepad.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1249) · [Адаптер LMX: io.lm2:1721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1721)
+  Источник: [SDL_gamepad.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3440) · [SDL_gamepad.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1249) · [LMX adapter: io.lm2:1721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f3602766e462e9b).
 
@@ -3303,7 +3303,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:1546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1546)
 
-  Источник: [SDL_gamepad.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1543) · [SDL_gamepad.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1190) · [Адаптер LMX: io.lm2:1399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1399)
+  Источник: [SDL_gamepad.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1543) · [SDL_gamepad.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1190) · [LMX adapter: io.lm2:1399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1399)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e575e86796f9b576).
 
@@ -3338,7 +3338,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1569)
 
-  Источник: [SDL_gamepad.c:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1566) · [SDL_gamepad.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1214) · [Адаптер LMX: io.lm2:896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-896)
+  Источник: [SDL_gamepad.c:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1566) · [SDL_gamepad.h:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1214) · [LMX adapter: io.lm2:896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-896)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3d1af9e218a67b68).
 
@@ -3377,7 +3377,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1747)
 
-  Источник: [SDL_joystick.c:1744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1744) · [SDL_joystick.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1128) · [Адаптер LMX: io.lm2:2258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2258)
+  Источник: [SDL_joystick.c:1744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1744) · [SDL_joystick.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1128) · [LMX adapter: io.lm2:2258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2258)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d3647f0463996ebc).
 
@@ -3414,7 +3414,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1770)
 
-  Источник: [SDL_joystick.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1767) · [SDL_joystick.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1154) · [Адаптер LMX: io.lm2:2401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2401)
+  Источник: [SDL_joystick.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1767) · [SDL_joystick.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1154) · [LMX adapter: io.lm2:2401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2401)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5e0a4d9d621aa86).
 
@@ -3453,7 +3453,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1819)
 
-  Источник: [SDL_joystick.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1816) · [SDL_joystick.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1172) · [Адаптер LMX: io.lm2:2417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2417)
+  Источник: [SDL_joystick.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1816) · [SDL_joystick.h:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1172) · [LMX adapter: io.lm2:2417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2417)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f06f14dbf961ea09).
 
@@ -3490,7 +3490,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1796)
 
-  Источник: [SDL_joystick.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1793) · [SDL_joystick.h:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1195) · [Адаптер LMX: io.lm2:2285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2285)
+  Источник: [SDL_joystick.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1793) · [SDL_joystick.h:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1195) · [LMX adapter: io.lm2:2285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2285)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8d3c553fc93b2d9a).
 
@@ -3532,7 +3532,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1711)
 
-  Источник: [SDL_joystick.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1708) · [SDL_joystick.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1022) · [Адаптер LMX: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
+  Источник: [SDL_joystick.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1708) · [SDL_joystick.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1022) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_efafd8df971ddeb3).
 
@@ -3581,7 +3581,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1693)
 
-  Источник: [SDL_joystick.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1690) · [SDL_joystick.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1045) · [Адаптер LMX: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
+  Источник: [SDL_joystick.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1690) · [SDL_joystick.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1045) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a6b42dd585b9d17).
 
@@ -3623,7 +3623,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1528)
 
-  Источник: [SDL_joystick.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-569) · [Адаптер LMX: io.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2313) · [SDL_joystick.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-598) · [Адаптер LMX: io.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2313)
+  Источник: [SDL_joystick.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-569) · [LMX adapter: io.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2313) · [SDL_joystick.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-598) · [LMX adapter: io.lm2:2313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ae029f542c4c782c).
 
@@ -3663,7 +3663,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1548)
 
-  Источник: [SDL_joystick.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-600) · [Адаптер LMX: io.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2329) · [SDL_joystick.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-626) · [Адаптер LMX: io.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2329)
+  Источник: [SDL_joystick.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-600) · [LMX adapter: io.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2329) · [SDL_joystick.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-626) · [LMX adapter: io.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2329)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_42603187bc387f01).
 
@@ -3703,7 +3703,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1588)
 
-  Источник: [SDL_joystick.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-655) · [Адаптер LMX: io.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2346) · [SDL_joystick.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-680) · [Адаптер LMX: io.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2346)
+  Источник: [SDL_joystick.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-655) · [LMX adapter: io.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2346) · [SDL_joystick.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-680) · [LMX adapter: io.lm2:2346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5588856a84a6fd3).
 
@@ -3750,7 +3750,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3512)
 
-  Источник: [SDL_gamepad.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3509) · [SDL_gamepad.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1313) · [Адаптер LMX: io.lm2:1787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1787)
+  Источник: [SDL_gamepad.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3509) · [SDL_gamepad.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1313) · [LMX adapter: io.lm2:1787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aaa8c3d807ac9930).
 
@@ -3783,7 +3783,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4518)
 
-  Источник: [SDL_gamepad.h:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1619) · [Адаптер LMX: io.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1774) · [SDL_gamepad.h:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1633) · [Адаптер LMX: io.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1774)
+  Источник: [SDL_gamepad.h:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1619) · [LMX adapter: io.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1774) · [SDL_gamepad.h:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1633) · [LMX adapter: io.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c031962e4f6a149).
 
@@ -3819,7 +3819,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3538)
 
-  Источник: [SDL_gamepad.c:3535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3535) · [SDL_gamepad.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1331) · [Адаптер LMX: io.lm2:1787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1787)
+  Источник: [SDL_gamepad.c:3535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3535) · [SDL_gamepad.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1331) · [LMX adapter: io.lm2:1787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_905dba56ea6348ae).
 
@@ -3855,7 +3855,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1650)
 
-  Источник: [SDL_gamepad.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1277) · [Адаптер LMX: io.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1411) · [SDL_gamepad.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1295) · [Адаптер LMX: io.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1411)
+  Источник: [SDL_gamepad.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1277) · [LMX adapter: io.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1411) · [SDL_gamepad.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1295) · [LMX adapter: io.lm2:1411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1411)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ce9846cf21edd37c).
 
@@ -3888,7 +3888,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3678)
 
-  Источник: [SDL_gamepad.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1362) · [Адаптер LMX: io.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1761) · [SDL_gamepad.h:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1375) · [Адаптер LMX: io.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1761)
+  Источник: [SDL_gamepad.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1362) · [LMX adapter: io.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1761) · [SDL_gamepad.h:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1375) · [LMX adapter: io.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1761)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_76d6664bd3d1b885).
 
@@ -3921,7 +3921,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3670)
 
-  Источник: [SDL_gamepad.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1347) · [Адаптер LMX: io.lm2:1540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1540) · [SDL_gamepad.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1360) · [Адаптер LMX: io.lm2:1540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1540)
+  Источник: [SDL_gamepad.h:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1347) · [LMX adapter: io.lm2:1540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1540) · [SDL_gamepad.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1360) · [LMX adapter: io.lm2:1540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1540)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2483587abd475b42).
 
@@ -3956,7 +3956,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_gamepad.c:1658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1658)
 
-  Источник: [SDL_gamepad.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1655) · [SDL_gamepad.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1297) · [Адаптер LMX: io.lm2:909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-909)
+  Источник: [SDL_gamepad.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1655) · [SDL_gamepad.h:1297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1297) · [LMX adapter: io.lm2:909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-909)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2e6add0efb903fd0).
 
@@ -3991,7 +3991,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1849)
 
-  Источник: [SDL_joystick.c:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1846) · [SDL_joystick.h:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1222) · [Адаптер LMX: io.lm2:2272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2272)
+  Источник: [SDL_joystick.c:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1846) · [SDL_joystick.h:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1222) · [LMX adapter: io.lm2:2272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2272)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_58b8d4aa4c4e2781).
 
@@ -4040,7 +4040,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1729)
 
-  Источник: [SDL_joystick.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1726) · [SDL_joystick.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1063) · [Адаптер LMX: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
+  Источник: [SDL_joystick.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1726) · [SDL_joystick.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1063) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_59a1399cbfa248a7).
 
@@ -4080,7 +4080,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   **Реализация C:** [SDL_joystick.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1568)
 
-  Источник: [SDL_joystick.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-628) · [Адаптер LMX: io.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2385) · [SDL_joystick.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-653) · [Адаптер LMX: io.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2385)
+  Источник: [SDL_joystick.h:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-628) · [LMX adapter: io.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2385) · [SDL_joystick.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-653) · [LMX adapter: io.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2385)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_da1440fa7a465195).
 
@@ -4128,7 +4128,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3778)
 
-  Источник: [SDL_gamepad.h:1432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1432) · [Адаптер LMX: io.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1822) · [SDL_gamepad.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1447) · [Адаптер LMX: io.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1822)
+  Источник: [SDL_gamepad.h:1432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1432) · [LMX adapter: io.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1822) · [SDL_gamepad.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1447) · [LMX adapter: io.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_28e4de42b1d165a9).
 
@@ -4163,7 +4163,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3880)
 
-  Источник: [SDL_gamepad.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3877) · [SDL_gamepad.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1467) · [Адаптер LMX: io.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1822)
+  Источник: [SDL_gamepad.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3877) · [SDL_gamepad.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1467) · [LMX adapter: io.lm2:1822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1822)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c79ba8743591248f).
 
@@ -4199,7 +4199,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3932)
 
-  Источник: [SDL_gamepad.c:3929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3929) · [SDL_gamepad.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1495) · [Адаптер LMX: io.lm2:1860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1860)
+  Источник: [SDL_gamepad.c:3929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3929) · [SDL_gamepad.h:1495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1495) · [LMX adapter: io.lm2:1860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1860)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_054e581a0c38a1e2).
 
@@ -4232,7 +4232,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3905)
 
-  Источник: [SDL_gamepad.c:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3902) · [SDL_gamepad.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1482) · [Адаптер LMX: io.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1809)
+  Источник: [SDL_gamepad.c:3902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3902) · [SDL_gamepad.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1482) · [LMX adapter: io.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b15bf194634cb1fb).
 
@@ -4265,7 +4265,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3736)
 
-  Источник: [SDL_gamepad.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1408) · [Адаптер LMX: io.lm2:1971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1971) · [SDL_gamepad.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1430) · [Адаптер LMX: io.lm2:1971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1971)
+  Источник: [SDL_gamepad.h:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1408) · [LMX adapter: io.lm2:1971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1971) · [SDL_gamepad.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1430) · [LMX adapter: io.lm2:1971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1971)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_244404d7a8e73e94).
 
@@ -4301,7 +4301,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3715)
 
-  Источник: [SDL_gamepad.c:3712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3712) · [SDL_gamepad.h:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1391) · [Адаптер LMX: io.lm2:1957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1957)
+  Источник: [SDL_gamepad.c:3712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3712) · [SDL_gamepad.h:1391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1391) · [LMX adapter: io.lm2:1957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1957)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_242532cbb9cd3955).
 
@@ -4345,7 +4345,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3696)
 
-  Источник: [SDL_gamepad.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1377) · [Адаптер LMX: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2955) · [SDL_gamepad.h:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1389) · [Адаптер LMX: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2955)
+  Источник: [SDL_gamepad.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1377) · [LMX adapter: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2955) · [SDL_gamepad.h:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1389) · [LMX adapter: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a02158d3bbeb3ce8).
 
@@ -4385,7 +4385,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1628)
 
-  Источник: [SDL_joystick.h:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-716) · [Адаптер LMX: io.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2173) · [SDL_joystick.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-744) · [Адаптер LMX: io.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2173)
+  Источник: [SDL_joystick.h:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-716) · [LMX adapter: io.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2173) · [SDL_joystick.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-744) · [LMX adapter: io.lm2:2173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9c14e2897ae4777e).
 
@@ -4421,7 +4421,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3803)
 
-  Источник: [SDL_gamepad.c:3800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3800) · [SDL_gamepad.h:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1449) · [Адаптер LMX: io.lm2:1844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1844)
+  Источник: [SDL_gamepad.c:3800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3800) · [SDL_gamepad.h:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1449) · [LMX adapter: io.lm2:1844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1844)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_788329deab311638).
 
@@ -4461,7 +4461,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1608)
 
-  Источник: [SDL_joystick.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-682) · [Адаптер LMX: io.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2362) · [SDL_joystick.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-714) · [Адаптер LMX: io.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2362)
+  Источник: [SDL_joystick.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-682) · [LMX adapter: io.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2362) · [SDL_joystick.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-714) · [LMX adapter: io.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3366d9eb5f114afc).
 
@@ -4502,7 +4502,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4132)
 
-  Источник: [SDL_gamepad.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1020) · [Адаптер LMX: io.lm2:2850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2850) · [SDL_gamepad.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1032) · [Адаптер LMX: io.lm2:2850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2850)
+  Источник: [SDL_gamepad.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1020) · [LMX adapter: io.lm2:2850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2850) · [SDL_gamepad.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1032) · [LMX adapter: io.lm2:2850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2850)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_930abfdf179803f0).
 
@@ -4539,7 +4539,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4172)
 
-  Источник: [SDL_gamepad.c:4169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4169) · [SDL_gamepad.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1070) · [Адаптер LMX: io.lm2:2985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2985)
+  Источник: [SDL_gamepad.c:4169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4169) · [SDL_gamepad.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1070) · [LMX adapter: io.lm2:2985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2985)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_475c1973e937d7d2).
 
@@ -4572,7 +4572,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4142)
 
-  Источник: [SDL_gamepad.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1034) · [Адаптер LMX: io.lm2:2008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2008) · [SDL_gamepad.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1054) · [Адаптер LMX: io.lm2:2008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2008)
+  Источник: [SDL_gamepad.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1034) · [LMX adapter: io.lm2:2008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2008) · [SDL_gamepad.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1054) · [LMX adapter: io.lm2:2008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2008)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_765b74291461a701).
 
@@ -4605,7 +4605,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4117)
 
-  Источник: [SDL_gamepad.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1005) · [Адаптер LMX: io.lm2:2917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2917) · [SDL_gamepad.h:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1018) · [Адаптер LMX: io.lm2:2917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2917)
+  Источник: [SDL_gamepad.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1005) · [LMX adapter: io.lm2:2917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2917) · [SDL_gamepad.h:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1018) · [LMX adapter: io.lm2:2917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2917)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_709f4852cdf0f09f).
 
@@ -4651,7 +4651,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3075)
 
-  Источник: [SDL_gamepad.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-524) · [Адаптер LMX: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3451) · [SDL_gamepad.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-540) · [Адаптер LMX: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3451)
+  Источник: [SDL_gamepad.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-524) · [LMX adapter: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3451) · [SDL_gamepad.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-540) · [LMX adapter: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3451)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2b4e49e184404af6).
 
@@ -4682,7 +4682,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3708)
 
-  Источник: [SDL_joystick.h:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1342) · [Адаптер LMX: io.lm2:3149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3149) · [SDL_joystick.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1354) · [Адаптер LMX: io.lm2:3149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3149)
+  Источник: [SDL_joystick.h:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1342) · [LMX adapter: io.lm2:3149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3149) · [SDL_joystick.h:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1354) · [LMX adapter: io.lm2:3149](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3149)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c5fec44b4bdd5310).
 
@@ -4715,7 +4715,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3723)
 
-  Источник: [SDL_joystick.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1356) · [Адаптер LMX: io.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2434) · [SDL_joystick.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1377) · [Адаптер LMX: io.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2434)
+  Источник: [SDL_joystick.h:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1356) · [LMX adapter: io.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2434) · [SDL_joystick.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1377) · [LMX adapter: io.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29eb16cc07134a52).
 
@@ -4749,7 +4749,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-942)
 
-  Источник: [SDL_joystick.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-214) · [Адаптер LMX: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3451) · [SDL_joystick.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-230) · [Адаптер LMX: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3451)
+  Источник: [SDL_joystick.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-214) · [LMX adapter: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3451) · [SDL_joystick.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-230) · [LMX adapter: io.lm2:3451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3451)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b99c4141ee2a0cd9).
 
@@ -4793,7 +4793,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4096)
 
-  Источник: [SDL_gamepad.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-977) · [Адаптер LMX: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885) · [SDL_gamepad.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-989) · [Адаптер LMX: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885)
+  Источник: [SDL_gamepad.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-977) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885) · [SDL_gamepad.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-989) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b4e813c561acc155).
 
@@ -4826,7 +4826,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4190)
 
-  Источник: [SDL_gamepad.c:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4187) · [SDL_gamepad.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-756) · [Адаптер LMX: io.lm2:1145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1145)
+  Источник: [SDL_gamepad.c:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4187) · [SDL_gamepad.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-756) · [LMX adapter: io.lm2:1145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1145)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2edb10f1eb187275).
 
@@ -4862,7 +4862,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4210)
 
-  Источник: [SDL_gamepad.c:4207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4207) · [SDL_gamepad.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-770) · [Адаптер LMX: io.lm2:1461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1461)
+  Источник: [SDL_gamepad.c:4207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4207) · [SDL_gamepad.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-770) · [LMX adapter: io.lm2:1461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1461)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e87fd199f7e5d60c).
 
@@ -4898,7 +4898,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3117)
 
-  Источник: [SDL_gamepad.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-611) · [Адаптер LMX: io.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-967) · [SDL_gamepad.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-627) · [Адаптер LMX: io.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-967)
+  Источник: [SDL_gamepad.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-611) · [LMX adapter: io.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-967) · [SDL_gamepad.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-627) · [LMX adapter: io.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_151518aeb9006597).
 
@@ -4929,7 +4929,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3956)
 
-  Источник: [SDL_gamepad.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-820) · [Адаптер LMX: io.lm2:2862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2862) · [SDL_gamepad.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-832) · [Адаптер LMX: io.lm2:2862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2862)
+  Источник: [SDL_gamepad.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-820) · [LMX adapter: io.lm2:2862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2862) · [SDL_gamepad.h:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-832) · [LMX adapter: io.lm2:2862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2862)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4cbe47f7a6895aeb).
 
@@ -4962,7 +4962,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3981)
 
-  Источник: [SDL_gamepad.h:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-834) · [Адаптер LMX: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928) · [SDL_gamepad.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-848) · [Адаптер LMX: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928)
+  Источник: [SDL_gamepad.h:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-834) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928) · [SDL_gamepad.h:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-848) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9513800b4c9ed4ad).
 
@@ -4998,7 +4998,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3096)
 
-  Источник: [SDL_gamepad.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-558) · [Адаптер LMX: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065) · [SDL_gamepad.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-574) · [Адаптер LMX: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065)
+  Источник: [SDL_gamepad.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-558) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065) · [SDL_gamepad.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-574) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6cbbb24af3389397).
 
@@ -5031,7 +5031,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4001)
 
-  Источник: [SDL_gamepad.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-850) · [Адаптер LMX: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928) · [SDL_gamepad.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-864) · [Адаптер LMX: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928)
+  Источник: [SDL_gamepad.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-850) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928) · [SDL_gamepad.h:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-864) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_41292a49dd4520c1).
 
@@ -5067,7 +5067,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3107)
 
-  Источник: [SDL_gamepad.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-576) · [Адаптер LMX: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065) · [SDL_gamepad.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-592) · [Адаптер LMX: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065)
+  Источник: [SDL_gamepad.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-576) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065) · [SDL_gamepad.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-592) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1408e538a5e2ca87).
 
@@ -5102,7 +5102,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4042)
 
-  Источник: [SDL_gamepad.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-896) · [Адаптер LMX: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2955) · [SDL_gamepad.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-910) · [Адаптер LMX: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2955)
+  Источник: [SDL_gamepad.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-896) · [LMX adapter: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2955) · [SDL_gamepad.h:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-910) · [LMX adapter: io.lm2:2955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2955)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_726b475d4a6986ba).
 
@@ -5138,7 +5138,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3112)
 
-  Источник: [SDL_gamepad.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-594) · [Адаптер LMX: io.lm2:1101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1101) · [SDL_gamepad.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-609) · [Адаптер LMX: io.lm2:1101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1101)
+  Источник: [SDL_gamepad.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-594) · [LMX adapter: io.lm2:1101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1101) · [SDL_gamepad.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-609) · [LMX adapter: io.lm2:1101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_028c2d1ce4f9c813).
 
@@ -5173,7 +5173,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4076)
 
-  Источник: [SDL_gamepad.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-945) · [Адаптер LMX: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885) · [SDL_gamepad.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-959) · [Адаптер LMX: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885)
+  Источник: [SDL_gamepad.h:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-945) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885) · [SDL_gamepad.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-959) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_970fbbedf7a2bd85).
 
@@ -5209,7 +5209,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3127)
 
-  Источник: [SDL_gamepad.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-648) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_gamepad.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-665) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
+  Источник: [SDL_gamepad.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-648) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_gamepad.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-665) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_aeb77d18af120d70).
 
@@ -5244,7 +5244,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4086)
 
-  Источник: [SDL_gamepad.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-961) · [Адаптер LMX: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885) · [SDL_gamepad.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-975) · [Адаптер LMX: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885)
+  Источник: [SDL_gamepad.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-961) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885) · [SDL_gamepad.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-975) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_55583181dbbd01ef).
 
@@ -5295,7 +5295,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3132)
 
-  Источник: [SDL_gamepad.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-667) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_gamepad.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-684) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
+  Источник: [SDL_gamepad.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-667) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_gamepad.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-684) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0e0c3d330834a544).
 
@@ -5336,7 +5336,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3966)
 
-  Источник: [SDL_gamepad.h:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-785) · [Адаптер LMX: io.lm2:2874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2874) · [SDL_gamepad.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-812) · [Адаптер LMX: io.lm2:2874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2874)
+  Источник: [SDL_gamepad.h:785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-785) · [LMX adapter: io.lm2:2874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2874) · [SDL_gamepad.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-812) · [LMX adapter: io.lm2:2874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9146e86fd1084567).
 
@@ -5369,7 +5369,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4106)
 
-  Источник: [SDL_gamepad.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-991) · [Адаптер LMX: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928) · [SDL_gamepad.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1003) · [Адаптер LMX: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928)
+  Источник: [SDL_gamepad.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-991) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928) · [SDL_gamepad.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1003) · [LMX adapter: io.lm2:2928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2928)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_936ce95f1cae951d).
 
@@ -5404,7 +5404,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1525)
 
-  Источник: [SDL_gamepad.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1522) · [SDL_gamepad.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1174) · [Адаптер LMX: io.lm2:922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-922)
+  Источник: [SDL_gamepad.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1522) · [SDL_gamepad.h:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1174) · [LMX adapter: io.lm2:922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db1c4cdf04365c9c).
 
@@ -5437,7 +5437,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4011)
 
-  Источник: [SDL_gamepad.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-866) · [Адаптер LMX: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2832) · [SDL_gamepad.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-879) · [Адаптер LMX: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2832)
+  Источник: [SDL_gamepad.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-866) · [LMX adapter: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2832) · [SDL_gamepad.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-879) · [LMX adapter: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2832)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f36e161bed262fad).
 
@@ -5474,7 +5474,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3137)
 
-  Источник: [SDL_gamepad.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-686) · [Адаптер LMX: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-986) · [SDL_gamepad.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-702) · [Адаптер LMX: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-986)
+  Источник: [SDL_gamepad.h:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-686) · [LMX adapter: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-986) · [SDL_gamepad.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-702) · [LMX adapter: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4ee764e1d8c2b7f3).
 
@@ -5512,7 +5512,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1502)
 
-  Источник: [SDL_gamepad.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1499) · [SDL_gamepad.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1154) · [Адаптер LMX: io.lm2:1423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1423)
+  Источник: [SDL_gamepad.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1499) · [SDL_gamepad.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1154) · [LMX adapter: io.lm2:1423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1423)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8f4ca1aa973d80ea).
 
@@ -5547,7 +5547,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4066)
 
-  Источник: [SDL_gamepad.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-929) · [Адаптер LMX: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885) · [SDL_gamepad.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-943) · [Адаптер LMX: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885)
+  Источник: [SDL_gamepad.h:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-929) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885) · [SDL_gamepad.h:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-943) · [LMX adapter: io.lm2:2885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e054f6aefa8c70eb).
 
@@ -5583,7 +5583,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3122)
 
-  Источник: [SDL_gamepad.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-629) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_gamepad.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-646) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
+  Источник: [SDL_gamepad.h:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-629) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_gamepad.h:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-646) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cd38e97f01577cad).
 
@@ -5616,7 +5616,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3638)
 
-  Источник: [SDL_joystick.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-909) · [Адаптер LMX: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195) · [SDL_joystick.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-922) · [Адаптер LMX: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195)
+  Источник: [SDL_joystick.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-909) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195) · [SDL_joystick.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-922) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7ed7afb14ca56aea).
 
@@ -5649,7 +5649,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1908)
 
-  Источник: [SDL_joystick.c:1905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1905) · [SDL_joystick.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-397) · [Адаптер LMX: io.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1164)
+  Источник: [SDL_joystick.c:1905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1905) · [SDL_joystick.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-397) · [LMX adapter: io.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0919ad7206e2ddb).
 
@@ -5685,7 +5685,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1925)
 
-  Источник: [SDL_joystick.c:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1922) · [SDL_joystick.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-410) · [Адаптер LMX: io.lm2:1472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1472)
+  Источник: [SDL_joystick.c:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1922) · [SDL_joystick.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-410) · [LMX adapter: io.lm2:1472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67e8863861195a1b).
 
@@ -5721,7 +5721,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3566)
 
-  Источник: [SDL_joystick.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-842) · [Адаптер LMX: io.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3137) · [SDL_joystick.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-859) · [Адаптер LMX: io.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3137)
+  Источник: [SDL_joystick.h:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-842) · [LMX adapter: io.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3137) · [SDL_joystick.h:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-859) · [LMX adapter: io.lm2:3137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_88b29367da767372).
 
@@ -5759,7 +5759,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3488)
 
-  Источник: [SDL_joystick.c:3487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3487) · [SDL_joystick.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-285) · [Адаптер LMX: io.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-967)
+  Источник: [SDL_joystick.c:3487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3487) · [SDL_joystick.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-285) · [LMX adapter: io.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-967)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_36809819eab90aea).
 
@@ -5790,7 +5790,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2860)
 
-  Источник: [SDL_joystick.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-953) · [Адаптер LMX: io.lm2:1524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1524) · [SDL_joystick.h:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-972) · [Адаптер LMX: io.lm2:1524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1524)
+  Источник: [SDL_joystick.h:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-953) · [LMX adapter: io.lm2:1524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1524) · [SDL_joystick.h:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-972) · [LMX adapter: io.lm2:1524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1524)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ad3fd57330e52007).
 
@@ -5823,7 +5823,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1890)
 
-  Источник: [SDL_joystick.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1887) · [SDL_joystick.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-987) · [Адаптер LMX: io.lm2:3161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3161)
+  Источник: [SDL_joystick.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1887) · [SDL_joystick.h:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-987) · [LMX adapter: io.lm2:3161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3161)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2daaea183ea944ec).
 
@@ -5858,7 +5858,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1965)
 
-  Источник: [SDL_joystick.c:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1962) · [SDL_joystick.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-778) · [Адаптер LMX: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3227)
+  Источник: [SDL_joystick.c:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1962) · [SDL_joystick.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-778) · [LMX adapter: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3227)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c9719d5a4182d669).
 
@@ -5894,7 +5894,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1040)
 
-  Источник: [SDL_joystick.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-232) · [Адаптер LMX: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065) · [SDL_joystick.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-248) · [Адаптер LMX: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065)
+  Источник: [SDL_joystick.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-232) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065) · [SDL_joystick.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-248) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9e20500eb80cdd01).
 
@@ -5929,7 +5929,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1989)
 
-  Источник: [SDL_joystick.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1986) · [SDL_joystick.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-793) · [Адаптер LMX: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3227)
+  Источник: [SDL_joystick.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1986) · [SDL_joystick.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-793) · [LMX adapter: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3227)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6f9ebbf63a0f1c75).
 
@@ -5967,7 +5967,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1054)
 
-  Источник: [SDL_joystick.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1051) · [SDL_joystick.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-250) · [Адаптер LMX: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065)
+  Источник: [SDL_joystick.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1051) · [SDL_joystick.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-250) · [LMX adapter: io.lm2:1065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1065)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_16340c53e5703ec5).
 
@@ -6004,7 +6004,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2012)
 
-  Источник: [SDL_joystick.c:2009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2009) · [SDL_joystick.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-808) · [Адаптер LMX: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
+  Источник: [SDL_joystick.c:2009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2009) · [SDL_joystick.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-808) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fe8da8cc9ea6ad4f).
 
@@ -6042,7 +6042,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1075)
 
-  Источник: [SDL_joystick.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1072) · [SDL_joystick.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-268) · [Адаптер LMX: io.lm2:1101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1101)
+  Источник: [SDL_joystick.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1072) · [SDL_joystick.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-268) · [LMX adapter: io.lm2:1101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_212293911eb1dec0).
 
@@ -6077,7 +6077,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3606)
 
-  Источник: [SDL_joystick.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-877) · [Адаптер LMX: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195) · [SDL_joystick.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-891) · [Адаптер LMX: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195)
+  Источник: [SDL_joystick.h:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-877) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195) · [SDL_joystick.h:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-891) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f122b33d8f32e12d).
 
@@ -6113,7 +6113,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3524)
 
-  Источник: [SDL_joystick.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-322) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_joystick.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-339) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
+  Источник: [SDL_joystick.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-322) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_joystick.h:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-339) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29982f6cafcfc69d).
 
@@ -6148,7 +6148,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3629)
 
-  Источник: [SDL_joystick.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-893) · [Адаптер LMX: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195) · [SDL_joystick.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-907) · [Адаптер LMX: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195)
+  Источник: [SDL_joystick.h:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-893) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195) · [SDL_joystick.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-907) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_91de7357981f4899).
 
@@ -6184,7 +6184,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3543)
 
-  Источник: [SDL_joystick.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-341) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_joystick.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-358) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
+  Источник: [SDL_joystick.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-341) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_joystick.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-358) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2876610c4ca4894e).
 
@@ -6225,7 +6225,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1944)
 
-  Источник: [SDL_joystick.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1941) · [SDL_joystick.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-746) · [Адаптер LMX: io.lm2:3184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3184)
+  Источник: [SDL_joystick.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1941) · [SDL_joystick.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-746) · [LMX adapter: io.lm2:3184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3184)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d5dc73301a26505d).
 
@@ -6258,7 +6258,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3653)
 
-  Источник: [SDL_joystick.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-924) · [Адаптер LMX: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3227) · [SDL_joystick.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-937) · [Адаптер LMX: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3227)
+  Источник: [SDL_joystick.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-924) · [LMX adapter: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3227) · [SDL_joystick.h:937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-937) · [LMX adapter: io.lm2:3227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3227)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_03a0efe22766d595).
 
@@ -6291,7 +6291,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3668)
 
-  Источник: [SDL_joystick.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-939) · [Адаптер LMX: io.lm2:3173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3173) · [SDL_joystick.h:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-951) · [Адаптер LMX: io.lm2:3173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3173)
+  Источник: [SDL_joystick.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-939) · [LMX adapter: io.lm2:3173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3173) · [SDL_joystick.h:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-951) · [LMX adapter: io.lm2:3173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3173)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_fecb2efbedfa4200).
 
@@ -6327,7 +6327,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3552)
 
-  Источник: [SDL_joystick.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-360) · [Адаптер LMX: io.lm2:1004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1004) · [SDL_joystick.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-377) · [Адаптер LMX: io.lm2:1004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1004)
+  Источник: [SDL_joystick.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-360) · [LMX adapter: io.lm2:1004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1004) · [SDL_joystick.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-377) · [LMX adapter: io.lm2:1004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1004)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e4220d07413e7df9).
 
@@ -6362,7 +6362,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3583)
 
-  Источник: [SDL_joystick.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-861) · [Адаптер LMX: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195) · [SDL_joystick.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-875) · [Адаптер LMX: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195)
+  Источник: [SDL_joystick.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-861) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195) · [SDL_joystick.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-875) · [LMX adapter: io.lm2:3195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3195)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a852fb263630303b).
 
@@ -6398,7 +6398,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3505)
 
-  Источник: [SDL_joystick.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-303) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_joystick.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-320) · [Адаптер LMX: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
+  Источник: [SDL_joystick.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-303) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016) · [SDL_joystick.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-320) · [LMX adapter: io.lm2:1016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b761b66e8ffee13).
 
@@ -6438,7 +6438,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1675)
 
-  Источник: [SDL_joystick.c:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1672) · [SDL_joystick.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1000) · [Адаптер LMX: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
+  Источник: [SDL_joystick.c:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1672) · [SDL_joystick.h:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1000) · [LMX adapter: io.lm2:3254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3254)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5938cd522dc608fe).
 
@@ -6471,7 +6471,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4032)
 
-  Источник: [SDL_gamepad.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-881) · [Адаптер LMX: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2832) · [SDL_gamepad.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-894) · [Адаптер LMX: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2832)
+  Источник: [SDL_gamepad.h:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-881) · [LMX adapter: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2832) · [SDL_gamepad.h:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-894) · [LMX adapter: io.lm2:2832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2832)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f0edb0043a8111fc).
 
@@ -6508,7 +6508,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3167)
 
-  Источник: [SDL_gamepad.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-704) · [Адаптер LMX: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-986) · [SDL_gamepad.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-720) · [Адаптер LMX: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-986)
+  Источник: [SDL_gamepad.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-704) · [LMX adapter: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-986) · [SDL_gamepad.h:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-720) · [LMX adapter: io.lm2:986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_94ed8509d0675649).
 
@@ -6543,7 +6543,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4055)
 
-  Источник: [SDL_gamepad.c:4052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4052) · [SDL_gamepad.h:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-912) · [Адаптер LMX: io.lm2:1943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1943)
+  Источник: [SDL_gamepad.c:4052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4052) · [SDL_gamepad.h:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-912) · [LMX adapter: io.lm2:1943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1943)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3780d3a1e7ef9100).
 
@@ -6578,7 +6578,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2030)
 
-  Источник: [SDL_joystick.c:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2027) · [SDL_joystick.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-825) · [Адаптер LMX: io.lm2:2298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2298)
+  Источник: [SDL_joystick.c:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2027) · [SDL_joystick.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-825) · [LMX adapter: io.lm2:2298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2298)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_600927a9c87561df).
 
@@ -6634,7 +6634,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_haptic.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-303)
 
-  Источник: [SDL_haptic.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1080) · [Адаптер LMX: io.lm2:3294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3294) · [SDL_haptic.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1090) · [Адаптер LMX: io.lm2:3294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3294)
+  Источник: [SDL_haptic.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1080) · [LMX adapter: io.lm2:3294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3294) · [SDL_haptic.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1090) · [LMX adapter: io.lm2:3294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3294)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_38c0711c98c8cdf9).
 
@@ -6670,7 +6670,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_haptic.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-324)
 
-  Источник: [SDL_haptic.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1092) · [Адаптер LMX: io.lm2:3313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3313) · [SDL_haptic.h:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1112) · [Адаптер LMX: io.lm2:3313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3313)
+  Источник: [SDL_haptic.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1092) · [LMX adapter: io.lm2:3313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3313) · [SDL_haptic.h:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1112) · [LMX adapter: io.lm2:3313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3313)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9bb58242c8fe1733).
 
@@ -6705,7 +6705,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4263)
 
-  Источник: [SDL_gamepad.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1514) · [Адаптер LMX: io.lm2:1894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1894) · [SDL_gamepad.h:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1536) · [Адаптер LMX: io.lm2:1894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1894)
+  Источник: [SDL_gamepad.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1514) · [LMX adapter: io.lm2:1894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1894) · [SDL_gamepad.h:1536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1536) · [LMX adapter: io.lm2:1894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1894)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_133c339339da6643).
 
@@ -6744,7 +6744,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4273)
 
-  Источник: [SDL_gamepad.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1538) · [Адаптер LMX: io.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1878) · [SDL_gamepad.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1566) · [Адаптер LMX: io.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1878)
+  Источник: [SDL_gamepad.h:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1538) · [LMX adapter: io.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1878) · [SDL_gamepad.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1566) · [LMX adapter: io.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1878)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff5f82670245eaa3).
 
@@ -6779,7 +6779,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2045)
 
-  Источник: [SDL_joystick.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1238) · [Адаптер LMX: io.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2209) · [SDL_joystick.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1259) · [Адаптер LMX: io.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2209)
+  Источник: [SDL_joystick.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1238) · [LMX adapter: io.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2209) · [SDL_joystick.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1259) · [LMX adapter: io.lm2:2209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2209)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a0975cf82240c5c7).
 
@@ -6818,7 +6818,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2089)
 
-  Источник: [SDL_joystick.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1261) · [Адаптер LMX: io.lm2:2193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2193) · [SDL_joystick.h:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1290) · [Адаптер LMX: io.lm2:2193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2193)
+  Источник: [SDL_joystick.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1261) · [LMX adapter: io.lm2:2193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2193) · [SDL_joystick.h:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1290) · [LMX adapter: io.lm2:2193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_13974f2aa8917344).
 
@@ -6849,7 +6849,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4293)
 
-  Источник: [SDL_gamepad.h:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1590) · [Адаптер LMX: io.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1927) · [SDL_gamepad.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1603) · [Адаптер LMX: io.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1927)
+  Источник: [SDL_gamepad.h:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1590) · [LMX adapter: io.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1927) · [SDL_gamepad.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1603) · [LMX adapter: io.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1927)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f422bde2c52a61ce).
 
@@ -6880,7 +6880,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2160)
 
-  Источник: [SDL_joystick.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1314) · [Адаптер LMX: io.lm2:2242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2242) · [SDL_joystick.h:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1327) · [Адаптер LMX: io.lm2:2242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2242)
+  Источник: [SDL_joystick.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1314) · [LMX adapter: io.lm2:2242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2242) · [SDL_joystick.h:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1327) · [LMX adapter: io.lm2:2242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e5c220499288a176).
 
@@ -6915,7 +6915,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_gamepad.c:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4283)
 
-  Источник: [SDL_gamepad.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1568) · [Адаптер LMX: io.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1911) · [SDL_gamepad.h:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1588) · [Адаптер LMX: io.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1911)
+  Источник: [SDL_gamepad.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1568) · [LMX adapter: io.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1911) · [SDL_gamepad.h:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1588) · [LMX adapter: io.lm2:1911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1911)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5bc03635a40680af).
 
@@ -6950,7 +6950,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   **Реализация C:** [SDL_joystick.c:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2129)
 
-  Источник: [SDL_joystick.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1292) · [Адаптер LMX: io.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2226) · [SDL_joystick.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1312) · [Адаптер LMX: io.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2226)
+  Источник: [SDL_joystick.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1292) · [LMX adapter: io.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2226) · [SDL_joystick.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1312) · [LMX adapter: io.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81e79a5898f90c5d).
 
@@ -7006,7 +7006,7 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
   **Реализация C:** [SDL_gamepad.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3326)
 
-  Источник: [SDL_gamepad.c:3321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3321) · [SDL_gamepad.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-740) · [Адаптер LMX: io.lm2:1145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1145)
+  Источник: [SDL_gamepad.c:3321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3321) · [SDL_gamepad.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-740) · [LMX adapter: io.lm2:1145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1145)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_af464113b3c0a0a6).
 
@@ -7045,7 +7045,7 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
   **Реализация C:** [SDL_joystick.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1330)
 
-  Источник: [SDL_joystick.c:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1323) · [SDL_joystick.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-379) · [Адаптер LMX: io.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1164)
+  Источник: [SDL_joystick.c:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1323) · [SDL_joystick.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-379) · [LMX adapter: io.lm2:1164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3aea13bbcf7d101f).
 
@@ -7098,7 +7098,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_gamepad.c:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4476)
 
-  Источник: [SDL_gamepad.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1092) · [Адаптер LMX: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2587) · [SDL_gamepad.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1107) · [Адаптер LMX: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2587)
+  Источник: [SDL_gamepad.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1092) · [LMX adapter: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2587) · [SDL_gamepad.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_gamepad.h&lang=ru#line-1107) · [LMX adapter: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0c671e049c82e9ff).
 
@@ -7132,7 +7132,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_joystick.c:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2837)
 
-  Источник: [SDL_joystick.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1081) · [Адаптер LMX: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2587) · [SDL_joystick.h:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1097) · [Адаптер LMX: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2587)
+  Источник: [SDL_joystick.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1081) · [LMX adapter: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2587) · [SDL_joystick.h:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_joystick.h&lang=ru#line-1097) · [LMX adapter: io.lm2:2587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_28a219371b774ad7).
 
@@ -7191,7 +7191,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_pen.c&lang=ru#line-231)
 
-  Источник: [SDL_pen.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=ru#line-175) · [Адаптер LMX: io.lm2:1242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1242) · [SDL_pen.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=ru#line-189) · [Адаптер LMX: io.lm2:1242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1242)
+  Источник: [SDL_pen.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=ru#line-175) · [LMX adapter: io.lm2:1242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1242) · [SDL_pen.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_pen.h&lang=ru#line-189) · [LMX adapter: io.lm2:1242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1242)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f884441ba237fe30).
 
@@ -7220,7 +7220,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_touch.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-148)
 
-  Источник: [SDL_touch.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-142) · [Адаптер LMX: io.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1291) · [SDL_touch.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-151) · [Адаптер LMX: io.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1291)
+  Источник: [SDL_touch.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-142) · [LMX adapter: io.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1291) · [SDL_touch.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-151) · [LMX adapter: io.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c1a71271f71b8bf9).
 
@@ -7249,7 +7249,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_touch.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-164)
 
-  Источник: [SDL_touch.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-153) · [Адаптер LMX: io.lm2:1280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1280) · [SDL_touch.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-161) · [Адаптер LMX: io.lm2:1280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1280)
+  Источник: [SDL_touch.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-153) · [LMX adapter: io.lm2:1280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1280) · [SDL_touch.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-161) · [LMX adapter: io.lm2:1280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_78c6b92fdee32699).
 
@@ -7282,7 +7282,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_touch.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-86)
 
-  Источник: [SDL_touch.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-125) · [Адаптер LMX: io.lm2:3495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3495) · [SDL_touch.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-140) · [Адаптер LMX: io.lm2:3495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3495)
+  Источник: [SDL_touch.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-125) · [LMX adapter: io.lm2:3495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3495) · [SDL_touch.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-140) · [LMX adapter: io.lm2:3495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3495)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_511c2baf8f868b93).
 
@@ -7311,7 +7311,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_touch.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-204)
 
-  Источник: [SDL_touch.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-163) · [Адаптер LMX: io.lm2:1629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1629) · [SDL_touch.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-176) · [Адаптер LMX: io.lm2:1629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1629)
+  Источник: [SDL_touch.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-163) · [LMX adapter: io.lm2:1629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1629) · [SDL_touch.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_touch.h&lang=ru#line-176) · [LMX adapter: io.lm2:1629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1629)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dea12a31209940d8).
 
@@ -7351,7 +7351,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-190)
 
-  Источник: [SDL_haptic.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-994) · [Адаптер LMX: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-947) · [SDL_haptic.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1017) · [Адаптер LMX: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-947)
+  Источник: [SDL_haptic.h:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-994) · [LMX adapter: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-947) · [SDL_haptic.h:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1017) · [LMX adapter: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-947)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_24091b89c578805d).
 
@@ -7395,7 +7395,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-419)
 
-  Источник: [SDL_haptic.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1114) · [Адаптер LMX: io.lm2:3127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3127) · [SDL_haptic.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1123) · [Адаптер LMX: io.lm2:3127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3127)
+  Источник: [SDL_haptic.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1114) · [LMX adapter: io.lm2:3127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3127) · [SDL_haptic.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1123) · [LMX adapter: io.lm2:3127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3127)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_285392b2b96301fc).
 
@@ -7428,7 +7428,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-525)
 
-  Источник: [SDL_haptic.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1201) · [Адаптер LMX: io.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2131) · [SDL_haptic.h:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1216) · [Адаптер LMX: io.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2131)
+  Источник: [SDL_haptic.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1201) · [LMX adapter: io.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2131) · [SDL_haptic.h:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1216) · [LMX adapter: io.lm2:2131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2131)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a75d9d2771bfaf47).
 
@@ -7459,7 +7459,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-653)
 
-  Источник: [SDL_haptic.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1279) · [Адаптер LMX: io.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2044) · [SDL_haptic.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1292) · [Адаптер LMX: io.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2044)
+  Источник: [SDL_haptic.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1279) · [LMX adapter: io.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2044) · [SDL_haptic.h:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1292) · [LMX adapter: io.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_67711fe8d7e2826f).
 
@@ -7492,7 +7492,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-676)
 
-  Источник: [SDL_haptic.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1294) · [Адаптер LMX: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2023) · [SDL_haptic.h:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1308) · [Адаптер LMX: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2023)
+  Источник: [SDL_haptic.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1294) · [LMX adapter: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2023) · [SDL_haptic.h:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1308) · [LMX adapter: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7d2ea2a93ab7a06).
 
@@ -7524,7 +7524,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-497)
 
-  Источник: [SDL_haptic.h:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1159) · [Адаптер LMX: io.lm2:3030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3030) · [SDL_haptic.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1171) · [Адаптер LMX: io.lm2:3030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3030)
+  Источник: [SDL_haptic.h:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1159) · [LMX adapter: io.lm2:3030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3030) · [SDL_haptic.h:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1171) · [LMX adapter: io.lm2:3030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0ab5db84d8b5c7da).
 
@@ -7553,7 +7553,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-255)
 
-  Источник: [SDL_haptic.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1020) · [Адаптер LMX: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-947) · [SDL_haptic.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1029) · [Адаптер LMX: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-947)
+  Источник: [SDL_haptic.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1020) · [LMX adapter: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-947) · [SDL_haptic.h:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1029) · [LMX adapter: io.lm2:947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-947)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_48c2248d54691fbb).
 
@@ -7582,7 +7582,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-267)
 
-  Источник: [SDL_haptic.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1031) · [Адаптер LMX: io.lm2:3018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3018) · [SDL_haptic.h:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1040) · [Адаптер LMX: io.lm2:3018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3018)
+  Источник: [SDL_haptic.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1031) · [LMX adapter: io.lm2:3018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3018) · [SDL_haptic.h:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1040) · [LMX adapter: io.lm2:3018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3018)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_64c10fdf0df8a7d1).
 
@@ -7613,7 +7613,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-274)
 
-  Источник: [SDL_haptic.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1042) · [Адаптер LMX: io.lm2:3042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3042) · [SDL_haptic.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1054) · [Адаптер LMX: io.lm2:3042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3042)
+  Источник: [SDL_haptic.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1042) · [LMX adapter: io.lm2:3042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3042) · [SDL_haptic.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1054) · [LMX adapter: io.lm2:3042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_65b5745b1b38b5cb).
 
@@ -7647,7 +7647,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-179)
 
-  Источник: [SDL_haptic.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-977) · [Адаптер LMX: io.lm2:935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-935) · [SDL_haptic.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-992) · [Адаптер LMX: io.lm2:935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-935)
+  Источник: [SDL_haptic.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-977) · [LMX adapter: io.lm2:935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-935) · [SDL_haptic.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-992) · [LMX adapter: io.lm2:935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-935)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_694784dcc4a04800).
 
@@ -7678,7 +7678,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-150)
 
-  Источник: [SDL_haptic.h:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-962) · [Адаптер LMX: io.lm2:3439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3439) · [SDL_haptic.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-975) · [Адаптер LMX: io.lm2:3439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3439)
+  Источник: [SDL_haptic.h:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-962) · [LMX adapter: io.lm2:3439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3439) · [SDL_haptic.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-975) · [LMX adapter: io.lm2:3439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3439)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9931ee5c750dd881).
 
@@ -7712,7 +7712,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-483)
 
-  Источник: [SDL_haptic.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1125) · [Адаптер LMX: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054) · [SDL_haptic.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1141) · [Адаптер LMX: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054)
+  Источник: [SDL_haptic.h:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1125) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054) · [SDL_haptic.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1141) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0555cbb375441985).
 
@@ -7746,7 +7746,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-490)
 
-  Источник: [SDL_haptic.h:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1143) · [Адаптер LMX: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054) · [SDL_haptic.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1157) · [Адаптер LMX: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054)
+  Источник: [SDL_haptic.h:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1143) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054) · [SDL_haptic.h:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1157) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6cb1713200dacae8).
 
@@ -7791,7 +7791,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-504)
 
-  Источник: [SDL_haptic.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1173) · [Адаптер LMX: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054) · [SDL_haptic.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1185) · [Адаптер LMX: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054)
+  Источник: [SDL_haptic.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1173) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054) · [SDL_haptic.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1185) · [LMX adapter: io.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_593e02531011d9ea).
 
@@ -7823,7 +7823,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-511)
 
-  Источник: [SDL_haptic.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1187) · [Адаптер LMX: io.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2145) · [SDL_haptic.h:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1199) · [Адаптер LMX: io.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2145)
+  Источник: [SDL_haptic.h:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1187) · [LMX adapter: io.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2145) · [SDL_haptic.h:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1199) · [LMX adapter: io.lm2:2145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2145)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3f23f865b408f231).
 
@@ -7854,7 +7854,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-809)
 
-  Источник: [SDL_haptic.h:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1399) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1409) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
+  Источник: [SDL_haptic.h:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1399) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1409) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_137e73cd06c206eb).
 
@@ -7887,7 +7887,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-817)
 
-  Источник: [SDL_haptic.h:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1411) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1424) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
+  Источник: [SDL_haptic.h:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1411) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1424) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_580111508b3dddfb).
 
@@ -7922,7 +7922,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-762)
 
-  Источник: [SDL_haptic.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1351) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1368) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
+  Источник: [SDL_haptic.h:1351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1351) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1368) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ea5d0c1d0d6e730).
 
@@ -7954,7 +7954,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-853)
 
-  Источник: [SDL_haptic.h:1426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1426) · [Адаптер LMX: io.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2088) · [SDL_haptic.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1440) · [Адаптер LMX: io.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2088)
+  Источник: [SDL_haptic.h:1426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1426) · [LMX adapter: io.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2088) · [SDL_haptic.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1440) · [LMX adapter: io.lm2:2088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2088)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_10761a15d4011f6a).
 
@@ -7987,7 +7987,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-779)
 
-  Источник: [SDL_haptic.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1370) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1383) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
+  Источник: [SDL_haptic.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1370) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1383) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_a751681b640e5578).
 
@@ -8022,7 +8022,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-609)
 
-  Источник: [SDL_haptic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1240) · [Адаптер LMX: io.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2056) · [SDL_haptic.h:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1262) · [Адаптер LMX: io.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2056)
+  Источник: [SDL_haptic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1240) · [LMX adapter: io.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2056) · [SDL_haptic.h:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1262) · [LMX adapter: io.lm2:2056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2056)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8da82d7fdebffd84).
 
@@ -8057,7 +8057,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-741)
 
-  Источник: [SDL_haptic.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1332) · [Адаптер LMX: io.lm2:2104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2104) · [SDL_haptic.h:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1349) · [Адаптер LMX: io.lm2:2104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2104)
+  Источник: [SDL_haptic.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1332) · [LMX adapter: io.lm2:2104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2104) · [SDL_haptic.h:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1349) · [LMX adapter: io.lm2:2104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2104)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b7bf5611f1e56ab).
 
@@ -8092,7 +8092,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-699)
 
-  Источник: [SDL_haptic.h:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1310) · [Адаптер LMX: io.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2117) · [SDL_haptic.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1330) · [Адаптер LMX: io.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2117)
+  Источник: [SDL_haptic.h:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1310) · [LMX adapter: io.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2117) · [SDL_haptic.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1330) · [LMX adapter: io.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c68448b042a02dca).
 
@@ -8124,7 +8124,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-631)
 
-  Источник: [SDL_haptic.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1264) · [Адаптер LMX: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2023) · [SDL_haptic.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1277) · [Адаптер LMX: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2023)
+  Источник: [SDL_haptic.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1264) · [LMX adapter: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2023) · [SDL_haptic.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1277) · [LMX adapter: io.lm2:2023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2023)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ea0dbd71c3b9a824).
 
@@ -8156,7 +8156,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-796)
 
-  Источник: [SDL_haptic.h:1385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1385) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1397) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
+  Источник: [SDL_haptic.h:1385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1385) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1397) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e2897dcbc1a784f1).
 
@@ -8187,7 +8187,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-890)
 
-  Источник: [SDL_haptic.h:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1442) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1453) · [Адаптер LMX: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
+  Источник: [SDL_haptic.h:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1442) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081) · [SDL_haptic.h:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1453) · [LMX adapter: io.lm2:3081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ca6b3636c66a6d00).
 
@@ -8221,7 +8221,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_haptic.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-576)
 
-  Источник: [SDL_haptic.h:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1218) · [Адаптер LMX: io.lm2:2072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2072) · [SDL_haptic.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1238) · [Адаптер LMX: io.lm2:2072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2072)
+  Источник: [SDL_haptic.h:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1218) · [LMX adapter: io.lm2:2072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2072) · [SDL_haptic.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_haptic.h&lang=ru#line-1238) · [LMX adapter: io.lm2:2072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2072)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d5648ddc92eeccdf).
 
@@ -8281,7 +8281,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1868)
 
-  Источник: [SDL_events.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1484) · [Адаптер LMX: io.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1484) · [SDL_events.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1514) · [Адаптер LMX: io.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1484)
+  Источник: [SDL_events.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1484) · [LMX adapter: io.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1484) · [SDL_events.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1514) · [LMX adapter: io.lm2:1484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ae8a6736044ea35).
 
@@ -8314,7 +8314,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1953)
 
-  Источник: [SDL_events.h:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1567) · [Адаптер LMX: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325) · [SDL_events.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1579) · [Адаптер LMX: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325)
+  Источник: [SDL_events.h:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1567) · [LMX adapter: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325) · [SDL_events.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1579) · [LMX adapter: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_babbe865a77727f4).
 
@@ -8348,7 +8348,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1878)
 
-  Источник: [SDL_events.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1533) · [Адаптер LMX: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497) · [SDL_events.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1551) · [Адаптер LMX: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497)
+  Источник: [SDL_events.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1533) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497) · [SDL_events.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1551) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_54c37e9e35951ec0).
 
@@ -8387,7 +8387,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1250)
 
-  Источник: [SDL_events.h:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1206) · [Адаптер LMX: io.lm2:1343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1343) · [SDL_events.h:1232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1232) · [Адаптер LMX: io.lm2:1343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1343)
+  Источник: [SDL_events.h:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1206) · [LMX adapter: io.lm2:1343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1343) · [SDL_events.h:1232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1232) · [LMX adapter: io.lm2:1343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1343)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8ea0394de74c562e).
 
@@ -8424,7 +8424,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1255)
 
-  Источник: [SDL_events.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1234) · [Адаптер LMX: io.lm2:1315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1315) · [SDL_events.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1259) · [Адаптер LMX: io.lm2:1315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1315)
+  Источник: [SDL_events.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1234) · [LMX adapter: io.lm2:1315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1315) · [SDL_events.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1259) · [LMX adapter: io.lm2:1315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1315)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cf51a0522001531f).
 
@@ -8473,7 +8473,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1224)
 
-  Источник: [SDL_events.h:1167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1167) · [Адаптер LMX: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325) · [SDL_events.h:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1183) · [Адаптер LMX: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325)
+  Источник: [SDL_events.h:1167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1167) · [LMX adapter: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325) · [SDL_events.h:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1183) · [LMX adapter: io.lm2:1325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1325)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_065ff86cf84b71c3).
 
@@ -8508,7 +8508,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1229)
 
-  Источник: [SDL_events.h:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1186) · [Адаптер LMX: io.lm2:1303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1303) · [SDL_events.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1204) · [Адаптер LMX: io.lm2:1303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1303)
+  Источник: [SDL_events.h:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1186) · [LMX adapter: io.lm2:1303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1303) · [SDL_events.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1204) · [LMX adapter: io.lm2:1303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6d1fe25aee6f86df).
 
@@ -8552,7 +8552,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1218)
 
-  Источник: [SDL_events.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1122) · [Адаптер LMX: io.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1700) · [SDL_events.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1164) · [Адаптер LMX: io.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1700)
+  Источник: [SDL_events.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1122) · [LMX adapter: io.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1700) · [SDL_events.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1164) · [LMX adapter: io.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1700)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e16c1015b65b7daa).
 
@@ -8614,7 +8614,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1550)
 
-  Источник: [SDL_events.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1548) · [SDL_events.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1261) · [Адаптер LMX: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804)
+  Источник: [SDL_events.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1548) · [SDL_events.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1261) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_f5292c08aae2ce79).
 
@@ -8650,7 +8650,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1543)
 
-  Источник: [SDL_events.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1086) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_events.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1106) · [Адаптер LMX: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
+  Источник: [SDL_events.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1086) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743) · [SDL_events.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1106) · [LMX adapter: io.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_736c81f87746ff71).
 
@@ -8694,7 +8694,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1806)
 
-  Источник: [SDL_events.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1366) · [Адаптер LMX: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804) · [SDL_events.h:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1398) · [Адаптер LMX: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804)
+  Источник: [SDL_events.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1366) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804) · [SDL_events.h:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1398) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1ea876a78131ed96).
 
@@ -8727,7 +8727,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1966)
 
-  Источник: [SDL_events.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1581) · [Адаптер LMX: io.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1449) · [SDL_events.h:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1595) · [Адаптер LMX: io.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1449)
+  Источник: [SDL_events.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1581) · [LMX adapter: io.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1449) · [SDL_events.h:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1595) · [LMX adapter: io.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1449)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5dab8dfc6cadd020).
 
@@ -8760,7 +8760,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1873)
 
-  Источник: [SDL_events.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1516) · [Адаптер LMX: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497) · [SDL_events.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1531) · [Адаптер LMX: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497)
+  Источник: [SDL_events.h:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1516) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497) · [SDL_events.h:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1531) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5ea16714a2a148ef).
 
@@ -8799,7 +8799,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1663)
 
-  Источник: [SDL_events.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1312) · [Адаптер LMX: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804) · [SDL_events.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1334) · [Адаптер LMX: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804)
+  Источник: [SDL_events.h:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1312) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804) · [SDL_events.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1334) · [LMX adapter: io.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2804)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b53ce09f63b4cb45).
 
@@ -8840,7 +8840,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1668)
 
-  Источник: [SDL_events.h:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1336) · [Адаптер LMX: io.lm2:1686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1686) · [SDL_events.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1364) · [Адаптер LMX: io.lm2:1686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1686)
+  Источник: [SDL_events.h:1336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1336) · [LMX adapter: io.lm2:1686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1686) · [SDL_events.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1364) · [LMX adapter: io.lm2:1686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_063d8839948c4b71).
 
@@ -8890,7 +8890,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-447)
 
-  Источник: [SDL_events.h:1613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1613) · [Адаптер LMX: io.lm2:2539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2539) · [SDL_events.h:1643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1643) · [Адаптер LMX: io.lm2:2539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2539)
+  Источник: [SDL_events.h:1613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1613) · [LMX adapter: io.lm2:2539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2539) · [SDL_events.h:1643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1643) · [LMX adapter: io.lm2:2539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-2539)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_81d73f4e47f0f154).
 
@@ -8939,7 +8939,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1849)
 
-  Источник: [SDL_events.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1465) · [Адаптер LMX: io.lm2:1672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1672) · [SDL_events.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1482) · [Адаптер LMX: io.lm2:1672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1672)
+  Источник: [SDL_events.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1465) · [LMX adapter: io.lm2:1672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1672) · [SDL_events.h:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1482) · [LMX adapter: io.lm2:1672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_3c9c003237eaa239).
 
@@ -8974,7 +8974,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_categories.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_categories.c&lang=ru#line-192)
 
-  Источник: [SDL_events.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1597) · [Адаптер LMX: io.lm2:3382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3382) · [SDL_events.h:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1611) · [Адаптер LMX: io.lm2:3382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3382)
+  Источник: [SDL_events.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1597) · [LMX adapter: io.lm2:3382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3382) · [SDL_events.h:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1611) · [LMX adapter: io.lm2:3382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-3382)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e890c010913ace3d).
 
@@ -9027,7 +9027,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1893)
 
-  Источник: [SDL_events.h:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1553) · [Адаптер LMX: io.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1644) · [SDL_events.h:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1565) · [Адаптер LMX: io.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1644)
+  Источник: [SDL_events.h:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1553) · [LMX adapter: io.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1644) · [SDL_events.h:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1565) · [LMX adapter: io.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1644)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_c7996478c1d2a781).
 
@@ -9075,7 +9075,7 @@ Enabled включает или выключает события gamepad либ
 
   **Реализация C:** [SDL_events.c:1824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1824)
 
-  Источник: [SDL_events.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1421) · [Адаптер LMX: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497) · [SDL_events.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1463) · [Адаптер LMX: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497)
+  Источник: [SDL_events.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1421) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497) · [SDL_events.h:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_events.h&lang=ru#line-1463) · [LMX adapter: io.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fio.lm2&lang=ru#line-1497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9a2221456648e6dd).
 

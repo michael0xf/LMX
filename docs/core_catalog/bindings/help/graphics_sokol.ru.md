@@ -79,7 +79,7 @@ image\gpu\sokol\lmx_sokol_compiled_backend()
 
 **Реализация C:** [sokol_renderer.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fgraphics%2Fsrc%2Fsokol_renderer.c&lang=ru#line-9)
 
-Источник: [lmx_sokol_backend.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fgraphics%2Finclude%2Flmx_sokol_backend.h&lang=ru#line-7) · [Адаптер LMX: image.lm2:56022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56022) · [lmx_sokol_backend.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fgraphics%2Finclude%2Flmx_sokol_backend.h&lang=ru#line-9) · [Адаптер LMX: image.lm2:56022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56022)
+Источник: [lmx_sokol_backend.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fgraphics%2Finclude%2Flmx_sokol_backend.h&lang=ru#line-7) · [LMX adapter: image.lm2:56022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56022) · [lmx_sokol_backend.h:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fgraphics%2Finclude%2Flmx_sokol_backend.h&lang=ru#line-9) · [LMX adapter: image.lm2:56022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56022)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -109,7 +109,7 @@ image\gpu\sokol\sapp_acquire_swapchain()
 
 **Реализация в заголовке:** [sokol_app.h:15066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15066) · [Адаптер LMX: image.lm2:55948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55948)
 
-Источник: [sokol_app.h:2200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2200) · [Адаптер LMX: image.lm2:55948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55948) · [sokol_app.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2201) · [Адаптер LMX: image.lm2:55948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55948)
+Источник: [sokol_app.h:2200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2200) · [LMX adapter: image.lm2:55948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55948) · [sokol_app.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2201) · [LMX adapter: image.lm2:55948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55948)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -139,7 +139,7 @@ image\gpu\sokol\sapp_android_get_native_activity()
 
 **Реализация в заголовке:** [sokol_app.h:15221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15221) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2316) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2317) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2316) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2317) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -169,7 +169,7 @@ image\gpu\sokol\sapp_android_get_native_window()
 
 **Реализация в заголовке:** [sokol_app.h:15231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15231) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2318) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2319) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2318) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2319) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -202,7 +202,7 @@ image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
 
 **Реализация в заголовке:** [sokol_app.h:14823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14823) · [Адаптер LMX: image.lm2:55114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55114)
 
-Источник: [sokol_app.h:2243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2243) · [Адаптер LMX: image.lm2:55114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55114) · [sokol_app.h:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2244) · [Адаптер LMX: image.lm2:55114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55114) · [sokol_app.h:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2244) · [Адаптер LMX: image.lm2:55114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55114)
+Источник: [sokol_app.h:2243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2243) · [LMX adapter: image.lm2:55114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55114) · [sokol_app.h:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2244) · [LMX adapter: image.lm2:55114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55114) · [sokol_app.h:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2244) · [LMX adapter: image.lm2:55114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55114)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -230,7 +230,7 @@ image\gpu\sokol\sapp_cancel_quit()
 
 **Реализация в заголовке:** [sokol_app.h:14882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14882) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_app.h:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2253) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2254) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_app.h:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2253) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2254) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -260,7 +260,7 @@ image\gpu\sokol\sapp_color_format()
 
 **Реализация в заголовке:** [sokol_app.h:14632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14632) · [Адаптер LMX: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933)
 
-Источник: [sokol_app.h:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2213) · [Адаптер LMX: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933) · [sokol_app.h:2214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2214) · [Адаптер LMX: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933)
+Источник: [sokol_app.h:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2213) · [LMX adapter: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933) · [sokol_app.h:2214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2214) · [LMX adapter: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -288,7 +288,7 @@ image\gpu\sokol\sapp_consume_event()
 
 **Реализация в заголовке:** [sokol_app.h:14890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14890) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_app.h:2257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2257) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2258) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_app.h:2257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2257) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2258) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -318,7 +318,7 @@ image\gpu\sokol\sapp_d3d11_get_swap_chain()
 
 **Реализация в заголовке:** [sokol_app.h:15161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15161) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2298) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2299) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2298) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2299) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -348,7 +348,7 @@ image\gpu\sokol\sapp_depth_format()
 
 **Реализация в заголовке:** [sokol_app.h:14701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14701) · [Адаптер LMX: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933)
 
-Источник: [sokol_app.h:2215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2215) · [Адаптер LMX: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933) · [sokol_app.h:2216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2216) · [Адаптер LMX: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933)
+Источник: [sokol_app.h:2215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2215) · [LMX adapter: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933) · [sokol_app.h:2216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2216) · [LMX adapter: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55933)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -378,7 +378,7 @@ image\gpu\sokol\sapp_dpi_scale()
 
 **Реализация в заголовке:** [sokol_app.h:14713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14713) · [Адаптер LMX: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741)
 
-Источник: [sokol_app.h:2221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2221) · [Адаптер LMX: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741) · [sokol_app.h:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2222) · [Адаптер LMX: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741)
+Источник: [sokol_app.h:2221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2221) · [LMX adapter: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741) · [sokol_app.h:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2222) · [LMX adapter: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -408,7 +408,7 @@ image\gpu\sokol\sapp_egl_get_context()
 
 **Реализация в заголовке:** [sokol_app.h:14728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14728) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2283) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2284) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2283) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2284) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -438,7 +438,7 @@ image\gpu\sokol\sapp_egl_get_display()
 
 **Реализация в заголовке:** [sokol_app.h:14717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14717) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2281) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2282) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2281) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2282) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -468,7 +468,7 @@ image\gpu\sokol\sapp_frame_count()
 
 **Реализация в заголовке:** [sokol_app.h:14591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14591) · [Адаптер LMX: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56172)
 
-Источник: [sokol_app.h:2259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2259) · [Адаптер LMX: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56172) · [sokol_app.h:2260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2260) · [Адаптер LMX: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56172)
+Источник: [sokol_app.h:2259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2259) · [LMX adapter: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56172) · [sokol_app.h:2260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2260) · [LMX adapter: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56172)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -509,7 +509,7 @@ double: seconds := image\gpu\sokol\sapp_frame_duration(), milliseconds := second
 
 **Реализация в заголовке:** [sokol_app.h:14595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14595) · [Адаптер LMX: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726)
 
-Источник: [sokol_app.h:2261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2261) · [Адаптер LMX: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726) · [sokol_app.h:2262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2262) · [Адаптер LMX: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726)
+Источник: [sokol_app.h:2261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2261) · [LMX adapter: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726) · [sokol_app.h:2262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2262) · [LMX adapter: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -539,7 +539,7 @@ image\gpu\sokol\sapp_frame_duration_unfiltered()
 
 **Реализация в заголовке:** [sokol_app.h:14612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14612) · [Адаптер LMX: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726)
 
-Источник: [sokol_app.h:2263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2263) · [Адаптер LMX: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726) · [sokol_app.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2264) · [Адаптер LMX: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726)
+Источник: [sokol_app.h:2263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2263) · [LMX adapter: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726) · [sokol_app.h:2264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2264) · [LMX adapter: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55726)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -569,7 +569,7 @@ image\gpu\sokol\sapp_get_clipboard_string()
 
 **Реализация в заголовке:** [sokol_app.h:14914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14914) · [Адаптер LMX: image.lm2:55588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55588)
 
-Источник: [sokol_app.h:2267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2267) · [Адаптер LMX: image.lm2:55588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55588) · [sokol_app.h:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2268) · [Адаптер LMX: image.lm2:55588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55588)
+Источник: [sokol_app.h:2267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2267) · [LMX adapter: image.lm2:55588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55588) · [sokol_app.h:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2268) · [LMX adapter: image.lm2:55588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55588)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -601,7 +601,7 @@ image\gpu\sokol\sapp_get_dropped_file_path(input_index)
 
 **Реализация в заголовке:** [sokol_app.h:14979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14979) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598)
 
-Источник: [sokol_app.h:2275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2275) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_app.h:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2276) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_app.h:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2276) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598)
+Источник: [sokol_app.h:2275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2275) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_app.h:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2276) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_app.h:2276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2276) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -631,7 +631,7 @@ image\gpu\sokol\sapp_get_environment()
 
 **Реализация в заголовке:** [sokol_app.h:15040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15040) · [Адаптер LMX: image.lm2:55915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55915)
 
-Источник: [sokol_app.h:2198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2198) · [Адаптер LMX: image.lm2:55915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55915) · [sokol_app.h:2199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2199) · [Адаптер LMX: image.lm2:55915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55915)
+Источник: [sokol_app.h:2198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2198) · [LMX adapter: image.lm2:55915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55915) · [sokol_app.h:2199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2199) · [LMX adapter: image.lm2:55915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55915)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -661,7 +661,7 @@ image\gpu\sokol\sapp_get_mouse_cursor()
 
 **Реализация в заголовке:** [sokol_app.h:14819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14819) · [Адаптер LMX: image.lm2:55924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55924)
 
-Источник: [sokol_app.h:2241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2241) · [Адаптер LMX: image.lm2:55924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55924) · [sokol_app.h:2242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2242) · [Адаптер LMX: image.lm2:55924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55924)
+Источник: [sokol_app.h:2241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2241) · [LMX adapter: image.lm2:55924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55924) · [sokol_app.h:2242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2242) · [LMX adapter: image.lm2:55924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55924)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -691,7 +691,7 @@ image\gpu\sokol\sapp_get_num_dropped_files()
 
 **Реализация в заголовке:** [sokol_app.h:14972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14972) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_app.h:2273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2273) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2274) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_app.h:2273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2273) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2274) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -721,7 +721,7 @@ image\gpu\sokol\sapp_gl_get_major_version()
 
 **Реализация в заголовке:** [sokol_app.h:15179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15179) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_app.h:2304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2304) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2305) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_app.h:2304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2304) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2305) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -751,7 +751,7 @@ image\gpu\sokol\sapp_gl_get_minor_version()
 
 **Реализация в заголовке:** [sokol_app.h:15188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15188) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_app.h:2306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2306) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2307) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_app.h:2306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2306) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2307) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -795,7 +795,7 @@ if: flag
 
 **Реализация в заголовке:** [sokol_app.h:15197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15197) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_app.h:2308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2308) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2309) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_app.h:2308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2308) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2309) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -825,7 +825,7 @@ image\gpu\sokol\sapp_height()
 
 **Реализация в заголовке:** [sokol_app.h:14624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14624) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_app.h:2209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2209) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2210) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_app.h:2209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2209) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2210) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -866,7 +866,7 @@ float: height := image\gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
 
 **Реализация в заголовке:** [sokol_app.h:14628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14628) · [Адаптер LMX: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741)
 
-Источник: [sokol_app.h:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2211) · [Адаптер LMX: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741) · [sokol_app.h:2212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2212) · [Адаптер LMX: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741)
+Источник: [sokol_app.h:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2211) · [LMX adapter: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741) · [sokol_app.h:2212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2212) · [LMX adapter: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -896,7 +896,7 @@ image\gpu\sokol\sapp_high_dpi()
 
 **Реализация в заголовке:** [sokol_app.h:14709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14709) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_app.h:2219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2219) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2220) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_app.h:2219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2219) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2220) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -926,7 +926,7 @@ image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
 
 **Реализация в заголовке:** [sokol_app.h:15239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15239) · [Адаптер LMX: image.lm2:55555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55555)
 
-Источник: [sokol_app.h:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2286) · [Адаптер LMX: image.lm2:55555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55555) · [sokol_app.h:2287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2287) · [Адаптер LMX: image.lm2:55555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55555) · [sokol_app.h:2287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2287) · [Адаптер LMX: image.lm2:55555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55555)
+Источник: [sokol_app.h:2286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2286) · [LMX adapter: image.lm2:55555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55555) · [sokol_app.h:2287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2287) · [LMX adapter: image.lm2:55555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55555) · [sokol_app.h:2287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2287) · [LMX adapter: image.lm2:55555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55555)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -956,7 +956,7 @@ image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
 
 **Реализация в заголовке:** [sokol_app.h:15004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15004) · [Адаптер LMX: image.lm2:56443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56443)
 
-Источник: [sokol_app.h:2290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2290) · [Адаптер LMX: image.lm2:56443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56443) · [sokol_app.h:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2291) · [Адаптер LMX: image.lm2:56443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56443) · [sokol_app.h:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2291) · [Адаптер LMX: image.lm2:56443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56443)
+Источник: [sokol_app.h:2290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2290) · [LMX adapter: image.lm2:56443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56443) · [sokol_app.h:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2291) · [LMX adapter: image.lm2:56443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56443) · [sokol_app.h:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2291) · [LMX adapter: image.lm2:56443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56443)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1000,7 +1000,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация в заголовке:** [sokol_app.h:14991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14991) · [Адаптер LMX: image.lm2:54620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54620)
 
-Источник: [sokol_app.h:2288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2288) · [Адаптер LMX: image.lm2:54620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54620) · [sokol_app.h:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2289) · [Адаптер LMX: image.lm2:54620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54620) · [sokol_app.h:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2289) · [Адаптер LMX: image.lm2:54620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54620)
+Источник: [sokol_app.h:2288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2288) · [LMX adapter: image.lm2:54620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54620) · [sokol_app.h:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2289) · [LMX adapter: image.lm2:54620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54620) · [sokol_app.h:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2289) · [LMX adapter: image.lm2:54620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54620)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1030,7 +1030,7 @@ image\gpu\sokol\sapp_ios_get_window()
 
 **Реализация в заголовке:** [sokol_app.h:15151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15151) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2295) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2296) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2295) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2296) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1060,7 +1060,7 @@ image\gpu\sokol\sapp_is_fullscreen()
 
 **Реализация в заголовке:** [sokol_app.h:14753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14753) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_app.h:2227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2227) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2228) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_app.h:2227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2227) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2228) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1090,7 +1090,7 @@ image\gpu\sokol\sapp_isvalid()
 
 **Реализация в заголовке:** [sokol_app.h:14579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14579) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_app.h:2203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2203) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2204) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_app.h:2203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2203) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2204) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1120,7 +1120,7 @@ image\gpu\sokol\sapp_keyboard_shown()
 
 **Реализация в заголовке:** [sokol_app.h:14749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14749) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_app.h:2225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2225) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2226) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_app.h:2225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2225) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2226) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1150,7 +1150,7 @@ image\gpu\sokol\sapp_lock_mouse(input_lock)
 
 **Реализация в заголовке:** [sokol_app.h:14794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14794) · [Адаптер LMX: image.lm2:55564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55564)
 
-Источник: [sokol_app.h:2235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2235) · [Адаптер LMX: image.lm2:55564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55564) · [sokol_app.h:2236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2236) · [Адаптер LMX: image.lm2:55564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55564) · [sokol_app.h:2236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2236) · [Адаптер LMX: image.lm2:55564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55564)
+Источник: [sokol_app.h:2235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2235) · [LMX adapter: image.lm2:55564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55564) · [sokol_app.h:2236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2236) · [LMX adapter: image.lm2:55564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55564) · [sokol_app.h:2236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2236) · [LMX adapter: image.lm2:55564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55564)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1180,7 +1180,7 @@ image\gpu\sokol\sapp_macos_get_window()
 
 **Реализация в заголовке:** [sokol_app.h:15141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15141) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2293) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2294) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2293) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2294) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1210,7 +1210,7 @@ image\gpu\sokol\sapp_mouse_locked()
 
 **Реализация в заголовке:** [sokol_app.h:14808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14808) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_app.h:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2237) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2238) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_app.h:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2237) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2238) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1240,7 +1240,7 @@ image\gpu\sokol\sapp_mouse_shown()
 
 **Реализация в заголовке:** [sokol_app.h:14790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14790) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_app.h:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2233) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2234) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_app.h:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2233) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_app.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2234) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1270,7 +1270,7 @@ image\gpu\sokol\sapp_query_desc()
 
 **Реализация в заголовке:** [sokol_app.h:14587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14587) · [Адаптер LMX: image.lm2:55906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55906)
 
-Источник: [sokol_app.h:2249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2249) · [Адаптер LMX: image.lm2:55906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55906) · [sokol_app.h:2250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2250) · [Адаптер LMX: image.lm2:55906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55906)
+Источник: [sokol_app.h:2249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2249) · [LMX adapter: image.lm2:55906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55906) · [sokol_app.h:2250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2250) · [LMX adapter: image.lm2:55906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55906)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1298,7 +1298,7 @@ image\gpu\sokol\sapp_quit()
 
 **Реализация в заголовке:** [sokol_app.h:14886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14886) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_app.h:2255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2255) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2256) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_app.h:2255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2255) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2256) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1326,7 +1326,7 @@ image\gpu\sokol\sapp_request_quit()
 
 **Реализация в заголовке:** [sokol_app.h:14878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14878) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_app.h:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2251) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2252) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_app.h:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2251) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2252) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1356,7 +1356,7 @@ image\gpu\sokol\sapp_run(input_desc)
 
 **Реализация в заголовке — варианты исходников:** [sokol_app.h:14548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14548) · [Адаптер LMX: image.lm2:56433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56433) · [sokol_app.h:14574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14574) · [Адаптер LMX: image.lm2:56433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56433)
 
-Источник: [sokol_app.h:2278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2278) · [Адаптер LMX: image.lm2:56433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56433) · [sokol_app.h:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2279) · [Адаптер LMX: image.lm2:56433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56433)
+Источник: [sokol_app.h:2278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2278) · [LMX adapter: image.lm2:56433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56433) · [sokol_app.h:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2279) · [LMX adapter: image.lm2:56433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56433)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1386,7 +1386,7 @@ image\gpu\sokol\sapp_sample_count()
 
 **Реализация в заголовке:** [sokol_app.h:14705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14705) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_app.h:2217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2217) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2218) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_app.h:2217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2217) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2218) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1416,7 +1416,7 @@ image\gpu\sokol\sapp_set_clipboard_string(input_str)
 
 **Реализация в заголовке:** [sokol_app.h:14895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14895) · [Адаптер LMX: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
 
-Источник: [sokol_app.h:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2265) · [Адаптер LMX: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116) · [sokol_app.h:2266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2266) · [Адаптер LMX: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
+Источник: [sokol_app.h:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2265) · [LMX adapter: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116) · [sokol_app.h:2266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2266) · [LMX adapter: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1446,7 +1446,7 @@ image\gpu\sokol\sapp_set_icon(input_icon_desc)
 
 **Реализация в заголовке:** [sokol_app.h:14944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14944) · [Адаптер LMX: image.lm2:56454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56454)
 
-Источник: [sokol_app.h:2271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2271) · [Адаптер LMX: image.lm2:56454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56454) · [sokol_app.h:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2272) · [Адаптер LMX: image.lm2:56454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56454) · [sokol_app.h:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2272) · [Адаптер LMX: image.lm2:56454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56454)
+Источник: [sokol_app.h:2271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2271) · [LMX adapter: image.lm2:56454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56454) · [sokol_app.h:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2272) · [LMX adapter: image.lm2:56454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56454) · [sokol_app.h:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2272) · [LMX adapter: image.lm2:56454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56454)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1476,7 +1476,7 @@ image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
 
 **Реализация в заголовке:** [sokol_app.h:14812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14812) · [Адаптер LMX: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889)
 
-Источник: [sokol_app.h:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2239) · [Адаптер LMX: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889) · [sokol_app.h:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2240) · [Адаптер LMX: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889) · [sokol_app.h:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2240) · [Адаптер LMX: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889)
+Источник: [sokol_app.h:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2239) · [LMX adapter: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889) · [sokol_app.h:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2240) · [LMX adapter: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889) · [sokol_app.h:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2240) · [LMX adapter: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1506,7 +1506,7 @@ image\gpu\sokol\sapp_set_window_title(input_str)
 
 **Реализация в заголовке:** [sokol_app.h:14932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14932) · [Адаптер LMX: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
 
-Источник: [sokol_app.h:2269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2269) · [Адаптер LMX: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116) · [sokol_app.h:2270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2270) · [Адаптер LMX: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
+Источник: [sokol_app.h:2269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2269) · [LMX adapter: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116) · [sokol_app.h:2270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2270) · [LMX adapter: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1536,7 +1536,7 @@ image\gpu\sokol\sapp_show_keyboard(input_show)
 
 **Реализация в заголовке:** [sokol_app.h:14739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14739) · [Адаптер LMX: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573)
 
-Источник: [sokol_app.h:2223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2223) · [Адаптер LMX: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573) · [sokol_app.h:2224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2224) · [Адаптер LMX: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573) · [sokol_app.h:2224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2224) · [Адаптер LMX: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573)
+Источник: [sokol_app.h:2223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2223) · [LMX adapter: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573) · [sokol_app.h:2224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2224) · [LMX adapter: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573) · [sokol_app.h:2224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2224) · [LMX adapter: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1579,7 +1579,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_app.h:14784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14784) · [Адаптер LMX: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573)
 
-Источник: [sokol_app.h:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2231) · [Адаптер LMX: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573) · [sokol_app.h:2232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2232) · [Адаптер LMX: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573) · [sokol_app.h:2232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2232) · [Адаптер LMX: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573)
+Источник: [sokol_app.h:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2231) · [LMX adapter: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573) · [sokol_app.h:2232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2232) · [LMX adapter: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573) · [sokol_app.h:2232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2232) · [LMX adapter: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55573)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1607,7 +1607,7 @@ image\gpu\sokol\sapp_toggle_fullscreen()
 
 **Реализация в заголовке:** [sokol_app.h:14757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14757) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_app.h:2229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2229) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2230) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_app.h:2229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2229) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_app.h:2230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2230) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1637,7 +1637,7 @@ image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
 
 **Реализация в заголовке:** [sokol_app.h:14856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14856) · [Адаптер LMX: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889)
 
-Источник: [sokol_app.h:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2245) · [Адаптер LMX: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889) · [sokol_app.h:2246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2246) · [Адаптер LMX: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889) · [sokol_app.h:2246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2246) · [Адаптер LMX: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889)
+Источник: [sokol_app.h:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2245) · [LMX adapter: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889) · [sokol_app.h:2246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2246) · [LMX adapter: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889) · [sokol_app.h:2246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2246) · [LMX adapter: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56889)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1667,7 +1667,7 @@ image\gpu\sokol\sapp_userdata()
 
 **Реализация в заголовке:** [sokol_app.h:14583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14583) · [Адаптер LMX: image.lm2:55897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55897)
 
-Источник: [sokol_app.h:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2247) · [Адаптер LMX: image.lm2:55897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55897) · [sokol_app.h:2248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2248) · [Адаптер LMX: image.lm2:55897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55897)
+Источник: [sokol_app.h:2247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2247) · [LMX adapter: image.lm2:55897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55897) · [sokol_app.h:2248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2248) · [LMX adapter: image.lm2:55897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55897)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1697,7 +1697,7 @@ image\gpu\sokol\sapp_width()
 
 **Реализация в заголовке:** [sokol_app.h:14616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14616) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_app.h:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2205) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2206) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_app.h:2205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2205) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_app.h:2206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2206) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1738,7 +1738,7 @@ float: observed := image\gpu\sokol\sapp_widthf(), difference := observed - refer
 
 **Реализация в заголовке:** [sokol_app.h:14620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14620) · [Адаптер LMX: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741)
 
-Источник: [sokol_app.h:2207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2207) · [Адаптер LMX: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741) · [sokol_app.h:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2208) · [Адаптер LMX: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741)
+Источник: [sokol_app.h:2207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2207) · [LMX adapter: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741) · [sokol_app.h:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2208) · [LMX adapter: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55741)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1780,7 +1780,7 @@ hasAddress :int (address != 0)
 
 **Реализация в заголовке:** [sokol_app.h:15170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15170) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2301) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2302) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2301) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2302) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1810,7 +1810,7 @@ image\gpu\sokol\sapp_x11_get_display()
 
 **Реализация в заголовке:** [sokol_app.h:15213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15213) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2313) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2314) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2313) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2314) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1852,7 +1852,7 @@ hasAddress :int (address != 0)
 
 **Реализация в заголовке:** [sokol_app.h:15205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-15205) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_app.h:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2311) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2312) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_app.h:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2311) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_app.h:2312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2312) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1884,7 +1884,7 @@ image\gpu\sokol\sargs_boolean(input_key)
 
 **Реализация в заголовке:** [sokol_args.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-842) · [Адаптер LMX: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081)
 
-Источник: [sokol_args.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-350) · [Адаптер LMX: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081) · [sokol_args.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-351) · [Адаптер LMX: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081) · [sokol_args.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-351) · [Адаптер LMX: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081)
+Источник: [sokol_args.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-350) · [LMX adapter: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081) · [sokol_args.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-351) · [LMX adapter: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081) · [sokol_args.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-351) · [LMX adapter: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1917,7 +1917,7 @@ image\gpu\sokol\sargs_equals(input_key input_val)
 
 **Реализация в заголовке:** [sokol_args.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-837) · [Адаптер LMX: image.lm2:54097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54097)
 
-Источник: [sokol_args.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-348) · [Адаптер LMX: image.lm2:54097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54097) · [sokol_args.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-349) · [Адаптер LMX: image.lm2:54097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54097) · [sokol_args.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-349) · [Адаптер LMX: image.lm2:54097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54097)
+Источник: [sokol_args.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-348) · [LMX adapter: image.lm2:54097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54097) · [sokol_args.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-349) · [LMX adapter: image.lm2:54097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54097) · [sokol_args.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-349) · [LMX adapter: image.lm2:54097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54097)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1949,7 +1949,7 @@ image\gpu\sokol\sargs_exists(input_key)
 
 **Реализация в заголовке:** [sokol_args.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-811) · [Адаптер LMX: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081)
 
-Источник: [sokol_args.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-342) · [Адаптер LMX: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081) · [sokol_args.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-343) · [Адаптер LMX: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081) · [sokol_args.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-343) · [Адаптер LMX: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081)
+Источник: [sokol_args.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-342) · [LMX adapter: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081) · [sokol_args.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-343) · [LMX adapter: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081) · [sokol_args.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-343) · [LMX adapter: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54081)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -1981,7 +1981,7 @@ image\gpu\sokol\sargs_find(input_key)
 
 **Реализация в заголовке:** [sokol_args.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-776) · [Адаптер LMX: image.lm2:54071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54071)
 
-Источник: [sokol_args.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-352) · [Адаптер LMX: image.lm2:54071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54071) · [sokol_args.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-353) · [Адаптер LMX: image.lm2:54071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54071) · [sokol_args.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-353) · [Адаптер LMX: image.lm2:54071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54071)
+Источник: [sokol_args.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-352) · [LMX adapter: image.lm2:54071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54071) · [sokol_args.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-353) · [LMX adapter: image.lm2:54071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54071) · [sokol_args.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-353) · [LMX adapter: image.lm2:54071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54071)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2025,7 +2025,7 @@ if: flag
 
 **Реализация в заголовке:** [sokol_args.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-772) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_args.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-340) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_args.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-341) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_args.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-340) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_args.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-341) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2057,7 +2057,7 @@ image\gpu\sokol\sargs_key_at(input_index)
 
 **Реализация в заголовке:** [sokol_args.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-791) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598)
 
-Источник: [sokol_args.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-356) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_args.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-357) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_args.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-357) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598)
+Источник: [sokol_args.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-356) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_args.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-357) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_args.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-357) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2087,7 +2087,7 @@ image\gpu\sokol\sargs_num_args()
 
 **Реализация в заголовке:** [sokol_args.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-786) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_args.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-354) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_args.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-355) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_args.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-354) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_args.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-355) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2117,7 +2117,7 @@ image\gpu\sokol\sargs_setup(input_desc)
 
 **Реализация в заголовке:** [sokol_args.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-737) · [Адаптер LMX: image.lm2:56464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56464)
 
-Источник: [sokol_args.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-336) · [Адаптер LMX: image.lm2:56464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56464) · [sokol_args.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-337) · [Адаптер LMX: image.lm2:56464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56464) · [sokol_args.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-337) · [Адаптер LMX: image.lm2:56464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56464)
+Источник: [sokol_args.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-336) · [LMX adapter: image.lm2:56464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56464) · [sokol_args.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-337) · [LMX adapter: image.lm2:56464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56464) · [sokol_args.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-337) · [LMX adapter: image.lm2:56464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56464)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2182,7 +2182,7 @@ image\gpu\sokol\sargs_shutdown()
 
 **Реализация в заголовке:** [sokol_args.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-759) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_args.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-338) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_args.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-339) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_args.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-338) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_args.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-339) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2214,7 +2214,7 @@ image\gpu\sokol\sargs_value(input_key)
 
 **Реализация в заголовке:** [sokol_args.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-816) · [Адаптер LMX: image.lm2:54050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54050)
 
-Источник: [sokol_args.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-344) · [Адаптер LMX: image.lm2:54050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54050) · [sokol_args.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-345) · [Адаптер LMX: image.lm2:54050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54050) · [sokol_args.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-345) · [Адаптер LMX: image.lm2:54050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54050)
+Источник: [sokol_args.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-344) · [LMX adapter: image.lm2:54050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54050) · [sokol_args.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-345) · [LMX adapter: image.lm2:54050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54050) · [sokol_args.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-345) · [LMX adapter: image.lm2:54050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54050)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2246,7 +2246,7 @@ image\gpu\sokol\sargs_value_at(input_index)
 
 **Реализация в заголовке:** [sokol_args.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-801) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598)
 
-Источник: [sokol_args.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-358) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_args.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-359) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_args.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-359) · [Адаптер LMX: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598)
+Источник: [sokol_args.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-358) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_args.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-359) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598) · [sokol_args.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-359) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54598)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2279,7 +2279,7 @@ image\gpu\sokol\sargs_value_def(input_key input_def)
 
 **Реализация в заголовке:** [sokol_args.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-821) · [Адаптер LMX: image.lm2:54060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54060)
 
-Источник: [sokol_args.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-346) · [Адаптер LMX: image.lm2:54060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54060) · [sokol_args.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-347) · [Адаптер LMX: image.lm2:54060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54060) · [sokol_args.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-347) · [Адаптер LMX: image.lm2:54060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54060)
+Источник: [sokol_args.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-346) · [LMX adapter: image.lm2:54060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54060) · [sokol_args.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-347) · [LMX adapter: image.lm2:54060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54060) · [sokol_args.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=ru#line-347) · [LMX adapter: image.lm2:54060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54060)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2310,7 +2310,7 @@ image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1373) · [Адаптер LMX: image.lm2:55240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55240)
 
-Источник: [sokol_cmdbuf.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-427) · [Адаптер LMX: image.lm2:55240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55240) · [sokol_cmdbuf.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-428) · [Адаптер LMX: image.lm2:55240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55240)
+Источник: [sokol_cmdbuf.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-427) · [LMX adapter: image.lm2:55240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55240) · [sokol_cmdbuf.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-428) · [LMX adapter: image.lm2:55240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55240)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2341,7 +2341,7 @@ image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1363) · [Адаптер LMX: image.lm2:55274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55274)
 
-Источник: [sokol_cmdbuf.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-425) · [Адаптер LMX: image.lm2:55274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55274) · [sokol_cmdbuf.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-426) · [Адаптер LMX: image.lm2:55274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55274)
+Источник: [sokol_cmdbuf.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-425) · [LMX adapter: image.lm2:55274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55274) · [sokol_cmdbuf.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-426) · [LMX adapter: image.lm2:55274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55274)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2376,7 +2376,7 @@ image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width inpu
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1342) · [Адаптер LMX: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198)
 
-Источник: [sokol_cmdbuf.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-421) · [Адаптер LMX: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198) · [sokol_cmdbuf.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-422) · [Адаптер LMX: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198)
+Источник: [sokol_cmdbuf.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-421) · [LMX adapter: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198) · [sokol_cmdbuf.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-422) · [LMX adapter: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2411,7 +2411,7 @@ image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width inp
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1352) · [Адаптер LMX: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127)
 
-Источник: [sokol_cmdbuf.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-423) · [Адаптер LMX: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127) · [sokol_cmdbuf.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-424) · [Адаптер LMX: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127)
+Источник: [sokol_cmdbuf.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-423) · [LMX adapter: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127) · [sokol_cmdbuf.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-424) · [LMX adapter: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2443,7 +2443,7 @@ image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1384) · [Адаптер LMX: image.lm2:55226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55226)
 
-Источник: [sokol_cmdbuf.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-429) · [Адаптер LMX: image.lm2:55226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55226) · [sokol_cmdbuf.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-430) · [Адаптер LMX: image.lm2:55226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55226) · [sokol_cmdbuf.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-430) · [Адаптер LMX: image.lm2:55226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55226)
+Источник: [sokol_cmdbuf.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-429) · [LMX adapter: image.lm2:55226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55226) · [sokol_cmdbuf.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-430) · [LMX adapter: image.lm2:55226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55226) · [sokol_cmdbuf.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-430) · [LMX adapter: image.lm2:55226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55226)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2478,7 +2478,7 @@ image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_he
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1321) · [Адаптер LMX: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198)
 
-Источник: [sokol_cmdbuf.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-417) · [Адаптер LMX: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198) · [sokol_cmdbuf.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-418) · [Адаптер LMX: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198)
+Источник: [sokol_cmdbuf.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-417) · [LMX adapter: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198) · [sokol_cmdbuf.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-418) · [LMX adapter: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2513,7 +2513,7 @@ image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_h
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1331) · [Адаптер LMX: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127)
 
-Источник: [sokol_cmdbuf.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-419) · [Адаптер LMX: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127) · [sokol_cmdbuf.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-420) · [Адаптер LMX: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127)
+Источник: [sokol_cmdbuf.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-419) · [LMX adapter: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127) · [sokol_cmdbuf.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-420) · [LMX adapter: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2543,7 +2543,7 @@ image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1284) · [Адаптер LMX: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
 
-Источник: [sokol_cmdbuf.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-410) · [Адаптер LMX: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925) · [sokol_cmdbuf.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-411) · [Адаптер LMX: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
+Источник: [sokol_cmdbuf.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-410) · [LMX adapter: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925) · [sokol_cmdbuf.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-411) · [LMX adapter: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2576,7 +2576,7 @@ image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y inpu
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1425) · [Адаптер LMX: image.lm2:55168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55168)
 
-Источник: [sokol_cmdbuf.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-437) · [Адаптер LMX: image.lm2:55168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55168) · [sokol_cmdbuf.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-438) · [Адаптер LMX: image.lm2:55168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55168) · [sokol_cmdbuf.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-438) · [Адаптер LMX: image.lm2:55168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55168)
+Источник: [sokol_cmdbuf.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-437) · [LMX adapter: image.lm2:55168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55168) · [sokol_cmdbuf.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-438) · [LMX adapter: image.lm2:55168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55168) · [sokol_cmdbuf.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-438) · [LMX adapter: image.lm2:55168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55168)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2608,7 +2608,7 @@ image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1435) · [Адаптер LMX: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252)
 
-Источник: [sokol_cmdbuf.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-439) · [Адаптер LMX: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252) · [sokol_cmdbuf.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252) · [sokol_cmdbuf.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252)
+Источник: [sokol_cmdbuf.h:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-439) · [LMX adapter: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252) · [sokol_cmdbuf.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-440) · [LMX adapter: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252) · [sokol_cmdbuf.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-440) · [LMX adapter: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2641,7 +2641,7 @@ image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_nu
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1395) · [Адаптер LMX: image.lm2:55155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55155)
 
-Источник: [sokol_cmdbuf.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-431) · [Адаптер LMX: image.lm2:55155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55155) · [sokol_cmdbuf.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-432) · [Адаптер LMX: image.lm2:55155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55155)
+Источник: [sokol_cmdbuf.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-431) · [LMX adapter: image.lm2:55155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55155) · [sokol_cmdbuf.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-432) · [LMX adapter: image.lm2:55155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55155)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2676,7 +2676,7 @@ image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1405) · [Адаптер LMX: image.lm2:55182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55182)
 
-Источник: [sokol_cmdbuf.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-433) · [Адаптер LMX: image.lm2:55182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55182) · [sokol_cmdbuf.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-434) · [Адаптер LMX: image.lm2:55182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55182) · [sokol_cmdbuf.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-434) · [Адаптер LMX: image.lm2:55182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55182)
+Источник: [sokol_cmdbuf.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-433) · [LMX adapter: image.lm2:55182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55182) · [sokol_cmdbuf.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-434) · [LMX adapter: image.lm2:55182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55182) · [sokol_cmdbuf.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-434) · [LMX adapter: image.lm2:55182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55182)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2708,7 +2708,7 @@ image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1415) · [Адаптер LMX: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252)
 
-Источник: [sokol_cmdbuf.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-435) · [Адаптер LMX: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252) · [sokol_cmdbuf.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-436) · [Адаптер LMX: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252) · [sokol_cmdbuf.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-436) · [Адаптер LMX: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252)
+Источник: [sokol_cmdbuf.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-435) · [LMX adapter: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252) · [sokol_cmdbuf.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-436) · [LMX adapter: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252) · [sokol_cmdbuf.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-436) · [LMX adapter: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55252)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2740,7 +2740,7 @@ image\gpu\sokol\scb_make_cmdbuf(input_desc)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1270) · [Адаптер LMX: image.lm2:56474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56474)
 
-Источник: [sokol_cmdbuf.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-408) · [Адаптер LMX: image.lm2:56474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56474) · [sokol_cmdbuf.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-409) · [Адаптер LMX: image.lm2:56474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56474) · [sokol_cmdbuf.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-409) · [Адаптер LMX: image.lm2:56474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56474)
+Источник: [sokol_cmdbuf.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-408) · [LMX adapter: image.lm2:56474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56474) · [sokol_cmdbuf.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-409) · [LMX adapter: image.lm2:56474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56474) · [sokol_cmdbuf.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-409) · [LMX adapter: image.lm2:56474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56474)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2772,7 +2772,7 @@ image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1305) · [Адаптер LMX: image.lm2:56905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56905)
 
-Источник: [sokol_cmdbuf.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-444) · [Адаптер LMX: image.lm2:56905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56905) · [sokol_cmdbuf.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-445) · [Адаптер LMX: image.lm2:56905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56905)
+Источник: [sokol_cmdbuf.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-444) · [LMX adapter: image.lm2:56905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56905) · [sokol_cmdbuf.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-445) · [LMX adapter: image.lm2:56905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56905)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2804,7 +2804,7 @@ image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1299) · [Адаптер LMX: image.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56915)
 
-Источник: [sokol_cmdbuf.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-442) · [Адаптер LMX: image.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56915) · [sokol_cmdbuf.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-443) · [Адаптер LMX: image.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56915)
+Источник: [sokol_cmdbuf.h:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-442) · [LMX adapter: image.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56915) · [sokol_cmdbuf.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-443) · [LMX adapter: image.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56915)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2847,7 +2847,7 @@ if: settingsChanged
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1512) · [Адаптер LMX: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
 
-Источник: [sokol_cmdbuf.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-414) · [Адаптер LMX: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925) · [sokol_cmdbuf.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-415) · [Адаптер LMX: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
+Источник: [sokol_cmdbuf.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-414) · [LMX adapter: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925) · [sokol_cmdbuf.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-415) · [LMX adapter: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2877,7 +2877,7 @@ image\gpu\sokol\scb_setup(input_desc)
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1254) · [Адаптер LMX: image.lm2:56485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56485)
 
-Источник: [sokol_cmdbuf.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-403) · [Адаптер LMX: image.lm2:56485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56485) · [sokol_cmdbuf.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-404) · [Адаптер LMX: image.lm2:56485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56485) · [sokol_cmdbuf.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-404) · [Адаптер LMX: image.lm2:56485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56485)
+Источник: [sokol_cmdbuf.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-403) · [LMX adapter: image.lm2:56485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56485) · [sokol_cmdbuf.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-404) · [LMX adapter: image.lm2:56485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56485) · [sokol_cmdbuf.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-404) · [LMX adapter: image.lm2:56485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56485)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2905,7 +2905,7 @@ image\gpu\sokol\scb_shutdown()
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1263) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_cmdbuf.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-405) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_cmdbuf.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-406) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_cmdbuf.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-405) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_cmdbuf.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-406) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2948,7 +2948,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_cmdbuf.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1445) · [Адаптер LMX: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
 
-Источник: [sokol_cmdbuf.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-412) · [Адаптер LMX: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925) · [sokol_cmdbuf.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-413) · [Адаптер LMX: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
+Источник: [sokol_cmdbuf.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-412) · [LMX adapter: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925) · [sokol_cmdbuf.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-413) · [LMX adapter: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56925)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -2979,7 +2979,7 @@ image\gpu\sokol\sdtx_canvas(input_w input_h)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4522) · [Адаптер LMX: image.lm2:54359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54359)
 
-Источник: [sokol_debugtext.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-727) · [Адаптер LMX: image.lm2:54359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54359) · [sokol_debugtext.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-728) · [Адаптер LMX: image.lm2:54359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54359)
+Источник: [sokol_debugtext.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-727) · [LMX adapter: image.lm2:54359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54359) · [sokol_debugtext.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-728) · [LMX adapter: image.lm2:54359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54359)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3007,7 +3007,7 @@ image\gpu\sokol\sdtx_color1i(input_rgba)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4649) · [Адаптер LMX: image.lm2:57777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57777)
 
-Источник: [sokol_debugtext.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-748) · [Адаптер LMX: image.lm2:57777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57777)
+Источник: [sokol_debugtext.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-748) · [LMX adapter: image.lm2:57777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57777)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3039,7 +3039,7 @@ image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4617) · [Адаптер LMX: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57855)
 
-Источник: [sokol_debugtext.h:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-743) · [Адаптер LMX: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57855) · [sokol_debugtext.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-744) · [Адаптер LMX: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57855)
+Источник: [sokol_debugtext.h:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-743) · [LMX adapter: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57855) · [sokol_debugtext.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-744) · [LMX adapter: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57855)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3069,7 +3069,7 @@ image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4625) · [Адаптер LMX: image.lm2:54291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54291)
 
-Источник: [sokol_debugtext.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-745) · [Адаптер LMX: image.lm2:54291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54291)
+Источник: [sokol_debugtext.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-745) · [LMX adapter: image.lm2:54291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54291)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3100,7 +3100,7 @@ image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4633) · [Адаптер LMX: image.lm2:57905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57905)
 
-Источник: [sokol_debugtext.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-746) · [Адаптер LMX: image.lm2:57905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57905)
+Источник: [sokol_debugtext.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-746) · [LMX adapter: image.lm2:57905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57905)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3131,7 +3131,7 @@ image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4641) · [Адаптер LMX: image.lm2:54321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54321)
 
-Источник: [sokol_debugtext.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-747) · [Адаптер LMX: image.lm2:54321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54321)
+Источник: [sokol_debugtext.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-747) · [LMX adapter: image.lm2:54321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54321)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3159,7 +3159,7 @@ image\gpu\sokol\sdtx_context_draw(input_ctx)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4731) · [Адаптер LMX: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56947)
 
-Источник: [sokol_debugtext.h:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-717) · [Адаптер LMX: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56947)
+Источник: [sokol_debugtext.h:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-717) · [LMX adapter: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56947)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3188,7 +3188,7 @@ image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4747) · [Адаптер LMX: image.lm2:55286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55286)
 
-Источник: [sokol_debugtext.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-719) · [Адаптер LMX: image.lm2:55286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55286) · [sokol_debugtext.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-719) · [Адаптер LMX: image.lm2:55286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55286)
+Источник: [sokol_debugtext.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-719) · [LMX adapter: image.lm2:55286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55286) · [sokol_debugtext.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-719) · [LMX adapter: image.lm2:55286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55286)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3214,7 +3214,7 @@ image\gpu\sokol\sdtx_crlf()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4608) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_debugtext.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-741) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_debugtext.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-741) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3242,7 +3242,7 @@ image\gpu\sokol\sdtx_default_context()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4501) · [Адаптер LMX: image.lm2:55957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55957)
 
-Источник: [sokol_debugtext.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-713) · [Адаптер LMX: image.lm2:55957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55957)
+Источник: [sokol_debugtext.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-713) · [LMX adapter: image.lm2:55957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55957)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3270,7 +3270,7 @@ image\gpu\sokol\sdtx_destroy_context(input_ctx)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4473) · [Адаптер LMX: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56947)
 
-Источник: [sokol_debugtext.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-710) · [Адаптер LMX: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56947)
+Источник: [sokol_debugtext.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-710) · [LMX adapter: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56947)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3298,7 +3298,7 @@ image\gpu\sokol\sdtx_draw()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4723) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_debugtext.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-715) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_debugtext.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-716) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_debugtext.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-715) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_debugtext.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-716) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3326,7 +3326,7 @@ image\gpu\sokol\sdtx_draw_layer(input_layer_id)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4739) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
 
-Источник: [sokol_debugtext.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-718) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_debugtext.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-718) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
+Источник: [sokol_debugtext.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-718) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_debugtext.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-718) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3356,7 +3356,7 @@ image\gpu\sokol\sdtx_font(input_font_index)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4513) · [Адаптер LMX: image.lm2:54589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54589)
 
-Источник: [sokol_debugtext.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-724) · [Адаптер LMX: image.lm2:54589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54589) · [sokol_debugtext.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-725) · [Адаптер LMX: image.lm2:54589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54589) · [sokol_debugtext.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-725) · [Адаптер LMX: image.lm2:54589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54589)
+Источник: [sokol_debugtext.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-724) · [LMX adapter: image.lm2:54589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54589) · [sokol_debugtext.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-725) · [LMX adapter: image.lm2:54589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54589) · [sokol_debugtext.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-725) · [LMX adapter: image.lm2:54589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54589)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3384,7 +3384,7 @@ image\gpu\sokol\sdtx_font_c64()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4451) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
-Источник: [sokol_debugtext.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-705) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
+Источник: [sokol_debugtext.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-705) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3412,7 +3412,7 @@ image\gpu\sokol\sdtx_font_cpc()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4446) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
-Источник: [sokol_debugtext.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-704) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
+Источник: [sokol_debugtext.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-704) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3442,7 +3442,7 @@ image\gpu\sokol\sdtx_font_kc853()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4431) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
-Источник: [sokol_debugtext.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-700) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970) · [sokol_debugtext.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-701) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
+Источник: [sokol_debugtext.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-700) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970) · [sokol_debugtext.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-701) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3470,7 +3470,7 @@ image\gpu\sokol\sdtx_font_kc854()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4436) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
-Источник: [sokol_debugtext.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-702) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
+Источник: [sokol_debugtext.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-702) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3498,7 +3498,7 @@ image\gpu\sokol\sdtx_font_oric()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4456) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
-Источник: [sokol_debugtext.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-706) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
+Источник: [sokol_debugtext.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-706) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3526,7 +3526,7 @@ image\gpu\sokol\sdtx_font_z1013()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4441) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
-Источник: [sokol_debugtext.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-703) · [Адаптер LMX: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
+Источник: [sokol_debugtext.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-703) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55970)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3570,7 +3570,7 @@ ReadSdtxGetClearedFmtBuffer:
 
 **Реализация в заголовке:** [sokol_debugtext.h:4713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4713) · [Адаптер LMX: image.lm2:56004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56004)
 
-Источник: [sokol_debugtext.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-757) · [Адаптер LMX: image.lm2:56004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56004) · [sokol_debugtext.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-758) · [Адаптер LMX: image.lm2:56004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56004)
+Источник: [sokol_debugtext.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-757) · [LMX adapter: image.lm2:56004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56004) · [sokol_debugtext.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-758) · [LMX adapter: image.lm2:56004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56004)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3598,7 +3598,7 @@ image\gpu\sokol\sdtx_get_context()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4496) · [Адаптер LMX: image.lm2:55957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55957)
 
-Источник: [sokol_debugtext.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-712) · [Адаптер LMX: image.lm2:55957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55957)
+Источник: [sokol_debugtext.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-712) · [LMX adapter: image.lm2:55957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55957)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3626,7 +3626,7 @@ image\gpu\sokol\sdtx_home()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4549) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_debugtext.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-733) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_debugtext.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-734) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_debugtext.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-733) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_debugtext.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-734) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3656,7 +3656,7 @@ image\gpu\sokol\sdtx_layer(input_layer_id)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4505) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
 
-Источник: [sokol_debugtext.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-721) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_debugtext.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-722) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_debugtext.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-722) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
+Источник: [sokol_debugtext.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-721) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_debugtext.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-722) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_debugtext.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-722) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3688,7 +3688,7 @@ image\gpu\sokol\sdtx_make_context(input_desc)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4461) · [Адаптер LMX: image.lm2:56495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56495)
 
-Источник: [sokol_debugtext.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-708) · [Адаптер LMX: image.lm2:56495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56495) · [sokol_debugtext.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-709) · [Адаптер LMX: image.lm2:56495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56495) · [sokol_debugtext.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-709) · [Адаптер LMX: image.lm2:56495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56495)
+Источник: [sokol_debugtext.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-708) · [LMX adapter: image.lm2:56495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56495) · [sokol_debugtext.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-709) · [LMX adapter: image.lm2:56495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56495) · [sokol_debugtext.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-709) · [LMX adapter: image.lm2:56495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56495)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3717,7 +3717,7 @@ image\gpu\sokol\sdtx_move(input_dx input_dy)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4583) · [Адаптер LMX: image.lm2:54196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54196)
 
-Источник: [sokol_debugtext.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-738) · [Адаптер LMX: image.lm2:54196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54196) · [sokol_debugtext.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-738) · [Адаптер LMX: image.lm2:54196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54196)
+Источник: [sokol_debugtext.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-738) · [LMX adapter: image.lm2:54196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54196) · [sokol_debugtext.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-738) · [LMX adapter: image.lm2:54196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54196)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3745,7 +3745,7 @@ image\gpu\sokol\sdtx_move_x(input_dx)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4592) · [Адаптер LMX: image.lm2:54205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54205)
 
-Источник: [sokol_debugtext.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-739) · [Адаптер LMX: image.lm2:54205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54205) · [sokol_debugtext.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-739) · [Адаптер LMX: image.lm2:54205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54205)
+Источник: [sokol_debugtext.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-739) · [LMX adapter: image.lm2:54205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54205) · [sokol_debugtext.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-739) · [LMX adapter: image.lm2:54205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54205)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3773,7 +3773,7 @@ image\gpu\sokol\sdtx_move_y(input_dy)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4600) · [Адаптер LMX: image.lm2:54213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54213)
 
-Источник: [sokol_debugtext.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-740) · [Адаптер LMX: image.lm2:54213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54213) · [sokol_debugtext.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-740) · [Адаптер LMX: image.lm2:54213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54213)
+Источник: [sokol_debugtext.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-740) · [LMX adapter: image.lm2:54213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54213) · [sokol_debugtext.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-740) · [LMX adapter: image.lm2:54213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54213)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3804,7 +3804,7 @@ image\gpu\sokol\sdtx_origin(input_x input_y)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4540) · [Адаптер LMX: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377)
 
-Источник: [sokol_debugtext.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-730) · [Адаптер LMX: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377) · [sokol_debugtext.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-731) · [Адаптер LMX: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377)
+Источник: [sokol_debugtext.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-730) · [LMX adapter: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377) · [sokol_debugtext.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-731) · [LMX adapter: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3833,7 +3833,7 @@ image\gpu\sokol\sdtx_pos(input_x input_y)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4558) · [Адаптер LMX: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377)
 
-Источник: [sokol_debugtext.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-735) · [Адаптер LMX: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377)
+Источник: [sokol_debugtext.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-735) · [LMX adapter: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3861,7 +3861,7 @@ image\gpu\sokol\sdtx_pos_x(input_x)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4567) · [Адаптер LMX: image.lm2:54369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54369)
 
-Источник: [sokol_debugtext.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-736) · [Адаптер LMX: image.lm2:54369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54369)
+Источник: [sokol_debugtext.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-736) · [LMX adapter: image.lm2:54369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54369)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3889,7 +3889,7 @@ image\gpu\sokol\sdtx_pos_y(input_y)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4575) · [Адаптер LMX: image.lm2:54558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54558)
 
-Источник: [sokol_debugtext.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-737) · [Адаптер LMX: image.lm2:54558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54558)
+Источник: [sokol_debugtext.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-737) · [LMX adapter: image.lm2:54558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54558)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3948,7 +3948,7 @@ image\gpu\sokol\sdtx_putc(input_c)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4657) · [Адаптер LMX: image.lm2:54040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54040)
 
-Источник: [sokol_debugtext.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-750) · [Адаптер LMX: image.lm2:54040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54040) · [sokol_debugtext.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-751) · [Адаптер LMX: image.lm2:54040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54040) · [sokol_debugtext.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-751) · [Адаптер LMX: image.lm2:54040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54040)
+Источник: [sokol_debugtext.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-750) · [LMX adapter: image.lm2:54040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54040) · [sokol_debugtext.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-751) · [LMX adapter: image.lm2:54040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54040) · [sokol_debugtext.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-751) · [LMX adapter: image.lm2:54040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54040)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -3977,7 +3977,7 @@ image\gpu\sokol\sdtx_putr(input_str input_len)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4676) · [Адаптер LMX: image.lm2:54665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54665)
 
-Источник: [sokol_debugtext.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-753) · [Адаптер LMX: image.lm2:54665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54665) · [sokol_debugtext.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-753) · [Адаптер LMX: image.lm2:54665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54665)
+Источник: [sokol_debugtext.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-753) · [LMX adapter: image.lm2:54665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54665) · [sokol_debugtext.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-753) · [LMX adapter: image.lm2:54665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54665)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4005,7 +4005,7 @@ image\gpu\sokol\sdtx_puts(input_str)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4665) · [Адаптер LMX: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
 
-Источник: [sokol_debugtext.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-752) · [Адаптер LMX: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
+Источник: [sokol_debugtext.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-752) · [LMX adapter: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54116)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4033,7 +4033,7 @@ image\gpu\sokol\sdtx_set_context(input_ctx)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4485) · [Адаптер LMX: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56947)
 
-Источник: [sokol_debugtext.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-711) · [Адаптер LMX: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56947)
+Источник: [sokol_debugtext.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-711) · [LMX adapter: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56947)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4063,7 +4063,7 @@ image\gpu\sokol\sdtx_setup(input_desc)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4408) · [Адаптер LMX: image.lm2:56507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56507)
 
-Источник: [sokol_debugtext.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-696) · [Адаптер LMX: image.lm2:56507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56507) · [sokol_debugtext.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-697) · [Адаптер LMX: image.lm2:56507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56507) · [sokol_debugtext.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-697) · [Адаптер LMX: image.lm2:56507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56507)
+Источник: [sokol_debugtext.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-696) · [LMX adapter: image.lm2:56507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56507) · [sokol_debugtext.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-697) · [LMX adapter: image.lm2:56507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56507) · [sokol_debugtext.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-697) · [LMX adapter: image.lm2:56507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56507)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4089,7 +4089,7 @@ image\gpu\sokol\sdtx_shutdown()
 
 **Реализация в заголовке:** [sokol_debugtext.h:4420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4420) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_debugtext.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-698) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_debugtext.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-698) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4120,7 +4120,7 @@ image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
 
 **Реализация в заголовке:** [sokol_debugtext.h:4690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-4690) · [Адаптер LMX: image.lm2:54698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54698)
 
-Источник: [sokol_debugtext.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-755) · [Адаптер LMX: image.lm2:54698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54698)
+Источник: [sokol_debugtext.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=ru#line-755) · [LMX adapter: image.lm2:54698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54698)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4150,7 +4150,7 @@ image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5539) · [Адаптер LMX: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996)
 
-Источник: [sokol_framebuffer.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-538) · [Адаптер LMX: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996) · [sokol_framebuffer.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-539) · [Адаптер LMX: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996)
+Источник: [sokol_framebuffer.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-538) · [LMX adapter: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996) · [sokol_framebuffer.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-539) · [LMX adapter: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4197,7 +4197,7 @@ ReadSfbMakeFramebuffer:
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5526) · [Адаптер LMX: image.lm2:56527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56527)
 
-Источник: [sokol_framebuffer.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-536) · [Адаптер LMX: image.lm2:56527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56527) · [sokol_framebuffer.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-537) · [Адаптер LMX: image.lm2:56527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56527) · [sokol_framebuffer.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-537) · [Адаптер LMX: image.lm2:56527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56527)
+Источник: [sokol_framebuffer.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-536) · [LMX adapter: image.lm2:56527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56527) · [sokol_framebuffer.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-537) · [LMX adapter: image.lm2:56527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56527) · [sokol_framebuffer.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-537) · [LMX adapter: image.lm2:56527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56527)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4229,7 +4229,7 @@ image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5594) · [Адаптер LMX: image.lm2:56966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56966)
 
-Источник: [sokol_framebuffer.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-553) · [Адаптер LMX: image.lm2:56966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56966) · [sokol_framebuffer.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-554) · [Адаптер LMX: image.lm2:56966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56966)
+Источник: [sokol_framebuffer.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-553) · [LMX adapter: image.lm2:56966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56966) · [sokol_framebuffer.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-554) · [LMX adapter: image.lm2:56966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56966)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4261,7 +4261,7 @@ image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5560) · [Адаптер LMX: image.lm2:56976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56976)
 
-Источник: [sokol_framebuffer.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-551) · [Адаптер LMX: image.lm2:56976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56976) · [sokol_framebuffer.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-552) · [Адаптер LMX: image.lm2:56976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56976)
+Источник: [sokol_framebuffer.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-551) · [LMX adapter: image.lm2:56976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56976) · [sokol_framebuffer.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-552) · [LMX adapter: image.lm2:56976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56976)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4293,7 +4293,7 @@ image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5554) · [Адаптер LMX: image.lm2:56986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56986)
 
-Источник: [sokol_framebuffer.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-549) · [Адаптер LMX: image.lm2:56986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56986) · [sokol_framebuffer.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-550) · [Адаптер LMX: image.lm2:56986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56986)
+Источник: [sokol_framebuffer.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-549) · [LMX adapter: image.lm2:56986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56986) · [sokol_framebuffer.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-550) · [LMX adapter: image.lm2:56986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56986)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4323,7 +4323,7 @@ image\gpu\sokol\sfb_render(input_fb)
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5708) · [Адаптер LMX: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996)
 
-Источник: [sokol_framebuffer.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-544) · [Адаптер LMX: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996) · [sokol_framebuffer.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-545) · [Адаптер LMX: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996)
+Источник: [sokol_framebuffer.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-544) · [LMX adapter: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996) · [sokol_framebuffer.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-545) · [LMX adapter: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56996)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4354,7 +4354,7 @@ image\gpu\sokol\sfb_render_ex(input_fb input_desc)
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5714) · [Адаптер LMX: image.lm2:55297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55297)
 
-Источник: [sokol_framebuffer.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-546) · [Адаптер LMX: image.lm2:55297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55297) · [sokol_framebuffer.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-547) · [Адаптер LMX: image.lm2:55297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55297) · [sokol_framebuffer.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-547) · [Адаптер LMX: image.lm2:55297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55297)
+Источник: [sokol_framebuffer.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-546) · [LMX adapter: image.lm2:55297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55297) · [sokol_framebuffer.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-547) · [LMX adapter: image.lm2:55297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55297) · [sokol_framebuffer.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-547) · [LMX adapter: image.lm2:55297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55297)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4401,7 +4401,7 @@ if: flag
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5612) · [Адаптер LMX: image.lm2:55310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55310)
 
-Источник: [sokol_framebuffer.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-540) · [Адаптер LMX: image.lm2:55310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55310) · [sokol_framebuffer.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-541) · [Адаптер LMX: image.lm2:55310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55310) · [sokol_framebuffer.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-541) · [Адаптер LMX: image.lm2:55310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55310)
+Источник: [sokol_framebuffer.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-540) · [LMX adapter: image.lm2:55310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55310) · [sokol_framebuffer.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-541) · [LMX adapter: image.lm2:55310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55310) · [sokol_framebuffer.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-541) · [LMX adapter: image.lm2:55310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55310)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4431,7 +4431,7 @@ image\gpu\sokol\sfb_setup(input_desc)
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5506) · [Адаптер LMX: image.lm2:56517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56517)
 
-Источник: [sokol_framebuffer.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-531) · [Адаптер LMX: image.lm2:56517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56517) · [sokol_framebuffer.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:56517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56517) · [sokol_framebuffer.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:56517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56517)
+Источник: [sokol_framebuffer.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-531) · [LMX adapter: image.lm2:56517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56517) · [sokol_framebuffer.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-532) · [LMX adapter: image.lm2:56517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56517) · [sokol_framebuffer.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-532) · [LMX adapter: image.lm2:56517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56517)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4459,7 +4459,7 @@ image\gpu\sokol\sfb_shutdown()
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5517) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_framebuffer.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-533) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_framebuffer.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-534) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_framebuffer.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-533) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_framebuffer.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-534) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4490,7 +4490,7 @@ image\gpu\sokol\sfb_update(input_fb input_desc)
 
 **Реализация в заголовке:** [sokol_framebuffer.h:5648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-5648) · [Адаптер LMX: image.lm2:55323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55323)
 
-Источник: [sokol_framebuffer.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-542) · [Адаптер LMX: image.lm2:55323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55323) · [sokol_framebuffer.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-543) · [Адаптер LMX: image.lm2:55323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55323) · [sokol_framebuffer.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-543) · [Адаптер LMX: image.lm2:55323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55323)
+Источник: [sokol_framebuffer.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-542) · [LMX adapter: image.lm2:55323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55323) · [sokol_framebuffer.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-543) · [LMX adapter: image.lm2:55323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55323) · [sokol_framebuffer.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=ru#line-543) · [LMX adapter: image.lm2:55323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55323)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4521,7 +4521,7 @@ image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
 
 **Реализация в заголовке:** [sokol_fetch.h:2748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2748) · [Адаптер LMX: image.lm2:55335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55335)
 
-Источник: [sokol_fetch.h:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1105) · [Адаптер LMX: image.lm2:55335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55335) · [sokol_fetch.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1106) · [Адаптер LMX: image.lm2:55335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55335) · [sokol_fetch.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1106) · [Адаптер LMX: image.lm2:55335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55335)
+Источник: [sokol_fetch.h:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1105) · [LMX adapter: image.lm2:55335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55335) · [sokol_fetch.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1106) · [LMX adapter: image.lm2:55335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55335) · [sokol_fetch.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1106) · [LMX adapter: image.lm2:55335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55335)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4551,7 +4551,7 @@ image\gpu\sokol\sfetch_cancel(input_h)
 
 **Реализация в заголовке:** [sokol_fetch.h:2795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2795) · [Адаптер LMX: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033)
 
-Источник: [sokol_fetch.h:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1109) · [Адаптер LMX: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033) · [sokol_fetch.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1110) · [Адаптер LMX: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033)
+Источник: [sokol_fetch.h:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1109) · [LMX adapter: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033) · [sokol_fetch.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1110) · [LMX adapter: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4581,7 +4581,7 @@ image\gpu\sokol\sfetch_continue(input_h)
 
 **Реализация в заголовке:** [sokol_fetch.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2785) · [Адаптер LMX: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033)
 
-Источник: [sokol_fetch.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1113) · [Адаптер LMX: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033) · [sokol_fetch.h:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1114) · [Адаптер LMX: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033)
+Источник: [sokol_fetch.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1113) · [LMX adapter: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033) · [sokol_fetch.h:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1114) · [LMX adapter: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4611,7 +4611,7 @@ image\gpu\sokol\sfetch_desc()
 
 **Реализация в заголовке:** [sokol_fetch.h:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2679) · [Адаптер LMX: image.lm2:56013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56013)
 
-Источник: [sokol_fetch.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1091) · [Адаптер LMX: image.lm2:56013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56013) · [sokol_fetch.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1092) · [Адаптер LMX: image.lm2:56013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56013)
+Источник: [sokol_fetch.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1091) · [LMX adapter: image.lm2:56013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56013) · [sokol_fetch.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1092) · [LMX adapter: image.lm2:56013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56013)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4639,7 +4639,7 @@ image\gpu\sokol\sfetch_dowork()
 
 **Реализация в заголовке:** [sokol_fetch.h:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2729) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_fetch.h:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1102) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_fetch.h:1103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1103) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_fetch.h:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1102) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_fetch.h:1103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1103) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4685,7 +4685,7 @@ if: flag
 
 **Реализация в заголовке:** [sokol_fetch.h:2693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2693) · [Адаптер LMX: image.lm2:57012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57012)
 
-Источник: [sokol_fetch.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1100) · [Адаптер LMX: image.lm2:57012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57012) · [sokol_fetch.h:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1101) · [Адаптер LMX: image.lm2:57012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57012)
+Источник: [sokol_fetch.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1100) · [LMX adapter: image.lm2:57012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57012) · [sokol_fetch.h:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1101) · [LMX adapter: image.lm2:57012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57012)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4715,7 +4715,7 @@ image\gpu\sokol\sfetch_max_path()
 
 **Реализация в заголовке:** [sokol_fetch.h:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2689) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_fetch.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1095) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_fetch.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1096) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_fetch.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1095) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_fetch.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1096) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4745,7 +4745,7 @@ image\gpu\sokol\sfetch_max_userdata_bytes()
 
 **Реализация в заголовке:** [sokol_fetch.h:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2685) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_fetch.h:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1093) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_fetch.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1094) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_fetch.h:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1093) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_fetch.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1094) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4775,7 +4775,7 @@ image\gpu\sokol\sfetch_pause(input_h)
 
 **Реализация в заголовке:** [sokol_fetch.h:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2775) · [Адаптер LMX: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033)
 
-Источник: [sokol_fetch.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1111) · [Адаптер LMX: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033) · [sokol_fetch.h:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1112) · [Адаптер LMX: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033)
+Источник: [sokol_fetch.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1111) · [LMX adapter: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033) · [sokol_fetch.h:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1112) · [LMX adapter: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57033)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4807,7 +4807,7 @@ image\gpu\sokol\sfetch_send(input_request)
 
 **Реализация в заголовке:** [sokol_fetch.h:2703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2703) · [Адаптер LMX: image.lm2:56549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56549)
 
-Источник: [sokol_fetch.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1098) · [Адаптер LMX: image.lm2:56549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56549) · [sokol_fetch.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1099) · [Адаптер LMX: image.lm2:56549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56549) · [sokol_fetch.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1099) · [Адаптер LMX: image.lm2:56549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56549)
+Источник: [sokol_fetch.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1098) · [LMX adapter: image.lm2:56549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56549) · [sokol_fetch.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1099) · [LMX adapter: image.lm2:56549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56549) · [sokol_fetch.h:1099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1099) · [LMX adapter: image.lm2:56549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56549)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4837,7 +4837,7 @@ image\gpu\sokol\sfetch_setup(input_desc)
 
 **Реализация в заголовке:** [sokol_fetch.h:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2630) · [Адаптер LMX: image.lm2:56538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56538)
 
-Источник: [sokol_fetch.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1085) · [Адаптер LMX: image.lm2:56538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56538) · [sokol_fetch.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1086) · [Адаптер LMX: image.lm2:56538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56538) · [sokol_fetch.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1086) · [Адаптер LMX: image.lm2:56538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56538)
+Источник: [sokol_fetch.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1085) · [LMX adapter: image.lm2:56538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56538) · [sokol_fetch.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1086) · [LMX adapter: image.lm2:56538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56538) · [sokol_fetch.h:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1086) · [LMX adapter: image.lm2:56538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56538)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4865,7 +4865,7 @@ image\gpu\sokol\sfetch_shutdown()
 
 **Реализация в заголовке:** [sokol_fetch.h:2658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2658) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_fetch.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1087) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_fetch.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1088) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_fetch.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1087) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_fetch.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1088) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4897,7 +4897,7 @@ image\gpu\sokol\sfetch_unbind_buffer(input_h)
 
 **Реализация в заголовке:** [sokol_fetch.h:2760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2760) · [Адаптер LMX: image.lm2:57022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57022)
 
-Источник: [sokol_fetch.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1107) · [Адаптер LMX: image.lm2:57022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57022) · [sokol_fetch.h:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1108) · [Адаптер LMX: image.lm2:57022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57022)
+Источник: [sokol_fetch.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1107) · [LMX adapter: image.lm2:57022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57022) · [sokol_fetch.h:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1108) · [LMX adapter: image.lm2:57022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57022)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4927,7 +4927,7 @@ image\gpu\sokol\sfetch_valid()
 
 **Реализация в заголовке:** [sokol_fetch.h:2674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-2674) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_fetch.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1089) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_fetch.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1090) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_fetch.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1089) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830) · [sokol_fetch.h:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=ru#line-1090) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -4971,7 +4971,7 @@ if: flag
 
 **Реализация в заголовке:** [sokol_gfx.h:30119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30119) · [Адаптер LMX: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173)
 
-Источник: [sokol_gfx.h:6293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6293) · [Адаптер LMX: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173) · [sokol_gfx.h:6293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6293) · [Адаптер LMX: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173)
+Источник: [sokol_gfx.h:6293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6293) · [LMX adapter: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173) · [sokol_gfx.h:6293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6293) · [LMX adapter: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5001,7 +5001,7 @@ image\gpu\sokol\sg_alloc_buffer()
 
 **Реализация в заголовке:** [sokol_gfx.h:28915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28915) · [Адаптер LMX: image.lm2:56037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56037)
 
-Источник: [sokol_gfx.h:6390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6390) · [Адаптер LMX: image.lm2:56037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56037) · [sokol_gfx.h:6391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6391) · [Адаптер LMX: image.lm2:56037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56037)
+Источник: [sokol_gfx.h:6390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6390) · [LMX adapter: image.lm2:56037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56037) · [sokol_gfx.h:6391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6391) · [LMX adapter: image.lm2:56037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56037)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5029,7 +5029,7 @@ image\gpu\sokol\sg_alloc_image()
 
 **Реализация в заголовке:** [sokol_gfx.h:28922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28922) · [Адаптер LMX: image.lm2:56071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56071)
 
-Источник: [sokol_gfx.h:6392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6392) · [Адаптер LMX: image.lm2:56071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56071)
+Источник: [sokol_gfx.h:6392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6392) · [LMX adapter: image.lm2:56071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56071)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5057,7 +5057,7 @@ image\gpu\sokol\sg_alloc_pipeline()
 
 **Реализация в заголовке:** [sokol_gfx.h:28943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28943) · [Адаптер LMX: image.lm2:56095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56095)
 
-Источник: [sokol_gfx.h:6395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6395) · [Адаптер LMX: image.lm2:56095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56095)
+Источник: [sokol_gfx.h:6395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6395) · [LMX adapter: image.lm2:56095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56095)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5085,7 +5085,7 @@ image\gpu\sokol\sg_alloc_sampler()
 
 **Реализация в заголовке:** [sokol_gfx.h:28929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28929) · [Адаптер LMX: image.lm2:56103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56103)
 
-Источник: [sokol_gfx.h:6393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6393) · [Адаптер LMX: image.lm2:56103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56103)
+Источник: [sokol_gfx.h:6393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6393) · [LMX adapter: image.lm2:56103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56103)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5113,7 +5113,7 @@ image\gpu\sokol\sg_alloc_shader()
 
 **Реализация в заголовке:** [sokol_gfx.h:28936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28936) · [Адаптер LMX: image.lm2:56111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56111)
 
-Источник: [sokol_gfx.h:6394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6394) · [Адаптер LMX: image.lm2:56111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56111)
+Источник: [sokol_gfx.h:6394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6394) · [LMX adapter: image.lm2:56111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56111)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5141,7 +5141,7 @@ image\gpu\sokol\sg_alloc_view()
 
 **Реализация в заголовке:** [sokol_gfx.h:28950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28950) · [Адаптер LMX: image.lm2:56135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56135)
 
-Источник: [sokol_gfx.h:6396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6396) · [Адаптер LMX: image.lm2:56135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56135)
+Источник: [sokol_gfx.h:6396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6396) · [LMX adapter: image.lm2:56135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56135)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5169,7 +5169,7 @@ image\gpu\sokol\sg_apply_bindings(input_bindings)
 
 **Реализация в заголовке:** [sokol_gfx.h:29628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29628) · [Адаптер LMX: image.lm2:56560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56560)
 
-Источник: [sokol_gfx.h:6317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6317) · [Адаптер LMX: image.lm2:56560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56560)
+Источник: [sokol_gfx.h:6317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6317) · [LMX adapter: image.lm2:56560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56560)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5197,7 +5197,7 @@ image\gpu\sokol\sg_apply_pipeline(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:29604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29604) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
-Источник: [sokol_gfx.h:6316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6316) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
+Источник: [sokol_gfx.h:6316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6316) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5229,7 +5229,7 @@ image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height i
 
 **Реализация в заголовке:** [sokol_gfx.h:29585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29585) · [Адаптер LMX: image.lm2:54972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54972)
 
-Источник: [sokol_gfx.h:6314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6314) · [Адаптер LMX: image.lm2:54972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54972)
+Источник: [sokol_gfx.h:6314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6314) · [LMX adapter: image.lm2:54972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54972)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5261,7 +5261,7 @@ image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height 
 
 **Реализация в заголовке:** [sokol_gfx.h:29600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29600) · [Адаптер LMX: image.lm2:54782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54782)
 
-Источник: [sokol_gfx.h:6315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6315) · [Адаптер LMX: image.lm2:54782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54782)
+Источник: [sokol_gfx.h:6315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6315) · [LMX adapter: image.lm2:54782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54782)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5290,7 +5290,7 @@ image\gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
 
 **Реализация в заголовке:** [sokol_gfx.h:29711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29711) · [Адаптер LMX: image.lm2:55010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55010)
 
-Источник: [sokol_gfx.h:6318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6318) · [Адаптер LMX: image.lm2:55010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55010) · [sokol_gfx.h:6318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6318) · [Адаптер LMX: image.lm2:55010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55010)
+Источник: [sokol_gfx.h:6318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6318) · [LMX adapter: image.lm2:55010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55010) · [sokol_gfx.h:6318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6318) · [LMX adapter: image.lm2:55010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55010)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5322,7 +5322,7 @@ image\gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input
 
 **Реализация в заголовке:** [sokol_gfx.h:29566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29566) · [Адаптер LMX: image.lm2:54972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54972)
 
-Источник: [sokol_gfx.h:6312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6312) · [Адаптер LMX: image.lm2:54972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54972)
+Источник: [sokol_gfx.h:6312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6312) · [LMX adapter: image.lm2:54972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54972)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5354,7 +5354,7 @@ image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height inpu
 
 **Реализация в заголовке:** [sokol_gfx.h:29581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29581) · [Адаптер LMX: image.lm2:54782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54782)
 
-Источник: [sokol_gfx.h:6313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6313) · [Адаптер LMX: image.lm2:54782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54782)
+Источник: [sokol_gfx.h:6313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6313) · [LMX adapter: image.lm2:54782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54782)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5384,7 +5384,7 @@ image\gpu\sokol\sg_begin_pass(input_pass)
 
 **Реализация в заголовке:** [sokol_gfx.h:29521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29521) · [Адаптер LMX: image.lm2:56650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56650)
 
-Источник: [sokol_gfx.h:6310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6310) · [Адаптер LMX: image.lm2:56650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56650) · [sokol_gfx.h:6311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6311) · [Адаптер LMX: image.lm2:56650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56650) · [sokol_gfx.h:6311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6311) · [Адаптер LMX: image.lm2:56650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56650)
+Источник: [sokol_gfx.h:6310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6310) · [LMX adapter: image.lm2:56650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56650) · [sokol_gfx.h:6311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6311) · [LMX adapter: image.lm2:56650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56650) · [sokol_gfx.h:6311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6311) · [LMX adapter: image.lm2:56650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56650)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5416,7 +5416,7 @@ image\gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
 
 **Реализация в заголовке:** [sokol_color.h:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-1114) · [Адаптер LMX: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033)
 
-Источник: [sokol_color.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-157) · [Адаптер LMX: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033) · [sokol_color.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-157) · [Адаптер LMX: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033)
+Источник: [sokol_color.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-157) · [LMX adapter: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033) · [sokol_color.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-157) · [LMX adapter: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5448,7 +5448,7 @@ image\gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
 
 **Реализация в заголовке:** [sokol_color.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-1126) · [Адаптер LMX: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033)
 
-Источник: [sokol_color.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033) · [sokol_color.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033)
+Источник: [sokol_color.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-158) · [LMX adapter: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033) · [sokol_color.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-158) · [LMX adapter: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55033)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5479,7 +5479,7 @@ image\gpu\sokol\sg_color_multiply(input_color input_scale)
 
 **Реализация в заголовке:** [sokol_color.h:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-1138) · [Адаптер LMX: image.lm2:55021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55021)
 
-Источник: [sokol_color.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-159) · [Адаптер LMX: image.lm2:55021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55021) · [sokol_color.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-159) · [Адаптер LMX: image.lm2:55021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55021)
+Источник: [sokol_color.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-159) · [LMX adapter: image.lm2:55021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55021) · [sokol_color.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-159) · [LMX adapter: image.lm2:55021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55021)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5505,7 +5505,7 @@ image\gpu\sokol\sg_commit()
 
 **Реализация в заголовке:** [sokol_gfx.h:29857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29857) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gfx.h:6325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6325) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gfx.h:6325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6325) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5533,7 +5533,7 @@ image\gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:30002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30002) · [Адаптер LMX: image.lm2:56590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56590)
 
-Источник: [sokol_gfx.h:6334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6334) · [Адаптер LMX: image.lm2:56590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56590)
+Источник: [sokol_gfx.h:6334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6334) · [LMX adapter: image.lm2:56590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56590)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5561,7 +5561,7 @@ image\gpu\sokol\sg_copy_buffer_to_image(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:30031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30031) · [Адаптер LMX: image.lm2:56600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56600)
 
-Источник: [sokol_gfx.h:6335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6335) · [Адаптер LMX: image.lm2:56600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56600)
+Источник: [sokol_gfx.h:6335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6335) · [LMX adapter: image.lm2:56600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56600)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5589,7 +5589,7 @@ image\gpu\sokol\sg_copy_image_to_image(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:30067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30067) · [Адаптер LMX: image.lm2:56610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56610)
 
-Источник: [sokol_gfx.h:6336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6336) · [Адаптер LMX: image.lm2:56610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56610)
+Источник: [sokol_gfx.h:6336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6336) · [LMX adapter: image.lm2:56610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56610)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5619,7 +5619,7 @@ image\gpu\sokol\sg_d3d11_device()
 
 **Реализация в заголовке:** [sokol_gfx.h:30548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30548) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6546) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6547) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6546) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6547) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5649,7 +5649,7 @@ image\gpu\sokol\sg_d3d11_device_context()
 
 **Реализация в заголовке:** [sokol_gfx.h:30556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30556) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6548) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6549) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6548) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6549) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5681,7 +5681,7 @@ image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:30564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30564) · [Адаптер LMX: image.lm2:57084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57084)
 
-Источник: [sokol_gfx.h:6550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6550) · [Адаптер LMX: image.lm2:57084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57084) · [sokol_gfx.h:6551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6551) · [Адаптер LMX: image.lm2:57084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57084)
+Источник: [sokol_gfx.h:6550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6550) · [LMX adapter: image.lm2:57084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57084) · [sokol_gfx.h:6551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6551) · [LMX adapter: image.lm2:57084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57084)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5713,7 +5713,7 @@ image\gpu\sokol\sg_d3d11_query_image_info(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30578) · [Адаптер LMX: image.lm2:57217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57217)
 
-Источник: [sokol_gfx.h:6552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6552) · [Адаптер LMX: image.lm2:57217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57217) · [sokol_gfx.h:6553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6553) · [Адаптер LMX: image.lm2:57217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57217)
+Источник: [sokol_gfx.h:6552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6552) · [LMX adapter: image.lm2:57217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57217) · [sokol_gfx.h:6553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6553) · [LMX adapter: image.lm2:57217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57217)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5745,7 +5745,7 @@ image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:30626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30626) · [Адаптер LMX: image.lm2:57340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57340)
 
-Источник: [sokol_gfx.h:6558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6558) · [Адаптер LMX: image.lm2:57340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57340) · [sokol_gfx.h:6559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6559) · [Адаптер LMX: image.lm2:57340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57340)
+Источник: [sokol_gfx.h:6558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6558) · [LMX adapter: image.lm2:57340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57340) · [sokol_gfx.h:6559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6559) · [LMX adapter: image.lm2:57340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57340)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5777,7 +5777,7 @@ image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:30594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30594) · [Адаптер LMX: image.lm2:57436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57436)
 
-Источник: [sokol_gfx.h:6554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6554) · [Адаптер LMX: image.lm2:57436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57436) · [sokol_gfx.h:6555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6555) · [Адаптер LMX: image.lm2:57436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57436)
+Источник: [sokol_gfx.h:6554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6554) · [LMX adapter: image.lm2:57436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57436) · [sokol_gfx.h:6555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6555) · [LMX adapter: image.lm2:57436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57436)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5809,7 +5809,7 @@ image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:30608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30608) · [Адаптер LMX: image.lm2:57527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57527)
 
-Источник: [sokol_gfx.h:6556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6556) · [Адаптер LMX: image.lm2:57527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57527) · [sokol_gfx.h:6557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6557) · [Адаптер LMX: image.lm2:57527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57527)
+Источник: [sokol_gfx.h:6556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6556) · [LMX adapter: image.lm2:57527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57527) · [sokol_gfx.h:6557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6557) · [LMX adapter: image.lm2:57527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57527)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5841,7 +5841,7 @@ image\gpu\sokol\sg_d3d11_query_view_info(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:30643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30643) · [Адаптер LMX: image.lm2:57627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57627)
 
-Источник: [sokol_gfx.h:6560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6560) · [Адаптер LMX: image.lm2:57627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57627) · [sokol_gfx.h:6561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6561) · [Адаптер LMX: image.lm2:57627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57627)
+Источник: [sokol_gfx.h:6560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6560) · [LMX adapter: image.lm2:57627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57627) · [sokol_gfx.h:6561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6561) · [LMX adapter: image.lm2:57627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57627)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5869,7 +5869,7 @@ image\gpu\sokol\sg_dealloc_buffer(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:28957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28957) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
-Источник: [sokol_gfx.h:6397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6397) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
+Источник: [sokol_gfx.h:6397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6397) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5897,7 +5897,7 @@ image\gpu\sokol\sg_dealloc_image(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:28970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28970) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
-Источник: [sokol_gfx.h:6398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6398) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
+Источник: [sokol_gfx.h:6398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6398) · [LMX adapter: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5925,7 +5925,7 @@ image\gpu\sokol\sg_dealloc_pipeline(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:29009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29009) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
-Источник: [sokol_gfx.h:6401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6401) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
+Источник: [sokol_gfx.h:6401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6401) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5953,7 +5953,7 @@ image\gpu\sokol\sg_dealloc_sampler(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:28983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28983) · [Адаптер LMX: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
 
-Источник: [sokol_gfx.h:6399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6399) · [Адаптер LMX: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
+Источник: [sokol_gfx.h:6399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6399) · [LMX adapter: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -5981,7 +5981,7 @@ image\gpu\sokol\sg_dealloc_shader(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:28996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28996) · [Адаптер LMX: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
 
-Источник: [sokol_gfx.h:6400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6400) · [Адаптер LMX: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
+Источник: [sokol_gfx.h:6400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6400) · [LMX adapter: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6009,7 +6009,7 @@ image\gpu\sokol\sg_dealloc_view(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:29022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29022) · [Адаптер LMX: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
 
-Источник: [sokol_gfx.h:6402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6402) · [Адаптер LMX: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
+Источник: [sokol_gfx.h:6402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6402) · [LMX adapter: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6037,7 +6037,7 @@ image\gpu\sokol\sg_destroy_buffer(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:29425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29425) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
-Источник: [sokol_gfx.h:6303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6303) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
+Источник: [sokol_gfx.h:6303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6303) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6065,7 +6065,7 @@ image\gpu\sokol\sg_destroy_image(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:29441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29441) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
-Источник: [sokol_gfx.h:6304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6304) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
+Источник: [sokol_gfx.h:6304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6304) · [LMX adapter: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6093,7 +6093,7 @@ image\gpu\sokol\sg_destroy_pipeline(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:29489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29489) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
-Источник: [sokol_gfx.h:6307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6307) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
+Источник: [sokol_gfx.h:6307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6307) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6121,7 +6121,7 @@ image\gpu\sokol\sg_destroy_sampler(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:29457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29457) · [Адаптер LMX: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
 
-Источник: [sokol_gfx.h:6305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6305) · [Адаптер LMX: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
+Источник: [sokol_gfx.h:6305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6305) · [LMX adapter: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6149,7 +6149,7 @@ image\gpu\sokol\sg_destroy_shader(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:29473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29473) · [Адаптер LMX: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
 
-Источник: [sokol_gfx.h:6306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6306) · [Адаптер LMX: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
+Источник: [sokol_gfx.h:6306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6306) · [LMX adapter: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6177,7 +6177,7 @@ image\gpu\sokol\sg_destroy_view(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:29505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29505) · [Адаптер LMX: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
 
-Источник: [sokol_gfx.h:6308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6308) · [Адаптер LMX: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
+Источник: [sokol_gfx.h:6308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6308) · [LMX adapter: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6203,7 +6203,7 @@ image\gpu\sokol\sg_disable_stats()
 
 **Реализация в заголовке:** [sokol_gfx.h:30134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30134) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gfx.h:6424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6424) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gfx.h:6424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6424) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6233,7 +6233,7 @@ image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_grou
 
 **Реализация в заголовке:** [sokol_gfx.h:29798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29798) · [Адаптер LMX: image.lm2:54654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54654)
 
-Источник: [sokol_gfx.h:6322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6322) · [Адаптер LMX: image.lm2:54654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54654) · [sokol_gfx.h:6322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6322) · [Адаптер LMX: image.lm2:54654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54654)
+Источник: [sokol_gfx.h:6322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6322) · [LMX adapter: image.lm2:54654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54654) · [sokol_gfx.h:6322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6322) · [LMX adapter: image.lm2:54654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54654)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6275,7 +6275,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_gfx.h:29817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29817) · [Адаптер LMX: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348)
 
-Источник: [sokol_gfx.h:6323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6323) · [Адаптер LMX: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348) · [sokol_gfx.h:6323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6323) · [Адаптер LMX: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348)
+Источник: [sokol_gfx.h:6323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6323) · [LMX adapter: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348) · [sokol_gfx.h:6323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6323) · [LMX adapter: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6305,7 +6305,7 @@ image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instance
 
 **Реализация в заголовке:** [sokol_gfx.h:29742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29742) · [Адаптер LMX: image.lm2:54579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54579)
 
-Источник: [sokol_gfx.h:6319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6319) · [Адаптер LMX: image.lm2:54579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54579)
+Источник: [sokol_gfx.h:6319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6319) · [LMX adapter: image.lm2:54579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54579)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6337,7 +6337,7 @@ image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_insta
 
 **Реализация в заголовке:** [sokol_gfx.h:29757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29757) · [Адаптер LMX: image.lm2:54567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54567)
 
-Источник: [sokol_gfx.h:6320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6320) · [Адаптер LMX: image.lm2:54567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54567) · [sokol_gfx.h:6320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6320) · [Адаптер LMX: image.lm2:54567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54567)
+Источник: [sokol_gfx.h:6320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6320) · [LMX adapter: image.lm2:54567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54567) · [sokol_gfx.h:6320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6320) · [LMX adapter: image.lm2:54567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54567)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6379,7 +6379,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_gfx.h:29772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29772) · [Адаптер LMX: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348)
 
-Источник: [sokol_gfx.h:6321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6321) · [Адаптер LMX: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348) · [sokol_gfx.h:6321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6321) · [Адаптер LMX: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348)
+Источник: [sokol_gfx.h:6321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6321) · [LMX adapter: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348) · [sokol_gfx.h:6321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6321) · [LMX adapter: image.lm2:55348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55348)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6407,7 +6407,7 @@ image\gpu\sokol\sg_enable_stats()
 
 **Реализация в заголовке:** [sokol_gfx.h:30129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30129) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gfx.h:6422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6422) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gfx.h:6423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6423) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gfx.h:6422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6422) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gfx.h:6423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6423) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6433,7 +6433,7 @@ image\gpu\sokol\sg_end_pass()
 
 **Реализация в заголовке:** [sokol_gfx.h:29843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29843) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gfx.h:6324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6324) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gfx.h:6324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6324) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6461,7 +6461,7 @@ image\gpu\sokol\sg_fail_buffer(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:29215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29215) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
-Источник: [sokol_gfx.h:6415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6415) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
+Источник: [sokol_gfx.h:6415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6415) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6489,7 +6489,7 @@ image\gpu\sokol\sg_fail_image(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:29228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29228) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
-Источник: [sokol_gfx.h:6416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6416) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
+Источник: [sokol_gfx.h:6416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6416) · [LMX adapter: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6517,7 +6517,7 @@ image\gpu\sokol\sg_fail_pipeline(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:29267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29267) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
-Источник: [sokol_gfx.h:6419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6419) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
+Источник: [sokol_gfx.h:6419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6419) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6545,7 +6545,7 @@ image\gpu\sokol\sg_fail_sampler(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:29241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29241) · [Адаптер LMX: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
 
-Источник: [sokol_gfx.h:6417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6417) · [Адаптер LMX: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
+Источник: [sokol_gfx.h:6417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6417) · [LMX adapter: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6573,7 +6573,7 @@ image\gpu\sokol\sg_fail_shader(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:29254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29254) · [Адаптер LMX: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
 
-Источник: [sokol_gfx.h:6418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6418) · [Адаптер LMX: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
+Источник: [sokol_gfx.h:6418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6418) · [LMX adapter: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6601,7 +6601,7 @@ image\gpu\sokol\sg_fail_view(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:29280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29280) · [Адаптер LMX: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
 
-Источник: [sokol_gfx.h:6420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6420) · [Адаптер LMX: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
+Источник: [sokol_gfx.h:6420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6420) · [LMX adapter: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6633,7 +6633,7 @@ image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:30937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30937) · [Адаптер LMX: image.lm2:57094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57094)
 
-Источник: [sokol_gfx.h:6605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6605) · [Адаптер LMX: image.lm2:57094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57094) · [sokol_gfx.h:6606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6606) · [Адаптер LMX: image.lm2:57094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57094)
+Источник: [sokol_gfx.h:6605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6605) · [LMX adapter: image.lm2:57094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57094) · [sokol_gfx.h:6606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6606) · [LMX adapter: image.lm2:57094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57094)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6665,7 +6665,7 @@ image\gpu\sokol\sg_gl_query_image_info(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30954) · [Адаптер LMX: image.lm2:57227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57227)
 
-Источник: [sokol_gfx.h:6607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6607) · [Адаптер LMX: image.lm2:57227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57227) · [sokol_gfx.h:6608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6608) · [Адаптер LMX: image.lm2:57227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57227)
+Источник: [sokol_gfx.h:6607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6607) · [LMX adapter: image.lm2:57227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57227) · [sokol_gfx.h:6608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6608) · [LMX adapter: image.lm2:57227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57227)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6697,7 +6697,7 @@ image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:30972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30972) · [Адаптер LMX: image.lm2:57446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57446)
 
-Источник: [sokol_gfx.h:6609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6609) · [Адаптер LMX: image.lm2:57446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57446) · [sokol_gfx.h:6610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6610) · [Адаптер LMX: image.lm2:57446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57446)
+Источник: [sokol_gfx.h:6609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6609) · [LMX adapter: image.lm2:57446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57446) · [sokol_gfx.h:6610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6610) · [LMX adapter: image.lm2:57446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57446)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6729,7 +6729,7 @@ image\gpu\sokol\sg_gl_query_shader_info(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:30986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30986) · [Адаптер LMX: image.lm2:57537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57537)
 
-Источник: [sokol_gfx.h:6611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6611) · [Адаптер LMX: image.lm2:57537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57537) · [sokol_gfx.h:6612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6612) · [Адаптер LMX: image.lm2:57537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57537)
+Источник: [sokol_gfx.h:6611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6611) · [LMX adapter: image.lm2:57537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57537) · [sokol_gfx.h:6612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6612) · [LMX adapter: image.lm2:57537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57537)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6761,7 +6761,7 @@ image\gpu\sokol\sg_gl_query_view_info(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:31000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-31000) · [Адаптер LMX: image.lm2:57637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57637)
 
-Источник: [sokol_gfx.h:6613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6613) · [Адаптер LMX: image.lm2:57637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57637) · [sokol_gfx.h:6614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6614) · [Адаптер LMX: image.lm2:57637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57637)
+Источник: [sokol_gfx.h:6613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6613) · [LMX adapter: image.lm2:57637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57637) · [sokol_gfx.h:6614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6614) · [LMX adapter: image.lm2:57637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57637)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6790,7 +6790,7 @@ image\gpu\sokol\sg_init_buffer(input_buf input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29035) · [Адаптер LMX: image.lm2:55365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55365)
 
-Источник: [sokol_gfx.h:6403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6403) · [Адаптер LMX: image.lm2:55365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55365)
+Источник: [sokol_gfx.h:6403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6403) · [LMX adapter: image.lm2:55365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55365)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6819,7 +6819,7 @@ image\gpu\sokol\sg_init_image(input_img input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29051) · [Адаптер LMX: image.lm2:55376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55376)
 
-Источник: [sokol_gfx.h:6404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6404) · [Адаптер LMX: image.lm2:55376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55376)
+Источник: [sokol_gfx.h:6404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6404) · [LMX adapter: image.lm2:55376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55376)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6848,7 +6848,7 @@ image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29099) · [Адаптер LMX: image.lm2:55387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55387)
 
-Источник: [sokol_gfx.h:6407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6407) · [Адаптер LMX: image.lm2:55387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55387)
+Источник: [sokol_gfx.h:6407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6407) · [LMX adapter: image.lm2:55387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55387)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6877,7 +6877,7 @@ image\gpu\sokol\sg_init_sampler(input_smg input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29067) · [Адаптер LMX: image.lm2:55425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55425)
 
-Источник: [sokol_gfx.h:6405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6405) · [Адаптер LMX: image.lm2:55425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55425)
+Источник: [sokol_gfx.h:6405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6405) · [LMX adapter: image.lm2:55425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55425)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6906,7 +6906,7 @@ image\gpu\sokol\sg_init_shader(input_shd input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29083) · [Адаптер LMX: image.lm2:55436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55436)
 
-Источник: [sokol_gfx.h:6406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6406) · [Адаптер LMX: image.lm2:55436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55436)
+Источник: [sokol_gfx.h:6406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6406) · [LMX adapter: image.lm2:55436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55436)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6935,7 +6935,7 @@ image\gpu\sokol\sg_init_view(input_view input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29115) · [Адаптер LMX: image.lm2:55447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55447)
 
-Источник: [sokol_gfx.h:6408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6408) · [Адаптер LMX: image.lm2:55447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55447)
+Источник: [sokol_gfx.h:6408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6408) · [LMX adapter: image.lm2:55447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55447)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -6980,7 +6980,7 @@ ReadSgInstallTraceHooks:
 
 **Реализация в заголовке:** [sokol_gfx.h:28901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28901) · [Адаптер LMX: image.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56727)
 
-Источник: [sokol_gfx.h:6290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6290) · [Адаптер LMX: image.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56727) · [sokol_gfx.h:6290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6290) · [Адаптер LMX: image.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56727)
+Источник: [sokol_gfx.h:6290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6290) · [LMX adapter: image.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56727) · [sokol_gfx.h:6290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6290) · [LMX adapter: image.lm2:56727](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56727)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7022,7 +7022,7 @@ if: flag
 
 **Реализация в заголовке:** [sokol_gfx.h:28818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28818) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_gfx.h:6288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6288) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_gfx.h:6288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6288) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7054,7 +7054,7 @@ image\gpu\sokol\sg_make_buffer(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29335) · [Адаптер LMX: image.lm2:56569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56569)
 
-Источник: [sokol_gfx.h:6296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6296) · [Адаптер LMX: image.lm2:56569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56569) · [sokol_gfx.h:6297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6297) · [Адаптер LMX: image.lm2:56569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56569)
+Источник: [sokol_gfx.h:6296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6296) · [LMX adapter: image.lm2:56569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56569) · [sokol_gfx.h:6297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6297) · [LMX adapter: image.lm2:56569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56569)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7087,7 +7087,7 @@ image\gpu\sokol\sg_make_color(input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_color.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-1043) · [Адаптер LMX: image.lm2:57873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57873)
 
-Источник: [sokol_color.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-1043) · [Адаптер LMX: image.lm2:57873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57873)
+Источник: [sokol_color.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-1043) · [LMX adapter: image.lm2:57873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57873)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7132,7 +7132,7 @@ ReadSgMakeColor1i:
 
 **Реализация в заголовке:** [sokol_color.h:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-1105) · [Адаптер LMX: image.lm2:57768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57768)
 
-Источник: [sokol_color.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-156) · [Адаптер LMX: image.lm2:57768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57768)
+Источник: [sokol_color.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-156) · [LMX adapter: image.lm2:57768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57768)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7165,7 +7165,7 @@ image\gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_color.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-1096) · [Адаптер LMX: image.lm2:57873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57873)
 
-Источник: [sokol_color.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-155) · [Адаптер LMX: image.lm2:57873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57873)
+Источник: [sokol_color.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=ru#line-155) · [LMX adapter: image.lm2:57873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57873)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7210,7 +7210,7 @@ ReadSgMakeImage:
 
 **Реализация в заголовке:** [sokol_gfx.h:29350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29350) · [Адаптер LMX: image.lm2:56631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56631)
 
-Источник: [sokol_gfx.h:6298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6298) · [Адаптер LMX: image.lm2:56631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56631)
+Источник: [sokol_gfx.h:6298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6298) · [LMX adapter: image.lm2:56631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56631)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7240,7 +7240,7 @@ image\gpu\sokol\sg_make_pipeline(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29395) · [Адаптер LMX: image.lm2:56660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56660)
 
-Источник: [sokol_gfx.h:6301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6301) · [Адаптер LMX: image.lm2:56660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56660)
+Источник: [sokol_gfx.h:6301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6301) · [LMX adapter: image.lm2:56660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56660)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7270,7 +7270,7 @@ image\gpu\sokol\sg_make_sampler(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29365) · [Адаптер LMX: image.lm2:56689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56689)
 
-Источник: [sokol_gfx.h:6299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6299) · [Адаптер LMX: image.lm2:56689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56689)
+Источник: [sokol_gfx.h:6299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6299) · [LMX adapter: image.lm2:56689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56689)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7315,7 +7315,7 @@ ReadSgMakeShader:
 
 **Реализация в заголовке:** [sokol_gfx.h:29380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29380) · [Адаптер LMX: image.lm2:56708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56708)
 
-Источник: [sokol_gfx.h:6300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6300) · [Адаптер LMX: image.lm2:56708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56708)
+Источник: [sokol_gfx.h:6300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6300) · [LMX adapter: image.lm2:56708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56708)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7345,7 +7345,7 @@ image\gpu\sokol\sg_make_view(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29410) · [Адаптер LMX: image.lm2:56737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56737)
 
-Источник: [sokol_gfx.h:6302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6302) · [Адаптер LMX: image.lm2:56737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56737)
+Источник: [sokol_gfx.h:6302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6302) · [LMX adapter: image.lm2:56737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56737)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7375,7 +7375,7 @@ image\gpu\sokol\sg_mtl_command_queue()
 
 **Реализация в заголовке:** [sokol_gfx.h:30696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30696) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6569) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6570) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6569) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6570) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7405,7 +7405,7 @@ image\gpu\sokol\sg_mtl_compute_command_encoder()
 
 **Реализация в заголовке:** [sokol_gfx.h:30684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30684) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6567) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6568) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6567) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6568) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7435,7 +7435,7 @@ image\gpu\sokol\sg_mtl_device()
 
 **Реализация в заголовке:** [sokol_gfx.h:30660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30660) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6563) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6564) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6563) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6564) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7467,7 +7467,7 @@ image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:30708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30708) · [Адаптер LMX: image.lm2:57104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57104)
 
-Источник: [sokol_gfx.h:6571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6571) · [Адаптер LMX: image.lm2:57104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57104) · [sokol_gfx.h:6572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6572) · [Адаптер LMX: image.lm2:57104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57104)
+Источник: [sokol_gfx.h:6571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6571) · [LMX adapter: image.lm2:57104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57104) · [sokol_gfx.h:6572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6572) · [LMX adapter: image.lm2:57104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57104)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7499,7 +7499,7 @@ image\gpu\sokol\sg_mtl_query_image_info(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30727) · [Адаптер LMX: image.lm2:57273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57273)
 
-Источник: [sokol_gfx.h:6573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6573) · [Адаптер LMX: image.lm2:57273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57273) · [sokol_gfx.h:6574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6574) · [Адаптер LMX: image.lm2:57273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57273)
+Источник: [sokol_gfx.h:6573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6573) · [LMX adapter: image.lm2:57273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57273) · [sokol_gfx.h:6574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6574) · [LMX adapter: image.lm2:57273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57273)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7531,7 +7531,7 @@ image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:30791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30791) · [Адаптер LMX: image.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57350)
 
-Источник: [sokol_gfx.h:6579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6579) · [Адаптер LMX: image.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57350) · [sokol_gfx.h:6580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6580) · [Адаптер LMX: image.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57350)
+Источник: [sokol_gfx.h:6579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6579) · [LMX adapter: image.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57350) · [sokol_gfx.h:6580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6580) · [LMX adapter: image.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57350)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7563,7 +7563,7 @@ image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:30746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30746) · [Адаптер LMX: image.lm2:57456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57456)
 
-Источник: [sokol_gfx.h:6575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6575) · [Адаптер LMX: image.lm2:57456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57456) · [sokol_gfx.h:6576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6576) · [Адаптер LMX: image.lm2:57456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57456)
+Источник: [sokol_gfx.h:6575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6575) · [LMX adapter: image.lm2:57456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57456) · [sokol_gfx.h:6576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6576) · [LMX adapter: image.lm2:57456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57456)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7595,7 +7595,7 @@ image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:30762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30762) · [Адаптер LMX: image.lm2:57547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57547)
 
-Источник: [sokol_gfx.h:6577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6577) · [Адаптер LMX: image.lm2:57547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57547) · [sokol_gfx.h:6578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6578) · [Адаптер LMX: image.lm2:57547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57547)
+Источник: [sokol_gfx.h:6577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6577) · [LMX adapter: image.lm2:57547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57547) · [sokol_gfx.h:6578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6578) · [LMX adapter: image.lm2:57547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57547)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7625,7 +7625,7 @@ image\gpu\sokol\sg_mtl_render_command_encoder()
 
 **Реализация в заголовке:** [sokol_gfx.h:30672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30672) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6565) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6566) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6565) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6566) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7651,7 +7651,7 @@ image\gpu\sokol\sg_pop_debug_group()
 
 **Реализация в заголовке:** [sokol_gfx.h:30113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30113) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gfx.h:6292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6292) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gfx.h:6292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6292) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7679,7 +7679,7 @@ image\gpu\sokol\sg_push_debug_group(input_name)
 
 **Реализация в заголовке:** [sokol_gfx.h:30106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30106) · [Адаптер LMX: image.lm2:54108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54108)
 
-Источник: [sokol_gfx.h:6291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6291) · [Адаптер LMX: image.lm2:54108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54108) · [sokol_gfx.h:6291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6291) · [Адаптер LMX: image.lm2:54108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54108)
+Источник: [sokol_gfx.h:6291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6291) · [LMX adapter: image.lm2:54108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54108) · [sokol_gfx.h:6291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6291) · [LMX adapter: image.lm2:54108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54108)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7707,7 +7707,7 @@ image\gpu\sokol\sg_query_backend()
 
 **Реализация в заголовке:** [sokol_gfx.h:28827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28827) · [Адаптер LMX: image.lm2:56022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56022)
 
-Источник: [sokol_gfx.h:6340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6340) · [Адаптер LMX: image.lm2:56022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56022)
+Источник: [sokol_gfx.h:6340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6340) · [LMX adapter: image.lm2:56022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56022)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7739,7 +7739,7 @@ image\gpu\sokol\sg_query_buffer_defaults(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:30518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30518) · [Адаптер LMX: image.lm2:56579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56579)
 
-Источник: [sokol_gfx.h:6368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6368) · [Адаптер LMX: image.lm2:56579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56579) · [sokol_gfx.h:6369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6369) · [Адаптер LMX: image.lm2:56579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56579)
+Источник: [sokol_gfx.h:6368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6368) · [LMX adapter: image.lm2:56579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56579) · [sokol_gfx.h:6369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6369) · [LMX adapter: image.lm2:56579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56579)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7771,7 +7771,7 @@ image\gpu\sokol\sg_query_buffer_desc(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:30229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30229) · [Адаптер LMX: image.lm2:57055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57055)
 
-Источник: [sokol_gfx.h:6361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6361) · [Адаптер LMX: image.lm2:57055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57055) · [sokol_gfx.h:6362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6362) · [Адаптер LMX: image.lm2:57055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57055)
+Источник: [sokol_gfx.h:6361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6361) · [LMX adapter: image.lm2:57055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57055) · [sokol_gfx.h:6362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6362) · [LMX adapter: image.lm2:57055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57055)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7803,7 +7803,7 @@ image\gpu\sokol\sg_query_buffer_info(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:30143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30143) · [Адаптер LMX: image.lm2:57065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57065)
 
-Источник: [sokol_gfx.h:6354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6354) · [Адаптер LMX: image.lm2:57065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57065) · [sokol_gfx.h:6355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6355) · [Адаптер LMX: image.lm2:57065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57065)
+Источник: [sokol_gfx.h:6354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6354) · [LMX adapter: image.lm2:57065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57065) · [sokol_gfx.h:6355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6355) · [LMX adapter: image.lm2:57065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57065)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7847,7 +7847,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация в заголовке:** [sokol_gfx.h:30240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30240) · [Адаптер LMX: image.lm2:57134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57134)
 
-Источник: [sokol_gfx.h:6375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6375) · [Адаптер LMX: image.lm2:57134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57134) · [sokol_gfx.h:6376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6376) · [Адаптер LMX: image.lm2:57134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57134)
+Источник: [sokol_gfx.h:6375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6375) · [LMX adapter: image.lm2:57134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57134) · [sokol_gfx.h:6376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6376) · [LMX adapter: image.lm2:57134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57134)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7879,7 +7879,7 @@ image\gpu\sokol\sg_query_buffer_state(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:29293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29293) · [Адаптер LMX: image.lm2:57114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57114)
 
-Источник: [sokol_gfx.h:6347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6347) · [Адаптер LMX: image.lm2:57114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57114) · [sokol_gfx.h:6348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6348) · [Адаптер LMX: image.lm2:57114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57114)
+Источник: [sokol_gfx.h:6347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6347) · [LMX adapter: image.lm2:57114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57114) · [sokol_gfx.h:6348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6348) · [LMX adapter: image.lm2:57114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57114)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7909,7 +7909,7 @@ image\gpu\sokol\sg_query_buffer_usage(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:30249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30249) · [Адаптер LMX: image.lm2:57075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57075)
 
-Источник: [sokol_gfx.h:6377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6377) · [Адаптер LMX: image.lm2:57075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57075)
+Источник: [sokol_gfx.h:6377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6377) · [LMX adapter: image.lm2:57075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57075)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7939,7 +7939,7 @@ image\gpu\sokol\sg_query_desc()
 
 **Реализация в заголовке:** [sokol_gfx.h:28822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28822) · [Адаптер LMX: image.lm2:56046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56046)
 
-Источник: [sokol_gfx.h:6338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6338) · [Адаптер LMX: image.lm2:56046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56046) · [sokol_gfx.h:6339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6339) · [Адаптер LMX: image.lm2:56046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56046)
+Источник: [sokol_gfx.h:6338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6338) · [LMX adapter: image.lm2:56046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56046) · [sokol_gfx.h:6339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6339) · [LMX adapter: image.lm2:56046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56046)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7967,7 +7967,7 @@ image\gpu\sokol\sg_query_features()
 
 **Реализация в заголовке:** [sokol_gfx.h:28832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28832) · [Адаптер LMX: image.lm2:56063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56063)
 
-Источник: [sokol_gfx.h:6341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6341) · [Адаптер LMX: image.lm2:56063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56063)
+Источник: [sokol_gfx.h:6341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6341) · [LMX adapter: image.lm2:56063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56063)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -7997,7 +7997,7 @@ image\gpu\sokol\sg_query_image_defaults(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:30523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30523) · [Адаптер LMX: image.lm2:56640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56640)
 
-Источник: [sokol_gfx.h:6370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6370) · [Адаптер LMX: image.lm2:56640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56640)
+Источник: [sokol_gfx.h:6370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6370) · [LMX adapter: image.lm2:56640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56640)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8027,7 +8027,7 @@ image\gpu\sokol\sg_query_image_desc(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30259) · [Адаптер LMX: image.lm2:57237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57237)
 
-Источник: [sokol_gfx.h:6363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6363) · [Адаптер LMX: image.lm2:57237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57237)
+Источник: [sokol_gfx.h:6363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6363) · [LMX adapter: image.lm2:57237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57237)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8057,7 +8057,7 @@ image\gpu\sokol\sg_query_image_height(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30294) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
-Источник: [sokol_gfx.h:6380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6380) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
+Источник: [sokol_gfx.h:6380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6380) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8087,7 +8087,7 @@ image\gpu\sokol\sg_query_image_info(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30162) · [Адаптер LMX: image.lm2:57246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57246)
 
-Источник: [sokol_gfx.h:6356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6356) · [Адаптер LMX: image.lm2:57246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57246)
+Источник: [sokol_gfx.h:6356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6356) · [LMX adapter: image.lm2:57246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57246)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8117,7 +8117,7 @@ image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30312) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
-Источник: [sokol_gfx.h:6382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6382) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
+Источник: [sokol_gfx.h:6382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6382) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8147,7 +8147,7 @@ image\gpu\sokol\sg_query_image_num_slices(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30303) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
-Источник: [sokol_gfx.h:6381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6381) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
+Источник: [sokol_gfx.h:6381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6381) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8177,7 +8177,7 @@ image\gpu\sokol\sg_query_image_pixelformat(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30321) · [Адаптер LMX: image.lm2:57283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57283)
 
-Источник: [sokol_gfx.h:6383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6383) · [Адаптер LMX: image.lm2:57283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57283)
+Источник: [sokol_gfx.h:6383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6383) · [LMX adapter: image.lm2:57283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57283)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8207,7 +8207,7 @@ image\gpu\sokol\sg_query_image_sample_count(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30340) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
-Источник: [sokol_gfx.h:6385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6385) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
+Источник: [sokol_gfx.h:6385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6385) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8237,7 +8237,7 @@ image\gpu\sokol\sg_query_image_state(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:29300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29300) · [Адаптер LMX: image.lm2:57292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57292)
 
-Источник: [sokol_gfx.h:6349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6349) · [Адаптер LMX: image.lm2:57292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57292)
+Источник: [sokol_gfx.h:6349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6349) · [LMX adapter: image.lm2:57292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57292)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8267,7 +8267,7 @@ image\gpu\sokol\sg_query_image_type(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30276) · [Адаптер LMX: image.lm2:57255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57255)
 
-Источник: [sokol_gfx.h:6378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6378) · [Адаптер LMX: image.lm2:57255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57255)
+Источник: [sokol_gfx.h:6378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6378) · [LMX adapter: image.lm2:57255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57255)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8297,7 +8297,7 @@ image\gpu\sokol\sg_query_image_usage(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30330) · [Адаптер LMX: image.lm2:57264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57264)
 
-Источник: [sokol_gfx.h:6384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6384) · [Адаптер LMX: image.lm2:57264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57264)
+Источник: [sokol_gfx.h:6384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6384) · [LMX adapter: image.lm2:57264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57264)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8327,7 +8327,7 @@ image\gpu\sokol\sg_query_image_width(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30285) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
-Источник: [sokol_gfx.h:6379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6379) · [Адаптер LMX: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
+Источник: [sokol_gfx.h:6379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6379) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57188)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8355,7 +8355,7 @@ image\gpu\sokol\sg_query_limits()
 
 **Реализация в заголовке:** [sokol_gfx.h:28837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28837) · [Адаптер LMX: image.lm2:56079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56079)
 
-Источник: [sokol_gfx.h:6342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6342) · [Адаптер LMX: image.lm2:56079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56079)
+Источник: [sokol_gfx.h:6342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6342) · [LMX adapter: image.lm2:56079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56079)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8383,7 +8383,7 @@ image\gpu\sokol\sg_query_pass_state()
 
 **Реализация в заголовке:** [sokol_gfx.h:28879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28879) · [Адаптер LMX: image.lm2:56087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56087)
 
-Источник: [sokol_gfx.h:6346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6346) · [Адаптер LMX: image.lm2:56087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56087)
+Источник: [sokol_gfx.h:6346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6346) · [LMX adapter: image.lm2:56087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56087)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8413,7 +8413,7 @@ image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:30538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30538) · [Адаптер LMX: image.lm2:56669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56669)
 
-Источник: [sokol_gfx.h:6373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6373) · [Адаптер LMX: image.lm2:56669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56669)
+Источник: [sokol_gfx.h:6373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6373) · [LMX adapter: image.lm2:56669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56669)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8443,7 +8443,7 @@ image\gpu\sokol\sg_query_pipeline_desc(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:30449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30449) · [Адаптер LMX: image.lm2:57360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57360)
 
-Источник: [sokol_gfx.h:6366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6366) · [Адаптер LMX: image.lm2:57360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57360)
+Источник: [sokol_gfx.h:6366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6366) · [LMX adapter: image.lm2:57360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57360)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8473,7 +8473,7 @@ image\gpu\sokol\sg_query_pipeline_info(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:30205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30205) · [Адаптер LMX: image.lm2:57369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57369)
 
-Источник: [sokol_gfx.h:6359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6359) · [Адаптер LMX: image.lm2:57369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57369)
+Источник: [sokol_gfx.h:6359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6359) · [LMX adapter: image.lm2:57369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57369)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8503,7 +8503,7 @@ image\gpu\sokol\sg_query_pipeline_state(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:29321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29321) · [Адаптер LMX: image.lm2:57378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57378)
 
-Источник: [sokol_gfx.h:6352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6352) · [Адаптер LMX: image.lm2:57378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57378)
+Источник: [sokol_gfx.h:6352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6352) · [LMX adapter: image.lm2:57378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57378)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8533,7 +8533,7 @@ image\gpu\sokol\sg_query_pixelformat(input_fmt)
 
 **Реализация в заголовке:** [sokol_gfx.h:28842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28842) · [Адаптер LMX: image.lm2:57426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57426)
 
-Источник: [sokol_gfx.h:6343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6343) · [Адаптер LMX: image.lm2:57426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57426) · [sokol_gfx.h:6343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6343) · [Адаптер LMX: image.lm2:57426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57426)
+Источник: [sokol_gfx.h:6343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6343) · [LMX adapter: image.lm2:57426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57426) · [sokol_gfx.h:6343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6343) · [LMX adapter: image.lm2:57426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57426)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8565,7 +8565,7 @@ image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
 
 **Реализация в заголовке:** [sokol_gfx.h:28863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28863) · [Адаптер LMX: image.lm2:55398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55398)
 
-Источник: [sokol_gfx.h:6344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6344) · [Адаптер LMX: image.lm2:55398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55398) · [sokol_gfx.h:6344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6344) · [Адаптер LMX: image.lm2:55398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55398)
+Источник: [sokol_gfx.h:6344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6344) · [LMX adapter: image.lm2:55398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55398) · [sokol_gfx.h:6344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6344) · [LMX adapter: image.lm2:55398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55398)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8595,7 +8595,7 @@ image\gpu\sokol\sg_query_sampler_defaults(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:30528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30528) · [Адаптер LMX: image.lm2:56698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56698)
 
-Источник: [sokol_gfx.h:6371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6371) · [Адаптер LMX: image.lm2:56698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56698)
+Источник: [sokol_gfx.h:6371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6371) · [LMX adapter: image.lm2:56698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56698)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8625,7 +8625,7 @@ image\gpu\sokol\sg_query_sampler_desc(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:30381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30381) · [Адаптер LMX: image.lm2:57475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57475)
 
-Источник: [sokol_gfx.h:6364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6364) · [Адаптер LMX: image.lm2:57475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57475)
+Источник: [sokol_gfx.h:6364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6364) · [LMX adapter: image.lm2:57475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57475)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8655,7 +8655,7 @@ image\gpu\sokol\sg_query_sampler_info(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:30181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30181) · [Адаптер LMX: image.lm2:57484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57484)
 
-Источник: [sokol_gfx.h:6357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6357) · [Адаптер LMX: image.lm2:57484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57484)
+Источник: [sokol_gfx.h:6357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6357) · [LMX adapter: image.lm2:57484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57484)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8685,7 +8685,7 @@ image\gpu\sokol\sg_query_sampler_state(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:29307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29307) · [Адаптер LMX: image.lm2:57466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57466)
 
-Источник: [sokol_gfx.h:6350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6350) · [Адаптер LMX: image.lm2:57466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57466)
+Источник: [sokol_gfx.h:6350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6350) · [LMX adapter: image.lm2:57466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57466)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8715,7 +8715,7 @@ image\gpu\sokol\sg_query_shader_defaults(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:30533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30533) · [Адаптер LMX: image.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56717)
 
-Источник: [sokol_gfx.h:6372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6372) · [Адаптер LMX: image.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56717)
+Источник: [sokol_gfx.h:6372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6372) · [LMX adapter: image.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56717)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8745,7 +8745,7 @@ image\gpu\sokol\sg_query_shader_desc(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:30401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30401) · [Адаптер LMX: image.lm2:57566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57566)
 
-Источник: [sokol_gfx.h:6365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6365) · [Адаптер LMX: image.lm2:57566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57566)
+Источник: [sokol_gfx.h:6365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6365) · [LMX adapter: image.lm2:57566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57566)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8775,7 +8775,7 @@ image\gpu\sokol\sg_query_shader_info(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:30193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30193) · [Адаптер LMX: image.lm2:57575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57575)
 
-Источник: [sokol_gfx.h:6358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6358) · [Адаптер LMX: image.lm2:57575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57575)
+Источник: [sokol_gfx.h:6358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6358) · [LMX adapter: image.lm2:57575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57575)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8805,7 +8805,7 @@ image\gpu\sokol\sg_query_shader_state(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:29314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29314) · [Адаптер LMX: image.lm2:57557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57557)
 
-Источник: [sokol_gfx.h:6351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6351) · [Адаптер LMX: image.lm2:57557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57557)
+Источник: [sokol_gfx.h:6351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6351) · [LMX adapter: image.lm2:57557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57557)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8833,7 +8833,7 @@ image\gpu\sokol\sg_query_stats()
 
 **Реализация в заголовке:** [sokol_gfx.h:28890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28890) · [Адаптер LMX: image.lm2:56119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56119)
 
-Источник: [sokol_gfx.h:6426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6426) · [Адаптер LMX: image.lm2:56119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56119)
+Источник: [sokol_gfx.h:6426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6426) · [LMX adapter: image.lm2:56119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56119)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8866,7 +8866,7 @@ image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_
 
 **Реализация в заголовке:** [sokol_gfx.h:28871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28871) · [Адаптер LMX: image.lm2:55411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55411)
 
-Источник: [sokol_gfx.h:6345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6345) · [Адаптер LMX: image.lm2:55411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55411) · [sokol_gfx.h:6345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6345) · [Адаптер LMX: image.lm2:55411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55411)
+Источник: [sokol_gfx.h:6345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6345) · [LMX adapter: image.lm2:55411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55411) · [sokol_gfx.h:6345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6345) · [LMX adapter: image.lm2:55411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55411)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8896,7 +8896,7 @@ image\gpu\sokol\sg_query_view_buffer(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:30371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30371) · [Адаптер LMX: image.lm2:57618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57618)
 
-Источник: [sokol_gfx.h:6388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6388) · [Адаптер LMX: image.lm2:57618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57618)
+Источник: [sokol_gfx.h:6388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6388) · [LMX adapter: image.lm2:57618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57618)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8926,7 +8926,7 @@ image\gpu\sokol\sg_query_view_defaults(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:30543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30543) · [Адаптер LMX: image.lm2:56746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56746)
 
-Источник: [sokol_gfx.h:6374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6374) · [Адаптер LMX: image.lm2:56746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56746)
+Источник: [sokol_gfx.h:6374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6374) · [LMX adapter: image.lm2:56746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56746)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8956,7 +8956,7 @@ image\gpu\sokol\sg_query_view_desc(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:30474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30474) · [Адаптер LMX: image.lm2:57665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57665)
 
-Источник: [sokol_gfx.h:6367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6367) · [Адаптер LMX: image.lm2:57665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57665)
+Источник: [sokol_gfx.h:6367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6367) · [LMX adapter: image.lm2:57665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57665)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -8986,7 +8986,7 @@ image\gpu\sokol\sg_query_view_image(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:30360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30360) · [Адаптер LMX: image.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57647)
 
-Источник: [sokol_gfx.h:6387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6387) · [Адаптер LMX: image.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57647)
+Источник: [sokol_gfx.h:6387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6387) · [LMX adapter: image.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57647)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9016,7 +9016,7 @@ image\gpu\sokol\sg_query_view_info(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:30217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30217) · [Адаптер LMX: image.lm2:57674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57674)
 
-Источник: [sokol_gfx.h:6360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6360) · [Адаптер LMX: image.lm2:57674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57674)
+Источник: [sokol_gfx.h:6360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6360) · [LMX adapter: image.lm2:57674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57674)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9046,7 +9046,7 @@ image\gpu\sokol\sg_query_view_state(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:29328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29328) · [Адаптер LMX: image.lm2:57656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57656)
 
-Источник: [sokol_gfx.h:6353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6353) · [Адаптер LMX: image.lm2:57656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57656)
+Источник: [sokol_gfx.h:6353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6353) · [LMX adapter: image.lm2:57656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57656)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9076,7 +9076,7 @@ image\gpu\sokol\sg_query_view_type(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:30349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30349) · [Адаптер LMX: image.lm2:57683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57683)
 
-Источник: [sokol_gfx.h:6386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6386) · [Адаптер LMX: image.lm2:57683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57683)
+Источник: [sokol_gfx.h:6386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6386) · [LMX adapter: image.lm2:57683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57683)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9120,7 +9120,7 @@ if: flag
 
 **Реализация в заголовке:** [sokol_gfx.h:30124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30124) · [Адаптер LMX: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173)
 
-Источник: [sokol_gfx.h:6294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6294) · [Адаптер LMX: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173) · [sokol_gfx.h:6294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6294) · [Адаптер LMX: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173)
+Источник: [sokol_gfx.h:6294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6294) · [LMX adapter: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173) · [sokol_gfx.h:6294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6294) · [LMX adapter: image.lm2:57173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57173)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9146,7 +9146,7 @@ image\gpu\sokol\sg_reset_state_cache()
 
 **Реализация в заголовке:** [sokol_gfx.h:29868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29868) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gfx.h:6289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6289) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gfx.h:6289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6289) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9174,7 +9174,7 @@ image\gpu\sokol\sg_seal_buffer(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:29972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29972) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
-Источник: [sokol_gfx.h:6332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6332) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
+Источник: [sokol_gfx.h:6332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6332) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9215,7 +9215,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_gfx.h:29987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29987) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
-Источник: [sokol_gfx.h:6333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6333) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
+Источник: [sokol_gfx.h:6333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6333) · [LMX adapter: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9245,7 +9245,7 @@ image\gpu\sokol\sg_setup(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:28793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28793) · [Адаптер LMX: image.lm2:56620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56620)
 
-Источник: [sokol_gfx.h:6285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6285) · [Адаптер LMX: image.lm2:56620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56620) · [sokol_gfx.h:6286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6286) · [Адаптер LMX: image.lm2:56620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56620) · [sokol_gfx.h:6286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6286) · [Адаптер LMX: image.lm2:56620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56620)
+Источник: [sokol_gfx.h:6285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6285) · [LMX adapter: image.lm2:56620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56620) · [sokol_gfx.h:6286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6286) · [LMX adapter: image.lm2:56620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56620) · [sokol_gfx.h:6286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6286) · [LMX adapter: image.lm2:56620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56620)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9271,7 +9271,7 @@ image\gpu\sokol\sg_shutdown()
 
 **Реализация в заголовке:** [sokol_gfx.h:28809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-28809) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gfx.h:6287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6287) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gfx.h:6287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6287) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9313,7 +9313,7 @@ if: flag
 
 **Реализация в заголовке:** [sokol_gfx.h:30139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30139) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
-Источник: [sokol_gfx.h:6425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6425) · [Адаптер LMX: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
+Источник: [sokol_gfx.h:6425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6425) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55830)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9341,7 +9341,7 @@ image\gpu\sokol\sg_uninit_buffer(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:29131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29131) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
-Источник: [sokol_gfx.h:6409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6409) · [Адаптер LMX: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
+Источник: [sokol_gfx.h:6409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6409) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57144)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9369,7 +9369,7 @@ image\gpu\sokol\sg_uninit_image(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:29145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29145) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
-Источник: [sokol_gfx.h:6410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6410) · [Адаптер LMX: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
+Источник: [sokol_gfx.h:6410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6410) · [LMX adapter: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57311)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9397,7 +9397,7 @@ image\gpu\sokol\sg_uninit_pipeline(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:29187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29187) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
-Источник: [sokol_gfx.h:6413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6413) · [Адаптер LMX: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
+Источник: [sokol_gfx.h:6413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6413) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57397)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9425,7 +9425,7 @@ image\gpu\sokol\sg_uninit_sampler(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:29159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29159) · [Адаптер LMX: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
 
-Источник: [sokol_gfx.h:6411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6411) · [Адаптер LMX: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
+Источник: [sokol_gfx.h:6411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6411) · [LMX adapter: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57503)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9453,7 +9453,7 @@ image\gpu\sokol\sg_uninit_shader(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:29173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29173) · [Адаптер LMX: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
 
-Источник: [sokol_gfx.h:6412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6412) · [Адаптер LMX: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
+Источник: [sokol_gfx.h:6412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6412) · [LMX adapter: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57594)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9481,7 +9481,7 @@ image\gpu\sokol\sg_uninit_view(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:29201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29201) · [Адаптер LMX: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
 
-Источник: [sokol_gfx.h:6414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6414) · [Адаптер LMX: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
+Источник: [sokol_gfx.h:6414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6414) · [LMX adapter: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57702)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9511,7 +9511,7 @@ image\gpu\sokol\sg_wgpu_command_encoder()
 
 **Реализация в заголовке:** [sokol_gfx.h:30826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30826) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6586) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6587) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6586) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6587) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9541,7 +9541,7 @@ image\gpu\sokol\sg_wgpu_compute_pass_encoder()
 
 **Реализация в заголовке:** [sokol_gfx.h:30842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30842) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6590) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6591) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6590) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6591) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9571,7 +9571,7 @@ image\gpu\sokol\sg_wgpu_device()
 
 **Реализация в заголовке:** [sokol_gfx.h:30810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30810) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6582) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6583) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6582) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6583) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9603,7 +9603,7 @@ image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
 
 **Реализация в заголовке:** [sokol_gfx.h:30850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30850) · [Адаптер LMX: image.lm2:57124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57124)
 
-Источник: [sokol_gfx.h:6592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6592) · [Адаптер LMX: image.lm2:57124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57124) · [sokol_gfx.h:6593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6593) · [Адаптер LMX: image.lm2:57124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57124)
+Источник: [sokol_gfx.h:6592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6592) · [LMX adapter: image.lm2:57124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57124) · [sokol_gfx.h:6593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6593) · [LMX adapter: image.lm2:57124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57124)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9635,7 +9635,7 @@ image\gpu\sokol\sg_wgpu_query_image_info(input_img)
 
 **Реализация в заголовке:** [sokol_gfx.h:30864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30864) · [Адаптер LMX: image.lm2:57301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57301)
 
-Источник: [sokol_gfx.h:6594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6594) · [Адаптер LMX: image.lm2:57301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57301) · [sokol_gfx.h:6595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6595) · [Адаптер LMX: image.lm2:57301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57301)
+Источник: [sokol_gfx.h:6594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6594) · [LMX adapter: image.lm2:57301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57301) · [sokol_gfx.h:6595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6595) · [LMX adapter: image.lm2:57301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57301)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9667,7 +9667,7 @@ image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
 
 **Реализация в заголовке:** [sokol_gfx.h:30908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30908) · [Адаптер LMX: image.lm2:57387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57387)
 
-Источник: [sokol_gfx.h:6600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6600) · [Адаптер LMX: image.lm2:57387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57387) · [sokol_gfx.h:6601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6601) · [Адаптер LMX: image.lm2:57387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57387)
+Источник: [sokol_gfx.h:6600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6600) · [LMX adapter: image.lm2:57387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57387) · [sokol_gfx.h:6601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6601) · [LMX adapter: image.lm2:57387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57387)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9699,7 +9699,7 @@ image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
 
 **Реализация в заголовке:** [sokol_gfx.h:30878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30878) · [Адаптер LMX: image.lm2:57493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57493)
 
-Источник: [sokol_gfx.h:6596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6596) · [Адаптер LMX: image.lm2:57493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57493) · [sokol_gfx.h:6597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6597) · [Адаптер LMX: image.lm2:57493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57493)
+Источник: [sokol_gfx.h:6596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6596) · [LMX adapter: image.lm2:57493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57493) · [sokol_gfx.h:6597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6597) · [LMX adapter: image.lm2:57493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57493)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9731,7 +9731,7 @@ image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
 
 **Реализация в заголовке:** [sokol_gfx.h:30892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30892) · [Адаптер LMX: image.lm2:57584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57584)
 
-Источник: [sokol_gfx.h:6598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6598) · [Адаптер LMX: image.lm2:57584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57584) · [sokol_gfx.h:6599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6599) · [Адаптер LMX: image.lm2:57584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57584)
+Источник: [sokol_gfx.h:6598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6598) · [LMX adapter: image.lm2:57584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57584) · [sokol_gfx.h:6599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6599) · [LMX adapter: image.lm2:57584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57584)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9763,7 +9763,7 @@ image\gpu\sokol\sg_wgpu_query_view_info(input_view)
 
 **Реализация в заголовке:** [sokol_gfx.h:30923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30923) · [Адаптер LMX: image.lm2:57692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57692)
 
-Источник: [sokol_gfx.h:6602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6602) · [Адаптер LMX: image.lm2:57692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57692) · [sokol_gfx.h:6603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6603) · [Адаптер LMX: image.lm2:57692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57692)
+Источник: [sokol_gfx.h:6602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6602) · [LMX adapter: image.lm2:57692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57692) · [sokol_gfx.h:6603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6603) · [LMX adapter: image.lm2:57692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57692)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9805,7 +9805,7 @@ hasAddress :int (address != 0)
 
 **Реализация в заголовке:** [sokol_gfx.h:30818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30818) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6584) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6585) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6584) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6585) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9835,7 +9835,7 @@ image\gpu\sokol\sg_wgpu_render_pass_encoder()
 
 **Реализация в заголовке:** [sokol_gfx.h:30834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-30834) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
-Источник: [sokol_gfx.h:6588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6588) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6589) · [Адаптер LMX: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
+Источник: [sokol_gfx.h:6588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6588) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597) · [sokol_gfx.h:6589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6589) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55597)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9878,7 +9878,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_gfx.h:29874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29874) · [Адаптер LMX: image.lm2:56756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56756)
 
-Источник: [sokol_gfx.h:6327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6327) · [Адаптер LMX: image.lm2:56756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56756) · [sokol_gfx.h:6328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6328) · [Адаптер LMX: image.lm2:56756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56756)
+Источник: [sokol_gfx.h:6327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6327) · [LMX adapter: image.lm2:56756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56756) · [sokol_gfx.h:6328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6328) · [LMX adapter: image.lm2:56756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56756)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9906,7 +9906,7 @@ image\gpu\sokol\sg_write_buffer_unsealed(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29932) · [Адаптер LMX: image.lm2:56756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56756)
 
-Источник: [sokol_gfx.h:6330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6330) · [Адаптер LMX: image.lm2:56756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56756)
+Источник: [sokol_gfx.h:6330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6330) · [LMX adapter: image.lm2:56756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56756)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9934,7 +9934,7 @@ image\gpu\sokol\sg_write_image_transient(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29903) · [Адаптер LMX: image.lm2:56773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56773)
 
-Источник: [sokol_gfx.h:6329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6329) · [Адаптер LMX: image.lm2:56773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56773)
+Источник: [sokol_gfx.h:6329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6329) · [LMX adapter: image.lm2:56773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56773)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9962,7 +9962,7 @@ image\gpu\sokol\sg_write_image_unsealed(input_desc)
 
 **Реализация в заголовке:** [sokol_gfx.h:29952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29952) · [Адаптер LMX: image.lm2:56773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56773)
 
-Источник: [sokol_gfx.h:6331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6331) · [Адаптер LMX: image.lm2:56773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56773)
+Источник: [sokol_gfx.h:6331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-6331) · [LMX adapter: image.lm2:56773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56773)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -9988,7 +9988,7 @@ image\gpu\sokol\sgl_begin_line_strip()
 
 **Реализация в заголовке:** [sokol_gl.h:4006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4006) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-909) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-909) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10014,7 +10014,7 @@ image\gpu\sokol\sgl_begin_lines()
 
 **Реализация в заголовке:** [sokol_gl.h:3996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3996) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-908) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-908) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10042,7 +10042,7 @@ image\gpu\sokol\sgl_begin_points()
 
 **Реализация в заголовке:** [sokol_gl.h:3986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3986) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-906) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-907) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-906) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-907) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10068,7 +10068,7 @@ image\gpu\sokol\sgl_begin_quads()
 
 **Реализация в заголовке:** [sokol_gl.h:4036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4036) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-912) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-912) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10094,7 +10094,7 @@ image\gpu\sokol\sgl_begin_triangle_strip()
 
 **Реализация в заголовке:** [sokol_gl.h:4026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4026) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-911) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-911) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10120,7 +10120,7 @@ image\gpu\sokol\sgl_begin_triangles()
 
 **Реализация в заголовке:** [sokol_gl.h:4016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4016) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-910) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-910) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10161,7 +10161,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_gl.h:4153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4153) · [Адаптер LMX: image.lm2:57777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57777)
 
-Источник: [sokol_gl.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-903) · [Адаптер LMX: image.lm2:57777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57777) · [sokol_gl.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-903) · [Адаптер LMX: image.lm2:57777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57777)
+Источник: [sokol_gl.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-903) · [LMX adapter: image.lm2:57777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57777) · [sokol_gl.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-903) · [LMX adapter: image.lm2:57777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57777)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10191,7 +10191,7 @@ image\gpu\sokol\sgl_c3b(input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_gl.h:4139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4139) · [Адаптер LMX: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57855)
 
-Источник: [sokol_gl.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-901) · [Адаптер LMX: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57855)
+Источник: [sokol_gl.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-901) · [LMX adapter: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57855)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10221,7 +10221,7 @@ image\gpu\sokol\sgl_c3f(input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_gl.h:4125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4125) · [Адаптер LMX: image.lm2:54291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54291)
 
-Источник: [sokol_gl.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-899) · [Адаптер LMX: image.lm2:54291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54291)
+Источник: [sokol_gl.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-899) · [LMX adapter: image.lm2:54291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54291)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10252,7 +10252,7 @@ image\gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_gl.h:4146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4146) · [Адаптер LMX: image.lm2:57905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57905)
 
-Источник: [sokol_gl.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-902) · [Адаптер LMX: image.lm2:57905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57905)
+Источник: [sokol_gl.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-902) · [LMX adapter: image.lm2:57905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57905)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10283,7 +10283,7 @@ image\gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_gl.h:4132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4132) · [Адаптер LMX: image.lm2:54321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54321)
 
-Источник: [sokol_gl.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-900) · [Адаптер LMX: image.lm2:54321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54321)
+Источник: [sokol_gl.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-900) · [LMX adapter: image.lm2:54321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54321)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10311,7 +10311,7 @@ image\gpu\sokol\sgl_context_draw(input_ctx)
 
 **Реализация в заголовке:** [sokol_gl.h:4526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4526) · [Адаптер LMX: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
 
-Источник: [sokol_gl.h:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-852) · [Адаптер LMX: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
+Источник: [sokol_gl.h:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-852) · [LMX adapter: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10340,7 +10340,7 @@ image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
 
 **Реализация в заголовке:** [sokol_gl.h:4534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4534) · [Адаптер LMX: image.lm2:55469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55469)
 
-Источник: [sokol_gl.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-854) · [Адаптер LMX: image.lm2:55469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55469) · [sokol_gl.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-854) · [Адаптер LMX: image.lm2:55469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55469)
+Источник: [sokol_gl.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-854) · [LMX adapter: image.lm2:55469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55469) · [sokol_gl.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-854) · [LMX adapter: image.lm2:55469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55469)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10370,7 +10370,7 @@ image\gpu\sokol\sgl_context_error(input_ctx)
 
 **Реализация в заголовке:** [sokol_gl.h:3719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3719) · [Адаптер LMX: image.lm2:57726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57726)
 
-Источник: [sokol_gl.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-837) · [Адаптер LMX: image.lm2:57726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57726)
+Источник: [sokol_gl.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-837) · [LMX adapter: image.lm2:57726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57726)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10401,7 +10401,7 @@ image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
 
 **Реализация в заголовке:** [sokol_gl.h:3806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3806) · [Адаптер LMX: image.lm2:55480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55480)
 
-Источник: [sokol_gl.h:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-858) · [Адаптер LMX: image.lm2:55480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55480)
+Источник: [sokol_gl.h:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-858) · [LMX adapter: image.lm2:55480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55480)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10429,7 +10429,7 @@ image\gpu\sokol\sgl_default_context()
 
 **Реализация в заголовке:** [sokol_gl.h:3772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3772) · [Адаптер LMX: image.lm2:56143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56143)
 
-Источник: [sokol_gl.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-844) · [Адаптер LMX: image.lm2:56143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56143)
+Источник: [sokol_gl.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-844) · [LMX adapter: image.lm2:56143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56143)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10457,7 +10457,7 @@ image\gpu\sokol\sgl_defaults()
 
 **Реализация в заголовке:** [sokol_gl.h:3870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3870) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-861) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-862) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-861) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-862) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10498,7 +10498,7 @@ float: radians := 3.14159265, degrees := image\gpu\sokol\sgl_deg(radians)
 
 **Реализация в заголовке:** [sokol_gl.h:3735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3735) · [Адаптер LMX: image.lm2:54271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54271)
 
-Источник: [sokol_gl.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-835) · [Адаптер LMX: image.lm2:54271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54271) · [sokol_gl.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-835) · [Адаптер LMX: image.lm2:54271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54271)
+Источник: [sokol_gl.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-835) · [LMX adapter: image.lm2:54271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54271) · [sokol_gl.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-835) · [LMX adapter: image.lm2:54271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54271)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10526,7 +10526,7 @@ image\gpu\sokol\sgl_destroy_context(input_ctx)
 
 **Реализация в заголовке:** [sokol_gl.h:3744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3744) · [Адаптер LMX: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
 
-Источник: [sokol_gl.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-841) · [Адаптер LMX: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
+Источник: [sokol_gl.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-841) · [LMX adapter: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10554,7 +10554,7 @@ image\gpu\sokol\sgl_destroy_pipeline(input_pip)
 
 **Реализация в заголовке:** [sokol_gl.h:3816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3816) · [Адаптер LMX: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754)
 
-Источник: [sokol_gl.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-859) · [Адаптер LMX: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754) · [sokol_gl.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-859) · [Адаптер LMX: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754)
+Источник: [sokol_gl.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-859) · [LMX adapter: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754) · [sokol_gl.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-859) · [LMX adapter: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10580,7 +10580,7 @@ image\gpu\sokol\sgl_disable_texture()
 
 **Реализация в заголовке:** [sokol_gl.h:3957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3957) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-868) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-868) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10608,7 +10608,7 @@ image\gpu\sokol\sgl_draw()
 
 **Реализация в заголовке:** [sokol_gl.h:4510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4510) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-850) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-851) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-850) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-851) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10636,7 +10636,7 @@ image\gpu\sokol\sgl_draw_layer(input_layer_id)
 
 **Реализация в заголовке:** [sokol_gl.h:4518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4518) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
 
-Источник: [sokol_gl.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-853) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_gl.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-853) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
+Источник: [sokol_gl.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-853) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_gl.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-853) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10662,7 +10662,7 @@ image\gpu\sokol\sgl_enable_texture()
 
 **Реализация в заголовке:** [sokol_gl.h:3947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3947) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-867) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-867) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10688,7 +10688,7 @@ image\gpu\sokol\sgl_end()
 
 **Реализация в заголовке:** [sokol_gl.h:4046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4046) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-937) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-937) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10716,7 +10716,7 @@ image\gpu\sokol\sgl_error()
 
 **Реализация в заголовке:** [sokol_gl.h:3707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3707) · [Адаптер LMX: image.lm2:56156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56156)
 
-Источник: [sokol_gl.h:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-836) · [Адаптер LMX: image.lm2:56156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56156)
+Источник: [sokol_gl.h:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-836) · [LMX adapter: image.lm2:56156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56156)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10749,7 +10749,7 @@ image\gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
 
 **Реализация в заголовке:** [sokol_gl.h:4435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4435) · [Адаптер LMX: image.lm2:54248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54248)
 
-Источник: [sokol_gl.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-890) · [Адаптер LMX: image.lm2:54248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54248)
+Источник: [sokol_gl.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-890) · [LMX adapter: image.lm2:54248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54248)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10777,7 +10777,7 @@ image\gpu\sokol\sgl_get_context()
 
 **Реализация в заголовке:** [sokol_gl.h:3767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3767) · [Адаптер LMX: image.lm2:56143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56143)
 
-Источник: [sokol_gl.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-843) · [Адаптер LMX: image.lm2:56143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56143)
+Источник: [sokol_gl.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-843) · [LMX adapter: image.lm2:56143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56143)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10805,7 +10805,7 @@ image\gpu\sokol\sgl_layer(input_layer_id)
 
 **Реализация в заголовке:** [sokol_gl.h:3891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3891) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
 
-Источник: [sokol_gl.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-870) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_gl.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-870) · [Адаптер LMX: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
+Источник: [sokol_gl.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-870) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630) · [sokol_gl.h:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-870) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54630)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10833,7 +10833,7 @@ image\gpu\sokol\sgl_load_default_pipeline()
 
 **Реализация в заголовке:** [sokol_gl.h:3831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3831) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-872) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-873) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-872) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-873) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10859,7 +10859,7 @@ image\gpu\sokol\sgl_load_identity()
 
 **Реализация в заголовке:** [sokol_gl.h:4352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4352) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-882) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-882) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10887,7 +10887,7 @@ image\gpu\sokol\sgl_load_matrix(input_m)
 
 **Реализация в заголовке:** [sokol_gl.h:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4362) · [Адаптер LMX: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
 
-Источник: [sokol_gl.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-883) · [Адаптер LMX: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
+Источник: [sokol_gl.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-883) · [LMX adapter: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10915,7 +10915,7 @@ image\gpu\sokol\sgl_load_pipeline(input_pip)
 
 **Реализация в заголовке:** [sokol_gl.h:3821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3821) · [Адаптер LMX: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754)
 
-Источник: [sokol_gl.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-874) · [Адаптер LMX: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754) · [sokol_gl.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-874) · [Адаптер LMX: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754)
+Источник: [sokol_gl.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-874) · [LMX adapter: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754) · [sokol_gl.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-874) · [LMX adapter: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57754)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10943,7 +10943,7 @@ image\gpu\sokol\sgl_load_transpose_matrix(input_m)
 
 **Реализация в заголовке:** [sokol_gl.h:4372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4372) · [Адаптер LMX: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
 
-Источник: [sokol_gl.h:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-884) · [Адаптер LMX: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
+Источник: [sokol_gl.h:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-884) · [LMX adapter: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -10979,7 +10979,7 @@ image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x in
 
 **Реализация в заголовке:** [sokol_gl.h:4465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4465) · [Адаптер LMX: image.lm2:54221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54221)
 
-Источник: [sokol_gl.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-893) · [Адаптер LMX: image.lm2:54221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54221) · [sokol_gl.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-893) · [Адаптер LMX: image.lm2:54221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54221)
+Источник: [sokol_gl.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-893) · [LMX adapter: image.lm2:54221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54221) · [sokol_gl.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-893) · [LMX adapter: image.lm2:54221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54221)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11026,7 +11026,7 @@ ReadSglMakeContext:
 
 **Реализация в заголовке:** [sokol_gl.h:3739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3739) · [Адаптер LMX: image.lm2:56787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56787)
 
-Источник: [sokol_gl.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-839) · [Адаптер LMX: image.lm2:56787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56787) · [sokol_gl.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-840) · [Адаптер LMX: image.lm2:56787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56787) · [sokol_gl.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-840) · [Адаптер LMX: image.lm2:56787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56787)
+Источник: [sokol_gl.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-839) · [LMX adapter: image.lm2:56787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56787) · [sokol_gl.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-840) · [LMX adapter: image.lm2:56787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56787) · [sokol_gl.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-840) · [LMX adapter: image.lm2:56787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56787)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11073,7 +11073,7 @@ ReadSglMakePipeline:
 
 **Реализация в заголовке:** [sokol_gl.h:3796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3796) · [Адаптер LMX: image.lm2:56678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56678)
 
-Источник: [sokol_gl.h:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-856) · [Адаптер LMX: image.lm2:56678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56678) · [sokol_gl.h:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-857) · [Адаптер LMX: image.lm2:56678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56678)
+Источник: [sokol_gl.h:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-856) · [LMX adapter: image.lm2:56678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56678) · [sokol_gl.h:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-857) · [LMX adapter: image.lm2:56678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56678)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11101,7 +11101,7 @@ image\gpu\sokol\sgl_matrix_mode_modelview()
 
 **Реализация в заголовке:** [sokol_gl.h:4328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4328) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-878) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-879) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-878) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186) · [sokol_gl.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-879) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11127,7 +11127,7 @@ image\gpu\sokol\sgl_matrix_mode_projection()
 
 **Реализация в заголовке:** [sokol_gl.h:4336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4336) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-880) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-880) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11166,7 +11166,7 @@ if: settingsChanged
 
 **Реализация в заголовке:** [sokol_gl.h:4344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4344) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-881) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-881) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11194,7 +11194,7 @@ image\gpu\sokol\sgl_mult_matrix(input_m)
 
 **Реализация в заголовке:** [sokol_gl.h:4382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4382) · [Адаптер LMX: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
 
-Источник: [sokol_gl.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-885) · [Адаптер LMX: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
+Источник: [sokol_gl.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-885) · [LMX adapter: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11222,7 +11222,7 @@ image\gpu\sokol\sgl_mult_transpose_matrix(input_m)
 
 **Реализация в заголовке:** [sokol_gl.h:4393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4393) · [Адаптер LMX: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
 
-Источник: [sokol_gl.h:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-886) · [Адаптер LMX: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
+Источник: [sokol_gl.h:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-886) · [LMX adapter: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11250,7 +11250,7 @@ image\gpu\sokol\sgl_num_commands()
 
 **Реализация в заголовке:** [sokol_gl.h:3786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3786) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_gl.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-848) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_gl.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-848) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11291,7 +11291,7 @@ int: measured := image\gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
 
 **Реализация в заголовке:** [sokol_gl.h:3776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3776) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
-Источник: [sokol_gl.h:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-846) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_gl.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-847) · [Адаптер LMX: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
+Источник: [sokol_gl.h:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-846) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762) · [sokol_gl.h:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-847) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55762)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11324,7 +11324,7 @@ image\gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
 
 **Реализация в заголовке:** [sokol_gl.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4445) · [Адаптер LMX: image.lm2:54248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54248)
 
-Источник: [sokol_gl.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-891) · [Адаптер LMX: image.lm2:54248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54248)
+Источник: [sokol_gl.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-891) · [LMX adapter: image.lm2:54248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54248)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11355,7 +11355,7 @@ image\gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_fa
 
 **Реализация в заголовке:** [sokol_gl.h:4455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4455) · [Адаптер LMX: image.lm2:54237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54237)
 
-Источник: [sokol_gl.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-892) · [Адаптер LMX: image.lm2:54237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54237) · [sokol_gl.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-892) · [Адаптер LMX: image.lm2:54237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54237)
+Источник: [sokol_gl.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-892) · [LMX adapter: image.lm2:54237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54237) · [sokol_gl.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-892) · [LMX adapter: image.lm2:54237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54237)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11396,7 +11396,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_gl.h:4110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4110) · [Адаптер LMX: image.lm2:54340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54340)
 
-Источник: [sokol_gl.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-904) · [Адаптер LMX: image.lm2:54340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54340) · [sokol_gl.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-904) · [Адаптер LMX: image.lm2:54340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54340)
+Источник: [sokol_gl.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-904) · [LMX adapter: image.lm2:54340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54340) · [sokol_gl.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-904) · [LMX adapter: image.lm2:54340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54340)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11422,7 +11422,7 @@ image\gpu\sokol\sgl_pop_matrix()
 
 **Реализация в заголовке:** [sokol_gl.h:4494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4494) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-895) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-895) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11448,7 +11448,7 @@ image\gpu\sokol\sgl_pop_pipeline()
 
 **Реализация в заголовке:** [sokol_gl.h:3856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3856) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-876) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-876) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11474,7 +11474,7 @@ image\gpu\sokol\sgl_push_matrix()
 
 **Реализация в заголовке:** [sokol_gl.h:4475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4475) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-894) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-894) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11500,7 +11500,7 @@ image\gpu\sokol\sgl_push_pipeline()
 
 **Реализация в заголовке:** [sokol_gl.h:3841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3841) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-875) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-875) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11530,7 +11530,7 @@ image\gpu\sokol\sgl_rad(input_deg)
 
 **Реализация в заголовке:** [sokol_gl.h:3731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3731) · [Адаптер LMX: image.lm2:54187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54187)
 
-Источник: [sokol_gl.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-834) · [Адаптер LMX: image.lm2:54187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54187) · [sokol_gl.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-834) · [Адаптер LMX: image.lm2:54187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54187)
+Источник: [sokol_gl.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-834) · [LMX adapter: image.lm2:54187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54187) · [sokol_gl.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-834) · [LMX adapter: image.lm2:54187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54187)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11561,7 +11561,7 @@ image\gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
 
 **Реализация в заголовке:** [sokol_gl.h:4405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4405) · [Адаптер LMX: image.lm2:54176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54176)
 
-Источник: [sokol_gl.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-887) · [Адаптер LMX: image.lm2:54176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54176) · [sokol_gl.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-887) · [Адаптер LMX: image.lm2:54176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54176)
+Источник: [sokol_gl.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-887) · [LMX adapter: image.lm2:54176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54176) · [sokol_gl.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-887) · [LMX adapter: image.lm2:54176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54176)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11591,7 +11591,7 @@ image\gpu\sokol\sgl_scale(input_x input_y input_z)
 
 **Реализация в заголовке:** [sokol_gl.h:4415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4415) · [Адаптер LMX: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
 
-Источник: [sokol_gl.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-888) · [Адаптер LMX: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464) · [sokol_gl.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-888) · [Адаптер LMX: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
+Источник: [sokol_gl.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-888) · [LMX adapter: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464) · [sokol_gl.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-888) · [LMX adapter: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11623,7 +11623,7 @@ image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_to
 
 **Реализация в заголовке:** [sokol_gl.h:3924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3924) · [Адаптер LMX: image.lm2:54950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54950)
 
-Источник: [sokol_gl.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-865) · [Адаптер LMX: image.lm2:54950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54950)
+Источник: [sokol_gl.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-865) · [LMX adapter: image.lm2:54950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54950)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11655,7 +11655,7 @@ image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_t
 
 **Реализация в заголовке:** [sokol_gl.h:3943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3943) · [Адаптер LMX: image.lm2:54760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54760)
 
-Источник: [sokol_gl.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-866) · [Адаптер LMX: image.lm2:54760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54760)
+Источник: [sokol_gl.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-866) · [LMX adapter: image.lm2:54760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54760)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11683,7 +11683,7 @@ image\gpu\sokol\sgl_set_context(input_ctx)
 
 **Реализация в заголовке:** [sokol_gl.h:3756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3756) · [Адаптер LMX: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
 
-Источник: [sokol_gl.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-842) · [Адаптер LMX: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
+Источник: [sokol_gl.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-842) · [LMX adapter: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57735)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11713,7 +11713,7 @@ image\gpu\sokol\sgl_setup(input_desc)
 
 **Реализация в заголовке:** [sokol_gl.h:3676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3676) · [Адаптер LMX: image.lm2:56799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56799)
 
-Источник: [sokol_gl.h:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-831) · [Адаптер LMX: image.lm2:56799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56799) · [sokol_gl.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-832) · [Адаптер LMX: image.lm2:56799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56799) · [sokol_gl.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-832) · [Адаптер LMX: image.lm2:56799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56799)
+Источник: [sokol_gl.h:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-831) · [LMX adapter: image.lm2:56799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56799) · [sokol_gl.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-832) · [LMX adapter: image.lm2:56799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56799) · [sokol_gl.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-832) · [LMX adapter: image.lm2:56799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56799)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11739,7 +11739,7 @@ image\gpu\sokol\sgl_shutdown()
 
 **Реализация в заголовке:** [sokol_gl.h:3690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3690) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_gl.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-833) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_gl.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-833) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11783,7 +11783,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_gl.h:4117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4117) · [Адаптер LMX: image.lm2:54348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54348)
 
-Источник: [sokol_gl.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-897) · [Адаптер LMX: image.lm2:54348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54348) · [sokol_gl.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-898) · [Адаптер LMX: image.lm2:54348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54348)
+Источник: [sokol_gl.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-897) · [LMX adapter: image.lm2:54348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54348) · [sokol_gl.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-898) · [LMX adapter: image.lm2:54348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54348)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11825,7 +11825,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_gl.h:3967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3967) · [Адаптер LMX: image.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55458)
 
-Источник: [sokol_gl.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-869) · [Адаптер LMX: image.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55458)
+Источник: [sokol_gl.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-869) · [LMX adapter: image.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55458)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11855,7 +11855,7 @@ image\gpu\sokol\sgl_translate(input_x input_y input_z)
 
 **Реализация в заголовке:** [sokol_gl.h:4425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4425) · [Адаптер LMX: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
 
-Источник: [sokol_gl.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-889) · [Адаптер LMX: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464) · [sokol_gl.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-889) · [Адаптер LMX: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
+Источник: [sokol_gl.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-889) · [LMX adapter: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464) · [sokol_gl.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-889) · [LMX adapter: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11897,7 +11897,7 @@ if: hasItem
 
 **Реализация в заголовке:** [sokol_gl.h:4160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4160) · [Адаптер LMX: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377)
 
-Источник: [sokol_gl.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-913) · [Адаптер LMX: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377) · [sokol_gl.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-913) · [Адаптер LMX: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377)
+Источник: [sokol_gl.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-913) · [LMX adapter: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377) · [sokol_gl.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-913) · [LMX adapter: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54377)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11927,7 +11927,7 @@ image\gpu\sokol\sgl_v2f_c1i(input_x input_y input_rgba)
 
 **Реализация в заголовке:** [sokol_gl.h:4216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4216) · [Адаптер LMX: image.lm2:54896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54896)
 
-Источник: [sokol_gl.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-921) · [Адаптер LMX: image.lm2:54896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54896) · [sokol_gl.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-921) · [Адаптер LMX: image.lm2:54896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54896)
+Источник: [sokol_gl.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-921) · [LMX adapter: image.lm2:54896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54896) · [sokol_gl.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-921) · [LMX adapter: image.lm2:54896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54896)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11959,7 +11959,7 @@ image\gpu\sokol\sgl_v2f_c3b(input_x input_y input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_gl.h:4195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4195) · [Адаптер LMX: image.lm2:54908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54908)
 
-Источник: [sokol_gl.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-918) · [Адаптер LMX: image.lm2:54908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54908) · [sokol_gl.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-918) · [Адаптер LMX: image.lm2:54908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54908)
+Источник: [sokol_gl.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-918) · [LMX adapter: image.lm2:54908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54908) · [sokol_gl.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-918) · [LMX adapter: image.lm2:54908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54908)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -11991,7 +11991,7 @@ image\gpu\sokol\sgl_v2f_c3f(input_x input_y input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_gl.h:4188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4188) · [Адаптер LMX: image.lm2:54399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54399)
 
-Источник: [sokol_gl.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-917) · [Адаптер LMX: image.lm2:54399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54399) · [sokol_gl.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-917) · [Адаптер LMX: image.lm2:54399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54399)
+Источник: [sokol_gl.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-917) · [LMX adapter: image.lm2:54399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54399) · [sokol_gl.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-917) · [LMX adapter: image.lm2:54399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54399)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12024,7 +12024,7 @@ image\gpu\sokol\sgl_v2f_c4b(input_x input_y input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_gl.h:4209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4209) · [Адаптер LMX: image.lm2:54922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54922)
 
-Источник: [sokol_gl.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-920) · [Адаптер LMX: image.lm2:54922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54922) · [sokol_gl.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-920) · [Адаптер LMX: image.lm2:54922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54922)
+Источник: [sokol_gl.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-920) · [LMX adapter: image.lm2:54922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54922) · [sokol_gl.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-920) · [LMX adapter: image.lm2:54922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54922)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12057,7 +12057,7 @@ image\gpu\sokol\sgl_v2f_c4f(input_x input_y input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_gl.h:4202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4202) · [Адаптер LMX: image.lm2:54411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54411)
 
-Источник: [sokol_gl.h:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-919) · [Адаптер LMX: image.lm2:54411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54411) · [sokol_gl.h:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-919) · [Адаптер LMX: image.lm2:54411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54411)
+Источник: [sokol_gl.h:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-919) · [LMX adapter: image.lm2:54411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54411) · [sokol_gl.h:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-919) · [LMX adapter: image.lm2:54411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54411)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12088,7 +12088,7 @@ image\gpu\sokol\sgl_v2f_t2f(input_x input_y input_u input_v)
 
 **Реализация в заголовке:** [sokol_gl.h:4174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4174) · [Адаптер LMX: image.lm2:54424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54424)
 
-Источник: [sokol_gl.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-915) · [Адаптер LMX: image.lm2:54424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54424) · [sokol_gl.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-915) · [Адаптер LMX: image.lm2:54424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54424)
+Источник: [sokol_gl.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-915) · [LMX adapter: image.lm2:54424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54424) · [sokol_gl.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-915) · [LMX adapter: image.lm2:54424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54424)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12120,7 +12120,7 @@ image\gpu\sokol\sgl_v2f_t2f_c1i(input_x input_y input_u input_v input_rgba)
 
 **Реализация в заголовке:** [sokol_gl.h:4286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4286) · [Адаптер LMX: image.lm2:54805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54805)
 
-Источник: [sokol_gl.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-931) · [Адаптер LMX: image.lm2:54805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54805) · [sokol_gl.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-931) · [Адаптер LMX: image.lm2:54805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54805)
+Источник: [sokol_gl.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-931) · [LMX adapter: image.lm2:54805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54805) · [sokol_gl.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-931) · [LMX adapter: image.lm2:54805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54805)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12154,7 +12154,7 @@ image\gpu\sokol\sgl_v2f_t2f_c3b(input_x input_y input_u input_v input_r input_g 
 
 **Реализация в заголовке:** [sokol_gl.h:4265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4265) · [Адаптер LMX: image.lm2:54819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54819)
 
-Источник: [sokol_gl.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-928) · [Адаптер LMX: image.lm2:54819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54819) · [sokol_gl.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-928) · [Адаптер LMX: image.lm2:54819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54819)
+Источник: [sokol_gl.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-928) · [LMX adapter: image.lm2:54819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54819) · [sokol_gl.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-928) · [LMX adapter: image.lm2:54819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54819)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12188,7 +12188,7 @@ image\gpu\sokol\sgl_v2f_t2f_c3f(input_x input_y input_u input_v input_r input_g 
 
 **Реализация в заголовке:** [sokol_gl.h:4258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4258) · [Адаптер LMX: image.lm2:54435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54435)
 
-Источник: [sokol_gl.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-927) · [Адаптер LMX: image.lm2:54435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54435) · [sokol_gl.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-927) · [Адаптер LMX: image.lm2:54435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54435)
+Источник: [sokol_gl.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-927) · [LMX adapter: image.lm2:54435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54435) · [sokol_gl.h:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-927) · [LMX adapter: image.lm2:54435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54435)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12223,7 +12223,7 @@ image\gpu\sokol\sgl_v2f_t2f_c4b(input_x input_y input_u input_v input_r input_g 
 
 **Реализация в заголовке:** [sokol_gl.h:4279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4279) · [Адаптер LMX: image.lm2:54835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54835)
 
-Источник: [sokol_gl.h:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-930) · [Адаптер LMX: image.lm2:54835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54835) · [sokol_gl.h:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-930) · [Адаптер LMX: image.lm2:54835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54835)
+Источник: [sokol_gl.h:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-930) · [LMX adapter: image.lm2:54835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54835) · [sokol_gl.h:930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-930) · [LMX adapter: image.lm2:54835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54835)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12258,7 +12258,7 @@ image\gpu\sokol\sgl_v2f_t2f_c4f(input_x input_y input_u input_v input_r input_g 
 
 **Реализация в заголовке:** [sokol_gl.h:4272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4272) · [Адаптер LMX: image.lm2:54449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54449)
 
-Источник: [sokol_gl.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-929) · [Адаптер LMX: image.lm2:54449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54449) · [sokol_gl.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-929) · [Адаптер LMX: image.lm2:54449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54449)
+Источник: [sokol_gl.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-929) · [LMX adapter: image.lm2:54449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54449) · [sokol_gl.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-929) · [LMX adapter: image.lm2:54449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54449)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12288,7 +12288,7 @@ image\gpu\sokol\sgl_v3f(input_x input_y input_z)
 
 **Реализация в заголовке:** [sokol_gl.h:4167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4167) · [Адаптер LMX: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
 
-Источник: [sokol_gl.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-914) · [Адаптер LMX: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464) · [sokol_gl.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-914) · [Адаптер LMX: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
+Источник: [sokol_gl.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-914) · [LMX adapter: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464) · [sokol_gl.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-914) · [LMX adapter: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12319,7 +12319,7 @@ image\gpu\sokol\sgl_v3f_c1i(input_x input_y input_z input_rgba)
 
 **Реализация в заголовке:** [sokol_gl.h:4251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4251) · [Адаптер LMX: image.lm2:54852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54852)
 
-Источник: [sokol_gl.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-926) · [Адаптер LMX: image.lm2:54852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54852) · [sokol_gl.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-926) · [Адаптер LMX: image.lm2:54852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54852)
+Источник: [sokol_gl.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-926) · [LMX adapter: image.lm2:54852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54852) · [sokol_gl.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-926) · [LMX adapter: image.lm2:54852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54852)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12352,7 +12352,7 @@ image\gpu\sokol\sgl_v3f_c3b(input_x input_y input_z input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_gl.h:4230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4230) · [Адаптер LMX: image.lm2:54865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54865)
 
-Источник: [sokol_gl.h:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-923) · [Адаптер LMX: image.lm2:54865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54865) · [sokol_gl.h:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-923) · [Адаптер LMX: image.lm2:54865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54865)
+Источник: [sokol_gl.h:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-923) · [LMX adapter: image.lm2:54865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54865) · [sokol_gl.h:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-923) · [LMX adapter: image.lm2:54865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54865)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12385,7 +12385,7 @@ image\gpu\sokol\sgl_v3f_c3f(input_x input_y input_z input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_gl.h:4223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4223) · [Адаптер LMX: image.lm2:54488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54488)
 
-Источник: [sokol_gl.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-922) · [Адаптер LMX: image.lm2:54488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54488) · [sokol_gl.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-922) · [Адаптер LMX: image.lm2:54488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54488)
+Источник: [sokol_gl.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-922) · [LMX adapter: image.lm2:54488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54488) · [sokol_gl.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-922) · [LMX adapter: image.lm2:54488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54488)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12419,7 +12419,7 @@ image\gpu\sokol\sgl_v3f_c4b(input_x input_y input_z input_r input_g input_b inpu
 
 **Реализация в заголовке:** [sokol_gl.h:4244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4244) · [Адаптер LMX: image.lm2:54880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54880)
 
-Источник: [sokol_gl.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-925) · [Адаптер LMX: image.lm2:54880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54880) · [sokol_gl.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-925) · [Адаптер LMX: image.lm2:54880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54880)
+Источник: [sokol_gl.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-925) · [LMX adapter: image.lm2:54880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54880) · [sokol_gl.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-925) · [LMX adapter: image.lm2:54880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54880)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12453,7 +12453,7 @@ image\gpu\sokol\sgl_v3f_c4f(input_x input_y input_z input_r input_g input_b inpu
 
 **Реализация в заголовке:** [sokol_gl.h:4237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4237) · [Адаптер LMX: image.lm2:54501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54501)
 
-Источник: [sokol_gl.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-924) · [Адаптер LMX: image.lm2:54501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54501) · [sokol_gl.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-924) · [Адаптер LMX: image.lm2:54501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54501)
+Источник: [sokol_gl.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-924) · [LMX adapter: image.lm2:54501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54501) · [sokol_gl.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-924) · [LMX adapter: image.lm2:54501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54501)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12485,7 +12485,7 @@ image\gpu\sokol\sgl_v3f_t2f(input_x input_y input_z input_u input_v)
 
 **Реализация в заголовке:** [sokol_gl.h:4181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4181) · [Адаптер LMX: image.lm2:54515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54515)
 
-Источник: [sokol_gl.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-916) · [Адаптер LMX: image.lm2:54515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54515) · [sokol_gl.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-916) · [Адаптер LMX: image.lm2:54515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54515)
+Источник: [sokol_gl.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-916) · [LMX adapter: image.lm2:54515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54515) · [sokol_gl.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-916) · [LMX adapter: image.lm2:54515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54515)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12518,7 +12518,7 @@ image\gpu\sokol\sgl_v3f_t2f_c1i(input_x input_y input_z input_u input_v input_rg
 
 **Реализация в заголовке:** [sokol_gl.h:4321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4321) · [Адаптер LMX: image.lm2:54710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54710)
 
-Источник: [sokol_gl.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-936) · [Адаптер LMX: image.lm2:54710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54710) · [sokol_gl.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-936) · [Адаптер LMX: image.lm2:54710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54710)
+Источник: [sokol_gl.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-936) · [LMX adapter: image.lm2:54710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54710) · [sokol_gl.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-936) · [LMX adapter: image.lm2:54710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54710)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12553,7 +12553,7 @@ image\gpu\sokol\sgl_v3f_t2f_c3b(input_x input_y input_z input_u input_v input_r 
 
 **Реализация в заголовке:** [sokol_gl.h:4300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4300) · [Адаптер LMX: image.lm2:54725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54725)
 
-Источник: [sokol_gl.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-933) · [Адаптер LMX: image.lm2:54725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54725) · [sokol_gl.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-933) · [Адаптер LMX: image.lm2:54725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54725)
+Источник: [sokol_gl.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-933) · [LMX adapter: image.lm2:54725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54725) · [sokol_gl.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-933) · [LMX adapter: image.lm2:54725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54725)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12588,7 +12588,7 @@ image\gpu\sokol\sgl_v3f_t2f_c3f(input_x input_y input_z input_u input_v input_r 
 
 **Реализация в заголовке:** [sokol_gl.h:4293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4293) · [Адаптер LMX: image.lm2:54527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54527)
 
-Источник: [sokol_gl.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-932) · [Адаптер LMX: image.lm2:54527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54527) · [sokol_gl.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-932) · [Адаптер LMX: image.lm2:54527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54527)
+Источник: [sokol_gl.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-932) · [LMX adapter: image.lm2:54527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54527) · [sokol_gl.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-932) · [LMX adapter: image.lm2:54527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54527)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12624,7 +12624,7 @@ image\gpu\sokol\sgl_v3f_t2f_c4b(input_x input_y input_z input_u input_v input_r 
 
 **Реализация в заголовке:** [sokol_gl.h:4314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4314) · [Адаптер LMX: image.lm2:54742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54742)
 
-Источник: [sokol_gl.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-935) · [Адаптер LMX: image.lm2:54742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54742) · [sokol_gl.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-935) · [Адаптер LMX: image.lm2:54742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54742)
+Источник: [sokol_gl.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-935) · [LMX adapter: image.lm2:54742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54742) · [sokol_gl.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-935) · [LMX adapter: image.lm2:54742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54742)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12660,7 +12660,7 @@ image\gpu\sokol\sgl_v3f_t2f_c4f(input_x input_y input_z input_u input_v input_r 
 
 **Реализация в заголовке:** [sokol_gl.h:4307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4307) · [Адаптер LMX: image.lm2:54542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54542)
 
-Источник: [sokol_gl.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-934) · [Адаптер LMX: image.lm2:54542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54542) · [sokol_gl.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-934) · [Адаптер LMX: image.lm2:54542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54542)
+Источник: [sokol_gl.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-934) · [LMX adapter: image.lm2:54542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54542) · [sokol_gl.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-934) · [LMX adapter: image.lm2:54542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54542)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12692,7 +12692,7 @@ image\gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_le
 
 **Реализация в заголовке:** [sokol_gl.h:3901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3901) · [Адаптер LMX: image.lm2:54950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54950)
 
-Источник: [sokol_gl.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-863) · [Адаптер LMX: image.lm2:54950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54950)
+Источник: [sokol_gl.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-863) · [LMX adapter: image.lm2:54950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54950)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12724,7 +12724,7 @@ image\gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_l
 
 **Реализация в заголовке:** [sokol_gl.h:3920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3920) · [Адаптер LMX: image.lm2:54760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54760)
 
-Источник: [sokol_gl.h:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-864) · [Адаптер LMX: image.lm2:54760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54760)
+Источник: [sokol_gl.h:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-864) · [LMX adapter: image.lm2:54760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54760)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12752,7 +12752,7 @@ image\gpu\sokol\sglue_environment()
 
 **Реализация в заголовке:** [sokol_glue.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=ru#line-159) · [Адаптер LMX: image.lm2:56055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56055)
 
-Источник: [sokol_glue.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=ru#line-106) · [Адаптер LMX: image.lm2:56055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56055)
+Источник: [sokol_glue.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=ru#line-106) · [LMX adapter: image.lm2:56055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56055)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12780,7 +12780,7 @@ image\gpu\sokol\sglue_swapchain()
 
 **Реализация в заголовке:** [sokol_glue.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:56127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56127)
 
-Источник: [sokol_glue.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=ru#line-107) · [Адаптер LMX: image.lm2:56127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56127)
+Источник: [sokol_glue.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=ru#line-107) · [LMX adapter: image.lm2:56127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56127)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12814,7 +12814,7 @@ image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
 
 **Реализация в заголовке:** [sokol_letterbox.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=ru#line-198) · [Адаптер LMX: image.lm2:54995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54995)
 
-Источник: [sokol_letterbox.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=ru#line-173) · [Адаптер LMX: image.lm2:54995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54995) · [sokol_letterbox.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=ru#line-174) · [Адаптер LMX: image.lm2:54995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54995) · [sokol_letterbox.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=ru#line-174) · [Адаптер LMX: image.lm2:54995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54995)
+Источник: [sokol_letterbox.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=ru#line-173) · [LMX adapter: image.lm2:54995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54995) · [sokol_letterbox.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=ru#line-174) · [LMX adapter: image.lm2:54995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54995) · [sokol_letterbox.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=ru#line-174) · [LMX adapter: image.lm2:54995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54995)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12857,7 +12857,7 @@ saudio_setup(&(saudio_desc){ .logger = { .func = slog_func } });
 
 **Реализация в заголовке:** [sokol_log.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-252) · [Адаптер LMX: image.lm2:54676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54676)
 
-Источник: [sokol_log.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-124) · [Адаптер LMX: image.lm2:54676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54676) · [sokol_log.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-134) · [Адаптер LMX: image.lm2:54676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54676) · [sokol_log.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-134) · [Адаптер LMX: image.lm2:54676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54676) · [sokol_log.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-252) · [Адаптер LMX: image.lm2:54676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54676)
+Источник: [sokol_log.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-124) · [LMX adapter: image.lm2:54676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54676) · [sokol_log.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-134) · [LMX adapter: image.lm2:54676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54676) · [sokol_log.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-134) · [LMX adapter: image.lm2:54676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54676) · [sokol_log.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-252) · [LMX adapter: image.lm2:54676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54676)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12888,7 +12888,7 @@ image\gpu\sokol\smemtrack_alloc(input_size input_user_data)
 
 **Реализация в заголовке:** [sokol_memtrack.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-136) · [Адаптер LMX: image.lm2:55492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55492)
 
-Источник: [sokol_memtrack.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-99) · [Адаптер LMX: image.lm2:55492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55492) · [sokol_memtrack.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-99) · [Адаптер LMX: image.lm2:55492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55492) · [sokol_memtrack.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-136) · [Адаптер LMX: image.lm2:55492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55492)
+Источник: [sokol_memtrack.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-99) · [LMX adapter: image.lm2:55492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55492) · [sokol_memtrack.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-99) · [LMX adapter: image.lm2:55492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55492) · [sokol_memtrack.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-136) · [LMX adapter: image.lm2:55492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55492)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12917,7 +12917,7 @@ image\gpu\sokol\smemtrack_free(input_ptr input_user_data)
 
 **Реализация в заголовке:** [sokol_memtrack.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-152) · [Адаптер LMX: image.lm2:56423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56423)
 
-Источник: [sokol_memtrack.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-100) · [Адаптер LMX: image.lm2:56423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56423) · [sokol_memtrack.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-100) · [Адаптер LMX: image.lm2:56423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56423) · [sokol_memtrack.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-136) · [Адаптер LMX: image.lm2:56423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56423)
+Источник: [sokol_memtrack.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-100) · [LMX adapter: image.lm2:56423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56423) · [sokol_memtrack.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-100) · [LMX adapter: image.lm2:56423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56423) · [sokol_memtrack.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-136) · [LMX adapter: image.lm2:56423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56423)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -12959,7 +12959,7 @@ ReadSmemtrackInfo:
 
 **Реализация в заголовке:** [sokol_memtrack.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-163) · [Адаптер LMX: image.lm2:56164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56164)
 
-Источник: [sokol_memtrack.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-98) · [Адаптер LMX: image.lm2:56164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56164)
+Источник: [sokol_memtrack.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=ru#line-98) · [LMX adapter: image.lm2:56164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56164)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13008,7 +13008,7 @@ ReadSokolMain:
 
 **Реализация в заголовке:** [sokol_app.h:14566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14566) · [Адаптер LMX: image.lm2:54937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54937)
 
-Источник: [sokol_app.h:14565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14565) · [Адаптер LMX: image.lm2:54937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54937) · [sokol_app.h:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2196) · [Адаптер LMX: image.lm2:54937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54937) · [sokol_app.h:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2196) · [Адаптер LMX: image.lm2:54937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54937)
+Источник: [sokol_app.h:14565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-14565) · [LMX adapter: image.lm2:54937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54937) · [sokol_app.h:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2196) · [LMX adapter: image.lm2:54937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54937) · [sokol_app.h:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=ru#line-2196) · [LMX adapter: image.lm2:54937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54937)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13039,7 +13039,7 @@ image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
 
 **Реализация в заголовке:** [sokol_shape.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-961) · [Адаптер LMX: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504)
 
-Источник: [sokol_shape.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-541) · [Адаптер LMX: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504) · [sokol_shape.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-541) · [Адаптер LMX: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504)
+Источник: [sokol_shape.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-541) · [LMX adapter: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504) · [sokol_shape.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-541) · [LMX adapter: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13068,7 +13068,7 @@ image\gpu\sokol\sshape_build_box(input_state input_params)
 
 **Реализация в заголовке:** [sokol_shape.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1068) · [Адаптер LMX: image.lm2:55053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55053)
 
-Источник: [sokol_shape.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-531) · [Адаптер LMX: image.lm2:55053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55053) · [sokol_shape.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-531) · [Адаптер LMX: image.lm2:55053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55053)
+Источник: [sokol_shape.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-531) · [LMX adapter: image.lm2:55053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55053) · [sokol_shape.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-531) · [LMX adapter: image.lm2:55053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55053)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13097,7 +13097,7 @@ image\gpu\sokol\sshape_build_cylinder(input_state input_params)
 
 **Реализация в заголовке:** [sokol_shape.h:1297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1297) · [Адаптер LMX: image.lm2:55065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55065)
 
-Источник: [sokol_shape.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-533) · [Адаптер LMX: image.lm2:55065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55065) · [sokol_shape.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-533) · [Адаптер LMX: image.lm2:55065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55065)
+Источник: [sokol_shape.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-533) · [LMX adapter: image.lm2:55065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55065) · [sokol_shape.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-533) · [LMX adapter: image.lm2:55065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55065)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13128,7 +13128,7 @@ image\gpu\sokol\sshape_build_plane(input_state input_params)
 
 **Реализация в заголовке:** [sokol_shape.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1021) · [Адаптер LMX: image.lm2:55077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55077)
 
-Источник: [sokol_shape.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-529) · [Адаптер LMX: image.lm2:55077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55077) · [sokol_shape.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-530) · [Адаптер LMX: image.lm2:55077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55077) · [sokol_shape.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-530) · [Адаптер LMX: image.lm2:55077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55077)
+Источник: [sokol_shape.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-529) · [LMX adapter: image.lm2:55077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55077) · [sokol_shape.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-530) · [LMX adapter: image.lm2:55077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55077) · [sokol_shape.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-530) · [LMX adapter: image.lm2:55077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55077)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13157,7 +13157,7 @@ image\gpu\sokol\sshape_build_sphere(input_state input_params)
 
 **Реализация в заголовке:** [sokol_shape.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1182) · [Адаптер LMX: image.lm2:55090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55090)
 
-Источник: [sokol_shape.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:55090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55090) · [sokol_shape.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-532) · [Адаптер LMX: image.lm2:55090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55090)
+Источник: [sokol_shape.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-532) · [LMX adapter: image.lm2:55090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55090) · [sokol_shape.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-532) · [LMX adapter: image.lm2:55090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55090)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13186,7 +13186,7 @@ image\gpu\sokol\sshape_build_torus(input_state input_params)
 
 **Реализация в заголовке:** [sokol_shape.h:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1388) · [Адаптер LMX: image.lm2:55102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55102)
 
-Источник: [sokol_shape.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-534) · [Адаптер LMX: image.lm2:55102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55102) · [sokol_shape.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-534) · [Адаптер LMX: image.lm2:55102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55102)
+Источник: [sokol_shape.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-534) · [LMX adapter: image.lm2:55102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55102) · [sokol_shape.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-534) · [LMX adapter: image.lm2:55102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55102)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13218,7 +13218,7 @@ image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_shape.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-925) · [Адаптер LMX: image.lm2:57844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57844)
 
-Источник: [sokol_shape.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-560) · [Адаптер LMX: image.lm2:57844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57844)
+Источник: [sokol_shape.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-560) · [LMX adapter: image.lm2:57844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57844)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13250,7 +13250,7 @@ image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
 
 **Реализация в заголовке:** [sokol_shape.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-917) · [Адаптер LMX: image.lm2:54280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54280)
 
-Источник: [sokol_shape.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-558) · [Адаптер LMX: image.lm2:54280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54280)
+Источник: [sokol_shape.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-558) · [LMX adapter: image.lm2:54280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54280)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13283,7 +13283,7 @@ image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_shape.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-921) · [Адаптер LMX: image.lm2:57893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57893)
 
-Источник: [sokol_shape.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-559) · [Адаптер LMX: image.lm2:57893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57893)
+Источник: [sokol_shape.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-559) · [LMX adapter: image.lm2:57893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57893)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13318,7 +13318,7 @@ image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
 
 **Реализация в заголовке:** [sokol_shape.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-913) · [Адаптер LMX: image.lm2:54308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54308)
 
-Источник: [sokol_shape.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-556) · [Адаптер LMX: image.lm2:54308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54308) · [sokol_shape.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-557) · [Адаптер LMX: image.lm2:54308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54308)
+Источник: [sokol_shape.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-556) · [LMX adapter: image.lm2:54308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54308) · [sokol_shape.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-557) · [LMX adapter: image.lm2:54308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54308)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13348,7 +13348,7 @@ image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
 
 **Реализация в заголовке:** [sokol_shape.h:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1520) · [Адаптер LMX: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
 
-Источник: [sokol_shape.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-554) · [Адаптер LMX: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
+Источник: [sokol_shape.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-554) · [LMX adapter: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13380,7 +13380,7 @@ image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_siz
 
 **Реализация в заголовке:** [sokol_shape.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-983) · [Адаптер LMX: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535)
 
-Источник: [sokol_shape.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-543) · [Адаптер LMX: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535) · [sokol_shape.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-543) · [Адаптер LMX: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535)
+Источник: [sokol_shape.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-543) · [LMX adapter: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535) · [sokol_shape.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-543) · [LMX adapter: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13412,7 +13412,7 @@ image\gpu\sokol\sshape_element_range(input_state)
 
 **Реализация в заголовке:** [sokol_shape.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1472) · [Адаптер LMX: image.lm2:56868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56868)
 
-Источник: [sokol_shape.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-546) · [Адаптер LMX: image.lm2:56868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56868) · [sokol_shape.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-547) · [Адаптер LMX: image.lm2:56868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56868)
+Источник: [sokol_shape.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-546) · [LMX adapter: image.lm2:56868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56868) · [sokol_shape.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-547) · [LMX adapter: image.lm2:56868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56868)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13442,7 +13442,7 @@ image\gpu\sokol\sshape_index_buffer_desc(input_state)
 
 **Реализация в заголовке:** [sokol_shape.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1461) · [Адаптер LMX: image.lm2:56821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56821)
 
-Источник: [sokol_shape.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-549) · [Адаптер LMX: image.lm2:56821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56821)
+Источник: [sokol_shape.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-549) · [LMX adapter: image.lm2:56821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56821)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13474,7 +13474,7 @@ image\gpu\sokol\sshape_mat4(input_m)
 
 **Реализация в заголовке:** [sokol_shape.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-929) · [Адаптер LMX: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137)
 
-Источник: [sokol_shape.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-562) · [Адаптер LMX: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137) · [sokol_shape.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-563) · [Адаптер LMX: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137) · [sokol_shape.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-563) · [Адаптер LMX: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137)
+Источник: [sokol_shape.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-562) · [LMX adapter: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137) · [sokol_shape.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-563) · [LMX adapter: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137) · [sokol_shape.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-563) · [LMX adapter: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13504,7 +13504,7 @@ image\gpu\sokol\sshape_mat4_transpose(input_m)
 
 **Реализация в заголовке:** [sokol_shape.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-935) · [Адаптер LMX: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137)
 
-Источник: [sokol_shape.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-564) · [Адаптер LMX: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137) · [sokol_shape.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-564) · [Адаптер LMX: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137)
+Источник: [sokol_shape.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-564) · [LMX adapter: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137) · [sokol_shape.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-564) · [LMX adapter: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54137)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13534,7 +13534,7 @@ image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
 
 **Реализация в заголовке:** [sokol_shape.h:1500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1500) · [Адаптер LMX: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
 
-Источник: [sokol_shape.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-552) · [Адаптер LMX: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
+Источник: [sokol_shape.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-552) · [LMX adapter: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13567,7 +13567,7 @@ image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
 
 **Реализация в заголовке:** [sokol_shape.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-950) · [Адаптер LMX: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504)
 
-Источник: [sokol_shape.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-539) · [Адаптер LMX: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504) · [sokol_shape.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-540) · [Адаптер LMX: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504) · [sokol_shape.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-540) · [Адаптер LMX: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504)
+Источник: [sokol_shape.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-539) · [LMX adapter: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504) · [sokol_shape.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-540) · [LMX adapter: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504) · [sokol_shape.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-540) · [LMX adapter: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55504)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13597,7 +13597,7 @@ image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
 
 **Реализация в заголовке:** [sokol_shape.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1492) · [Адаптер LMX: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
 
-Источник: [sokol_shape.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-551) · [Адаптер LMX: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
+Источник: [sokol_shape.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-551) · [LMX adapter: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13629,7 +13629,7 @@ image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
 
 **Реализация в заголовке:** [sokol_shape.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-972) · [Адаптер LMX: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535)
 
-Источник: [sokol_shape.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-542) · [Адаптер LMX: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535) · [sokol_shape.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-542) · [Адаптер LMX: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535)
+Источник: [sokol_shape.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-542) · [LMX adapter: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535) · [sokol_shape.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-542) · [LMX adapter: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55535)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13659,7 +13659,7 @@ image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
 
 **Реализация в заголовке:** [sokol_shape.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1510) · [Адаптер LMX: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
 
-Источник: [sokol_shape.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-553) · [Адаптер LMX: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
+Источник: [sokol_shape.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-553) · [LMX adapter: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56835)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13691,7 +13691,7 @@ image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
 
 **Реализация в заголовке:** [sokol_shape.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-994) · [Адаптер LMX: image.lm2:55523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55523)
 
-Источник: [sokol_shape.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-544) · [Адаптер LMX: image.lm2:55523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55523) · [sokol_shape.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-544) · [Адаптер LMX: image.lm2:55523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55523)
+Источник: [sokol_shape.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-544) · [LMX adapter: image.lm2:55523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55523) · [sokol_shape.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-544) · [LMX adapter: image.lm2:55523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55523)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13721,7 +13721,7 @@ image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
 
 **Реализация в заголовке:** [sokol_shape.h:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1450) · [Адаптер LMX: image.lm2:56821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56821)
 
-Источник: [sokol_shape.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-548) · [Адаптер LMX: image.lm2:56821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56821)
+Источник: [sokol_shape.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-548) · [LMX adapter: image.lm2:56821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56821)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13751,7 +13751,7 @@ image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
 
 **Реализация в заголовке:** [sokol_shape.h:1485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-1485) · [Адаптер LMX: image.lm2:56859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56859)
 
-Источник: [sokol_shape.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-550) · [Адаптер LMX: image.lm2:56859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56859)
+Источник: [sokol_shape.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-550) · [LMX adapter: image.lm2:56859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56859)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13795,7 +13795,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация в заголовке:** [sokol_shape.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-945) · [Адаптер LMX: image.lm2:56809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56809)
 
-Источник: [sokol_shape.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-536) · [Адаптер LMX: image.lm2:56809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56809) · [sokol_shape.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-537) · [Адаптер LMX: image.lm2:56809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56809) · [sokol_shape.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-537) · [Адаптер LMX: image.lm2:56809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56809)
+Источник: [sokol_shape.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-536) · [LMX adapter: image.lm2:56809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56809) · [sokol_shape.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-537) · [LMX adapter: image.lm2:56809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56809) · [sokol_shape.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=ru#line-537) · [LMX adapter: image.lm2:56809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56809)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13826,7 +13826,7 @@ image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
 
 **Реализация в заголовке:** [sokol_time.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-250) · [Адаптер LMX: image.lm2:57800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57800)
 
-Источник: [sokol_time.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-130) · [Адаптер LMX: image.lm2:57800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57800) · [sokol_time.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-130) · [Адаптер LMX: image.lm2:57800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57800)
+Источник: [sokol_time.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-130) · [LMX adapter: image.lm2:57800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57800) · [sokol_time.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-130) · [LMX adapter: image.lm2:57800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57800)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13856,7 +13856,7 @@ image\gpu\sokol\stm_laptime(input_last_time)
 
 **Реализация в заголовке:** [sokol_time.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-263) · [Адаптер LMX: image.lm2:56879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56879)
 
-Источник: [sokol_time.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-132) · [Адаптер LMX: image.lm2:56879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56879) · [sokol_time.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-132) · [Адаптер LMX: image.lm2:56879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56879)
+Источник: [sokol_time.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-132) · [LMX adapter: image.lm2:56879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56879) · [sokol_time.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-132) · [LMX adapter: image.lm2:56879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56879)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13886,7 +13886,7 @@ image\gpu\sokol\stm_ms(input_ticks)
 
 **Реализация в заголовке:** [sokol_time.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-307) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
 
-Источник: [sokol_time.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-135) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819) · [sokol_time.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-135) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
+Источник: [sokol_time.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-135) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819) · [sokol_time.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-135) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13914,7 +13914,7 @@ image\gpu\sokol\stm_now()
 
 **Реализация в заголовке:** [sokol_time.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-229) · [Адаптер LMX: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56172)
 
-Источник: [sokol_time.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-129) · [Адаптер LMX: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56172)
+Источник: [sokol_time.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-129) · [LMX adapter: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56172)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13944,7 +13944,7 @@ image\gpu\sokol\stm_ns(input_ticks)
 
 **Реализация в заголовке:** [sokol_time.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-315) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
 
-Источник: [sokol_time.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-137) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819) · [sokol_time.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-137) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
+Источник: [sokol_time.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-137) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819) · [sokol_time.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-137) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -13986,7 +13986,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация в заголовке:** [sokol_time.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-289) · [Адаптер LMX: image.lm2:57791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57791)
 
-Источник: [sokol_time.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-133) · [Адаптер LMX: image.lm2:57791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57791) · [sokol_time.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-133) · [Адаптер LMX: image.lm2:57791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57791)
+Источник: [sokol_time.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-133) · [LMX adapter: image.lm2:57791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57791) · [sokol_time.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-133) · [LMX adapter: image.lm2:57791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57791)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -14016,7 +14016,7 @@ image\gpu\sokol\stm_sec(input_ticks)
 
 **Реализация в заголовке:** [sokol_time.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-303) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
 
-Источник: [sokol_time.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-134) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819) · [sokol_time.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-134) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
+Источник: [sokol_time.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-134) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819) · [sokol_time.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-134) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -14042,7 +14042,7 @@ image\gpu\sokol\stm_setup()
 
 **Реализация в заголовке:** [sokol_time.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-211) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
-Источник: [sokol_time.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-128) · [Адаптер LMX: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
+Источник: [sokol_time.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-128) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -14072,7 +14072,7 @@ image\gpu\sokol\stm_since(input_start_ticks)
 
 **Реализация в заголовке:** [sokol_time.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-259) · [Адаптер LMX: image.lm2:57810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57810)
 
-Источник: [sokol_time.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:57810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57810) · [sokol_time.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-131) · [Адаптер LMX: image.lm2:57810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57810)
+Источник: [sokol_time.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-131) · [LMX adapter: image.lm2:57810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57810) · [sokol_time.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-131) · [LMX adapter: image.lm2:57810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57810)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
@@ -14102,6 +14102,6 @@ image\gpu\sokol\stm_us(input_ticks)
 
 **Реализация в заголовке:** [sokol_time.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-311) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
 
-Источник: [sokol_time.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-136) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819) · [sokol_time.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-136) · [Адаптер LMX: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
+Источник: [sokol_time.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-136) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819) · [sokol_time.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=ru#line-136) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-57819)
 
 [По теме: Как graphics pipeline превращает geometry сцены в изображение](../../../../html/read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)

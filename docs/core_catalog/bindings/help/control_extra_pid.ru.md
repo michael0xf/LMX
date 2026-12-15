@@ -72,7 +72,7 @@ if: settingsChanged
 
 **Реализация C:** [PID.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=ru#line-3)
 
-Источник: [PID.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-36) · [Адаптер LMX: control.lm2:32](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-32)
+Источник: [PID.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-36) · [LMX adapter: control.lm2:32](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-32)
 
 [По теме: Как feedback и PID controller приближают систему к цели](../../../../html/read.html?doc=html/reading/feedback-control.ru.md&lang=ru)
 
@@ -104,7 +104,7 @@ control\pid\PIDController_Update(input_pid input_setpoint input_measurement)
 
 **Реализация C:** [PID.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.c&lang=ru#line-16)
 
-Источник: [PID.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-37) · [Адаптер LMX: control.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-18)
+Источник: [PID.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-37) · [LMX adapter: control.lm2:18](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-18)
 
 [По теме: Как feedback и PID controller приближают систему к цели](../../../../html/read.html?doc=html/reading/feedback-control.ru.md&lang=ru)
 

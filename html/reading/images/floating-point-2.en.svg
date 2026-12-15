@@ -1,45 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="300" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">Uneven numerical spacing</title>
 <desc id="description">The diagram emphasizes increasing gaps between adjacent floating-point values as magnitude grows.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">Uneven numerical spacing</tspan>
 </text>
-<line x1="260" y1="205" x2="820" y2="205" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<circle cx="280" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="318" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="356" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="394" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="432" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="470" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="508" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="546" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="584" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="622" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="660" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="698" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="736" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<circle cx="774" cy="205" r="7" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<text x="130" y="198.79" text-anchor="middle" font-size="23" fill="#24324a">
+<line x1="260" y1="205" x2="820" y2="205" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<circle cx="280" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="318" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="356" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="394" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="432" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="470" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="508" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="546" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="584" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="622" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="660" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="698" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="736" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<circle cx="774" cy="205" r="7" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<text x="130" y="198.79" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="130" dy="0">Small</tspan>
 <tspan x="130" dy="27.6">magnitudes</tspan>
 </text>
-<line x1="260" y1="355" x2="820" y2="355" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<circle cx="280" cy="355" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<circle cx="356" cy="355" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<circle cx="432" cy="355" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<circle cx="508" cy="355" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<circle cx="584" cy="355" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<circle cx="660" cy="355" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<circle cx="736" cy="355" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<text x="130" y="348.79" text-anchor="middle" font-size="23" fill="#24324a">
+<line x1="260" y1="355" x2="820" y2="355" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<circle cx="280" cy="355" r="7" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<circle cx="356" cy="355" r="7" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<circle cx="432" cy="355" r="7" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<circle cx="508" cy="355" r="7" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<circle cx="584" cy="355" r="7" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<circle cx="660" cy="355" r="7" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<circle cx="736" cy="355" r="7" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<text x="130" y="348.79" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="130" dy="0">Large</tspan>
 <tspan x="130" dy="27.6">magnitudes</tspan>
 </text>
-<text x="490" y="450" text-anchor="middle" font-size="23" fill="#24324a">
+<text x="490" y="450" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="490" dy="0">Representable values</tspan>
 </text>
 </g>

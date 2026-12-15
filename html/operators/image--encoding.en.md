@@ -4,7 +4,7 @@ Encoding and writing — the cute_png, libspng, libwebp, LodePNG, QOI, SDL 3 and
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)
 
-Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
 Group: `image`.
 

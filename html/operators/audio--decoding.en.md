@@ -4,7 +4,7 @@ Reading and decoding — the cute_sound, dr_flac, dr_mp3, dr_wav, miniaudio, min
 
 [All operator groups](../operators.en.md) · [Audio](audio.en.md)
 
-Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
 Group: `audio`.
 

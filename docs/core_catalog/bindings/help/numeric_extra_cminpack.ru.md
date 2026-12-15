@@ -68,7 +68,7 @@ math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldf
 
 **Реализация C:** [chkder.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fchkder.c&lang=ru#line-11)
 
-Источник: [cminpack.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-311) · [Адаптер LMX: math.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2443)
+Источник: [cminpack.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-311) · [LMX adapter: math.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2443)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -101,7 +101,7 @@ math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
 
 **Реализация C:** [covar.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar.c&lang=ru#line-6)
 
-Источник: [cminpack.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-343) · [Адаптер LMX: math.lm2:2640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2640)
+Источник: [cminpack.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-343) · [LMX adapter: math.lm2:2640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2640)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -138,7 +138,7 @@ math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ip
 
 **Реализация C:** [covar1.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fcovar1.c&lang=ru#line-12)
 
-Источник: [cminpack.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-354) · [Адаптер LMX: math.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2469)
+Источник: [cminpack.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-354) · [LMX adapter: math.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2469)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -174,7 +174,7 @@ math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_del
 
 **Реализация C:** [dogleg.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdogleg.c&lang=ru#line-13)
 
-Источник: [cminpack.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-359) · [Адаптер LMX: math.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2421)
+Источник: [cminpack.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-359) · [LMX adapter: math.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2421)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -216,7 +216,7 @@ epsilon :double math\fit\cminpack\dpmpar(parameter)
 
 **Реализация C:** [dpmpar.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fdpmpar.c&lang=ru#line-9)
 
-Источник: [cminpack.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-316) · [Адаптер LMX: math.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1969)
+Источник: [cminpack.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-316) · [LMX adapter: math.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1969)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -247,7 +247,7 @@ math\fit\cminpack\enorm(input_n input_x)
 
 **Реализация C:** [enorm.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fenorm.c&lang=ru#line-98)
 
-Источник: [cminpack.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-319) · [Адаптер LMX: math.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2409)
+Источник: [cminpack.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-319) · [LMX adapter: math.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2409)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -286,7 +286,7 @@ int fdjac1 ( cminpack_func_nn fcn_nn , void * p , int n , double * x , const dou
 math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_ml input_mu input_epsfcn input_wa1 input_wa2)
 ```
 
-Источник: [cminpack.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-334) · [Адаптер LMX: math.lm2:2081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2081)
+Источник: [cminpack.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-334) · [LMX adapter: math.lm2:2081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2081)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -323,7 +323,7 @@ int fdjac2 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , c
 math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_epsfcn input_wa)
 ```
 
-Источник: [cminpack.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-325) · [Адаптер LMX: math.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1980)
+Источник: [cminpack.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-325) · [LMX adapter: math.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1980)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -374,7 +374,7 @@ int hybrd ( cminpack_func_nn fcn_nn , void * p , int n , double * x , double * f
 math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xtol input_maxfev input_ml input_mu input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Источник: [cminpack.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-223) · [Адаптер LMX: math.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2110)
+Источник: [cminpack.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-223) · [LMX adapter: math.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2110)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -422,7 +422,7 @@ int:
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-Источник: [cminpack.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-215) · [Адаптер LMX: math.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2160)
+Источник: [cminpack.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-215) · [LMX adapter: math.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2160)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -499,7 +499,7 @@ int hybrj ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , doub
 math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_xtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_r input_lr input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Источник: [cminpack.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-241) · [Адаптер LMX: math.lm2:2286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2286)
+Источник: [cminpack.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-241) · [LMX adapter: math.lm2:2286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2286)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -536,7 +536,7 @@ int hybrj1 ( cminpack_funcder_nn fcnder_nn , void * p , int n , double * x , dou
 math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec input_fjac input_ldfjac input_tol input_wa input_lwa)
 ```
 
-Источник: [cminpack.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-233) · [Адаптер LMX: math.lm2:2259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2259)
+Источник: [cminpack.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-233) · [LMX adapter: math.lm2:2259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2259)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -587,7 +587,7 @@ int lmder ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double * 
 math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Источник: [cminpack.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-282) · [Адаптер LMX: math.lm2:2213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2213)
+Источник: [cminpack.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-282) · [LMX adapter: math.lm2:2213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2213)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -626,7 +626,7 @@ int lmder1 ( cminpack_funcder_mn fcnder_mn , void * p , int m , int n , double *
 math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
 ```
 
-Источник: [cminpack.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-273) · [Адаптер LMX: math.lm2:2183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2183)
+Источник: [cminpack.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-273) · [LMX adapter: math.lm2:2183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2183)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -677,7 +677,7 @@ int lmdif ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , do
 math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec input_ftol input_xtol input_gtol input_maxfev input_epsfcn input_diag input_mode input_factor input_nprint input_nfev input_fjac input_ldfjac input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Источник: [cminpack.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-261) · [Адаптер LMX: math.lm2:2007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2007)
+Источник: [cminpack.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-261) · [LMX adapter: math.lm2:2007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2007)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -714,7 +714,7 @@ int lmdif1 ( cminpack_func_mn fcn_mn , void * p , int m , int n , double * x , d
 math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec input_tol input_iwa input_wa input_lwa)
 ```
 
-Источник: [cminpack.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-252) · [Адаптер LMX: math.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2055)
+Источник: [cminpack.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-252) · [LMX adapter: math.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2055)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -753,7 +753,7 @@ math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qt
 
 **Реализация C:** [lmpar.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Flmpar.c&lang=ru#line-11)
 
-Источник: [cminpack.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-380) · [Адаптер LMX: math.lm2:2589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2589)
+Источник: [cminpack.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-380) · [LMX adapter: math.lm2:2589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2589)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -804,7 +804,7 @@ int lmstr ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , dou
 math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_ftol input_xtol input_gtol input_maxfev input_diag input_mode input_factor input_nprint input_nfev input_njev input_ipvt input_qtf input_wa1 input_wa2 input_wa3 input_wa4)
 ```
 
-Источник: [cminpack.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-302) · [Адаптер LMX: math.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2363)
+Источник: [cminpack.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-302) · [LMX adapter: math.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2363)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -843,7 +843,7 @@ int lmstr1 ( cminpack_funcderstr_mn fcnderstr_mn , void * p , int m , int n , do
 math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x input_fvec input_fjac input_ldfjac input_tol input_ipvt input_wa input_lwa)
 ```
 
-Источник: [cminpack.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-294) · [Адаптер LMX: math.lm2:2333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2333)
+Источник: [cminpack.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-294) · [LMX adapter: math.lm2:2333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2333)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -875,7 +875,7 @@ math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
 
 **Реализация C:** [qform.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqform.c&lang=ru#line-10)
 
-Источник: [cminpack.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-371) · [Адаптер LMX: math.lm2:2553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2553)
+Источник: [cminpack.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-371) · [LMX adapter: math.lm2:2553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2553)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -912,7 +912,7 @@ math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt
 
 **Реализация C:** [qrfac.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrfac.c&lang=ru#line-12)
 
-Источник: [cminpack.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-363) · [Адаптер LMX: math.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2530)
+Источник: [cminpack.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-363) · [LMX adapter: math.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2530)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -948,7 +948,7 @@ math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_q
 
 **Реализация C:** [qrsolv.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fqrsolv.c&lang=ru#line-6)
 
-Источник: [cminpack.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-367) · [Адаптер LMX: math.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2617)
+Источник: [cminpack.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-367) · [LMX adapter: math.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2617)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -981,7 +981,7 @@ math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
 
 **Реализация C:** [r1mpyq.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1mpyq.c&lang=ru#line-11)
 
-Источник: [cminpack.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-377) · [Адаптер LMX: math.lm2:2492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2492)
+Источник: [cminpack.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-377) · [LMX adapter: math.lm2:2492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2492)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -1016,7 +1016,7 @@ math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_
 
 **Реализация C:** [r1updt.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Fr1updt.c&lang=ru#line-11)
 
-Источник: [cminpack.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-374) · [Адаптер LMX: math.lm2:2509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2509)
+Источник: [cminpack.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-374) · [LMX adapter: math.lm2:2509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2509)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -1051,6 +1051,6 @@ math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha i
 
 **Реализация C:** [rwupdt.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Fsrc%2Frwupdt.c&lang=ru#line-11)
 
-Источник: [cminpack.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-385) · [Адаптер LMX: math.lm2:2569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2569)
+Источник: [cminpack.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=ru#line-385) · [LMX adapter: math.lm2:2569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2569)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)

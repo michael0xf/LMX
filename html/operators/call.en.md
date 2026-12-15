@@ -53,7 +53,7 @@ These methods build and invoke other methods: bind arguments, compose computatio
 
 | Method | Form | Action |
 | --- | --- | --- |
-| `call\adapter` | `adapter(operation, before, after, contract)` | Build an adapter with an explicit external contract and input/result processing. |
+| `call\adapter` | `adapter(operation, before, after, contract)` | Build an **adapter**, a callable that arranges a call to another target, with an explicit external contract and input/result processing. |
 | `call\compose` | `compose(outer, inner)` | Build a method that passes the inner method's result to the outer method. |
 | `call\contract` | `contract(operation, pre, post)` | Add a precondition and postcondition to an existing signature. |
 | `call\fix` | `fix(operation)` | Bind self to the resulting method for recursive calls. |

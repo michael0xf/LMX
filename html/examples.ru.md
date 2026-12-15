@@ -6,8 +6,8 @@
 
 ## Темы
 
-- [DATA и кадры вызовов](#data-frames)
-- [Лексическое и динамическое связывание](#dynamic-binding)
+- [DATA и call frames](#data-frames)
+- [Lexical binding и dynamic binding](#dynamic-binding)
 - [Присваивание и изменение мест](#assignment-forms)
 - [Массивы: хранение, форма и инициализация](#array-storage)
 - [Выражения над массивами и матрицами](#array-expressions)
@@ -19,9 +19,10 @@
 - [Операторы с внешними библиотеками](#external-operators)
 
 <a id="data-frames"></a>
-## DATA и кадры вызовов
+<a id="data-и-кадры-вызовов"></a>
+## DATA и call frames
 
-У методов может быть одна шапка. Каждый вызов получает собственные места объявленных входов и локальных переменных CODE. Свободное имя может обращаться к месту активного лексического владельца. Сравните [два примера с `change`](LMX_semantics.ru.md#retained-data-frame).
+У методов может быть одна шапка. Каждый вызов получает **call frame** — собственное рабочее состояние с местами объявленных входов и локальных переменных CODE. **Free name** — имя, которое метод ищет за пределами собственных объявлений; оно может обратиться к месту активного владельца по связи с местом объявления метода. Сравните [два примера с `change`](LMX_semantics.ru.md#retained-data-frame).
 
 [Описание и ожидаемые результаты](../docs/spec/examples/data_frames/README.md).
 
@@ -39,9 +40,10 @@
 - [012_code_local_and_raw_record.lm3](../docs/spec/examples/data_frames/012_code_local_and_raw_record.lm3) — Явный путь читает исходную запись CODE независимо от локального значения кадра. [Копия](../docs/spec/examples/data_frames/doc_examples/src/data_frames__012_code_local_and_raw_record.lm3).
 
 <a id="dynamic-binding"></a>
-## Лексическое и динамическое связывание
+<a id="лексическое-и-динамическое-связывание"></a>
+## Lexical binding и dynamic binding
 
-Откуда берётся значение, если аргумент пропущен? Лексическое связывание следует месту объявления. Модификатор `context` разрешает также обратиться к окружению вызывающего. В объявлении всегда указан тип. Сравните `context: x :int`, `context: x :T` после `T :lmx` и `context: x :type(sample)`.
+Откуда берётся значение, если аргумент пропущен? **Lexical binding** находит имя по месту объявления метода. **Dynamic binding** использует окружение вызывающего; в LMX такой дополнительный поиск разрешает модификатор `context`. В объявлении всегда указан тип. Сравните `context: x :int`, `context: x :T` после `T :lmx` и `context: x :type(sample)`.
 
 [Описание и ожидаемые результаты](../docs/spec/examples/dynamic_binding/README.md).
 

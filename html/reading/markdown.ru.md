@@ -1,8 +1,20 @@
+<details>
+<summary>Связанные материалы (8)</summary>
+
+- [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090)
+- [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
+- [Исходник C: md4c-html.h:59 (md4c: md\_html)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59)
+- [Исходник C: md4c.h:488 (md4c: md\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488)
+- [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte)
+- [Репозиторий: md4c: md\_html](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
+- [Репозиторий: md4c: md\_parse](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L488)
+- [Википедия: Markdown](https://ru.wikipedia.org/wiki/Markdown)
+
+</details>
+
 <a id="reading-navigation-top"></a>
 
 **К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-markdown) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-markdown)
-
-**К разделам полной справки:** [md\_html](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.ru.md&lang=ru#method-capi_cc00007eea7cd145) · [md\_parse](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.ru.md&lang=ru#method-capi_30bf1b1fd3228f1f) · [md\_parse](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#reading-method-capi_30bf1b1fd3228f1f) · [md\_html](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#reading-method-capi_cc00007eea7cd145)
 
 <a id="reading-content"></a>
 
@@ -22,7 +34,7 @@
 
 > Другой ключевой целью проектирования была readability: язык должен читаться как есть и не выглядеть размеченным tags или formatting instructions. Это отличает его от «более тяжёлых» markup languages, таких как Rich Text Format, HTML и даже wikitext, где заметные inline tags и formatting instructions могут затруднять чтение человеком.
 
-[Источник: Markdown](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+перевод [Другой ключевой целью проектирования была readability: язык должен…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 
 ## Один текст, разные диалекты
@@ -41,7 +53,7 @@
 
 > По мере быстрого роста популярности Markdown появилось множество implementations. Главным стимулом была потребность в дополнительных возможностях: tables, footnotes, definition lists и Markdown внутри HTML blocks.
 
-[Источник: Markdown](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+перевод [По мере быстрого роста популярности Markdown появилось множество…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
 
 ## Навигация делает текст связным
@@ -52,27 +64,29 @@
 
 Для печати важен следующий переход: [PDF](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-content) фиксирует размещение документа на страницах.
 
+<a id="reading-navigation-bottom"></a>
+
+**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-markdown) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-markdown)
+
+**К разделам полной справки:** [md\_html](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.ru.md&lang=ru#method-capi_cc00007eea7cd145) · [md\_parse](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.ru.md&lang=ru#method-capi_30bf1b1fd3228f1f) · [md\_parse](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#reading-method-capi_30bf1b1fd3228f1f) · [md\_html](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#reading-method-capi_cc00007eea7cd145)
+
 <a id="reading-sources"></a>
 
-## Источники, переводы и права
+Источники, переводы и права
 
 <a id="reading-source-1"></a>
 
-1. **Markdown** — [выбранное место статьи](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability), [авторы и история изменений](https://en.wikipedia.org/wiki/Markdown?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Выдержка переведена с английского для LMX; технические термины сохранены. Английский оригинал доступен по ссылке на выбранное место статьи.
+1. Markdown — перевод [Другой ключевой целью проектирования была readability: язык должен…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 <a id="reading-source-2"></a>
 
-2. **Markdown** — [выбранное место статьи](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly), [авторы и история изменений](https://en.wikipedia.org/wiki/Markdown?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Выдержка переведена с английского для LMX; технические термины сохранены. Английский оригинал доступен по ссылке на выбранное место статьи.
-
-Новые пояснения, переводы и SVG-рисунки этой страницы подготовлены для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, перечисленные источники, лицензию и собственные изменения. Все рисунки здесь созданы заново; изображения из чужих статей не копировались.
+2. Markdown — перевод [По мере быстрого роста популярности Markdown появилось множество…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
 <details>
-<summary>Все связанные материалы из справки (8)</summary>
+<summary>Связанные материалы (8)</summary>
 
-Внешние руководства, DevDocs, исходники и репозитории сохраняют собственные лицензии. DevDocs объединяет документацию разных проектов: её условия следует смотреть у соответствующего upstream. Приведённые ниже ссылки не переносят чужую документацию или код под лицензию этой страницы.
-
-- [Адаптер LMX: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090)
-- [Адаптер LMX: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
+- [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090)
+- [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
 - [Исходник C: md4c-html.h:59 (md4c: md\_html)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59)
 - [Исходник C: md4c.h:488 (md4c: md\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488)
 - [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte)
@@ -82,8 +96,7 @@
 
 </details>
 
-<a id="reading-navigation-bottom"></a>
 
-**К разделам занимательного чтения:** [Текст, документы и форматы / Документы для человека](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-text-publishing) · [Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru#reading-connection-markdown) · [Как PDF сохраняет layout, text и graphics страницы](../read.html?doc=html/reading/pdf-print.ru.md&lang=ru#reading-connection-markdown)
+Wikipedia contributors: [Markdown — авторы и история изменений](https://en.wikipedia.org/wiki/Markdown?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-**К разделам полной справки:** [md\_html](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.ru.md&lang=ru#method-capi_cc00007eea7cd145) · [md\_parse](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.ru.md&lang=ru#method-capi_30bf1b1fd3228f1f) · [md\_parse](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#reading-method-capi_30bf1b1fd3228f1f) · [md\_html](../read.html?doc=html/operators/document-markup.ru.md&lang=ru#reading-method-capi_cc00007eea7cd145)
+текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

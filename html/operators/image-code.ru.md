@@ -4,14 +4,14 @@ QR-коды — библиотеки QR Code Generator и quirc.
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `image\code`.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L1743) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
-| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/image.lm2#L2026) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
+| QR Code Generator | [Справка](../../docs/core_catalog/bindings/extras_qrcodegen.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L1743) | Генерация QR-кодов с рабочими буферами вызывающего и выбором компактного режима сегментов. |
+| quirc | [Справка](../../docs/core_catalog/bindings/extras_quirc.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/image.lm2#L2026) | Обнаружение и декодирование QR-кодов в полутоновых изображениях из буферов декодера quirc. |
 
 ## Содержание
 
@@ -75,7 +75,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-167)
 
-  Источник: [qrcodegen.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-166) · [qrcodegen.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-191) · [Адаптер LMX: image.lm2:1938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1938)
+  Источник: [qrcodegen.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-166) · [qrcodegen.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-191) · [LMX adapter: image.lm2:1938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1938)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_65187046eaffcf92).
 
@@ -180,7 +180,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-196)
 
-  Источник: [qrcodegen.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-195) · [qrcodegen.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-232) · [Адаптер LMX: image.lm2:1856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1856)
+  Источник: [qrcodegen.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-195) · [qrcodegen.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-232) · [LMX adapter: image.lm2:1856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1856)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_d3a76b5635b38a20).
 
@@ -228,7 +228,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-204)
 
-  Источник: [qrcodegen.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-203) · [qrcodegen.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-267) · [Адаптер LMX: image.lm2:1830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1830)
+  Источник: [qrcodegen.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-203) · [qrcodegen.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-267) · [LMX adapter: image.lm2:1830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1830)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_7f218d1787f90060).
 
@@ -297,7 +297,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-129)
 
-  Источник: [qrcodegen.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-128) · [qrcodegen.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-150) · [Адаптер LMX: image.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1806)
+  Источник: [qrcodegen.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-128) · [qrcodegen.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-150) · [LMX adapter: image.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_8accdad006b01311).
 
@@ -386,7 +386,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-925)
 
-  Источник: [qrcodegen.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-924) · [qrcodegen.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-349) · [Адаптер LMX: image.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1792)
+  Источник: [qrcodegen.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-924) · [qrcodegen.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-349) · [LMX adapter: image.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1792)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_b8f00c94c4a07583).
 
@@ -433,7 +433,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-876)
 
-  Источник: [qrcodegen.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-875) · [qrcodegen.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-335) · [Адаптер LMX: image.lm2:1891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1891)
+  Источник: [qrcodegen.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-875) · [qrcodegen.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-335) · [LMX adapter: image.lm2:1891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1891)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_0fd95e0845734005).
 
@@ -460,7 +460,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-959)
 
-  Источник: [qrcodegen.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-958) · [qrcodegen.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-357) · [Адаптер LMX: image.lm2:1924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1924)
+  Источник: [qrcodegen.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-958) · [qrcodegen.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-357) · [LMX adapter: image.lm2:1924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1924)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_56f12dbc5a34ae1f).
 
@@ -523,7 +523,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-891)
 
-  Источник: [qrcodegen.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-890) · [qrcodegen.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-343) · [Адаптер LMX: image.lm2:1780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1780)
+  Источник: [qrcodegen.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-890) · [qrcodegen.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-343) · [LMX adapter: image.lm2:1780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1780)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_d61d105219a1b755).
 
@@ -591,7 +591,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-832)
 
-  Источник: [qrcodegen.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-831) · [qrcodegen.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-321) · [Адаптер LMX: image.lm2:1907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1907)
+  Источник: [qrcodegen.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-831) · [qrcodegen.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-321) · [LMX adapter: image.lm2:1907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1907)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_32335b1553244aae).
 
@@ -636,7 +636,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-762)
 
-  Источник: [qrcodegen.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-761) · [qrcodegen.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:1875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1875)
+  Источник: [qrcodegen.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-761) · [qrcodegen.h:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-375) · [LMX adapter: image.lm2:1875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1875)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_a122e965b5e2274b).
 
@@ -696,7 +696,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-752)
 
-  Источник: [qrcodegen.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-751) · [qrcodegen.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-366) · [Адаптер LMX: image.lm2:1767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1767)
+  Источник: [qrcodegen.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-751) · [qrcodegen.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-366) · [LMX adapter: image.lm2:1767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1767)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_be22a293de9daf6d).
 
@@ -723,7 +723,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-48)
 
-  Источник: [quirc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-39) · [Адаптер LMX: image.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2057) · [quirc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [Адаптер LMX: image.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2057)
+  Источник: [quirc.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-39) · [LMX adapter: image.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2057) · [quirc.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-45) · [LMX adapter: image.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2057)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_b1a990fe277e9878).
 
@@ -764,7 +764,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-821)
 
-  Источник: [qrcodegen.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-820) · [qrcodegen.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-313) · [Адаптер LMX: image.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1747)
+  Источник: [qrcodegen.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-820) · [qrcodegen.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-313) · [LMX adapter: image.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_afdcdccab64f388a).
 
@@ -791,7 +791,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [qrcodegen.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-810)
 
-  Источник: [qrcodegen.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-809) · [qrcodegen.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-306) · [Адаптер LMX: image.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1747)
+  Источник: [qrcodegen.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-809) · [qrcodegen.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=ru#line-306) · [LMX adapter: image.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-1747)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_qrcodegen.ru.md#method-capi_4768e115539dce6b).
 
@@ -818,7 +818,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [identify.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1090)
 
-  Источник: [quirc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-47) · [Адаптер LMX: image.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2071) · [quirc.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [Адаптер LMX: image.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2071)
+  Источник: [quirc.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-47) · [LMX adapter: image.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2071) · [quirc.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-56) · [LMX adapter: image.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2071)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_03f6ef7bc55621cb).
 
@@ -838,7 +838,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-143)
 
-  Источник: [quirc.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-158) · [Адаптер LMX: image.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2117) · [quirc.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [Адаптер LMX: image.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2117)
+  Источник: [quirc.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-158) · [LMX adapter: image.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2117) · [quirc.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-161) · [LMX adapter: image.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_ec93b02db9ed6c17).
 
@@ -858,7 +858,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [decode.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-883)
 
-  Источник: [quirc.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-167) · [Адаптер LMX: image.lm2:2030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2030) · [quirc.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [Адаптер LMX: image.lm2:2030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2030)
+  Источник: [quirc.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-167) · [LMX adapter: image.lm2:2030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2030) · [quirc.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-168) · [LMX adapter: image.lm2:2030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_e61edb7fe7deb593).
 
@@ -878,7 +878,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-37)
 
-  Источник: [quirc.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-36) · [Адаптер LMX: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128) · [quirc.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [Адаптер LMX: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128)
+  Источник: [quirc.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-36) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128) · [quirc.h:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-37) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_4138438764bdc40f).
 
@@ -896,7 +896,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [identify.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1104)
 
-  Источник: [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [Адаптер LMX: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128) · [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [Адаптер LMX: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128)
+  Источник: [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128) · [quirc.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-57) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2128)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8de134e55c0f39b8).
 
@@ -916,7 +916,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [identify.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1118)
 
-  Источник: [quirc.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-163) · [Адаптер LMX: image.lm2:2043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2043) · [quirc.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [Адаптер LMX: image.lm2:2043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2043)
+  Источник: [quirc.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-163) · [LMX adapter: image.lm2:2043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2043) · [quirc.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-164) · [LMX adapter: image.lm2:2043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_924cbcce0b44151b).
 
@@ -936,7 +936,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [decode.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fdecode.c&lang=ru#line-935)
 
-  Источник: [quirc.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-171) · [Адаптер LMX: image.lm2:2143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2143) · [quirc.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [Адаптер LMX: image.lm2:2143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2143)
+  Источник: [quirc.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-171) · [LMX adapter: image.lm2:2143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2143) · [quirc.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-172) · [LMX adapter: image.lm2:2143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8965102ceee75c04).
 
@@ -956,7 +956,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-26)
 
-  Источник: [quirc.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-31) · [Адаптер LMX: image.lm2:2095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2095) · [quirc.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-34) · [Адаптер LMX: image.lm2:2095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2095)
+  Источник: [quirc.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-31) · [LMX adapter: image.lm2:2095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2095) · [quirc.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-34) · [LMX adapter: image.lm2:2095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_10f25b8a0ab13248).
 
@@ -1035,7 +1035,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-159)
 
-  Источник: [quirc.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-77) · [Адаптер LMX: image.lm2:2106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2106) · [quirc.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [Адаптер LMX: image.lm2:2106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2106)
+  Источник: [quirc.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-77) · [LMX adapter: image.lm2:2106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2106) · [quirc.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-78) · [LMX adapter: image.lm2:2106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_b0acb2607813b0a1).
 
@@ -1067,7 +1067,7 @@ QR можно построить из текста, бинарных данны�
 
   **Реализация C:** [quirc.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-21)
 
-  Источник: [quirc.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-28) · [Адаптер LMX: image.lm2:2086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2086) · [quirc.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-29) · [Адаптер LMX: image.lm2:2086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2086)
+  Источник: [quirc.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-28) · [LMX adapter: image.lm2:2086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2086) · [quirc.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=ru#line-29) · [LMX adapter: image.lm2:2086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2086)
 
   [Полная справка](../../docs/core_catalog/bindings/help/extras_quirc.ru.md#method-capi_8f7438bdf0f21bf5).
 

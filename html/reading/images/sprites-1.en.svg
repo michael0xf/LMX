@@ -1,60 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">Frames in an atlas</title>
 <desc id="description">Separate image regions hold the frames referenced by sprites.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">Frames in an atlas</tspan>
 </text>
-<rect x="115" y="150" width="120" height="115" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<circle cx="175" cy="195" r="17" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<line x1="175" y1="213" x2="175" y2="232" stroke="#24324a" stroke-width="6"/>
-<line x1="175" y1="231" x2="155" y2="242.25" stroke="#24324a" stroke-width="5"/>
-<line x1="175" y1="231" x2="195" y2="255.75" stroke="#24324a" stroke-width="5"/>
-<rect x="245" y="150" width="120" height="115" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="305" cy="195" r="17" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<line x1="305" y1="213" x2="305" y2="232" stroke="#24324a" stroke-width="6"/>
-<line x1="305" y1="231" x2="285" y2="246.75" stroke="#24324a" stroke-width="5"/>
-<line x1="305" y1="231" x2="325" y2="251.25" stroke="#24324a" stroke-width="5"/>
-<rect x="375" y="150" width="120" height="115" rx="4" fill="#8bd47b" stroke="#24324a" stroke-width="3"/>
-<circle cx="435" cy="195" r="17" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<line x1="435" y1="213" x2="435" y2="232" stroke="#24324a" stroke-width="6"/>
-<line x1="435" y1="231" x2="415" y2="251.25" stroke="#24324a" stroke-width="5"/>
-<line x1="435" y1="231" x2="455" y2="246.75" stroke="#24324a" stroke-width="5"/>
-<rect x="505" y="150" width="120" height="115" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<circle cx="565" cy="195" r="17" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<line x1="565" y1="213" x2="565" y2="232" stroke="#24324a" stroke-width="6"/>
-<line x1="565" y1="231" x2="545" y2="255.75" stroke="#24324a" stroke-width="5"/>
-<line x1="565" y1="231" x2="585" y2="242.25" stroke="#24324a" stroke-width="5"/>
-<rect x="115" y="275" width="120" height="115" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="175" cy="320" r="17" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<line x1="175" y1="338" x2="175" y2="357" stroke="#24324a" stroke-width="6"/>
-<line x1="175" y1="356" x2="155" y2="367.25" stroke="#24324a" stroke-width="5"/>
-<line x1="175" y1="356" x2="195" y2="380.75" stroke="#24324a" stroke-width="5"/>
-<rect x="245" y="275" width="120" height="115" rx="4" fill="#8bd47b" stroke="#24324a" stroke-width="3"/>
-<circle cx="305" cy="320" r="17" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<line x1="305" y1="338" x2="305" y2="357" stroke="#24324a" stroke-width="6"/>
-<line x1="305" y1="356" x2="285" y2="371.75" stroke="#24324a" stroke-width="5"/>
-<line x1="305" y1="356" x2="325" y2="376.25" stroke="#24324a" stroke-width="5"/>
-<rect x="375" y="275" width="120" height="115" rx="4" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<circle cx="435" cy="320" r="17" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<line x1="435" y1="338" x2="435" y2="357" stroke="#24324a" stroke-width="6"/>
-<line x1="435" y1="356" x2="415" y2="376.25" stroke="#24324a" stroke-width="5"/>
-<line x1="435" y1="356" x2="455" y2="371.75" stroke="#24324a" stroke-width="5"/>
-<rect x="505" y="275" width="120" height="115" rx="4" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="565" cy="320" r="17" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<line x1="565" y1="338" x2="565" y2="357" stroke="#24324a" stroke-width="6"/>
-<line x1="565" y1="356" x2="545" y2="380.75" stroke="#24324a" stroke-width="5"/>
-<line x1="565" y1="356" x2="585" y2="367.25" stroke="#24324a" stroke-width="5"/>
-<rect x="240" y="145" width="130" height="125" rx="5" fill="none" stroke="#e24343" stroke-width="6"/>
-<text x="750" y="245" text-anchor="middle" font-size="24" fill="#24324a">
+<rect x="115" y="150" width="120" height="115" rx="4" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<circle cx="175" cy="195" r="17" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<line x1="175" y1="213" x2="175" y2="232" stroke="#172a43" stroke-width="6"/>
+<line x1="175" y1="231" x2="155" y2="242.25" stroke="#172a43" stroke-width="5"/>
+<line x1="175" y1="231" x2="195" y2="255.75" stroke="#172a43" stroke-width="5"/>
+<rect x="245" y="150" width="120" height="115" rx="4" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="305" cy="195" r="17" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<line x1="305" y1="213" x2="305" y2="232" stroke="#172a43" stroke-width="6"/>
+<line x1="305" y1="231" x2="285" y2="246.75" stroke="#172a43" stroke-width="5"/>
+<line x1="305" y1="231" x2="325" y2="251.25" stroke="#172a43" stroke-width="5"/>
+<rect x="375" y="150" width="120" height="115" rx="4" fill="#8cb27b" stroke="#172a43" stroke-width="3"/>
+<circle cx="435" cy="195" r="17" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<line x1="435" y1="213" x2="435" y2="232" stroke="#172a43" stroke-width="6"/>
+<line x1="435" y1="231" x2="415" y2="251.25" stroke="#172a43" stroke-width="5"/>
+<line x1="435" y1="231" x2="455" y2="246.75" stroke="#172a43" stroke-width="5"/>
+<rect x="505" y="150" width="120" height="115" rx="4" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<circle cx="565" cy="195" r="17" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<line x1="565" y1="213" x2="565" y2="232" stroke="#172a43" stroke-width="6"/>
+<line x1="565" y1="231" x2="545" y2="255.75" stroke="#172a43" stroke-width="5"/>
+<line x1="565" y1="231" x2="585" y2="242.25" stroke="#172a43" stroke-width="5"/>
+<rect x="115" y="275" width="120" height="115" rx="4" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="175" cy="320" r="17" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<line x1="175" y1="338" x2="175" y2="357" stroke="#172a43" stroke-width="6"/>
+<line x1="175" y1="356" x2="155" y2="367.25" stroke="#172a43" stroke-width="5"/>
+<line x1="175" y1="356" x2="195" y2="380.75" stroke="#172a43" stroke-width="5"/>
+<rect x="245" y="275" width="120" height="115" rx="4" fill="#8cb27b" stroke="#172a43" stroke-width="3"/>
+<circle cx="305" cy="320" r="17" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<line x1="305" y1="338" x2="305" y2="357" stroke="#172a43" stroke-width="6"/>
+<line x1="305" y1="356" x2="285" y2="371.75" stroke="#172a43" stroke-width="5"/>
+<line x1="305" y1="356" x2="325" y2="376.25" stroke="#172a43" stroke-width="5"/>
+<rect x="375" y="275" width="120" height="115" rx="4" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<circle cx="435" cy="320" r="17" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<line x1="435" y1="338" x2="435" y2="357" stroke="#172a43" stroke-width="6"/>
+<line x1="435" y1="356" x2="415" y2="376.25" stroke="#172a43" stroke-width="5"/>
+<line x1="435" y1="356" x2="455" y2="371.75" stroke="#172a43" stroke-width="5"/>
+<rect x="505" y="275" width="120" height="115" rx="4" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="565" cy="320" r="17" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<line x1="565" y1="338" x2="565" y2="357" stroke="#172a43" stroke-width="6"/>
+<line x1="565" y1="356" x2="545" y2="380.75" stroke="#172a43" stroke-width="5"/>
+<line x1="565" y1="356" x2="585" y2="367.25" stroke="#172a43" stroke-width="5"/>
+<rect x="240" y="145" width="130" height="125" rx="5" fill="none" stroke="#a23547" stroke-width="6"/>
+<text x="750" y="245" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="750" dy="0">Frame</tspan>
 </text>
-<path d="M 650.00 230.00 L 650.00 120.00 L 305.00 120.00" fill="none" stroke="#24324a" stroke-width="4"/>
-<line x1="305" y1="120" x2="305" y2="140" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<text x="380" y="450" text-anchor="middle" font-size="24" fill="#24324a">
+<path d="M 650.00 230.00 L 650.00 120.00 L 305.00 120.00" fill="none" stroke="#172a43" stroke-width="4"/>
+<line x1="305" y1="120" x2="305" y2="140" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="380" y="450" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="380" dy="0">Shared atlas</tspan>
 </text>
 </g>

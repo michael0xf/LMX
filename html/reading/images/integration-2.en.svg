@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="300" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">More attention to a difficult region</title>
 <desc id="description">Adaptive refinement places extra points where the current estimate needs improvement.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">More attention to a difficult region</tspan>
 </text>
-<line x1="95" y1="385" x2="825" y2="385" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<line x1="95" y1="385" x2="95" y2="135" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<path d="M 120.00 340.00 L 126.50 339.55 L 133.00 339.10 L 139.50 338.65 L 146.00 338.20 L 152.50 337.75 L 159.00 337.30 L 165.50 336.85 L 172.00 336.40 L 178.50 335.95 L 185.00 335.50 L 191.50 335.05 L 198.00 334.60 L 204.50 334.15 L 211.00 333.70 L 217.50 333.25 L 224.00 332.80 L 230.50 332.35 L 237.00 331.90 L 243.50 331.45 L 250.00 331.00 L 256.50 330.54 L 263.00 330.09 L 269.50 329.63 L 276.00 329.17 L 282.50 328.71 L 289.00 328.24 L 295.50 327.76 L 302.00 327.27 L 308.50 326.76 L 315.00 326.22 L 321.50 325.65 L 328.00 325.04 L 334.50 324.37 L 341.00 323.62 L 347.50 322.78 L 354.00 321.81 L 360.50 320.69 L 367.00 319.38 L 373.50 317.84 L 380.00 316.02 L 386.50 313.88 L 393.00 311.35 L 399.50 308.38 L 406.00 304.92 L 412.50 300.91 L 419.00 296.31 L 425.50 291.09 L 432.00 285.21 L 438.50 278.67 L 445.00 271.49 L 451.50 263.71 L 458.00 255.38 L 464.50 246.60 L 471.00 237.49 L 477.50 228.20 L 484.00 218.88 L 490.50 209.74 L 497.00 200.97 L 503.50 192.78 L 510.00 185.36 L 516.50 178.92 L 523.00 173.61 L 529.50 169.58 L 536.00 166.94 L 542.50 165.75 L 549.00 166.04 L 555.50 167.78 L 562.00 170.91 L 568.50 175.32 L 575.00 180.86 L 581.50 187.38 L 588.00 194.67 L 594.50 202.54 L 601.00 210.78 L 607.50 219.20 L 614.00 227.59 L 620.50 235.80 L 627.00 243.68 L 633.50 251.11 L 640.00 257.99 L 646.50 264.27 L 653.00 269.91 L 659.50 274.89 L 666.00 279.21 L 672.50 282.91 L 679.00 286.02 L 685.50 288.58 L 692.00 290.65 L 698.50 292.28 L 705.00 293.52 L 711.50 294.44 L 718.00 295.08 L 724.50 295.49 L 731.00 295.71 L 737.50 295.78 L 744.00 295.72 L 750.50 295.57 L 757.00 295.34 L 763.50 295.05 L 770.00 294.72" fill="none" stroke="#3476b5" stroke-width="6"/>
-<circle cx="120" cy="340" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="237" cy="331.898" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="347.5" cy="322.781" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="432" cy="285.21" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="477.5" cy="228.196" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="510" cy="185.364" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="542.5" cy="165.75" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="575" cy="180.864" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="607.5" cy="219.196" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="653" cy="269.91" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="770" cy="294.72" r="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<text x="460" y="440" text-anchor="middle" font-size="23" fill="#24324a">
+<line x1="95" y1="385" x2="825" y2="385" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="95" y1="385" x2="95" y2="135" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M 120.00 340.00 L 126.50 339.55 L 133.00 339.10 L 139.50 338.65 L 146.00 338.20 L 152.50 337.75 L 159.00 337.30 L 165.50 336.85 L 172.00 336.40 L 178.50 335.95 L 185.00 335.50 L 191.50 335.05 L 198.00 334.60 L 204.50 334.15 L 211.00 333.70 L 217.50 333.25 L 224.00 332.80 L 230.50 332.35 L 237.00 331.90 L 243.50 331.45 L 250.00 331.00 L 256.50 330.54 L 263.00 330.09 L 269.50 329.63 L 276.00 329.17 L 282.50 328.71 L 289.00 328.24 L 295.50 327.76 L 302.00 327.27 L 308.50 326.76 L 315.00 326.22 L 321.50 325.65 L 328.00 325.04 L 334.50 324.37 L 341.00 323.62 L 347.50 322.78 L 354.00 321.81 L 360.50 320.69 L 367.00 319.38 L 373.50 317.84 L 380.00 316.02 L 386.50 313.88 L 393.00 311.35 L 399.50 308.38 L 406.00 304.92 L 412.50 300.91 L 419.00 296.31 L 425.50 291.09 L 432.00 285.21 L 438.50 278.67 L 445.00 271.49 L 451.50 263.71 L 458.00 255.38 L 464.50 246.60 L 471.00 237.49 L 477.50 228.20 L 484.00 218.88 L 490.50 209.74 L 497.00 200.97 L 503.50 192.78 L 510.00 185.36 L 516.50 178.92 L 523.00 173.61 L 529.50 169.58 L 536.00 166.94 L 542.50 165.75 L 549.00 166.04 L 555.50 167.78 L 562.00 170.91 L 568.50 175.32 L 575.00 180.86 L 581.50 187.38 L 588.00 194.67 L 594.50 202.54 L 601.00 210.78 L 607.50 219.20 L 614.00 227.59 L 620.50 235.80 L 627.00 243.68 L 633.50 251.11 L 640.00 257.99 L 646.50 264.27 L 653.00 269.91 L 659.50 274.89 L 666.00 279.21 L 672.50 282.91 L 679.00 286.02 L 685.50 288.58 L 692.00 290.65 L 698.50 292.28 L 705.00 293.52 L 711.50 294.44 L 718.00 295.08 L 724.50 295.49 L 731.00 295.71 L 737.50 295.78 L 744.00 295.72 L 750.50 295.57 L 757.00 295.34 L 763.50 295.05 L 770.00 294.72" fill="none" stroke="#225f95" stroke-width="6"/>
+<circle cx="120" cy="340" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="237" cy="331.898" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="347.5" cy="322.781" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="432" cy="285.21" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="477.5" cy="228.196" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="510" cy="185.364" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="542.5" cy="165.75" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="575" cy="180.864" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="607.5" cy="219.196" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="653" cy="269.91" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="770" cy="294.72" r="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<text x="460" y="440" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="460" dy="0">Coarse sampling · Dense sampling · Bend</tspan>
 </text>
 </g>

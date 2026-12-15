@@ -92,18 +92,21 @@ def source_url(quote):
     return url
 
 
+def passage_label(text):
+    """Identify a passage by its opening words, in the displayed language."""
+    return ' '.join(text.split()[:8]).rstrip('.,;:!?…') + '…'
+
+
 def quote_block(quote, number, language):
     lines=['<a id="reading-quote-'+str(number)+'"></a>', '']
     if language=='en' and quote.get('en_context'):
         lines += [quote['en_context'].strip(), '']
-    label=(('Источник: ' if language=='ru' else 'Source: ')+quote['title'])
-    if quote.get('section_title'):
-        label+=' — '+quote['section_title']
     # Preserve paragraph boundaries. A source link follows every passage,
     # rather than making the reader look up its provenance in a distant list.
     for paragraph in quote[language].strip().split('\n\n'):
         lines += ['> '+line if line else '>' for line in paragraph.splitlines()]
-        lines += ['', '['+md_text(label)+']('+source_url(quote)+').', '']
+        prefix='перевод ' if language=='ru' else ''
+        lines += ['', prefix+'['+md_text(passage_label(paragraph))+']('+source_url(quote)+').', '']
     return '\n'.join(lines)
 
 
@@ -169,59 +172,73 @@ def topic_connections(leaf, language, taxonomy, connections=()):
     return result
 
 
-def source_footer(ident, topic, context, language):
-    ru=language=='ru'
-    lines=[routes.SOURCES_ANCHOR,'',
-           '## Источники, переводы и права' if ru else '## Sources, translations and rights','']
-    quotes=quotes_for(topic)
-    for number, quote in enumerate(quotes,1):
+def page_notice(language):
+    if language=='ru':
+        return ('текст, переводы и рисунки этой страницы созданы для проекта LMX '
+                'и доступны по [CC BY-SA 4.0]('+LICENSE+'). При распространении '
+                'указывайте эту страницу, лицензию и собственные изменения.')
+    return ("This page's text, translations and illustrations were created for LMX "
+            'and are available under [CC BY-SA 4.0]('+LICENSE+'). When redistributing, '
+            'credit this page, link the licence and identify your changes.')
+
+
+def related_material_label(row):
+    labels=[label.replace('Адаптер LMX:', 'LMX adapter:', 1)
+            if label.startswith('Адаптер LMX:') else label for label in row['labels']]
+    return ' / '.join(dict.fromkeys(labels))
+
+
+def related_materials(context, language):
+    """The same compact link list can appear at either end, without notices."""
+    sources=context['sources'][language]
+    caption=(f'Связанные материалы ({len(sources)})' if language=='ru' else
+             f'Related materials ({len(sources)})')
+    lines=['<details>', '<summary>'+caption+'</summary>', '']
+    for row in sources:
+        label=related_material_label(row)
+        lines.append('- ['+md_text(label)+']('+row['url']+')')
+    lines += ['', '</details>', '']
+    return '\n'.join(lines)
+
+
+def source_credits(topic, language):
+    """Keep article attribution after all reading and related-source links."""
+    credits=[]
+    for quote in quotes_for(topic):
         source=quote['source_url'].split('#',1)[0]
         parts=urlsplit(source)
         history=urlunsplit((parts.scheme,parts.netloc,parts.path,'action=history',''))
+        label=quote['title']+(' — авторы и история изменений' if language=='ru' else
+                               ' — contributors and revision history')
+        credit=('Wikipedia contributors: ['+md_text(label)+']('+history+'). '
+                '[CC BY-SA 4.0]('+LICENSE+').')
+        if credit not in credits:
+            credits.append(credit)
+    return credits
+
+
+def source_footer(ident, topic, context, language, *, include_heading=True,
+                  include_attributions=True, include_notice=True):
+    ru=language=='ru'
+    lines=[routes.SOURCES_ANCHOR,'']
+    if include_heading:
+        lines += ['Источники, переводы и права' if ru else 'Sources, translations and rights','']
+    quotes=quotes_for(topic)
+    for number, quote in enumerate(quotes,1):
         lines += ['<a id="reading-source-'+str(number)+'"></a>', '']
         if ru:
-            lines += [str(number)+'. **'+md_text(quote['title'])+'** — '
-                      '[выбранное место статьи]('+source_url(quote)+'), '
-                      '[авторы и история изменений]('+history+'). '
-                      'Wikipedia contributors; [CC BY-SA 4.0]('+LICENSE+'). '
-                      'Выдержка переведена с английского для LMX; технические термины сохранены. '
-                      'Английский оригинал доступен по ссылке на выбранное место статьи.']
+            lines += [str(number)+'. '+md_text(quote['title'])+' — перевод '
+                      '['+md_text(passage_label(quote['ru']))+']('+source_url(quote)+').']
         else:
-            lines += [str(number)+'. **'+md_text(quote['title'])+'** — '
-                      '[cited passage]('+source_url(quote)+'), '
-                      '[contributors and revision history]('+history+'). '
-                      'Wikipedia contributors; [CC BY-SA 4.0]('+LICENSE+'). '
-                      'Block quotations reproduce the indicated short excerpt; '
-                      'the surrounding explanation is newly written.']
+            lines += [str(number)+'. '+md_text(quote['title'])+' — '
+                      '['+md_text(passage_label(quote['en']))+']('+source_url(quote)+').']
         lines.append('')
-    if ru:
-        lines += ['Новые пояснения, переводы и SVG-рисунки этой страницы подготовлены для проекта LMX '
-                  'и доступны по [CC BY-SA 4.0]('+LICENSE+'). При распространении указывайте '
-                  'эту страницу, перечисленные источники, лицензию и собственные изменения. '
-                  'Все рисунки здесь созданы заново; изображения из чужих статей не копировались.', '']
-    else:
-        lines += ['The new explanations, translations and SVG illustrations on this page were created '
-                  'for LMX and are available under [CC BY-SA 4.0]('+LICENSE+'). '
-                  'When redistributing, credit this page and the listed sources, link the licence, '
-                  'and identify your changes. All diagrams are original; no third-party images were copied.', '']
-    sources=context['sources'][language]
-    caption=(f'Все связанные материалы из справки ({len(sources)})' if ru else
-             f'All related material retained from the reference ({len(sources)})')
-    lines += ['<details>', '<summary>'+caption+'</summary>', '']
-    if ru:
-        lines += ['Внешние руководства, DevDocs, исходники и репозитории сохраняют собственные лицензии. '
-                  'DevDocs объединяет документацию разных проектов: её условия следует смотреть '
-                  'у соответствующего upstream. Приведённые ниже ссылки не переносят чужую '
-                  'документацию или код под лицензию этой страницы.', '']
-    else:
-        lines += ['External manuals, DevDocs entries, source files and repositories retain their own '
-                  'licences. DevDocs combines documentation from different projects: consult the '
-                  'corresponding upstream terms. Listing a resource here does not relicense its '
-                  'documentation or code.', '']
-    for row in sources:
-        label=' / '.join(row['labels'])
-        lines.append('- ['+md_text(label)+']('+row['url']+')')
-    lines += ['', '</details>', '']
+    lines += [related_materials(context,language),'']
+    if include_attributions:
+        for credit in source_credits(topic,language):
+            lines += [credit,'']
+    if include_notice:
+        lines += [page_notice(language),'']
     return '\n'.join(lines)
 
 
@@ -231,7 +248,9 @@ def render_topic(leaf, topic, context, taxonomy, language, connections=()):
     parents=reading_parents(leaf,language,taxonomy,connections)
     origins=context['origins'][language]
     nav=routes.render_parent_links(parents,origins,from_document=document,language=language)
-    lines=[routes.TOP_ANCHOR,'',nav,'',routes.CONTENT_ANCHOR,'',
+    top_nav=routes.render_parent_links(parents,origins,from_document=document,language=language,
+                                      include_documentation=False)
+    lines=[related_materials(context,language),routes.TOP_ANCHOR,'',top_nav,'',routes.CONTENT_ANCHOR,'',
            '# '+leaf['title_'+language],'',topic['intro'][language].strip(),'']
     figures=topic['figures']
     quotes=quotes_for(topic)
@@ -256,7 +275,7 @@ def render_topic(leaf, topic, context, taxonomy, language, connections=()):
                 lines += [quote_block(quote,quote_index+1,language),'']
     for number in range(3,len(figures)):
         lines += figure(number)
-    lines += [source_footer(ident,topic,context,language),routes.BOTTOM_ANCHOR,'',nav,'']
+    lines += [routes.BOTTOM_ANCHOR,'',nav,'',source_footer(ident,topic,context,language)]
     markdown='\n'.join(lines)
     routes.validate_parent_links(markdown,parents,origins,from_document=document,language=language)
     outputs[document]=markdown.encode()
@@ -271,13 +290,15 @@ def render_index(taxonomy, language):
     docs=[{'document':'html/operators.'+language+'.md','anchor':'reading-index-link',
            'label':'Операторы и полная справка' if language=='ru' else 'Operators and full reference'}]
     nav=routes.render_parent_links(parents,docs,from_document=document,language=language)
+    top_nav=routes.render_parent_links(parents,docs,from_document=document,language=language,
+                                      include_documentation=False)
     intro=('Начните с интересной задачи или выберите знакомое понятие. В каждой теме есть объяснения, '
            'рисунки и выдержки из источников. Сюда же ведут ссылки из полной справки: это одни и те же '
            'страницы, которые связывают общий рассказ с конкретными функциями.' if language=='ru' else
            'Start with an interesting problem or a familiar concept. Each topic combines explanations, '
            'diagrams and source passages. The full reference links to these very same pages, joining '
            'the broader account to specific functions.')
-    lines=[routes.TOP_ANCHOR,'',nav,'',routes.CONTENT_ANCHOR,'','# '+title,'',intro,'']
+    lines=[routes.TOP_ANCHOR,'',top_nav,'',routes.CONTENT_ANCHOR,'','# '+title,'',intro,'']
     for category in taxonomy['categories']:
         lines += ['<a id="reading-'+category['id']+'"></a>','',
                   '## '+category['title_'+language],'']
@@ -292,13 +313,9 @@ def render_index(taxonomy, language):
                 lines.append('- ['+md_text(leaf['title_'+language])+']('+routes.reader_url(
                     reading_links.topic_document(leaf['id'],language),language,from_document=document)+')')
             lines.append('')
-    lines += [routes.SOURCES_ANCHOR,'',
-              '## Источники и права' if language=='ru' else '## Sources and rights','',
-              ('Источники, авторы и условия использования приведены в конце каждой тематической страницы. '
-               'Новая структура раздела и её пояснения доступны по ' if language=='ru' else
-               'Sources, contributors and reuse terms appear at the end of each topic. '
-               'The new organisation and explanations of this index are available under ')
-              +'[CC BY-SA 4.0]('+LICENSE+').','',routes.BOTTOM_ANCHOR,'',nav,'']
+    lines += [routes.BOTTOM_ANCHOR,'',nav,'',routes.SOURCES_ANCHOR,'',
+              'Источники, переводы и права' if language=='ru' else 'Sources, translations and rights','',
+              page_notice(language),'']
     result='\n'.join(lines)
     routes.validate_parent_links(result,parents,docs,from_document=document,language=language)
     return result.encode()
@@ -389,7 +406,9 @@ def prepared_outputs(root):
             'diagrams':sum(len(topic['figures']) for topic in content.values())*2,
             'source_passages':sum(len(quotes_for(topic)) for topic in content.values()),
             'reciprocal_connections':len(connections),
-            'parent_link_sets_per_page':2,'dynamic_arrival_context':False,
+            'reading_parent_link_sets_per_page':2,'documentation_parent_link_sets_per_page':1,
+            'related_material_sets_per_topic':2,
+            'dynamic_arrival_context':False,
             'inputs':{name.as_posix():digest((root/name).read_bytes()) for name in inputs},
             'outputs':{name:digest(data) for name,data in sorted(outputs.items())}}
     outputs[REPORT.as_posix()]=json_bytes(report)

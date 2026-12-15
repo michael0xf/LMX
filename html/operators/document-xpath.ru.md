@@ -4,13 +4,13 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `document\xpath`.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L122074) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L122074) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Содержание
 
@@ -51,7 +51,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:11906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11906)
 
-  Источник: [xpath.c:11898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11898) · [xpath.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-542) · [Адаптер LMX: document.lm2:123148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123148)
+  Источник: [xpath.c:11898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11898) · [xpath.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-542) · [LMX adapter: document.lm2:123148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cdde3f736adcc364).
 
@@ -74,7 +74,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:11969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11969)
 
-  Источник: [xpath.c:11960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11960) · [xpath.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-551) · [Адаптер LMX: document.lm2:122393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122393)
+  Источник: [xpath.c:11960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11960) · [xpath.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-551) · [LMX adapter: document.lm2:122393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122393)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9a911a2a16af39d4).
 
@@ -96,7 +96,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:11987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11987)
 
-  Источник: [xpath.c:11977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11977) · [xpath.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-554) · [Адаптер LMX: document.lm2:122406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122406)
+  Источник: [xpath.c:11977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11977) · [xpath.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-554) · [LMX adapter: document.lm2:122406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b6beadce387b8b16).
 
@@ -119,7 +119,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:11822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11822)
 
-  Источник: [xpath.c:11813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11813) · [xpath.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-548) · [Адаптер LMX: document.lm2:122477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122477)
+  Источник: [xpath.c:11813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11813) · [xpath.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-548) · [LMX adapter: document.lm2:122477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1cde4a4f540369a4).
 
@@ -142,7 +142,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:12060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12060)
 
-  Источник: [xpath.c:12051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12051) · [xpath.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-534) · [Адаптер LMX: document.lm2:122210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122210)
+  Источник: [xpath.c:12051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12051) · [xpath.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-534) · [LMX adapter: document.lm2:122210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_05f04405e4ef547e).
 
@@ -169,7 +169,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:12002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12002)
 
-  Источник: [xpath.c:11993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11993) · [xpathInternals.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:123600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123600)
+  Источник: [xpath.c:11993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11993) · [xpathInternals.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-496) · [LMX adapter: document.lm2:123600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ccce85227b0a0dff).
 
@@ -192,7 +192,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:12137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12137)
 
-  Источник: [xpath.c:12128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12128) · [xpath.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-537) · [Адаптер LMX: document.lm2:122223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122223)
+  Источник: [xpath.c:12128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12128) · [xpath.h:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-537) · [LMX adapter: document.lm2:122223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122223)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f18f8f8f1b24992a).
 
@@ -214,7 +214,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:11589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11589)
 
-  Источник: [xpath.c:11574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11574) · [xpath.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-540) · [Адаптер LMX: document.lm2:122600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122600)
+  Источник: [xpath.c:11574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11574) · [xpath.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-540) · [LMX adapter: document.lm2:122600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_877716a89a8a41e1).
 
@@ -236,7 +236,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:11625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11625)
 
-  Источник: [xpath.c:11610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11610) · [xpathInternals.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-508) · [Адаптер LMX: document.lm2:123062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123062)
+  Источник: [xpath.c:11610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11610) · [xpathInternals.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-508) · [LMX adapter: document.lm2:123062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123062)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ce46a79b1678cd8d).
 
@@ -256,7 +256,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:4879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4879)
 
-  Источник: [xpath.c:4873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4873) · [xpathInternals.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-455) · [Адаптер LMX: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
+  Источник: [xpath.c:4873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4873) · [xpathInternals.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-455) · [LMX adapter: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6ffa4c6534c95f1).
 
@@ -285,7 +285,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:4807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4807)
 
-  Источник: [xpath.c:4799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4799) · [xpathInternals.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-448) · [Адаптер LMX: document.lm2:122236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122236)
+  Источник: [xpath.c:4799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4799) · [xpathInternals.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-448) · [LMX adapter: document.lm2:122236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25e3ec6c863ae240).
 
@@ -308,7 +308,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:12120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12120)
 
-  Источник: [xpath.c:12109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12109) · [xpath.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-530) · [Адаптер LMX: document.lm2:122362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122362)
+  Источник: [xpath.c:12109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12109) · [xpath.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-530) · [LMX adapter: document.lm2:122362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_06f4053e27efa3fa).
 
@@ -330,7 +330,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:8147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8147)
 
-  Источник: [xpath.c:8139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8139) · [xpathInternals.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-500) · [Адаптер LMX: document.lm2:123657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123657)
+  Источник: [xpath.c:8139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8139) · [xpathInternals.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-500) · [LMX adapter: document.lm2:123657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3e63b02e20dce665).
 
@@ -352,7 +352,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:8199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8199)
 
-  Источник: [xpath.c:8191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8191) · [xpathInternals.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-498) · [Адаптер LMX: document.lm2:123657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123657)
+  Источник: [xpath.c:8191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8191) · [xpathInternals.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-498) · [LMX adapter: document.lm2:123657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8ec8d917df5d928).
 
@@ -399,7 +399,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:8236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8236)
 
-  Источник: [xpath.c:8221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8221) · [xpathInternals.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-502) · [Адаптер LMX: document.lm2:123137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123137)
+  Источник: [xpath.c:8221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8221) · [xpathInternals.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-502) · [LMX adapter: document.lm2:123137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123137)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e6d7391c12d93fb8).
 
@@ -431,7 +431,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:4643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4643)
 
-  Источник: [xpath.c:4636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4636) · [xpath.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-472) · [Адаптер LMX: document.lm2:123392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123392)
+  Источник: [xpath.c:4636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4636) · [xpath.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-472) · [LMX adapter: document.lm2:123392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f3ed04a706cc6cd7).
 
@@ -453,7 +453,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:4567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4567)
 
-  Источник: [xpath.c:4560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4560) · [xpath.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-483) · [Адаптер LMX: document.lm2:123381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123381)
+  Источник: [xpath.c:4560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4560) · [xpath.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-483) · [LMX adapter: document.lm2:123381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123381)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_25b561b39584d0f0).
 
@@ -475,7 +475,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:4414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4414)
 
-  Источник: [xpath.c:4407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4407) · [xpath.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-494) · [Адаптер LMX: document.lm2:123403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123403)
+  Источник: [xpath.c:4407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4407) · [xpath.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-494) · [LMX adapter: document.lm2:123403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123403)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd6b329b6a767b3c).
 
@@ -510,7 +510,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:4556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4556)
 
-  Источник: [xpath.c:4549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4549) · [xpath.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-481) · [Адаптер LMX: document.lm2:123240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123240)
+  Источник: [xpath.c:4549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4549) · [xpath.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-481) · [LMX adapter: document.lm2:123240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a106e1bdb5922f71).
 
@@ -532,7 +532,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:4403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4403)
 
-  Источник: [xpath.c:4396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4396) · [xpath.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-492) · [Адаптер LMX: document.lm2:123251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123251)
+  Источник: [xpath.c:4396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4396) · [xpath.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-492) · [LMX adapter: document.lm2:123251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123251)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_116b5d79e91d9071).
 
@@ -554,7 +554,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2410)
 
-  Источник: [xpath.c:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2401) · [xpath.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-462) · [Адаптер LMX: document.lm2:123228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123228)
+  Источник: [xpath.c:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2401) · [xpath.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-462) · [LMX adapter: document.lm2:123228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123228)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_56129da47233a563).
 
@@ -574,7 +574,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3101)
 
-  Источник: [xpath.c:3095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3095) · [xpath.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-458) · [Адаптер LMX: document.lm2:123414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123414)
+  Источник: [xpath.c:3095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3095) · [xpath.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-458) · [LMX adapter: document.lm2:123414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123414)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_acb145861f2a8318).
 
@@ -594,7 +594,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3288)
 
-  Источник: [xpath.c:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3281) · [xpath.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-456) · [Адаптер LMX: document.lm2:123518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123518)
+  Источник: [xpath.c:3281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3281) · [xpath.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-456) · [LMX adapter: document.lm2:123518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123518)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ff00d1e738ce1b1a).
 
@@ -616,7 +616,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3443)
 
-  Источник: [xpath.c:3433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3433) · [xpathInternals.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-367) · [Адаптер LMX: document.lm2:123369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123369)
+  Источник: [xpath.c:3433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3433) · [xpathInternals.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-367) · [LMX adapter: document.lm2:123369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123369)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4f6bdd608ed8ea6f).
 
@@ -648,7 +648,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:8548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8548)
 
-  Источник: [xpath.c:8536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8536) · [xpathInternals.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-538) · [Адаптер LMX: document.lm2:123126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123126)
+  Источник: [xpath.c:8536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8536) · [xpathInternals.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-538) · [LMX adapter: document.lm2:123126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e9f22d3a65b966a).
 
@@ -670,7 +670,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3191)
 
-  Источник: [xpath.c:3183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3183) · [xpathInternals.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-476) · [Адаптер LMX: document.lm2:123273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123273)
+  Источник: [xpath.c:3183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3183) · [xpathInternals.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-476) · [LMX adapter: document.lm2:123273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_acd886ae37d91a79).
 
@@ -692,7 +692,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3236)
 
-  Источник: [xpath.c:3228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3228) · [xpathInternals.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-522) · [Адаптер LMX: document.lm2:123445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123445)
+  Источник: [xpath.c:3228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3228) · [xpathInternals.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-522) · [LMX adapter: document.lm2:123445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e6655b0ffa4d6089).
 
@@ -714,7 +714,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6425)
 
-  Источник: [xpath.c:6412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6412) · [xpathInternals.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-565) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6412) · [xpathInternals.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-565) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2331c8f066389730).
 
@@ -736,7 +736,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6541)
 
-  Источник: [xpath.c:6529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6529) · [xpathInternals.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-553) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6529) · [xpathInternals.h:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-553) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_136db254f5501e96).
 
@@ -758,7 +758,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6852)
 
-  Источник: [xpath.c:6843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6843) · [xpathInternals.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-561) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6843) · [xpathInternals.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-561) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_dd9a70a3927f7735).
 
@@ -780,7 +780,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6154)
 
-  Источник: [xpath.c:6145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6145) · [xpathInternals.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-545) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6145) · [xpathInternals.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-545) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f1dccd4e627be737).
 
@@ -802,7 +802,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6271)
 
-  Источник: [xpath.c:6261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6261) · [xpathInternals.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-547) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6261) · [xpathInternals.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-547) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6c2406e78c225d37).
 
@@ -824,7 +824,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6334)
 
-  Источник: [xpath.c:6322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6322) · [xpathInternals.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-549) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6322) · [xpathInternals.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-549) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6e55cd2b621363fb).
 
@@ -846,7 +846,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6622)
 
-  Источник: [xpath.c:6610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6610) · [xpathInternals.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-557) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6610) · [xpathInternals.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-557) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a473f1ba26ce3eb4).
 
@@ -868,7 +868,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6558)
 
-  Источник: [xpath.c:6548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6548) · [xpathInternals.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-555) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6548) · [xpathInternals.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-555) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ce6af3d7716ad6c0).
 
@@ -897,7 +897,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6814)
 
-  Источник: [xpath.c:6801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6801) · [xpathInternals.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-559) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6801) · [xpathInternals.h:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-559) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4c0179b31e930ceb).
 
@@ -919,7 +919,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6357)
 
-  Источник: [xpath.c:6348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6348) · [xpathInternals.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-551) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6348) · [xpathInternals.h:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-551) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b18b68d3c34a7b6e).
 
@@ -941,7 +941,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6705)
 
-  Источник: [xpath.c:6693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6693) · [xpathInternals.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-563) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6693) · [xpathInternals.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-563) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9e53e7962b56187d).
 
@@ -963,7 +963,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6587)
 
-  Источник: [xpath.c:6576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6576) · [xpathInternals.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-567) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6576) · [xpathInternals.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-567) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_13da1c9cc7da54f3).
 
@@ -992,7 +992,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6138)
 
-  Источник: [xpath.c:6129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6129) · [xpathInternals.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-540) · [Адаптер LMX: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
+  Источник: [xpath.c:6129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6129) · [xpathInternals.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-540) · [LMX adapter: document.lm2:122933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122933)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bbe4a51e2831d3f2).
 
@@ -1014,7 +1014,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3512)
 
-  Источник: [xpath.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3499) · [xpathInternals.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-377) · [Адаптер LMX: document.lm2:122302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122302)
+  Источник: [xpath.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3499) · [xpathInternals.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-377) · [LMX adapter: document.lm2:122302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122302)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_39110766223f5863).
 
@@ -1036,7 +1036,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3471)
 
-  Источник: [xpath.c:3460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3460) · [xpathInternals.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-371) · [Адаптер LMX: document.lm2:122302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122302)
+  Источник: [xpath.c:3460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3460) · [xpathInternals.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-371) · [LMX adapter: document.lm2:122302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122302)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_be4688766d06f67c).
 
@@ -1058,7 +1058,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2804)
 
-  Источник: [xpath.c:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2796) · [xpathInternals.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-480) · [Адаптер LMX: document.lm2:122262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122262)
+  Источник: [xpath.c:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2796) · [xpathInternals.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-480) · [LMX adapter: document.lm2:122262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_be79368613a74724).
 
@@ -1080,7 +1080,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2761)
 
-  Источник: [xpath.c:2752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2752) · [xpathInternals.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-486) · [Адаптер LMX: document.lm2:122346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122346)
+  Источник: [xpath.c:2752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2752) · [xpathInternals.h:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-486) · [LMX adapter: document.lm2:122346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122346)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f45c6352b08c814).
 
@@ -1102,7 +1102,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2845)
 
-  Источник: [xpath.c:2836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2836) · [xpathInternals.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-483) · [Адаптер LMX: document.lm2:122262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122262)
+  Источник: [xpath.c:2836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2836) · [xpathInternals.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-483) · [LMX adapter: document.lm2:122262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_df0d656c26476ca5).
 
@@ -1131,7 +1131,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2707)
 
-  Источник: [xpath.c:2699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2699) · [xpathInternals.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-348) · [Адаптер LMX: document.lm2:122262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122262)
+  Источник: [xpath.c:2699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2699) · [xpathInternals.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-348) · [LMX adapter: document.lm2:122262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_37a92dca2c59c8d2).
 
@@ -1153,7 +1153,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2667)
 
-  Источник: [xpath.c:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2660) · [xpath.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-454) · [Адаптер LMX: document.lm2:123262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123262)
+  Источник: [xpath.c:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2660) · [xpath.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-454) · [LMX adapter: document.lm2:123262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0b55797bd5a7bccb).
 
@@ -1173,7 +1173,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3052)
 
-  Источник: [xpath.c:3045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3045) · [xpathInternals.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-516) · [Адаптер LMX: document.lm2:122291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122291)
+  Источник: [xpath.c:3045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3045) · [xpathInternals.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-516) · [LMX adapter: document.lm2:122291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_986eea66308cb631).
 
@@ -1200,7 +1200,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2647)
 
-  Источник: [xpath.c:2639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2639) · [xpathInternals.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-599) · [Адаптер LMX: document.lm2:123464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123464)
+  Источник: [xpath.c:2639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2639) · [xpathInternals.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-599) · [LMX adapter: document.lm2:123464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123464)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_461a7a5a5683b0ba).
 
@@ -1229,7 +1229,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2880)
 
-  Источник: [xpath.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2869) · [xpathInternals.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-513) · [Адаптер LMX: document.lm2:123432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123432)
+  Источник: [xpath.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2869) · [xpathInternals.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-513) · [LMX adapter: document.lm2:123432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123432)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_24d6dd3e31fdba9b).
 
@@ -1249,7 +1249,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3083)
 
-  Источник: [xpath.c:3076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3076) · [xpathInternals.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-519) · [Адаптер LMX: document.lm2:122250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122250)
+  Источник: [xpath.c:3076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3076) · [xpathInternals.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-519) · [LMX adapter: document.lm2:122250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_09695513173c5723).
 
@@ -1269,7 +1269,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2552)
 
-  Источник: [xpath.c:2546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2546) · [xpathInternals.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-490) · [Адаптер LMX: document.lm2:123423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123423)
+  Источник: [xpath.c:2546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2546) · [xpathInternals.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-490) · [LMX adapter: document.lm2:123423](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123423)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_886b5f1e3dfb4eff).
 
@@ -1291,7 +1291,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3612)
 
-  Источник: [xpath.c:3599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3599) · [xpathInternals.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-390) · [Адаптер LMX: document.lm2:122302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122302)
+  Источник: [xpath.c:3599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3599) · [xpathInternals.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-390) · [LMX adapter: document.lm2:122302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122302)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b767a34a8dcc5104).
 
@@ -1313,7 +1313,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3570)
 
-  Источник: [xpath.c:3559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3559) · [xpathInternals.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-384) · [Адаптер LMX: document.lm2:122302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122302)
+  Источник: [xpath.c:3559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3559) · [xpathInternals.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-384) · [LMX adapter: document.lm2:122302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122302)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ee19794d50863a75).
 
@@ -1335,7 +1335,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:2123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2123)
 
-  Источник: [xpath.c:2115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2115) · [xpathInternals.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-116) · [Адаптер LMX: document.lm2:123682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123682)
+  Источник: [xpath.c:2115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2115) · [xpathInternals.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-116) · [LMX adapter: document.lm2:123682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123682)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_61bb15b5aec05125).
 
@@ -1355,7 +1355,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:6887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6887)
 
-  Источник: [xpath.c:6881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6881) · [xpathInternals.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-493) · [Адаптер LMX: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
+  Источник: [xpath.c:6881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6881) · [xpathInternals.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-493) · [LMX adapter: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_aa50f9986cec588a).
 
@@ -1377,7 +1377,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:12098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12098)
 
-  Источник: [xpath.c:12089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12089) · [xpath.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-527) · [Адаптер LMX: document.lm2:122379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122379)
+  Источник: [xpath.c:12089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12089) · [xpath.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-527) · [LMX adapter: document.lm2:122379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122379)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_da87d1812cc2e5eb).
 
@@ -1406,7 +1406,7 @@ XPath вычисляется относительно контекста док�
 
   **Реализация C:** [xpath.c:3267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3267)
 
-  Источник: [xpath.c:3258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3258) · [xpathInternals.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-524) · [Адаптер LMX: document.lm2:123445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123445)
+  Источник: [xpath.c:3258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3258) · [xpathInternals.h:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-524) · [LMX adapter: document.lm2:123445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e83a8c141f9ccb94).
 
@@ -1440,7 +1440,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4507)
 
-  Источник: [xpath.c:4500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4500) · [xpath.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-477) · [Адаптер LMX: document.lm2:122148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122148)
+  Источник: [xpath.c:4500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4500) · [xpath.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-477) · [LMX adapter: document.lm2:122148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a05f83467d7971d8).
 
@@ -1462,7 +1462,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4354)
 
-  Источник: [xpath.c:4347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4347) · [xpath.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-488) · [Адаптер LMX: document.lm2:122159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122159)
+  Источник: [xpath.c:4347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4347) · [xpath.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-488) · [LMX adapter: document.lm2:122159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b5ae4b443fec12b4).
 
@@ -1491,7 +1491,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4617)
 
-  Источник: [xpath.c:4610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4610) · [xpath.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-464) · [Адаптер LMX: document.lm2:122100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122100)
+  Источник: [xpath.c:4610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4610) · [xpath.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-464) · [LMX adapter: document.lm2:122100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_10e4a52b4b19d563).
 
@@ -1525,7 +1525,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4370)
 
-  Источник: [xpath.c:4363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4363) · [xpath.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-490) · [Адаптер LMX: document.lm2:122125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122125)
+  Источник: [xpath.c:4363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4363) · [xpath.h:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-490) · [LMX adapter: document.lm2:122125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_195a69b43767252b).
 
@@ -1547,7 +1547,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4630)
 
-  Источник: [xpath.c:4623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4623) · [xpath.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-470) · [Адаптер LMX: document.lm2:123170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123170)
+  Источник: [xpath.c:4623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4623) · [xpath.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-470) · [LMX adapter: document.lm2:123170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123170)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4667d218bb4e32c5).
 
@@ -1569,7 +1569,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4520)
 
-  Источник: [xpath.c:4513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4513) · [xpath.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:123159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123159)
+  Источник: [xpath.c:4513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4513) · [xpath.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-479) · [LMX adapter: document.lm2:123159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8fe9af47c9ddcbb9).
 
@@ -1591,7 +1591,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4656)
 
-  Источник: [xpath.c:4649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4649) · [xpath.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-474) · [Адаптер LMX: document.lm2:123576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123576)
+  Источник: [xpath.c:4649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4649) · [xpath.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-474) · [LMX adapter: document.lm2:123576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f6870f8a049d661b).
 
@@ -1613,7 +1613,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4586)
 
-  Источник: [xpath.c:4579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4579) · [xpath.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-485) · [Адаптер LMX: document.lm2:123565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123565)
+  Источник: [xpath.c:4579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4579) · [xpath.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-485) · [LMX adapter: document.lm2:123565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123565)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e26ae488f0bc4148).
 
@@ -1636,7 +1636,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4431)
 
-  Источник: [xpath.c:4423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4423) · [xpath.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:123587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123587)
+  Источник: [xpath.c:4423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4423) · [xpath.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-496) · [LMX adapter: document.lm2:123587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_00236b0e20cce53d).
 
@@ -1658,7 +1658,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4695)
 
-  Источник: [xpath.c:4687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4687) · [xpath.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-499) · [Адаптер LMX: document.lm2:123533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123533)
+  Источник: [xpath.c:4687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4687) · [xpath.h:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-499) · [LMX adapter: document.lm2:123533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2acaa376cfcc080d).
 
@@ -1680,7 +1680,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4598)
 
-  Источник: [xpath.c:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4590) · [xpath.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-501) · [Адаптер LMX: document.lm2:123533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123533)
+  Источник: [xpath.c:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4590) · [xpath.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-501) · [LMX adapter: document.lm2:123533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_df3bff6e94cb740c).
 
@@ -1702,7 +1702,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4469)
 
-  Источник: [xpath.c:4461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4461) · [xpath.h:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-503) · [Адаптер LMX: document.lm2:123533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123533)
+  Источник: [xpath.c:4461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4461) · [xpath.h:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-503) · [LMX adapter: document.lm2:123533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52745d11ac5d3f19).
 
@@ -1722,7 +1722,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4231)
 
-  Источник: [xpath.c:4225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4225) · [xpath.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-449) · [Адаптер LMX: document.lm2:123518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123518)
+  Источник: [xpath.c:4225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4225) · [xpath.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-449) · [LMX adapter: document.lm2:123518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123518)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_08781d7b1eb50e03).
 
@@ -1744,7 +1744,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4075)
 
-  Источник: [xpath.c:4068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4068) · [xpathInternals.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-474) · [Адаптер LMX: document.lm2:122170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122170)
+  Источник: [xpath.c:4068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4068) · [xpathInternals.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-474) · [LMX adapter: document.lm2:122170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122170)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ddaa744c9a8c0bbc).
 
@@ -1766,7 +1766,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4142)
 
-  Источник: [xpath.c:4135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4135) · [xpathInternals.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-466) · [Адаптер LMX: document.lm2:122088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122088)
+  Источник: [xpath.c:4135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4135) · [xpathInternals.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-466) · [LMX adapter: document.lm2:122088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122088)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_970e87f2db9a8ee6).
 
@@ -1795,7 +1795,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4720)
 
-  Источник: [xpath.c:4713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4713) · [xpath.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-505) · [Адаптер LMX: document.lm2:123216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123216)
+  Источник: [xpath.c:4713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4713) · [xpath.h:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-505) · [LMX adapter: document.lm2:123216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123216)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62e510159010a5a5).
 
@@ -1817,7 +1817,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4056)
 
-  Источник: [xpath.c:4049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4049) · [xpathInternals.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-472) · [Адаптер LMX: document.lm2:122136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122136)
+  Источник: [xpath.c:4049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4049) · [xpathInternals.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-472) · [LMX adapter: document.lm2:122136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c8ca06727aabc0a7).
 
@@ -1839,7 +1839,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4094)
 
-  Источник: [xpath.c:4087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4087) · [xpathInternals.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-464) · [Адаптер LMX: document.lm2:123181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123181)
+  Источник: [xpath.c:4087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4087) · [xpathInternals.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-464) · [LMX adapter: document.lm2:123181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123181)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_69c5a9b02645e019).
 
@@ -1861,7 +1861,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3217)
 
-  Источник: [xpath.c:3209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3209) · [xpathInternals.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-478) · [Адаптер LMX: document.lm2:123273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123273)
+  Источник: [xpath.c:3209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3209) · [xpathInternals.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-478) · [LMX adapter: document.lm2:123273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123273)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_916be68c045dea84).
 
@@ -1883,7 +1883,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4183)
 
-  Источник: [xpath.c:4176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4176) · [xpath.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-460) · [Адаптер LMX: document.lm2:123533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123533)
+  Источник: [xpath.c:4176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4176) · [xpath.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-460) · [LMX adapter: document.lm2:123533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7f2f6f65f4a9fc94).
 
@@ -1905,7 +1905,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4153)
 
-  Источник: [xpath.c:4146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4146) · [xpathInternals.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-470) · [Адаптер LMX: document.lm2:123114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123114)
+  Источник: [xpath.c:4146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4146) · [xpathInternals.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-470) · [LMX adapter: document.lm2:123114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6d630772d77ab21b).
 
@@ -1927,7 +1927,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4164)
 
-  Источник: [xpath.c:4157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4157) · [xpathInternals.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-526) · [Адаптер LMX: document.lm2:123102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123102)
+  Источник: [xpath.c:4157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4157) · [xpathInternals.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-526) · [LMX adapter: document.lm2:123102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_438112e64db2329e).
 
@@ -1956,7 +1956,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4121)
 
-  Источник: [xpath.c:4112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4112) · [xpathInternals.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-468) · [Адаптер LMX: document.lm2:123193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123193)
+  Источник: [xpath.c:4112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4112) · [xpathInternals.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-468) · [LMX adapter: document.lm2:123193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3acd304bbad02261).
 
@@ -1983,7 +1983,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7388)
 
-  Источник: [xpath.c:7379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7379) · [xpathInternals.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-580) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7379) · [xpathInternals.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-580) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_49ff79a23fcc23f2).
 
@@ -2003,7 +2003,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7434)
 
-  Источник: [xpath.c:7424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7424) · [xpathInternals.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-581) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7424) · [xpathInternals.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-581) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f64303b40b0e401).
 
@@ -2023,7 +2023,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7697)
 
-  Источник: [xpath.c:7683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7683) · [xpathInternals.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-586) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7683) · [xpathInternals.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-586) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2cc126567ad30170).
 
@@ -2057,7 +2057,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:2099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2099)
 
-  Источник: [xpath.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2091) · [xpathInternals.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:123657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123657)
+  Источник: [xpath.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2091) · [xpathInternals.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-114) · [LMX adapter: document.lm2:123657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_81f9709d689c93e5).
 
@@ -2077,7 +2077,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7467)
 
-  Источник: [xpath.c:7457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7457) · [xpathInternals.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-582) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7457) · [xpathInternals.h:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-582) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3eacab7ca5a47cf6).
 
@@ -2108,7 +2108,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7312)
 
-  Источник: [xpath.c:7276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7276) · [xpathInternals.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-578) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7276) · [xpathInternals.h:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-578) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d168a95d067ec269).
 
@@ -2128,7 +2128,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7350)
 
-  Источник: [xpath.c:7338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7338) · [xpathInternals.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-579) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7338) · [xpathInternals.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-579) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_77616555082f0edb).
 
@@ -2148,7 +2148,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7652)
 
-  Источник: [xpath.c:7638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7638) · [xpathInternals.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-585) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7638) · [xpathInternals.h:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-585) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_244a98e0817d89e9).
 
@@ -2168,7 +2168,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7607)
 
-  Источник: [xpath.c:7594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7594) · [xpathInternals.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-584) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7594) · [xpathInternals.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-584) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0a58b934577d8299).
 
@@ -2199,7 +2199,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7520)
 
-  Источник: [xpath.c:7492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7492) · [xpathInternals.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-583) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7492) · [xpathInternals.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-583) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_05d0c3bfdc5a6f6c).
 
@@ -2228,7 +2228,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7762)
 
-  Источник: [xpath.c:7740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7740) · [xpathInternals.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-587) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7740) · [xpathInternals.h:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-587) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_cedc6b4dcf9c18ca).
 
@@ -2256,7 +2256,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7863)
 
-  Источник: [xpath.c:7850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7850) · [xpathInternals.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-597) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7850) · [xpathInternals.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-597) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8f7f00ae00512800).
 
@@ -2276,7 +2276,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:8079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8079)
 
-  Источник: [xpath.c:8069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8069) · [xpathInternals.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-595) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:8069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8069) · [xpathInternals.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-595) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_daa165285cffb5b4).
 
@@ -2296,7 +2296,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:6950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6950)
 
-  Источник: [xpath.c:6942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6942) · [xpathInternals.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-574) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:6942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6942) · [xpathInternals.h:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-574) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_834d9d0809ec9251).
 
@@ -2316,7 +2316,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1226)
 
-  Источник: [xpath.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1218) · [xpathInternals.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-340) · [Адаптер LMX: document.lm2:122196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122196)
+  Источник: [xpath.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1218) · [xpathInternals.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-340) · [LMX adapter: document.lm2:122196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a0750809b71b23cd).
 
@@ -2336,7 +2336,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7916)
 
-  Источник: [xpath.c:7908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7908) · [xpathInternals.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-590) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7908) · [xpathInternals.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-590) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4ba0554ab5bdf235).
 
@@ -2356,7 +2356,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:8061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8061)
 
-  Источник: [xpath.c:8051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8051) · [xpathInternals.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-594) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:8051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8051) · [xpathInternals.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-594) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3165c93a8a12102).
 
@@ -2378,7 +2378,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3743)
 
-  Источник: [xpath.c:3734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3734) · [xpathInternals.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-430) · [Адаптер LMX: document.lm2:122450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122450)
+  Источник: [xpath.c:3734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3734) · [xpathInternals.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-430) · [LMX adapter: document.lm2:122450](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122450)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fd9ec30bb864cc57).
 
@@ -2400,7 +2400,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3757)
 
-  Источник: [xpath.c:3747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3747) · [xpathInternals.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-433) · [Адаптер LMX: document.lm2:122505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122505)
+  Источник: [xpath.c:3747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3747) · [xpathInternals.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-433) · [LMX adapter: document.lm2:122505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122505)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0d0de7de8028571b).
 
@@ -2429,7 +2429,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7047)
 
-  Источник: [xpath.c:7029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7029) · [xpathInternals.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-575) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7029) · [xpathInternals.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-575) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4fb4df294a906b5f).
 
@@ -2458,7 +2458,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7942)
 
-  Источник: [xpath.c:7921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7921) · [xpathInternals.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-591) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7921) · [xpathInternals.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-591) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fa608e8d0606b372).
 
@@ -2485,7 +2485,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:6911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6911)
 
-  Источник: [xpath.c:6902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6902) · [xpathInternals.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-569) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:6902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6902) · [xpathInternals.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-569) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_76aeed998620556b).
 
@@ -2505,7 +2505,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7108)
 
-  Источник: [xpath.c:7095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7095) · [xpathInternals.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-576) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7095) · [xpathInternals.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-576) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b2b0d15d8f6776da).
 
@@ -2525,7 +2525,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7164)
 
-  Источник: [xpath.c:7150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7150) · [xpathInternals.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-577) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7150) · [xpathInternals.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-577) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1661075d068378ba).
 
@@ -2545,7 +2545,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7888)
 
-  Источник: [xpath.c:7878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7878) · [xpathInternals.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-588) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7878) · [xpathInternals.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-588) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d29b9e7ef9c3202).
 
@@ -2565,7 +2565,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7987)
 
-  Источник: [xpath.c:7979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7979) · [xpathInternals.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-592) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7979) · [xpathInternals.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-592) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fbcb0dbcee036416).
 
@@ -2597,7 +2597,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2049)
 
-  Источник: [xpath.c:2041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2041) · [xpathInternals.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:123621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123621)
+  Источник: [xpath.c:2041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2041) · [xpathInternals.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-101) · [LMX adapter: document.lm2:123621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1e3725aded023d02).
 
@@ -2619,7 +2619,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2151)
 
-  Источник: [xpath.c:2143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2143) · [xpathInternals.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-118) · [Адаптер LMX: document.lm2:123646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123646)
+  Источник: [xpath.c:2143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2143) · [xpathInternals.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-118) · [LMX adapter: document.lm2:123646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123646)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_26b350dd73930988).
 
@@ -2654,7 +2654,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2074)
 
-  Источник: [xpath.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2066) · [xpathInternals.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-112) · [Адаптер LMX: document.lm2:123610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123610)
+  Источник: [xpath.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2066) · [xpathInternals.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-112) · [LMX adapter: document.lm2:123610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123610)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_52e00a71d1694920).
 
@@ -2674,7 +2674,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:6932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6932)
 
-  Источник: [xpath.c:6921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6921) · [xpathInternals.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-573) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:6921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6921) · [xpathInternals.h:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-573) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5a6efa668ae9d674).
 
@@ -2692,7 +2692,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:12149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12149)
 
-  Источник: [xpathInternals.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-511) · [Адаптер LMX: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
+  Источник: [xpathInternals.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-511) · [LMX adapter: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c14c33b83b1bf2c8).
 
@@ -2714,7 +2714,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3674)
 
-  Источник: [xpath.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3665) · [xpathInternals.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-412) · [Адаптер LMX: document.lm2:122584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122584)
+  Источник: [xpath.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3665) · [xpathInternals.h:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-412) · [LMX adapter: document.lm2:122584](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122584)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_288cdb32cc5dcebd).
 
@@ -2741,7 +2741,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3725)
 
-  Источник: [xpath.c:3717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3717) · [xpathInternals.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:122632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122632)
+  Источник: [xpath.c:3717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3717) · [xpathInternals.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-316) · [LMX adapter: document.lm2:122632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122632)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_603fcd6b59623764).
 
@@ -2763,7 +2763,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3689)
 
-  Источник: [xpath.c:3679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3679) · [xpathInternals.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-416) · [Адаптер LMX: document.lm2:122551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122551)
+  Источник: [xpath.c:3679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3679) · [xpathInternals.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-416) · [LMX adapter: document.lm2:122551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122551)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_7bedef9adde3b3ba).
 
@@ -2783,7 +2783,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3807)
 
-  Источник: [xpath.c:3801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3801) · [xpathInternals.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-437) · [Адаптер LMX: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
+  Источник: [xpath.c:3801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3801) · [xpathInternals.h:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-437) · [LMX adapter: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bd1ac4478c72dc6c).
 
@@ -2803,7 +2803,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:8103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8103)
 
-  Источник: [xpath.c:8092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8092) · [xpathInternals.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-596) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:8092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8092) · [xpathInternals.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-596) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_07551d2f160be7ae).
 
@@ -2823,7 +2823,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:8029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8029)
 
-  Источник: [xpath.c:8019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8019) · [xpathInternals.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-593) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:8019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8019) · [xpathInternals.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-593) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e397fa5142837424).
 
@@ -2843,7 +2843,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:7903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7903)
 
-  Источник: [xpath.c:7895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7895) · [xpathInternals.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-589) · [Адаптер LMX: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
+  Источник: [xpath.c:7895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7895) · [xpathInternals.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-589) · [LMX adapter: document.lm2:122687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2a0cdf6e15c96faf).
 
@@ -2865,7 +2865,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1978)
 
-  Источник: [xpath.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1971) · [xpathInternals.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-458) · [Адаптер LMX: document.lm2:123693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123693)
+  Источник: [xpath.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1971) · [xpathInternals.h:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-458) · [LMX adapter: document.lm2:123693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123693)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_131c8804fa60f879).
 
@@ -2895,7 +2895,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:5991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5991)
 
-  Источник: [xpath.c:5983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5983) · [xpathInternals.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-532) · [Адаптер LMX: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
+  Источник: [xpath.c:5983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5983) · [xpathInternals.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-532) · [LMX adapter: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ded10846348ea894).
 
@@ -2924,7 +2924,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:5864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5864)
 
-  Источник: [xpath.c:5841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5841) · [xpathInternals.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-530) · [Адаптер LMX: document.lm2:122917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122917)
+  Источник: [xpath.c:5841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5841) · [xpathInternals.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-530) · [LMX adapter: document.lm2:122917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122917)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e887f11e6c38c685).
 
@@ -2958,7 +2958,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1577)
 
-  Источник: [xpath.c:1558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1558) · [xpath.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-517) · [Адаптер LMX: document.lm2:122420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122420)
+  Источник: [xpath.c:1558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1558) · [xpath.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-517) · [LMX adapter: document.lm2:122420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c73836ce5842dab2).
 
@@ -2978,7 +2978,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1474)
 
-  Источник: [xpath.c:1466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1466) · [xpathInternals.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-344) · [Адаптер LMX: document.lm2:122182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122182)
+  Источник: [xpath.c:1466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1466) · [xpathInternals.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-344) · [LMX adapter: document.lm2:122182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122182)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_62dd17ecd545ce16).
 
@@ -3000,7 +3000,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3303)
 
-  Источник: [xpath.c:3293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3293) · [xpathInternals.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-355) · [Адаптер LMX: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
+  Источник: [xpath.c:3293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3293) · [xpathInternals.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-355) · [LMX adapter: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_550cbb81c199965c).
 
@@ -3022,7 +3022,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3425)
 
-  Источник: [xpath.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3414) · [xpathInternals.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-364) · [Адаптер LMX: document.lm2:123292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123292)
+  Источник: [xpath.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3414) · [xpathInternals.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-364) · [LMX adapter: document.lm2:123292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_26530c2bc76e724a).
 
@@ -3044,7 +3044,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3376)
 
-  Источник: [xpath.c:3367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3367) · [xpathInternals.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-362) · [Адаптер LMX: document.lm2:123292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123292)
+  Источник: [xpath.c:3367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3367) · [xpathInternals.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-362) · [LMX adapter: document.lm2:123292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123292)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8192329edc072cfb).
 
@@ -3062,7 +3062,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:6058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6058)
 
-  Источник: [xpathInternals.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-535) · [Адаптер LMX: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704) · [xpath.c:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6054)
+  Источник: [xpathInternals.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-535) · [LMX adapter: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704) · [xpath.c:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_43583401e61216e3).
 
@@ -3084,7 +3084,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:5702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5702)
 
-  Источник: [xpath.c:5695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5695) · [xpathInternals.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-528) · [Адаптер LMX: document.lm2:123621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123621)
+  Источник: [xpath.c:5695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5695) · [xpathInternals.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-528) · [LMX adapter: document.lm2:123621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_de6fbfff926eb799).
 
@@ -3104,7 +3104,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-777)
 
-  Источник: [xpath.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-770) · [xpathInternals.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-335) · [Адаптер LMX: document.lm2:122676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122676)
+  Источник: [xpath.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-770) · [xpathInternals.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-335) · [LMX adapter: document.lm2:122676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122676)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_67d6d0623580e8e8).
 
@@ -3124,7 +3124,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-970)
 
-  Источник: [xpath.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-964) · [xpath.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-557) · [Адаптер LMX: document.lm2:123474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123474)
+  Источник: [xpath.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-964) · [xpath.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-557) · [LMX adapter: document.lm2:123474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123474)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ca042a9f564b60e).
 
@@ -3144,7 +3144,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4762)
 
-  Источник: [xpath.c:4756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4756) · [xpath.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-511) · [Адаптер LMX: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
+  Источник: [xpath.c:4756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4756) · [xpath.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-511) · [LMX adapter: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d93add72941a46ab).
 
@@ -3169,7 +3169,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-180)
 
-  Источник: [xpath.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-176) · [xpath.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-561) · [Адаптер LMX: document.lm2:123092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123092)
+  Источник: [xpath.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-176) · [xpath.h:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-561) · [LMX adapter: document.lm2:123092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123092)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e43873c1d780808).
 
@@ -3191,7 +3191,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3341)
 
-  Источник: [xpath.c:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3331) · [xpathInternals.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-358) · [Адаптер LMX: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
+  Источник: [xpath.c:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3331) · [xpathInternals.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-358) · [LMX adapter: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e2fb9f199c992a2c).
 
@@ -3226,7 +3226,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-265)
 
-  Источник: [xpath.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-258) · [xpath.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-565) · [Адаптер LMX: document.lm2:122100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122100)
+  Источник: [xpath.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-258) · [xpath.h:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-565) · [LMX adapter: document.lm2:122100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_650358de62fd89d5).
 
@@ -3248,7 +3248,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-250)
 
-  Источник: [xpath.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-243) · [xpath.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-563) · [Адаптер LMX: document.lm2:122100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122100)
+  Источник: [xpath.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-243) · [xpath.h:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-563) · [LMX adapter: document.lm2:122100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1e13cd6aad20c374).
 
@@ -3270,7 +3270,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3548)
 
-  Источник: [xpath.c:3535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3535) · [xpathInternals.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-380) · [Адаптер LMX: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
+  Источник: [xpath.c:3535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3535) · [xpathInternals.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-380) · [LMX adapter: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_29a54e3673adfec0).
 
@@ -3292,7 +3292,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3528)
 
-  Источник: [xpath.c:3517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3517) · [xpathInternals.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-374) · [Адаптер LMX: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
+  Источник: [xpath.c:3517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3517) · [xpathInternals.h:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-374) · [LMX adapter: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_815755c60c10519c).
 
@@ -3312,7 +3312,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:6080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6080)
 
-  Источник: [xpath.c:6072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6072) · [xpathInternals.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-536) · [Адаптер LMX: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
+  Источник: [xpath.c:6072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6072) · [xpathInternals.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-536) · [LMX adapter: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_68d8053e4fd5bed2).
 
@@ -3332,7 +3332,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:6035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6035)
 
-  Источник: [xpath.c:6027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6027) · [xpathInternals.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-534) · [Адаптер LMX: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
+  Источник: [xpath.c:6027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6027) · [xpathInternals.h:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-534) · [LMX adapter: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6defbb6bce188531).
 
@@ -3354,7 +3354,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:5775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5775)
 
-  Источник: [xpath.c:5768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5768) · [xpathInternals.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-529) · [Адаптер LMX: document.lm2:123621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123621)
+  Источник: [xpath.c:5768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5768) · [xpathInternals.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-529) · [LMX adapter: document.lm2:123621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8dc1073419b8f99c).
 
@@ -3376,7 +3376,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4005)
 
-  Источник: [xpath.c:3996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3996) · [xpathInternals.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-406) · [Адаптер LMX: document.lm2:122463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122463)
+  Источник: [xpath.c:3996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3996) · [xpathInternals.h:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-406) · [LMX adapter: document.lm2:122463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122463)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f102ce203be0b41a).
 
@@ -3406,7 +3406,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2364)
 
-  Источник: [xpath.c:2352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2352) · [xpath.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-521) · [Адаптер LMX: document.lm2:123205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123205)
+  Источник: [xpath.c:2352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2352) · [xpath.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-521) · [LMX adapter: document.lm2:123205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123205)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_64a73dd20392b66f).
 
@@ -3435,7 +3435,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3960)
 
-  Источник: [xpath.c:3950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3950) · [xpathInternals.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:122519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122519)
+  Источник: [xpath.c:3950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3950) · [xpathInternals.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-397) · [LMX adapter: document.lm2:122519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d7fc1fa7caf3eddc).
 
@@ -3457,7 +3457,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3831)
 
-  Источник: [xpath.c:3821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3821) · [xpathInternals.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-421) · [Адаптер LMX: document.lm2:122568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122568)
+  Источник: [xpath.c:3821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3821) · [xpathInternals.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-421) · [LMX adapter: document.lm2:122568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122568)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0e48b195741ab30d).
 
@@ -3484,7 +3484,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3874)
 
-  Источник: [xpath.c:3866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3866) · [xpathInternals.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:122646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122646)
+  Источник: [xpath.c:3866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3866) · [xpathInternals.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-307) · [LMX adapter: document.lm2:122646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122646)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d209e18a4ff2d866).
 
@@ -3506,7 +3506,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3847)
 
-  Источник: [xpath.c:3836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3836) · [xpathInternals.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-425) · [Адаптер LMX: document.lm2:122534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122534)
+  Источник: [xpath.c:3836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3836) · [xpathInternals.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-425) · [LMX adapter: document.lm2:122534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efa0efbdce6428ac).
 
@@ -3526,7 +3526,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4033)
 
-  Источник: [xpath.c:4027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4027) · [xpathInternals.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-409) · [Адаптер LMX: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
+  Источник: [xpath.c:4027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4027) · [xpathInternals.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-409) · [LMX adapter: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0ddd0d2ca819af21).
 
@@ -3546,7 +3546,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3942)
 
-  Источник: [xpath.c:3936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3936) · [xpathInternals.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-446) · [Адаптер LMX: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
+  Источник: [xpath.c:3936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3936) · [xpathInternals.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-446) · [LMX adapter: document.lm2:123484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4d74acf28d9180dd).
 
@@ -3573,7 +3573,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:4784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4784)
 
-  Источник: [xpath.c:4774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4774) · [xpath.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-513) · [Адаптер LMX: document.lm2:122617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122617)
+  Источник: [xpath.c:4774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4774) · [xpath.h:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fxpath.h&lang=ru#line-513) · [LMX adapter: document.lm2:122617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_96c765bb57883456).
 
@@ -3593,7 +3593,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:6013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6013)
 
-  Источник: [xpath.c:6005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6005) · [xpathInternals.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-533) · [Адаптер LMX: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
+  Источник: [xpath.c:6005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6005) · [xpathInternals.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-533) · [LMX adapter: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_838bd8628e29306d).
 
@@ -3615,7 +3615,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3648)
 
-  Источник: [xpath.c:3635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3635) · [xpathInternals.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-393) · [Адаптер LMX: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
+  Источник: [xpath.c:3635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3635) · [xpathInternals.h:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-393) · [LMX adapter: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_6f8da4bbd83f6f52).
 
@@ -3637,7 +3637,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3628)
 
-  Источник: [xpath.c:3617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3617) · [xpathInternals.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-387) · [Адаптер LMX: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
+  Источник: [xpath.c:3617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3617) · [xpathInternals.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-387) · [LMX adapter: document.lm2:123311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_68884cd86137e08f).
 
@@ -3657,7 +3657,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:5976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5976)
 
-  Источник: [xpath.c:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5968) · [xpathInternals.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-531) · [Адаптер LMX: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
+  Источник: [xpath.c:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5968) · [xpathInternals.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-531) · [LMX adapter: document.lm2:123704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123704)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2f589ce2097a734f).
 
@@ -3686,7 +3686,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2006)
 
-  Источник: [xpath.c:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1995) · [xpathInternals.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-460) · [Адаптер LMX: document.lm2:123078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123078)
+  Источник: [xpath.c:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1995) · [xpathInternals.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-460) · [LMX adapter: document.lm2:123078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-123078)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0142487b05107d3c).
 
@@ -3708,7 +3708,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3891)
 
-  Источник: [xpath.c:3882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3882) · [xpathInternals.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-439) · [Адаптер LMX: document.lm2:122437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122437)
+  Источник: [xpath.c:3882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3882) · [xpathInternals.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-439) · [LMX adapter: document.lm2:122437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122437)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d861b445713c5c93).
 
@@ -3730,7 +3730,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:3915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3915)
 
-  Источник: [xpath.c:3905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3905) · [xpathInternals.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-442) · [Адаптер LMX: document.lm2:122491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122491)
+  Источник: [xpath.c:3905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3905) · [xpathInternals.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-442) · [LMX adapter: document.lm2:122491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_001a0653d1d3ad11).
 
@@ -3750,7 +3750,7 @@ XPath работает с boolean, числами, строками и набо�
 
   **Реализация C:** [xpath.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-790)
 
-  Источник: [xpathInternals.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-325) · [Адаптер LMX: document.lm2:122660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122660) · [xpathInternals.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-329) · [Адаптер LMX: document.lm2:122660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122660)
+  Источник: [xpathInternals.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-325) · [LMX adapter: document.lm2:122660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122660) · [xpathInternals.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FxpathInternals.h&lang=ru#line-329) · [LMX adapter: document.lm2:122660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-122660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_daa59cc0f13ed8c5).
 

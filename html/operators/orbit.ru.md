@@ -4,15 +4,15 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `orbit`.
 
 Пара строк TLE задаёт элементы орбиты и эпоху. После разбора и инициализации SGP4 вычисляет положение и скорость для нужного времени; функции календаря и звёздного времени подготавливают временные аргументы.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/orbit.lm2#L4) | Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1. |
+| SGP4 | [Справка](../../docs/core_catalog/bindings/orbits_sgp4.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/orbit.lm2#L4) | Расчёт движения спутников и вспомогательные операции, включая гринвичское звёздное время по юлианской дате UT1. |
 
 ## Содержание
 
@@ -73,7 +73,7 @@
 
   **Реализация C:** [SGP4.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-130)
 
-  Источник: [SGP4.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-63) · [SGP4.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-251) · [Адаптер LMX: orbit.lm2:52](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-52)
+  Источник: [SGP4.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-63) · [SGP4.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-251) · [LMX adapter: orbit.lm2:52](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-52)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_e5b083b5177ef7f8).
 
@@ -161,7 +161,7 @@
 
   **Реализация C:** [SGP4.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-331)
 
-  Источник: [SGP4.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-263) · [SGP4.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-260) · [Адаптер LMX: orbit.lm2:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-100)
+  Источник: [SGP4.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-263) · [SGP4.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-260) · [LMX adapter: orbit.lm2:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_9b9904d9db6a9cfc).
 
@@ -209,7 +209,7 @@
 
   **Реализация C:** [SGP4.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-594)
 
-  Источник: [SGP4.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-513) · [SGP4.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-263) · [Адаптер LMX: orbit.lm2:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-120)
+  Источник: [SGP4.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-513) · [SGP4.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-263) · [LMX adapter: orbit.lm2:120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-120)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_fb4d76cc4ddbd5fc).
 
@@ -259,7 +259,7 @@
 
   **Реализация C:** [SGP4.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-874)
 
-  Источник: [SGP4.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-801) · [SGP4.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-265) · [Адаптер LMX: orbit.lm2:146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-146)
+  Источник: [SGP4.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-801) · [SGP4.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-265) · [LMX adapter: orbit.lm2:146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-146)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_3ed810363f5a1837).
 
@@ -305,7 +305,7 @@
 
   **Реализация C:** [SGP4.c:1859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1859)
 
-  Источник: [SGP4.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1829) · [SGP4.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-273) · [Адаптер LMX: orbit.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-178)
+  Источник: [SGP4.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1829) · [SGP4.h:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-273) · [LMX adapter: orbit.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-178)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_335838512bf0a658).
 
@@ -359,7 +359,7 @@
 
   **Реализация C:** [SGP4.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1928)
 
-  Источник: [SGP4.c:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1902) · [SGP4.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-275) · [Адаптер LMX: orbit.lm2:28](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-28)
+  Источник: [SGP4.c:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1902) · [SGP4.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-275) · [LMX adapter: orbit.lm2:28](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-28)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_321d925afa0ec545).
 
@@ -410,7 +410,7 @@
 
   **Реализация C:** [SGP4.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1066)
 
-  Источник: [SGP4.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1013) · [SGP4.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-267) · [Адаптер LMX: orbit.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-134)
+  Источник: [SGP4.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1013) · [SGP4.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-267) · [LMX adapter: orbit.lm2:134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_c8c3fa1d86f6a2b3).
 
@@ -464,7 +464,7 @@
 
   **Реализация C:** [SGP4.c:1977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1977)
 
-  Источник: [SGP4.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1944) · [SGP4.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-277) · [Адаптер LMX: orbit.lm2:159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-159)
+  Источник: [SGP4.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1944) · [SGP4.h:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-277) · [LMX adapter: orbit.lm2:159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_66143cc0ee8ca1e7).
 
@@ -519,7 +519,7 @@
 
   **Реализация C:** [SGP4.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1543)
 
-  Источник: [SGP4.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1456) · [SGP4.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-271) · [Адаптер LMX: orbit.lm2:191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-191)
+  Источник: [SGP4.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1456) · [SGP4.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-271) · [LMX adapter: orbit.lm2:191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_8d2e944f9c998fbb).
 
@@ -634,7 +634,7 @@
 
   **Реализация C:** [SGP4.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1211)
 
-  Источник: [SGP4.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1129) · [SGP4.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-269) · [Адаптер LMX: orbit.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-39)
+  Источник: [SGP4.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1129) · [SGP4.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.h&lang=ru#line-269) · [LMX adapter: orbit.lm2:39](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-39)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_e57a6d2055f8f964).
 
@@ -683,7 +683,7 @@ SiderealAngle:
 
   **Реализация C:** [TLE.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-173)
 
-  Источник: [TLE.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-34) · [Адаптер LMX: orbit.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-220)
+  Источник: [TLE.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-34) · [LMX adapter: orbit.lm2:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_140d403250088d3c).
 
@@ -740,7 +740,7 @@ SiderealAngle:
 
   **Реализация C:** [TLE.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-166)
 
-  Источник: [TLE.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-32) · [Адаптер LMX: orbit.lm2:234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-234)
+  Источник: [TLE.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-32) · [LMX adapter: orbit.lm2:234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-234)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_11f80119cd8d76ac).
 
@@ -770,7 +770,7 @@ SiderealAngle:
 
   **Реализация C:** [TLE.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-90)
 
-  Источник: [TLE.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-30) · [Адаптер LMX: orbit.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-207)
+  Источник: [TLE.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-30) · [LMX adapter: orbit.lm2:207](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-207)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_0a7762e8915ff483).
 
@@ -788,7 +788,7 @@ SiderealAngle:
 
   **Реализация C:** [TLE.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.c&lang=ru#line-16)
 
-  Источник: [TLE.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-28) · [Адаптер LMX: orbit.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-248)
+  Источник: [TLE.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FTLE.h&lang=ru#line-28) · [LMX adapter: orbit.lm2:248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Forbit.lm2&lang=ru#line-248)
 
   [Полная справка](../../docs/core_catalog/bindings/help/orbits_sgp4.ru.md#method-capi_d70ec05929b7d3cb).
 

@@ -1,31 +1,17 @@
+<details>
+<summary>Связанные материалы (5)</summary>
+
+- [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free)
+- [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math)
+- [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations)
+- [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
+- [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5)
+
+</details>
+
 <a id="reading-navigation-top"></a>
 
 **К разделам занимательного чтения:** [Числа и вычислительные методы / Численные алгоритмы](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-algorithms) · [Как numerical integration вычисляет накопленную величину по точкам](../read.html?doc=html/reading/integration.ru.md&lang=ru#reading-connection-differential-equations) · [Как optimization подбирает параметры и уменьшает ошибку](../read.html?doc=html/reading/optimization.ru.md&lang=ru#reading-connection-differential-equations) · [Как time scales, coordinates и orbit models описывают небо](../read.html?doc=html/reading/astronomy.ru.md&lang=ru#reading-connection-differential-equations) · [Как feedback и PID controller приближают систему к цели](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-connection-differential-equations)
-
-<details>
-<summary>К разделам полной справки (14)</summary>
-
-**science\_extra:liblsoda — справка по методам**
-
-- [lsoda](../read.html?doc=docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md&lang=ru#method-capi_beaed5e4b0c57a46)
-- [lsoda\_create\_ctx](../read.html?doc=docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md&lang=ru#method-capi_186995b9895bbc05)
-- [lsoda\_create\_opt](../read.html?doc=docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md&lang=ru#method-capi_989a0dc62724e5e0)
-- [lsoda\_free](../read.html?doc=docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md&lang=ru#method-capi_fce998da4c5b1e9d)
-- [lsoda\_free\_opt](../read.html?doc=docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md&lang=ru#method-capi_8a5ab182ea4a8ad6)
-- [lsoda\_prepare](../read.html?doc=docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md&lang=ru#method-capi_a540549d3eed5b8a)
-- [lsoda\_reset](../read.html?doc=docs/core_catalog/bindings/help/science_extra_liblsoda.ru.md&lang=ru#method-capi_d9932705793db47b)
-
-**Дифференциальные уравнения**
-
-- [lsoda\_create\_ctx](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#reading-method-capi_186995b9895bbc05)
-- [lsoda\_create\_opt](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#reading-method-capi_989a0dc62724e5e0)
-- [lsoda\_prepare](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#reading-method-capi_a540549d3eed5b8a)
-- [lsoda](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#reading-method-capi_beaed5e4b0c57a46)
-- [lsoda\_free](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#reading-method-capi_fce998da4c5b1e9d)
-- [lsoda\_free\_opt](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#reading-method-capi_8a5ab182ea4a8ad6)
-- [lsoda\_reset](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#reading-method-capi_d9932705793db47b)
-
-</details>
 
 <a id="reading-content"></a>
 
@@ -49,12 +35,12 @@ Ordinary differential equation, или ODE, задаёт связь состоя
 
 > Как и у любого другого differential equation, неизвестными здесь являются одна или несколько functions, и уравнение включает их derivatives. Термин ordinary используется в отличие от partial differential equations (PDE), которые могут зависеть от нескольких independent variables, а также, реже, в отличие от stochastic differential equations (SDE), где моделируемый процесс случаен.
 
-[Источник: Ordinary differential equation](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
+перевод [Как и у любого другого differential equation, неизвестными…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
 
 
 ## Длина шага влияет на результат
 
-Крупный шаг экономит вычисления, но может пропустить быстрое изменение. Маленький шаг требует больше работы. Adaptive solver оценивает локальную ошибку и подбирает шаг под заданные tolerances. Это не делает исходную модель точной автоматически: ошибки измерений, приближённые силы и неверные начальные условия остаются даже при очень аккуратном численном решении.
+Крупный шаг экономит вычисления, но может пропустить быстрое изменение. Маленький шаг требует больше работы. Adaptive solver оценивает локальную ошибку и подбирает шаг под заданные tolerances — пределы оценённой погрешности. Это не делает исходную модель точной автоматически: ошибки измерений, приближённые силы и неверные начальные условия остаются даже при очень аккуратном численном решении.
 
 <a id="reading-connection-integration"></a>
 
@@ -68,12 +54,12 @@ Ordinary differential equation, или ODE, задаёт связь состоя
 
 > Ordinary differential equations возникают во многих областях математики, социальных и естественных наук. Математическое описание изменений использует differentials и derivatives. Различные differentials, derivatives и functions связываются уравнениями; получившееся differential equation описывает динамически меняющиеся явления, развитие и вариации.
 
-[Источник: Ordinary differential equation](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
+перевод [Ordinary differential equations возникают во многих областях математики…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
 
 
 ## Некоторые системы требуют особого подхода
 
-Stiffness возникает, когда устойчивость заставляет некоторые методы брать шаги намного меньше, чем хотелось бы по наблюдаемому изменению. Неявные методы могут помочь, ценой дополнительных вычислений. Отдельно обрабатывают события: контакт с границей, смену режима или остановку. Для проверки полезны сохранение известных величин и сравнение решений при более строгих tolerances.
+Stiffness возникает, когда устойчивость заставляет некоторые методы брать шаги намного меньше, чем хотелось бы по наблюдаемому изменению. Implicit method задаёт следующий шаг уравнением, в котором новое, ещё неизвестное состояние само участвует в вычислении скорости изменения. Это может помочь с устойчивостью, но на каждом шаге приходится дополнительно решать уравнение или систему уравнений. Отдельно обрабатывают события: контакт с границей, смену режима или остановку. Для проверки полезны сохранение известных величин и сравнение решений при более строгих tolerances.
 
 <a id="reading-connection-optimization"></a>
 
@@ -82,33 +68,6 @@ Stiffness возникает, когда устойчивость заставл
 <a id="reading-connection-feedback-control"></a>
 
 [Feedback control](../read.html?doc=html/reading/feedback-control.ru.md&lang=ru#reading-content) использует динамическую модель для выбора воздействий на наблюдаемый процесс.
-
-<a id="reading-sources"></a>
-
-## Источники, переводы и права
-
-<a id="reading-source-1"></a>
-
-1. **Ordinary differential equation** — [выбранное место статьи](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text), [авторы и история изменений](https://en.wikipedia.org/wiki/Ordinary_differential_equation?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Выдержка переведена с английского для LMX; технические термины сохранены. Английский оригинал доступен по ссылке на выбранное место статьи.
-
-<a id="reading-source-2"></a>
-
-2. **Ordinary differential equation** — [выбранное место статьи](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context), [авторы и история изменений](https://en.wikipedia.org/wiki/Ordinary_differential_equation?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Выдержка переведена с английского для LMX; технические термины сохранены. Английский оригинал доступен по ссылке на выбранное место статьи.
-
-Новые пояснения, переводы и SVG-рисунки этой страницы подготовлены для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, перечисленные источники, лицензию и собственные изменения. Все рисунки здесь созданы заново; изображения из чужих статей не копировались.
-
-<details>
-<summary>Все связанные материалы из справки (5)</summary>
-
-Внешние руководства, DevDocs, исходники и репозитории сохраняют собственные лицензии. DevDocs объединяет документацию разных проектов: её условия следует смотреть у соответствующего upstream. Приведённые ниже ссылки не переносят чужую документацию или код под лицензию этой страницы.
-
-- [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free)
-- [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math)
-- [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations)
-- [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
-- [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5)
-
-</details>
 
 <a id="reading-navigation-bottom"></a>
 
@@ -138,3 +97,31 @@ Stiffness возникает, когда устойчивость заставл
 - [lsoda\_reset](../read.html?doc=html/operators/math-ode.ru.md&lang=ru#reading-method-capi_d9932705793db47b)
 
 </details>
+
+<a id="reading-sources"></a>
+
+Источники, переводы и права
+
+<a id="reading-source-1"></a>
+
+1. Ordinary differential equation — перевод [Как и у любого другого differential equation, неизвестными…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#mw-content-text).
+
+<a id="reading-source-2"></a>
+
+2. Ordinary differential equation — перевод [Ordinary differential equations возникают во многих областях математики…](https://en.wikipedia.org/w/index.php?title=Ordinary_differential_equation&oldid=1380071756#Context).
+
+<details>
+<summary>Связанные материалы (5)</summary>
+
+- [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free)
+- [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math)
+- [Википедия: Numerical methods for ordinary differential equations (англ.)](https://en.wikipedia.org/wiki/Numerical_methods_for_ordinary_differential_equations)
+- [Репозиторий: liblsoda](https://github.com/sdwfrost/liblsoda)
+- [Википедия: Обыкновенное дифференциальное уравнение](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B4%D0%B8%D1%84%D1%84%D0%B5%D1%80%D0%B5%D0%BD%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_%D1%83%D1%80%D0%B0%D0%B2%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5)
+
+</details>
+
+
+Wikipedia contributors: [Ordinary differential equation — авторы и история изменений](https://en.wikipedia.org/wiki/Ordinary_differential_equation?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

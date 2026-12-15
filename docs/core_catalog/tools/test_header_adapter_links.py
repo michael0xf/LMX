@@ -53,7 +53,7 @@ class HeaderAdapterLinksTests(unittest.TestCase):
                         header, adapter = displayed[position * 2:position * 2 + 2]
                         self.assert_viewer(header, source["path"], source["line"], language, compact)
                         self.assert_viewer(adapter, "docs/core_catalog/bindings/io.lm2", 73, language, compact)
-                        self.assertIn("Адаптер LMX" if language == "ru" else "LMX adapter", adapter[0])
+                        self.assertIn("LMX adapter", adapter[0])
         self.assertEqual(value, before)
 
     def test_upstream_byte_provenance_opens_the_retained_header_and_exact_adapter(self):
@@ -149,7 +149,7 @@ class HeaderAdapterLinksTests(unittest.TestCase):
                 self.assertEqual(len(displayed), 2)
                 self.assert_viewer(displayed[1], value["source_catalogue"]["path"], 104, language, compact)
                 self.assertIn("Описание LMX" if language == "ru" else "LMX description", displayed[1][0])
-                self.assertNotIn("Адаптер LMX" if language == "ru" else "LMX adapter", displayed[1][0])
+                self.assertNotIn("LMX adapter", displayed[1][0])
 
     def test_typed_adapter_header_uses_its_handwritten_body(self):
         value = record()

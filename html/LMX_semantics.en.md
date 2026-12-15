@@ -1073,7 +1073,7 @@ Signature matching transfers no defaults, requiredness, throws or execution poli
 <a id="fn-forms-equivalent"></a>
 #### 7.5.2. Describing the same signature in two forms
 
-A DATA description and a type-token description produce the same kind of signature value. That signature can be stored, passed, returned, checked with `satisfies`, inspected and used to construct adapters. Moving between these description forms requires no signature conversion.
+A DATA description and a type-token description produce the same kind of signature value. That signature can be stored, passed, returned, checked with `satisfies`, inspected and used to construct **adapters**, callables that arrange a call to another target, for example by binding some arguments in advance. Moving between these description forms requires no signature conversion.
 
 Compatibility compares input count, order, full input requirements, result presence, and full result requirement. Formal labels, defaults, requiredness, throws, and body do not become signature identity. Names inside a structural input model still belong to that model's requirement.
 

@@ -1,64 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="644" height="350" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">Общий момент воспроизведения</title>
 <desc id="description">Оба потока должны соотносить свои данные с общей шкалой времени.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">Общий момент воспроизведения</tspan>
 </text>
-<text x="115" y="202.92" text-anchor="middle" font-size="24" fill="#24324a">
+<text x="115" y="202.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="115" dy="0">Audio</tspan>
 </text>
-<rect x="230" y="160" width="90" height="68" rx="7" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<text x="277.5" y="203" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="230" y="160" width="90" height="68" rx="7" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<text x="277.5" y="203" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="277.5" dy="0">0</tspan>
 </text>
-<rect x="325" y="160" width="90" height="68" rx="7" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<text x="372.5" y="203" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="325" y="160" width="90" height="68" rx="7" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<text x="372.5" y="203" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="372.5" dy="0">1</tspan>
 </text>
-<rect x="420" y="160" width="90" height="68" rx="7" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<text x="467.5" y="203" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="420" y="160" width="90" height="68" rx="7" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<text x="467.5" y="203" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="467.5" dy="0">2</tspan>
 </text>
-<rect x="515" y="160" width="90" height="68" rx="7" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<text x="562.5" y="203" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="515" y="160" width="90" height="68" rx="7" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<text x="562.5" y="203" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="562.5" dy="0">3</tspan>
 </text>
-<rect x="610" y="160" width="90" height="68" rx="7" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<text x="657.5" y="203" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="610" y="160" width="90" height="68" rx="7" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<text x="657.5" y="203" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="657.5" dy="0">4</tspan>
 </text>
-<rect x="705" y="160" width="90" height="68" rx="7" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<text x="752.5" y="203" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="705" y="160" width="90" height="68" rx="7" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<text x="752.5" y="203" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="752.5" dy="0">5</tspan>
 </text>
-<text x="115" y="347.92" text-anchor="middle" font-size="24" fill="#24324a">
+<text x="115" y="347.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="115" dy="0">Video</tspan>
 </text>
-<rect x="230" y="305" width="185" height="68" rx="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<text x="325" y="348" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="230" y="305" width="185" height="68" rx="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<text x="325" y="348" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="325" dy="0">0</tspan>
 </text>
-<rect x="420" y="305" width="185" height="68" rx="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<text x="515" y="348" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="420" y="305" width="185" height="68" rx="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<text x="515" y="348" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="515" dy="0">1</tspan>
 </text>
-<rect x="610" y="305" width="185" height="68" rx="7" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<text x="705" y="348" text-anchor="middle" font-size="23" fill="#24324a">
+<rect x="610" y="305" width="185" height="68" rx="7" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<text x="705" y="348" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="705" dy="0">2</tspan>
 </text>
-<line x1="230" y1="130" x2="230" y2="405" stroke="#798897" stroke-width="3" stroke-dasharray="9 12"/>
-<line x1="420" y1="130" x2="420" y2="405" stroke="#798897" stroke-width="3" stroke-dasharray="9 12"/>
-<line x1="610" y1="130" x2="610" y2="405" stroke="#798897" stroke-width="3" stroke-dasharray="9 12"/>
-<line x1="800" y1="130" x2="800" y2="405" stroke="#798897" stroke-width="3" stroke-dasharray="9 12"/>
-<line x1="230" y1="415" x2="825" y2="415" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<text x="510" y="120" text-anchor="middle" font-size="24" fill="#24324a">
+<line x1="230" y1="130" x2="230" y2="405" stroke="#50677d" stroke-width="3" stroke-dasharray="9 12"/>
+<line x1="420" y1="130" x2="420" y2="405" stroke="#50677d" stroke-width="3" stroke-dasharray="9 12"/>
+<line x1="610" y1="130" x2="610" y2="405" stroke="#50677d" stroke-width="3" stroke-dasharray="9 12"/>
+<line x1="800" y1="130" x2="800" y2="405" stroke="#50677d" stroke-width="3" stroke-dasharray="9 12"/>
+<line x1="230" y1="415" x2="825" y2="415" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="510" y="120" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="510" dy="0">Timestamp</tspan>
 </text>
-<text x="460" y="470" text-anchor="middle" font-size="24" fill="#24324a">
+<text x="460" y="470" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="460" dy="0">Согласование</tspan>
 </text>
 </g>

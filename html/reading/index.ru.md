@@ -2,8 +2,6 @@
 
 **К разделам занимательного чтения:** [Введение](../read.html?doc=html/introduction.ru.md&lang=ru)
 
-**К разделам полной справки:** [Операторы и полная справка](../read.html?doc=html/operators.ru.md&lang=ru#reading-index-link)
-
 <a id="reading-content"></a>
 
 # Занимательное чтение
@@ -232,14 +230,14 @@
 - [Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 - [Как embeddings и vector search находят похожие слова и объекты](../read.html?doc=html/reading/embeddings.ru.md&lang=ru)
 
-<a id="reading-sources"></a>
-
-## Источники и права
-
-Источники, авторы и условия использования приведены в конце каждой тематической страницы. Новая структура раздела и её пояснения доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-
 <a id="reading-navigation-bottom"></a>
 
 **К разделам занимательного чтения:** [Введение](../read.html?doc=html/introduction.ru.md&lang=ru)
 
 **К разделам полной справки:** [Операторы и полная справка](../read.html?doc=html/operators.ru.md&lang=ru#reading-index-link)
+
+<a id="reading-sources"></a>
+
+Источники, переводы и права
+
+текст, переводы и рисунки этой страницы созданы для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, лицензию и собственные изменения.

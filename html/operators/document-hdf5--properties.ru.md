@@ -4,13 +4,13 @@
 
 [Все группы операторов](../operators.ru.md) · [Иерархические научные данные](document-hdf5.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `document\hdf5`.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L39488) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
+| HDF5 | [Справка](../../docs/core_catalog/bindings/scientific_formats_hdf5.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L39488) | Чтение и запись иерархических наборов данных, многомерных массивов и метаданных. |
 
 <a id="purpose-properties"></a>
 ## Параметры доступа и хранения
@@ -54,7 +54,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-462)
 
-  Источник: [H5PT.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-453) · [H5PTpublic.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-249) · [Адаптер LMX: document.lm2:54962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54962)
+  Источник: [H5PT.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-453) · [H5PTpublic.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-249) · [LMX adapter: document.lm2:54962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_835dbd6858c147e0).
 
@@ -89,7 +89,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-418)
 
-  Источник: [H5PT.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-408) · [H5PTpublic.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-183) · [Адаптер LMX: document.lm2:42765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42765)
+  Источник: [H5PT.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-408) · [H5PTpublic.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-183) · [LMX adapter: document.lm2:42765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42765)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_29d5ba0ef8a4076f).
 
@@ -134,7 +134,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-56)
 
-  Источник: [H5PT.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-42) · [H5PTpublic.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:49317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49317)
+  Источник: [H5PT.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-42) · [H5PTpublic.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-122) · [LMX adapter: document.lm2:49317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6ceb8cce54449c46).
 
@@ -170,7 +170,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-169)
 
-  Источник: [H5PT.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-153) · [H5PTpublic.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-241) · [Адаптер LMX: document.lm2:49341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49341)
+  Источник: [H5PT.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-153) · [H5PTpublic.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-241) · [LMX adapter: document.lm2:49341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49341)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e512d6430de51e7c).
 
@@ -205,7 +205,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-616)
 
-  Источник: [H5PT.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-607) · [H5PTpublic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-445) · [Адаптер LMX: document.lm2:42765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42765)
+  Источник: [H5PT.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-607) · [H5PTpublic.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-445) · [LMX adapter: document.lm2:42765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42765)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_eb2287b39ef6be12).
 
@@ -244,7 +244,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-752)
 
-  Источник: [H5PT.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-740) · [H5PTpublic.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-511) · [Адаптер LMX: document.lm2:54999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54999)
+  Источник: [H5PT.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-740) · [H5PTpublic.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-511) · [LMX adapter: document.lm2:54999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54999)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a118c06844c68da0).
 
@@ -281,7 +281,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-799)
 
-  Источник: [H5PT.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-790) · [H5PTpublic.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-400) · [Адаптер LMX: document.lm2:42808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42808)
+  Источник: [H5PT.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-790) · [H5PTpublic.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-400) · [LMX adapter: document.lm2:42808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_060ecd13586b5ad6).
 
@@ -310,7 +310,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-640)
 
-  Источник: [H5PTpublic.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-485) · [Адаптер LMX: document.lm2:53517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53517) · [H5PTpublic.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-502) · [Адаптер LMX: document.lm2:53517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53517)
+  Источник: [H5PTpublic.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-485) · [LMX adapter: document.lm2:53517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53517) · [H5PTpublic.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-502) · [LMX adapter: document.lm2:53517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_39ffe14d22c7fb1f).
 
@@ -348,7 +348,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-502)
 
-  Источник: [H5PT.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-492) · [H5PTpublic.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-276) · [Адаптер LMX: document.lm2:55017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55017)
+  Источник: [H5PT.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-492) · [H5PTpublic.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-276) · [LMX adapter: document.lm2:55017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55017)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0eb804ddb6982b62).
 
@@ -383,7 +383,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-667)
 
-  Источник: [H5PT.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-658) · [H5PTpublic.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-334) · [Адаптер LMX: document.lm2:53502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53502)
+  Источник: [H5PT.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-658) · [H5PTpublic.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-334) · [LMX adapter: document.lm2:53502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53502)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1e5fbf7fddd529f3).
 
@@ -420,7 +420,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-824)
 
-  Источник: [H5PT.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-815) · [H5PTpublic.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-419) · [Адаптер LMX: document.lm2:42808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42808)
+  Источник: [H5PT.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-815) · [H5PTpublic.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-419) · [LMX adapter: document.lm2:42808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fd72b182cd3371e1).
 
@@ -455,7 +455,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-693)
 
-  Источник: [H5PT.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-684) · [H5PTpublic.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:42765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42765)
+  Источник: [H5PT.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-684) · [H5PTpublic.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-351) · [LMX adapter: document.lm2:42765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42765)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_749dae7362c62e9a).
 
@@ -505,7 +505,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-712)
 
-  Источник: [H5PT.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-702) · [H5PTpublic.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-369) · [Адаптер LMX: document.lm2:42765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42765)
+  Источник: [H5PT.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-702) · [H5PTpublic.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-369) · [LMX adapter: document.lm2:42765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42765)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_83aabe3eacfc255a).
 
@@ -541,7 +541,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-271)
 
-  Источник: [H5PT.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-261) · [H5PTpublic.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-161) · [Адаптер LMX: document.lm2:46922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46922)
+  Источник: [H5PT.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-261) · [H5PTpublic.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-161) · [LMX adapter: document.lm2:46922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1013a9cb79f72a0a).
 
@@ -578,7 +578,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-535)
 
-  Источник: [H5PT.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-526) · [H5PTpublic.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-302) · [Адаптер LMX: document.lm2:51475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51475)
+  Источник: [H5PT.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-526) · [H5PTpublic.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-302) · [LMX adapter: document.lm2:51475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9f8ca267378ebcfc).
 
@@ -600,7 +600,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5PT.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=ru#line-628)
 
-  Источник: [H5PTpublic.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-466) · [Адаптер LMX: document.lm2:51280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51280) · [H5PTpublic.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-483) · [Адаптер LMX: document.lm2:51280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51280)
+  Источник: [H5PTpublic.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-466) · [LMX adapter: document.lm2:51280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51280) · [H5PTpublic.h:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PTpublic.h&lang=ru#line-483) · [LMX adapter: document.lm2:51280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51280)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d01a1fad9312396a).
 
@@ -651,7 +651,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1462)
 
-  Источник: [H5Pfapl.c:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1444) · [H5Ppublic.h:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3486) · [Адаптер LMX: document.lm2:42337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42337)
+  Источник: [H5Pfapl.c:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1444) · [H5Ppublic.h:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3486) · [LMX adapter: document.lm2:42337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_13872409af45d138).
 
@@ -693,7 +693,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1620)
 
-  Источник: [H5Pfapl.c:1601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1601) · [H5Ppublic.h:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3556) · [Адаптер LMX: document.lm2:52952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52952)
+  Источник: [H5Pfapl.c:1601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1601) · [H5Ppublic.h:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3556) · [LMX adapter: document.lm2:52952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_be7378db9d6e36d5).
 
@@ -742,7 +742,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1534)
 
-  Источник: [H5Pfapl.c:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1517) · [H5Ppublic.h:3516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3516) · [Адаптер LMX: document.lm2:42402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42402)
+  Источник: [H5Pfapl.c:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1517) · [H5Ppublic.h:3516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3516) · [LMX adapter: document.lm2:42402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_04274cdf114a8d82).
 
@@ -775,7 +775,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-584)
 
-  Источник: [H5FDmpio.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:52291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52291) · [H5FDmpio.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-172) · [Адаптер LMX: document.lm2:52291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52291)
+  Источник: [H5FDmpio.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-152) · [LMX adapter: document.lm2:52291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52291) · [H5FDmpio.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-172) · [LMX adapter: document.lm2:52291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52291)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_334a063f44fa0b03).
 
@@ -806,7 +806,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1033)
 
-  Источник: [H5Plapl.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1022) · [H5Ppublic.h:9437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9437) · [Адаптер LMX: document.lm2:42050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42050)
+  Источник: [H5Plapl.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1022) · [H5Ppublic.h:9437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9437) · [LMX adapter: document.lm2:42050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42050)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_921d74ea0f5bc193).
 
@@ -835,7 +835,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDcore.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-620)
 
-  Источник: [H5FDcore.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:54158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54158) · [H5FDcore.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:54158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54158)
+  Источник: [H5FDcore.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-83) · [LMX adapter: document.lm2:54158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54158) · [H5FDcore.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-100) · [LMX adapter: document.lm2:54158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54158)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_aa2c1d25dc8b274a).
 
@@ -866,7 +866,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDdirect.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=ru#line-252)
 
-  Источник: [H5FDdirect.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:54249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54249) · [H5FDdirect.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-121) · [Адаптер LMX: document.lm2:54249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54249)
+  Источник: [H5FDdirect.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-99) · [LMX adapter: document.lm2:54249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54249) · [H5FDdirect.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-121) · [LMX adapter: document.lm2:54249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_55fe0032cc343e6c).
 
@@ -895,7 +895,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDfamily.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=ru#line-373)
 
-  Источник: [H5FDfamily.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:53574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53574) · [H5FDfamily.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:53574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53574)
+  Источник: [H5FDfamily.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-89) · [LMX adapter: document.lm2:53574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53574) · [H5FDfamily.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-107) · [LMX adapter: document.lm2:53574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53574)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_49ecb019a4f817c3).
 
@@ -924,7 +924,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDhdfs.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=ru#line-610)
 
-  Источник: [H5FDhdfs.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-123) · [Адаптер LMX: document.lm2:52166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52166) · [H5FDhdfs.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:52166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52166)
+  Источник: [H5FDhdfs.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-123) · [LMX adapter: document.lm2:52166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52166) · [H5FDhdfs.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-137) · [LMX adapter: document.lm2:52166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52166)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_33ea4a0b9e1bc21e).
 
@@ -963,7 +963,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDioc.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-360)
 
-  Источник: [H5FDioc.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-347) · [H5FDioc.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:52193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52193)
+  Источник: [H5FDioc.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-347) · [H5FDioc.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.h&lang=ru#line-160) · [LMX adapter: document.lm2:52193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2681fd6bd430bea9).
 
@@ -992,7 +992,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmirror.c:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=ru#line-1237)
 
-  Источник: [H5FDmirror.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-85) · [Адаптер LMX: document.lm2:52264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52264) · [H5FDmirror.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:52264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52264)
+  Источник: [H5FDmirror.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-85) · [LMX adapter: document.lm2:52264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52264) · [H5FDmirror.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-99) · [LMX adapter: document.lm2:52264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cc155812d86e124c).
 
@@ -1025,7 +1025,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-474)
 
-  Источник: [H5FDmpio.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712) · [H5FDmpio.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712)
+  Источник: [H5FDmpio.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-103) · [LMX adapter: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712) · [H5FDmpio.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-129) · [LMX adapter: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8c36402371872c76).
 
@@ -1054,7 +1054,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmulti.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-326)
 
-  Источник: [H5FDmulti.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:52241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52241) · [H5FDmulti.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:52241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52241)
+  Источник: [H5FDmulti.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-166) · [LMX adapter: document.lm2:52241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52241) · [H5FDmulti.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-186) · [LMX adapter: document.lm2:52241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52241)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d240c1fee2ae0d17).
 
@@ -1092,7 +1092,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDonion.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-271)
 
-  Источник: [H5FDonion.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-260) · [H5FDonion.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.h&lang=ru#line-125) · [Адаптер LMX: document.lm2:52305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52305)
+  Источник: [H5FDonion.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-260) · [H5FDonion.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.h&lang=ru#line-125) · [LMX adapter: document.lm2:52305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52305)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3a2fed2090cb8f5c).
 
@@ -1112,7 +1112,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-499)
 
-  Источник: [H5FDros3.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:52321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52321) · [H5FDros3.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-292) · [Адаптер LMX: document.lm2:52321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52321)
+  Источник: [H5FDros3.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-283) · [LMX adapter: document.lm2:52321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52321) · [H5FDros3.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-292) · [LMX adapter: document.lm2:52321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52321)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9f307b3f5aae1e81).
 
@@ -1146,7 +1146,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1119)
 
-  Источник: [H5FDros3.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1109) · [H5FDros3.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-397) · [Адаптер LMX: document.lm2:54224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54224)
+  Источник: [H5FDros3.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1109) · [H5FDros3.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-397) · [LMX adapter: document.lm2:54224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54224)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ee441543f190061c).
 
@@ -1173,7 +1173,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-987)
 
-  Источник: [H5FDros3.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:55074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55074) · [H5FDros3.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-363) · [Адаптер LMX: document.lm2:55074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55074)
+  Источник: [H5FDros3.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-351) · [LMX adapter: document.lm2:55074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55074) · [H5FDros3.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-363) · [LMX adapter: document.lm2:55074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55074)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_092187cd51eebefc).
 
@@ -1200,7 +1200,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-626)
 
-  Источник: [H5FDros3.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:55088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55088) · [H5FDros3.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-326) · [Адаптер LMX: document.lm2:55088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55088)
+  Источник: [H5FDros3.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-313) · [LMX adapter: document.lm2:55088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55088) · [H5FDros3.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-326) · [LMX adapter: document.lm2:55088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55088)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0f84ef2d6bb41b24).
 
@@ -1233,7 +1233,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsplitter.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=ru#line-306)
 
-  Источник: [H5FDsplitter.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:52334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52334) · [H5FDsplitter.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-116) · [Адаптер LMX: document.lm2:52334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52334)
+  Источник: [H5FDsplitter.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-95) · [LMX adapter: document.lm2:52334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52334) · [H5FDsplitter.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-116) · [LMX adapter: document.lm2:52334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ce2d07a07bb2b73c).
 
@@ -1277,7 +1277,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsubfiling.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-524)
 
-  Источник: [H5FDsubfiling.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-513) · [H5FDsubfiling.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.h&lang=ru#line-379) · [Адаптер LMX: document.lm2:52356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52356)
+  Источник: [H5FDsubfiling.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-513) · [H5FDsubfiling.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.h&lang=ru#line-379) · [LMX adapter: document.lm2:52356](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52356)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6123c3f1c12b3cd7).
 
@@ -1311,7 +1311,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1899)
 
-  Источник: [H5Ppublic.h:8403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8403) · [Адаптер LMX: document.lm2:52019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52019) · [H5Ppublic.h:8434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8434) · [Адаптер LMX: document.lm2:52019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52019)
+  Источник: [H5Ppublic.h:8403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8403) · [LMX adapter: document.lm2:52019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52019) · [H5Ppublic.h:8434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8434) · [LMX adapter: document.lm2:52019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52019)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e8d5eb7e81fa1363).
 
@@ -1351,7 +1351,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1931)
 
-  Источник: [H5Ppublic.h:8436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8436) · [Адаптер LMX: document.lm2:52037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52037) · [H5Ppublic.h:8476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8476) · [Адаптер LMX: document.lm2:52037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52037)
+  Источник: [H5Ppublic.h:8436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8436) · [LMX adapter: document.lm2:52037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52037) · [H5Ppublic.h:8476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8476) · [LMX adapter: document.lm2:52037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8e2ed63431920940).
 
@@ -1389,7 +1389,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1961)
 
-  Источник: [H5Ppublic.h:8477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8477) · [Адаптер LMX: document.lm2:54553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54553) · [H5Ppublic.h:8532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8532) · [Адаптер LMX: document.lm2:54553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54553)
+  Источник: [H5Ppublic.h:8477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8477) · [LMX adapter: document.lm2:54553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54553) · [H5Ppublic.h:8532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8532) · [LMX adapter: document.lm2:54553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e186c1865548ebda).
 
@@ -1432,7 +1432,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1211)
 
-  Источник: [H5Pfapl.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1194) · [H5Ppublic.h:4390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4390) · [Адаптер LMX: document.lm2:50573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50573)
+  Источник: [H5Pfapl.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1194) · [H5Ppublic.h:4390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4390) · [LMX adapter: document.lm2:50573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50573)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e2d7b897a6fde860).
 
@@ -1475,7 +1475,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1296)
 
-  Источник: [H5Pfapl.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1278) · [H5Ppublic.h:4419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4419) · [Адаптер LMX: document.lm2:47975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47975)
+  Источник: [H5Pfapl.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1278) · [H5Ppublic.h:4419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4419) · [LMX adapter: document.lm2:47975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47975)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4ab894822b099f7f).
 
@@ -1518,7 +1518,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1383)
 
-  Источник: [H5Pfapl.c:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1365) · [H5Ppublic.h:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4444) · [Адаптер LMX: document.lm2:45637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45637)
+  Источник: [H5Pfapl.c:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1365) · [H5Ppublic.h:4444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4444) · [LMX adapter: document.lm2:45637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5905af7e3411f59e).
 
@@ -1566,7 +1566,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-542)
 
-  Источник: [H5FDmpio.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-522) · [H5FDmpio.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:45708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45708)
+  Источник: [H5FDmpio.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-522) · [H5FDmpio.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-131) · [LMX adapter: document.lm2:45708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45708)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_45afd92cbca1227d).
 
@@ -1620,7 +1620,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-669)
 
-  Источник: [H5FDmpio.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-652) · [H5FDmpio.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-201) · [Адаптер LMX: document.lm2:45674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45674)
+  Источник: [H5FDmpio.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-652) · [H5FDmpio.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-201) · [LMX adapter: document.lm2:45674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45674)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_33bfd08bdd55a113).
 
@@ -1675,7 +1675,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-710)
 
-  Источник: [H5FDmpio.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-695) · [H5FDmpio.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-243) · [Адаптер LMX: document.lm2:55354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55354)
+  Источник: [H5FDmpio.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-695) · [H5FDmpio.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-243) · [LMX adapter: document.lm2:55354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55354)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7b8052692efb06bc).
 
@@ -1718,7 +1718,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-754)
 
-  Источник: [H5FDmpio.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-736) · [H5FDmpio.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:55368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55368)
+  Источник: [H5FDmpio.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-736) · [H5FDmpio.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-267) · [LMX adapter: document.lm2:55368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55368)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_40ea1f89bb1681ea).
 
@@ -1762,7 +1762,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-626)
 
-  Источник: [H5FDmpio.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-609) · [H5FDmpio.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:45690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45690)
+  Источник: [H5FDmpio.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-609) · [H5FDmpio.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-174) · [LMX adapter: document.lm2:45690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45690)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7616d24c6fd8e28e).
 
@@ -1798,7 +1798,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1003)
 
-  Источник: [H5Plapl.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-993) · [H5Ppublic.h:9641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9641) · [Адаптер LMX: document.lm2:42062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42062)
+  Источник: [H5Plapl.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-993) · [H5Ppublic.h:9641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9641) · [LMX adapter: document.lm2:42062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42062)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_772b3803a43001f5).
 
@@ -1847,7 +1847,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDcore.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-583)
 
-  Источник: [H5FDcore.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-571) · [H5FDcore.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-38) · [Адаптер LMX: document.lm2:54982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54982)
+  Источник: [H5FDcore.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-571) · [H5FDcore.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.h&lang=ru#line-38) · [LMX adapter: document.lm2:54982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54982)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_05767aad8d113360).
 
@@ -1895,7 +1895,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDdirect.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=ru#line-219)
 
-  Источник: [H5FDdirect.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=ru#line-207) · [H5FDdirect.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-60) · [Адаптер LMX: document.lm2:55259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55259)
+  Источник: [H5FDdirect.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=ru#line-207) · [H5FDdirect.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.h&lang=ru#line-60) · [LMX adapter: document.lm2:55259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55259)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a5bb5f96ff48cc90).
 
@@ -1945,7 +1945,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDfamily.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=ru#line-328)
 
-  Источник: [H5FDfamily.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=ru#line-312) · [H5FDfamily.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-38) · [Адаптер LMX: document.lm2:51380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51380)
+  Источник: [H5FDfamily.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=ru#line-312) · [H5FDfamily.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.h&lang=ru#line-38) · [LMX adapter: document.lm2:51380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51380)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2ce4d96b83a40458).
 
@@ -1983,7 +1983,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDhdfs.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=ru#line-572)
 
-  Источник: [H5FDhdfs.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=ru#line-559) · [H5FDhdfs.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:52179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52179)
+  Источник: [H5FDhdfs.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=ru#line-559) · [H5FDhdfs.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.h&lang=ru#line-106) · [LMX adapter: document.lm2:52179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a1365e8796df1e5f).
 
@@ -2028,7 +2028,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDioc.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-314)
 
-  Источник: [H5FDioc.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-304) · [H5FDioc.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:52210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52210)
+  Источник: [H5FDioc.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=ru#line-304) · [H5FDioc.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.h&lang=ru#line-129) · [LMX adapter: document.lm2:52210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52210)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8890d6cbd20222c7).
 
@@ -2365,7 +2365,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDlog.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.c&lang=ru#line-259)
 
-  Источник: [H5FDlog.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.c&lang=ru#line-248) · [H5FDlog.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:50310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50310)
+  Источник: [H5FDlog.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.c&lang=ru#line-248) · [H5FDlog.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.h&lang=ru#line-98) · [LMX adapter: document.lm2:50310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50310)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_445019f7f08459b6).
 
@@ -2402,7 +2402,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmirror.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=ru#line-1278)
 
-  Источник: [H5FDmirror.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=ru#line-1268) · [H5FDmirror.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:52277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52277)
+  Источник: [H5FDmirror.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=ru#line-1268) · [H5FDmirror.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.h&lang=ru#line-101) · [LMX adapter: document.lm2:52277](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52277)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec440af50abd95f0).
 
@@ -2459,7 +2459,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmpio.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-420)
 
-  Источник: [H5FDmpio.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-391) · [H5FDmpio.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-55) · [Адаптер LMX: document.lm2:46787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46787)
+  Источник: [H5FDmpio.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=ru#line-391) · [H5FDmpio.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.h&lang=ru#line-55) · [LMX adapter: document.lm2:46787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1f72049abd7aa781).
 
@@ -2625,7 +2625,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmulti.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-295)
 
-  Источник: [H5FDmulti.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-221) · [H5FDmulti.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:53082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53082)
+  Источник: [H5FDmulti.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-221) · [H5FDmulti.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-35) · [LMX adapter: document.lm2:53082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53082)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e91f2858a48ec7d0).
 
@@ -2664,7 +2664,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDonion.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-311)
 
-  Источник: [H5FDonion.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-298) · [H5FDonion.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.h&lang=ru#line-144) · [Адаптер LMX: document.lm2:53106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53106)
+  Источник: [H5FDonion.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=ru#line-298) · [H5FDonion.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.h&lang=ru#line-144) · [LMX adapter: document.lm2:53106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a83583a781106f70).
 
@@ -2700,7 +2700,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-430)
 
-  Источник: [H5FDros3.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-420) · [H5FDros3.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-294) · [Адаптер LMX: document.lm2:53122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53122)
+  Источник: [H5FDros3.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-420) · [H5FDros3.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-294) · [LMX adapter: document.lm2:53122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53122)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_25c4d6428b1afe4c).
 
@@ -2752,7 +2752,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1059)
 
-  Источник: [H5FDros3.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1050) · [H5FDros3.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-424) · [Адаптер LMX: document.lm2:55212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55212)
+  Источник: [H5FDros3.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-1050) · [H5FDros3.h:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-424) · [LMX adapter: document.lm2:55212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55212)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ce4dff3e40e94fa7).
 
@@ -2795,7 +2795,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-934)
 
-  Источник: [H5FDros3.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-924) · [H5FDros3.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-365) · [Адаптер LMX: document.lm2:46876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46876)
+  Источник: [H5FDros3.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-924) · [H5FDros3.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-365) · [LMX adapter: document.lm2:46876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46876)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_87232d12a080b40a).
 
@@ -2834,7 +2834,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDros3.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-778)
 
-  Источник: [H5FDros3.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-767) · [H5FDros3.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-328) · [Адаптер LMX: document.lm2:46892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46892)
+  Источник: [H5FDros3.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=ru#line-767) · [H5FDros3.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.h&lang=ru#line-328) · [LMX adapter: document.lm2:46892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46892)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a5decdc7de1a0573).
 
@@ -2865,7 +2865,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsec2.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.c&lang=ru#line-219)
 
-  Источник: [H5FDsec2.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.c&lang=ru#line-207) · [H5FDsec2.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.h&lang=ru#line-39) · [Адаптер LMX: document.lm2:41788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41788)
+  Источник: [H5FDsec2.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.c&lang=ru#line-207) · [H5FDsec2.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.h&lang=ru#line-39) · [LMX adapter: document.lm2:41788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_85f37aa27b00ce41).
 
@@ -2939,7 +2939,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDmulti.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-206)
 
-  Источник: [H5FDmulti.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-192) · [H5FDmulti.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:49009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49009)
+  Источник: [H5FDmulti.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=ru#line-192) · [H5FDmulti.h:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.h&lang=ru#line-189) · [LMX adapter: document.lm2:49009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49009)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b5dfd45641e69d9a).
 
@@ -2980,7 +2980,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsplitter.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=ru#line-260)
 
-  Источник: [H5FDsplitter.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=ru#line-250) · [H5FDsplitter.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:52334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52334)
+  Источник: [H5FDsplitter.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=ru#line-250) · [H5FDsplitter.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.h&lang=ru#line-72) · [LMX adapter: document.lm2:52334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52334)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f5e786bafdc5cae1).
 
@@ -3011,7 +3011,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDstdio.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.c&lang=ru#line-267)
 
-  Источник: [H5FDstdio.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.c&lang=ru#line-255) · [H5FDstdio.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:41788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41788)
+  Источник: [H5FDstdio.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.c&lang=ru#line-255) · [H5FDstdio.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.h&lang=ru#line-35) · [LMX adapter: document.lm2:41788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bfa7150faa909c2a).
 
@@ -3061,7 +3061,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDsubfiling.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-443)
 
-  Источник: [H5FDsubfiling.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-428) · [H5FDsubfiling.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.h&lang=ru#line-332) · [Адаптер LMX: document.lm2:53136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53136)
+  Источник: [H5FDsubfiling.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=ru#line-428) · [H5FDsubfiling.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.h&lang=ru#line-332) · [LMX adapter: document.lm2:53136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_51c4da2d5a1c683a).
 
@@ -3094,7 +3094,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDwindows.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.c&lang=ru#line-43)
 
-  Источник: [H5FDwindows.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.c&lang=ru#line-25) · [H5FDwindows.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:41788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41788)
+  Источник: [H5FDwindows.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.c&lang=ru#line-25) · [H5FDwindows.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.h&lang=ru#line-34) · [LMX adapter: document.lm2:41788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64039ee07a212183).
 
@@ -3141,7 +3141,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-930)
 
-  Источник: [H5Pocpl.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-917) · [H5Ppublic.h:1975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1975) · [Адаптер LMX: document.lm2:42472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42472)
+  Источник: [H5Pocpl.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-917) · [H5Ppublic.h:1975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1975) · [LMX adapter: document.lm2:42472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bfc9d9864bfd4502).
 
@@ -3194,7 +3194,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3384)
 
-  Источник: [H5Pdcpl.c:3374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3374) · [H5Ppublic.h:5887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5887) · [Адаптер LMX: document.lm2:52003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52003)
+  Источник: [H5Pdcpl.c:3374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3374) · [H5Ppublic.h:5887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5887) · [LMX adapter: document.lm2:52003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52003)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b423843e91771bb1).
 
@@ -3244,7 +3244,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3502)
 
-  Источник: [H5Ppublic.h:5920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5920) · [Адаптер LMX: document.lm2:51960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51960) · [H5Ppublic.h:5967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5967) · [Адаптер LMX: document.lm2:51960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51960)
+  Источник: [H5Ppublic.h:5920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5920) · [LMX adapter: document.lm2:51960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51960) · [H5Ppublic.h:5967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5967) · [LMX adapter: document.lm2:51960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ce034d0de3d62768).
 
@@ -3273,7 +3273,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2060)
 
-  Источник: [H5Ppublic.h:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5968) · [Адаптер LMX: document.lm2:51549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51549) · [H5Ppublic.h:5989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5989) · [Адаптер LMX: document.lm2:51549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51549)
+  Источник: [H5Ppublic.h:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5968) · [LMX adapter: document.lm2:51549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51549) · [H5Ppublic.h:5989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5989) · [LMX adapter: document.lm2:51549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51549)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_55fd136050832bba).
 
@@ -3306,7 +3306,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-816)
 
-  Источник: [H5Ppublic.h:7343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7343) · [Адаптер LMX: document.lm2:54206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54206) · [H5Ppublic.h:7373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7373) · [Адаптер LMX: document.lm2:54206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54206)
+  Источник: [H5Ppublic.h:7343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7343) · [LMX adapter: document.lm2:54206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54206) · [H5Ppublic.h:7373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7373) · [LMX adapter: document.lm2:54206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54206)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_762e75df3d158d30).
 
@@ -3335,7 +3335,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2667)
 
-  Источник: [H5Ppublic.h:5990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5990) · [Адаптер LMX: document.lm2:54501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54501) · [H5Ppublic.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6015) · [Адаптер LMX: document.lm2:54501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54501)
+  Источник: [H5Ppublic.h:5990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5990) · [LMX adapter: document.lm2:54501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54501) · [H5Ppublic.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6015) · [LMX adapter: document.lm2:54501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54501)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_02770b92c5284250).
 
@@ -3371,7 +3371,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2833)
 
-  Источник: [H5Ppublic.h:6073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6073) · [Адаптер LMX: document.lm2:55959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55959) · [H5Ppublic.h:6110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6110) · [Адаптер LMX: document.lm2:55959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55959)
+  Источник: [H5Ppublic.h:6073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6073) · [LMX adapter: document.lm2:55959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55959) · [H5Ppublic.h:6110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6110) · [LMX adapter: document.lm2:55959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55959)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ad5beb765137509).
 
@@ -3417,7 +3417,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2788)
 
-  Источник: [H5Pdcpl.c:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2776) · [H5Ppublic.h:6112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6112) · [Адаптер LMX: document.lm2:42484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42484)
+  Источник: [H5Pdcpl.c:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2776) · [H5Ppublic.h:6112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6112) · [LMX adapter: document.lm2:42484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1de738d357c04e3b).
 
@@ -3463,7 +3463,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3582)
 
-  Источник: [H5Ppublic.h:6129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6129) · [Адаптер LMX: document.lm2:51988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51988) · [H5Ppublic.h:6172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6172) · [Адаптер LMX: document.lm2:51988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51988)
+  Источник: [H5Ppublic.h:6129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6129) · [LMX adapter: document.lm2:51988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51988) · [H5Ppublic.h:6172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6172) · [LMX adapter: document.lm2:51988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_be646090f00f23da).
 
@@ -3499,7 +3499,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3280)
 
-  Источник: [H5Ppublic.h:6173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6173) · [Адаптер LMX: document.lm2:50879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50879) · [H5Ppublic.h:6209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6209) · [Адаптер LMX: document.lm2:50879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50879)
+  Источник: [H5Ppublic.h:6173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6173) · [LMX adapter: document.lm2:50879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50879) · [H5Ppublic.h:6209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6209) · [LMX adapter: document.lm2:50879](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50879)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_02de394fb483fee3).
 
@@ -3545,7 +3545,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:1643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1643)
 
-  Источник: [H5Ppublic.h:10420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10420) · [Адаптер LMX: document.lm2:55915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55915) · [H5Ppublic.h:10475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10475) · [Адаптер LMX: document.lm2:55915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55915)
+  Источник: [H5Ppublic.h:10420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10420) · [LMX adapter: document.lm2:55915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55915) · [H5Ppublic.h:10475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10475) · [LMX adapter: document.lm2:55915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55915)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4fc4faf838eab19e).
 
@@ -3594,7 +3594,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-748)
 
-  Источник: [H5Ppublic.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2075) · [Адаптер LMX: document.lm2:55883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55883) · [H5Ppublic.h:2136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2136) · [Адаптер LMX: document.lm2:55883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55883)
+  Источник: [H5Ppublic.h:2075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2075) · [LMX adapter: document.lm2:55883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55883) · [H5Ppublic.h:2136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2136) · [LMX adapter: document.lm2:55883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_db838ca24061b40b).
 
@@ -3639,7 +3639,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:1720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1720)
 
-  Источник: [H5Ppublic.h:10478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10478) · [Адаптер LMX: document.lm2:46489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46489) · [H5Ppublic.h:10532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10532) · [Адаптер LMX: document.lm2:46489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46489)
+  Источник: [H5Ppublic.h:10478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10478) · [LMX adapter: document.lm2:46489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46489) · [H5Ppublic.h:10532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10532) · [LMX adapter: document.lm2:46489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46489)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_294fa83d295d95bf).
 
@@ -3682,7 +3682,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-873)
 
-  Источник: [H5Ppublic.h:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2139) · [Адаптер LMX: document.lm2:46463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46463) · [H5Ppublic.h:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2194) · [Адаптер LMX: document.lm2:46463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46463)
+  Источник: [H5Ppublic.h:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2139) · [LMX adapter: document.lm2:46463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46463) · [H5Ppublic.h:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2194) · [LMX adapter: document.lm2:46463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46463)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a3607476dd3a0206).
 
@@ -3720,7 +3720,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1968)
 
-  Источник: [H5Pdcpl.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1956) · [H5Ppublic.h:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6210) · [Адаптер LMX: document.lm2:42376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42376)
+  Источник: [H5Pdcpl.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1956) · [H5Ppublic.h:6210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6210) · [LMX adapter: document.lm2:42376](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42376)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_560f15d0e02a24bd).
 
@@ -3753,7 +3753,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-703)
 
-  Источник: [H5Pocpl.c:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-685) · [H5Ppublic.h:2197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2197) · [Адаптер LMX: document.lm2:42484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42484)
+  Источник: [H5Pocpl.c:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-685) · [H5Ppublic.h:2197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2197) · [LMX adapter: document.lm2:42484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_79220331d46095d3).
 
@@ -3784,7 +3784,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2322)
 
-  Источник: [H5Ppublic.h:6245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6245) · [Адаптер LMX: document.lm2:54036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54036) · [H5Ppublic.h:6264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6264) · [Адаптер LMX: document.lm2:54036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54036)
+  Источник: [H5Ppublic.h:6245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6245) · [LMX adapter: document.lm2:54036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54036) · [H5Ppublic.h:6264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6264) · [LMX adapter: document.lm2:54036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9f1eb96f0da15501).
 
@@ -3819,7 +3819,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2573)
 
-  Источник: [H5Ppublic.h:6265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6265) · [Адаптер LMX: document.lm2:55103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55103) · [H5Ppublic.h:6300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6300) · [Адаптер LMX: document.lm2:55103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55103)
+  Источник: [H5Ppublic.h:6265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6265) · [LMX adapter: document.lm2:55103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55103) · [H5Ppublic.h:6300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6300) · [LMX adapter: document.lm2:55103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4fcce685634f382a).
 
@@ -3854,7 +3854,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2516)
 
-  Источник: [H5Ppublic.h:6301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6301) · [Адаптер LMX: document.lm2:55103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55103) · [H5Ppublic.h:6337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6337) · [Адаптер LMX: document.lm2:55103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55103)
+  Источник: [H5Ppublic.h:6301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6301) · [LMX adapter: document.lm2:55103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55103) · [H5Ppublic.h:6337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6337) · [LMX adapter: document.lm2:55103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55103)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dbd4476ee1273b55).
 
@@ -3889,7 +3889,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1522)
 
-  Источник: [H5Ppublic.h:7415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7415) · [Адаптер LMX: document.lm2:52905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52905) · [H5Ppublic.h:7448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7448) · [Адаптер LMX: document.lm2:52905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52905)
+  Источник: [H5Ppublic.h:7415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7415) · [LMX adapter: document.lm2:52905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52905) · [H5Ppublic.h:7448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7448) · [LMX adapter: document.lm2:52905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52905)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2226dcec307636c1).
 
@@ -3920,7 +3920,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1255)
 
-  Источник: [H5Ppublic.h:7449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7449) · [Адаптер LMX: document.lm2:53378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53378) · [H5Ppublic.h:7474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7474) · [Адаптер LMX: document.lm2:53378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53378)
+  Источник: [H5Ppublic.h:7449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7449) · [LMX adapter: document.lm2:53378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53378) · [H5Ppublic.h:7474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7474) · [LMX adapter: document.lm2:53378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53378)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8840ee1a0ac095c1).
 
@@ -3971,7 +3971,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1584)
 
-  Источник: [H5Pdapl.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1559) · [H5Ppublic.h:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6039) · [Адаптер LMX: document.lm2:53663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53663)
+  Источник: [H5Pdapl.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1559) · [H5Ppublic.h:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6039) · [LMX adapter: document.lm2:53663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53663)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4832d7e065e065f8).
 
@@ -4011,7 +4011,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2416)
 
-  Источник: [H5Pdcpl.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2402) · [H5Ppublic.h:6338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6338) · [Адаптер LMX: document.lm2:54773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54773)
+  Источник: [H5Pdcpl.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2402) · [H5Ppublic.h:6338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6338) · [LMX adapter: document.lm2:54773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54773)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d4b4032130a1b330).
 
@@ -4045,7 +4045,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1114)
 
-  Источник: [H5Ppublic.h:7475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7475) · [Адаптер LMX: document.lm2:52083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52083) · [H5Ppublic.h:7495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7495) · [Адаптер LMX: document.lm2:52083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52083)
+  Источник: [H5Ppublic.h:7475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7475) · [LMX adapter: document.lm2:52083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52083) · [H5Ppublic.h:7495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7495) · [LMX adapter: document.lm2:52083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52083)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8dd681922ce78915).
 
@@ -4085,7 +4085,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2363)
 
-  Источник: [H5Pdcpl.c:2349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2349) · [H5Ppublic.h:6363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6363) · [Адаптер LMX: document.lm2:54773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54773)
+  Источник: [H5Pdcpl.c:2349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2349) · [H5Ppublic.h:6363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6363) · [LMX adapter: document.lm2:54773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54773)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_96e268233d36a46a).
 
@@ -4118,7 +4118,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-537)
 
-  Источник: [H5Ppublic.h:2254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2254) · [Адаптер LMX: document.lm2:46513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46513) · [H5Ppublic.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2281) · [Адаптер LMX: document.lm2:46513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46513)
+  Источник: [H5Ppublic.h:2254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2254) · [LMX adapter: document.lm2:46513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46513) · [H5Ppublic.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2281) · [LMX adapter: document.lm2:46513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1701c90f80f656d0).
 
@@ -4196,7 +4196,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-997)
 
-  Источник: [H5Pocpl.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-986) · [H5Ppublic.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2283) · [Адаптер LMX: document.lm2:46447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46447)
+  Источник: [H5Pocpl.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-986) · [H5Ppublic.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2283) · [LMX adapter: document.lm2:46447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46447)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dfc9f9ddf8bb5cab).
 
@@ -4263,7 +4263,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3417)
 
-  Источник: [H5Pdcpl.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3405) · [H5Ppublic.h:6388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6388) · [Адаптер LMX: document.lm2:45463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45463)
+  Источник: [H5Pdcpl.c:3405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3405) · [H5Ppublic.h:6388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6388) · [LMX adapter: document.lm2:45463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45463)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ccefdad4d7b8937e).
 
@@ -4309,7 +4309,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2006)
 
-  Источник: [H5Ppublic.h:6446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6446) · [Адаптер LMX: document.lm2:51496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51496) · [H5Ppublic.h:6495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6495) · [Адаптер LMX: document.lm2:51496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51496)
+  Источник: [H5Ppublic.h:6446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6446) · [LMX adapter: document.lm2:51496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51496) · [H5Ppublic.h:6495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6495) · [LMX adapter: document.lm2:51496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_445236f296ebe132).
 
@@ -4369,7 +4369,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-771)
 
-  Источник: [H5Pdapl.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-746) · [H5Ppublic.h:7572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7572) · [Адаптер LMX: document.lm2:55176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55176)
+  Источник: [H5Pdapl.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-746) · [H5Ppublic.h:7572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7572) · [LMX adapter: document.lm2:55176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55176)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fc08e2e98a73a54c).
 
@@ -4415,7 +4415,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2615)
 
-  Источник: [H5Pdcpl.c:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2604) · [H5Ppublic.h:6496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6496) · [Адаптер LMX: document.lm2:55579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55579)
+  Источник: [H5Pdcpl.c:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2604) · [H5Ppublic.h:6496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6496) · [LMX adapter: document.lm2:55579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55579)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_72049c3208f9d210).
 
@@ -4489,7 +4489,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1044)
 
-  Источник: [H5Pocpl.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1028) · [H5Ppublic.h:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2437) · [Адаптер LMX: document.lm2:55548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55548)
+  Источник: [H5Pocpl.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1028) · [H5Ppublic.h:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2437) · [LMX adapter: document.lm2:55548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55548)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bf5fd97f5dea898c).
 
@@ -4543,7 +4543,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2718)
 
-  Источник: [H5Pdcpl.c:2697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2697) · [H5Ppublic.h:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6594) · [Адаптер LMX: document.lm2:47902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47902)
+  Источник: [H5Pdcpl.c:2697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2697) · [H5Ppublic.h:6594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6594) · [LMX adapter: document.lm2:47902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_069fa8b347fc57c1).
 
@@ -4599,7 +4599,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3540)
 
-  Источник: [H5Pdcpl.c:3529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3529) · [H5Ppublic.h:6645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6645) · [Адаптер LMX: document.lm2:45480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45480)
+  Источник: [H5Pdcpl.c:3529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3529) · [H5Ppublic.h:6645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6645) · [LMX adapter: document.lm2:45480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45480)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b4e3a64e27d555c1).
 
@@ -4650,7 +4650,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3096)
 
-  Источник: [H5Pdcpl.c:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3081) · [H5Ppublic.h:6687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6687) · [Адаптер LMX: document.lm2:50605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50605)
+  Источник: [H5Pdcpl.c:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3081) · [H5Ppublic.h:6687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6687) · [LMX adapter: document.lm2:50605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec0ec699f864c6a6).
 
@@ -4827,7 +4827,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-595)
 
-  Источник: [H5Ppublic.h:2495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2495) · [Адаптер LMX: document.lm2:46513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46513) · [H5Ppublic.h:2761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2761) · [Адаптер LMX: document.lm2:46513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46513)
+  Источник: [H5Ppublic.h:2495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2495) · [LMX adapter: document.lm2:46513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46513) · [H5Ppublic.h:2761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2761) · [LMX adapter: document.lm2:46513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46513)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4ad62bb2b585eb8c).
 
@@ -4872,7 +4872,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1319)
 
-  Источник: [H5Pdxpl.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1307) · [H5Ppublic.h:8228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8228) · [Адаптер LMX: document.lm2:46429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46429)
+  Источник: [H5Pdxpl.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1307) · [H5Ppublic.h:8228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8228) · [LMX adapter: document.lm2:46429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ecb2af2043b683ee).
 
@@ -4908,7 +4908,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1087)
 
-  Источник: [H5Pocpl.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1076) · [H5Ppublic.h:2763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2763) · [Адаптер LMX: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
+  Источник: [H5Pocpl.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-1076) · [H5Ppublic.h:2763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2763) · [LMX adapter: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_34c4cf1ba8885dbb).
 
@@ -4955,7 +4955,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1908)
 
-  Источник: [H5Pdcpl.c:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1898) · [H5Ppublic.h:6773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6773) · [Адаптер LMX: document.lm2:45496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45496)
+  Источник: [H5Pdcpl.c:1898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-1898) · [H5Ppublic.h:6773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6773) · [LMX adapter: document.lm2:45496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45496)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7164b772c71a6eb9).
 
@@ -5058,7 +5058,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3036)
 
-  Источник: [H5Pdcpl.c:3010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3010) · [H5Ppublic.h:6902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6902) · [Адаптер LMX: document.lm2:46412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46412)
+  Источник: [H5Pdcpl.c:3010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3010) · [H5Ppublic.h:6902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6902) · [LMX adapter: document.lm2:46412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_695a1cda07a3356d).
 
@@ -5089,7 +5089,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2944)
 
-  Источник: [H5Pdcpl.c:2932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2932) · [H5Ppublic.h:6737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6737) · [Адаптер LMX: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
+  Источник: [H5Pdcpl.c:2932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2932) · [H5Ppublic.h:6737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6737) · [LMX adapter: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ddd97151353fae5a).
 
@@ -5120,7 +5120,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2879)
 
-  Источник: [H5Pdcpl.c:2865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2865) · [H5Ppublic.h:7168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7168) · [Адаптер LMX: document.lm2:56084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56084)
+  Источник: [H5Pdcpl.c:2865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2865) · [H5Ppublic.h:7168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7168) · [LMX adapter: document.lm2:56084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56084)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_12f7bb9990a1241d).
 
@@ -5210,7 +5210,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2111)
 
-  Источник: [H5Pdcpl.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2093) · [H5Ppublic.h:7170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7170) · [Адаптер LMX: document.lm2:50510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50510)
+  Источник: [H5Pdcpl.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2093) · [H5Ppublic.h:7170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7170) · [LMX adapter: document.lm2:50510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50510)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b85f80eea091d7bb).
 
@@ -5257,7 +5257,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1490)
 
-  Источник: [H5Pdapl.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1471) · [H5Ppublic.h:7760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7760) · [Адаптер LMX: document.lm2:46816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46816)
+  Источник: [H5Pdapl.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1471) · [H5Ppublic.h:7760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7760) · [LMX adapter: document.lm2:46816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46816)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7a3f67c135f8cb93).
 
@@ -5304,7 +5304,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1219)
 
-  Источник: [H5Pdapl.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1195) · [H5Ppublic.h:7786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7786) · [Адаптер LMX: document.lm2:51159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51159)
+  Источник: [H5Pdapl.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1195) · [H5Ppublic.h:7786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7786) · [LMX adapter: document.lm2:51159](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51159)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_07974b37e92f6369).
 
@@ -5355,7 +5355,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1633)
 
-  Источник: [H5Pdapl.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1608) · [H5Ppublic.h:6563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6563) · [Адаптер LMX: document.lm2:51616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51616)
+  Источник: [H5Pdapl.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1608) · [H5Ppublic.h:6563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6563) · [LMX adapter: document.lm2:51616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51616)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_88c150cdd15b5f83).
 
@@ -5400,7 +5400,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1079)
 
-  Источник: [H5Pdapl.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1061) · [H5Ppublic.h:7828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7828) · [Адаптер LMX: document.lm2:45528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45528)
+  Источник: [H5Pdapl.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1061) · [H5Ppublic.h:7828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7828) · [LMX adapter: document.lm2:45528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45528)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6865cd34bcebcca2).
 
@@ -5436,7 +5436,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1117)
 
-  Источник: [H5Ppublic.h:3390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3390) · [Адаптер LMX: document.lm2:53591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53591) · [H5Ppublic.h:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3410) · [Адаптер LMX: document.lm2:53591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53591)
+  Источник: [H5Ppublic.h:3390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3390) · [LMX adapter: document.lm2:53591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53591) · [H5Ppublic.h:3410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3410) · [LMX adapter: document.lm2:53591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_8501c5765d22aec1).
 
@@ -5467,7 +5467,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5210)
 
-  Источник: [H5Ppublic.h:5589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5589) · [Адаптер LMX: document.lm2:53801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53801) · [H5Ppublic.h:5608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5608) · [Адаптер LMX: document.lm2:53801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53801)
+  Источник: [H5Ppublic.h:5589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5589) · [LMX adapter: document.lm2:53801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53801) · [H5Ppublic.h:5608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5608) · [LMX adapter: document.lm2:53801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5abb73e13b9bb8e2).
 
@@ -5499,7 +5499,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1138)
 
-  Источник: [H5Ppublic.h:7888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7888) · [Адаптер LMX: document.lm2:53977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53977) · [H5Ppublic.h:7910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7910) · [Адаптер LMX: document.lm2:53977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53977)
+  Источник: [H5Ppublic.h:7888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7888) · [LMX adapter: document.lm2:53977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53977) · [H5Ppublic.h:7910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7910) · [LMX adapter: document.lm2:53977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53977)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e693514357af6e12).
 
@@ -5536,7 +5536,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2199)
 
-  Источник: [H5Ppublic.h:3411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3411) · [Адаптер LMX: document.lm2:53627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53627) · [H5Ppublic.h:3445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3445) · [Адаптер LMX: document.lm2:53627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53627)
+  Источник: [H5Ppublic.h:3411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3411) · [LMX adapter: document.lm2:53627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53627) · [H5Ppublic.h:3445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3445) · [LMX adapter: document.lm2:53627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53627)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9e46fe4a7350f973).
 
@@ -5567,7 +5567,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5732)
 
-  Источник: [H5Ppublic.h:5638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5638) · [Адаптер LMX: document.lm2:53801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53801) · [H5Ppublic.h:5656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5656) · [Адаптер LMX: document.lm2:53801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53801)
+  Источник: [H5Ppublic.h:5638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5638) · [LMX adapter: document.lm2:53801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53801) · [H5Ppublic.h:5656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5656) · [LMX adapter: document.lm2:53801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53801)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b1098cf0f63cb096).
 
@@ -5596,7 +5596,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2958)
 
-  Источник: [H5Ppublic.h:3584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3584) · [Адаптер LMX: document.lm2:54458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54458) · [H5Ppublic.h:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3600) · [Адаптер LMX: document.lm2:54458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54458)
+  Источник: [H5Ppublic.h:3584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3584) · [LMX adapter: document.lm2:54458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54458) · [H5Ppublic.h:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3600) · [LMX adapter: document.lm2:54458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f7a2c0659df534fa).
 
@@ -5627,7 +5627,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1414)
 
-  Источник: [H5Ppublic.h:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2837) · [Адаптер LMX: document.lm2:53475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53475) · [H5Ppublic.h:2857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2857) · [Адаптер LMX: document.lm2:53475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53475)
+  Источник: [H5Ppublic.h:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2837) · [LMX adapter: document.lm2:53475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53475) · [H5Ppublic.h:2857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2857) · [LMX adapter: document.lm2:53475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_00d293aa7993d048).
 
@@ -5658,7 +5658,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2578)
 
-  Источник: [H5Ppublic.h:3933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3933) · [Адаптер LMX: document.lm2:53425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53425) · [H5Ppublic.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3952) · [Адаптер LMX: document.lm2:53425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53425)
+  Источник: [H5Ppublic.h:3933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3933) · [LMX adapter: document.lm2:53425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53425) · [H5Ppublic.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3952) · [LMX adapter: document.lm2:53425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f46374cc55dcbad5).
 
@@ -5727,7 +5727,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4512)
 
-  Источник: [H5Ppublic.h:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3953) · [Адаптер LMX: document.lm2:54392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54392) · [H5Ppublic.h:4034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4034) · [Адаптер LMX: document.lm2:54392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54392)
+  Источник: [H5Ppublic.h:3953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3953) · [LMX adapter: document.lm2:54392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54392) · [H5Ppublic.h:4034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4034) · [LMX adapter: document.lm2:54392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54392)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_76c0fb75168c905c).
 
@@ -5756,7 +5756,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5811)
 
-  Источник: [H5Ppublic.h:4098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4098) · [Адаптер LMX: document.lm2:54311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54311) · [H5Ppublic.h:4123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4123) · [Адаптер LMX: document.lm2:54311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54311)
+  Источник: [H5Ppublic.h:4098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4098) · [LMX adapter: document.lm2:54311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54311) · [H5Ppublic.h:4123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4123) · [LMX adapter: document.lm2:54311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_382cd67fd9d28192).
 
@@ -5789,7 +5789,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2649)
 
-  Источник: [H5Ppublic.h:4125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4125) · [Адаптер LMX: document.lm2:54076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54076) · [H5Ppublic.h:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4145) · [Адаптер LMX: document.lm2:54076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54076)
+  Источник: [H5Ppublic.h:4125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4125) · [LMX adapter: document.lm2:54076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54076) · [H5Ppublic.h:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4145) · [LMX adapter: document.lm2:54076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a308f143458dd077).
 
@@ -5835,7 +5835,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1080)
 
-  Источник: [H5Pfapl.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1058) · [H5Ppublic.h:4201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4201) · [Адаптер LMX: document.lm2:51397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51397)
+  Источник: [H5Pfapl.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1058) · [H5Ppublic.h:4201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4201) · [LMX adapter: document.lm2:51397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51397)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fcd005d9a9f3ec4f).
 
@@ -5897,7 +5897,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5162)
 
-  Источник: [H5Pfapl.c:5144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5144) · [H5Ppublic.h:5520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5520) · [Адаптер LMX: document.lm2:51714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51714)
+  Источник: [H5Pfapl.c:5144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5144) · [H5Ppublic.h:5520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5520) · [LMX adapter: document.lm2:51714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51714)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0049f74eb042f499).
 
@@ -5947,7 +5947,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1099)
 
-  Источник: [H5Pdxpl.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1080) · [H5Ppublic.h:8104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8104) · [Адаптер LMX: document.lm2:55037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55037)
+  Источник: [H5Pdxpl.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1080) · [H5Ppublic.h:8104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8104) · [LMX adapter: document.lm2:55037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55037)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7ef6e5ada1485523).
 
@@ -5994,7 +5994,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2156)
 
-  Источник: [H5Ppublic.h:4238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4238) · [Адаптер LMX: document.lm2:51566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51566) · [H5Ppublic.h:4329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4329) · [Адаптер LMX: document.lm2:51566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51566)
+  Источник: [H5Ppublic.h:4238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4238) · [LMX adapter: document.lm2:51566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51566) · [H5Ppublic.h:4329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4329) · [LMX adapter: document.lm2:51566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f50acf84cfb5fa73).
 
@@ -6038,7 +6038,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5257)
 
-  Источник: [H5Pfapl.c:5246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5246) · [H5Ppublic.h:5609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5609) · [Адаптер LMX: document.lm2:51714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51714)
+  Источник: [H5Pfapl.c:5246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5246) · [H5Ppublic.h:5609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5609) · [LMX adapter: document.lm2:51714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51714)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_56270e849418b325).
 
@@ -6102,7 +6102,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2925)
 
-  Источник: [H5Pfapl.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2911) · [H5Ppublic.h:4470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4470) · [Адаптер LMX: document.lm2:55519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55519)
+  Источник: [H5Pfapl.c:2911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2911) · [H5Ppublic.h:4470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4470) · [LMX adapter: document.lm2:55519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c31a965b1df644b0).
 
@@ -6144,7 +6144,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1378)
 
-  Источник: [H5Pfcpl.c:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1368) · [H5Ppublic.h:3076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3076) · [Адаптер LMX: document.lm2:51250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51250)
+  Источник: [H5Pfcpl.c:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1368) · [H5Ppublic.h:3076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3076) · [LMX adapter: document.lm2:51250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f46081bef942e166).
 
@@ -6193,7 +6193,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2548)
 
-  Источник: [H5Pfapl.c:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2528) · [H5Ppublic.h:5227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5227) · [Адаптер LMX: document.lm2:51193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51193)
+  Источник: [H5Pfapl.c:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2528) · [H5Ppublic.h:5227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5227) · [LMX adapter: document.lm2:51193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d8f4b7ecc07da8c5).
 
@@ -6259,7 +6259,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4478)
 
-  Источник: [H5Pfapl.c:4462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4462) · [H5Ppublic.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5259) · [Адаптер LMX: document.lm2:55445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55445)
+  Источник: [H5Pfapl.c:4462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4462) · [H5Ppublic.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5259) · [LMX adapter: document.lm2:55445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55445)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2fd311d8a0c0fc72).
 
@@ -6317,7 +6317,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5767)
 
-  Источник: [H5Pfapl.c:5755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5755) · [H5Ppublic.h:5741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5741) · [Адаптер LMX: document.lm2:55315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55315)
+  Источник: [H5Pfapl.c:5755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5755) · [H5Ppublic.h:5741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5741) · [LMX adapter: document.lm2:55315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55315)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d852bc3692c1f601).
 
@@ -6378,7 +6378,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2619)
 
-  Источник: [H5Pfapl.c:2599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2599) · [H5Ppublic.h:5398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5398) · [Адаптер LMX: document.lm2:54818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54818)
+  Источник: [H5Pfapl.c:2599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2599) · [H5Ppublic.h:5398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5398) · [LMX adapter: document.lm2:54818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54818)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_52d495e1e8af5945).
 
@@ -6433,7 +6433,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-323)
 
-  Источник: [H5Ppublic.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1997) · [Адаптер LMX: document.lm2:54435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54435) · [H5Ppublic.h:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2038) · [Адаптер LMX: document.lm2:54435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54435)
+  Источник: [H5Ppublic.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1997) · [LMX adapter: document.lm2:54435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54435) · [H5Ppublic.h:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2038) · [LMX adapter: document.lm2:54435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54435)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cad4aabc935e783c).
 
@@ -6469,7 +6469,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-240)
 
-  Источник: [H5Ppublic.h:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2039) · [Адаптер LMX: document.lm2:54681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54681) · [H5Ppublic.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2074) · [Адаптер LMX: document.lm2:54681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54681)
+  Источник: [H5Ppublic.h:2039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2039) · [LMX adapter: document.lm2:54681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54681) · [H5Ppublic.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2074) · [LMX adapter: document.lm2:54681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_35900957fe045240).
 
@@ -6514,7 +6514,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pstrcpl.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=ru#line-170)
 
-  Источник: [H5Ppublic.h:9282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9282) · [Адаптер LMX: document.lm2:52669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52669) · [H5Ppublic.h:9310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9310) · [Адаптер LMX: document.lm2:52669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52669)
+  Источник: [H5Ppublic.h:9282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9282) · [LMX adapter: document.lm2:52669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52669) · [H5Ppublic.h:9310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9310) · [LMX adapter: document.lm2:52669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4479170c81290d30).
 
@@ -6547,7 +6547,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-641)
 
-  Источник: [H5Ppublic.h:9876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9876) · [Адаптер LMX: document.lm2:54406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54406) · [H5Ppublic.h:9900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9900) · [Адаптер LMX: document.lm2:54406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54406)
+  Источник: [H5Ppublic.h:9876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9876) · [LMX adapter: document.lm2:54406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54406) · [H5Ppublic.h:9900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9900) · [LMX adapter: document.lm2:54406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54406)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_32680744179f8e68).
 
@@ -6580,7 +6580,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plcpl.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=ru#line-167)
 
-  Источник: [H5Ppublic.h:8868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8868) · [Адаптер LMX: document.lm2:54420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54420) · [H5Ppublic.h:8898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8898) · [Адаптер LMX: document.lm2:54420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54420)
+  Источник: [H5Ppublic.h:8868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8868) · [LMX adapter: document.lm2:54420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54420) · [H5Ppublic.h:8898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8898) · [LMX adapter: document.lm2:54420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54420)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_69db0afe4261b570).
 
@@ -6609,7 +6609,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3625)
 
-  Источник: [H5Ppublic.h:6016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6016) · [Адаптер LMX: document.lm2:53647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53647) · [H5Ppublic.h:6038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6038) · [Адаптер LMX: document.lm2:53647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53647)
+  Источник: [H5Ppublic.h:6016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6016) · [LMX adapter: document.lm2:53647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53647) · [H5Ppublic.h:6038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6038) · [LMX adapter: document.lm2:53647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53647)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_17446faf8bde9e76).
 
@@ -6645,7 +6645,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1434)
 
-  Источник: [H5Ppublic.h:7375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7375) · [Адаптер LMX: document.lm2:52905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52905) · [H5Ppublic.h:7414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7414) · [Адаптер LMX: document.lm2:52905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52905)
+  Источник: [H5Ppublic.h:7375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7375) · [LMX adapter: document.lm2:52905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52905) · [H5Ppublic.h:7414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7414) · [LMX adapter: document.lm2:52905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52905)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e800c65401e263f7).
 
@@ -6686,7 +6686,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1099)
 
-  Источник: [H5Ppublic.h:9353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9353) · [Адаптер LMX: document.lm2:54378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54378) · [H5Ppublic.h:9393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9393) · [Адаптер LMX: document.lm2:54378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54378)
+  Источник: [H5Ppublic.h:9353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9353) · [LMX adapter: document.lm2:54378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54378) · [H5Ppublic.h:9393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9393) · [LMX adapter: document.lm2:54378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54378)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_eb4f449090c3b624).
 
@@ -6727,7 +6727,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1171)
 
-  Источник: [H5Ppublic.h:9394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9394) · [Адаптер LMX: document.lm2:52524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52524) · [H5Ppublic.h:9436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9436) · [Адаптер LMX: document.lm2:52524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52524)
+  Источник: [H5Ppublic.h:9394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9394) · [LMX adapter: document.lm2:52524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52524) · [H5Ppublic.h:9436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9436) · [LMX adapter: document.lm2:52524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52524)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_fd05ed523443128c).
 
@@ -6760,7 +6760,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-956)
 
-  Источник: [H5Ppublic.h:9460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9460) · [Адаптер LMX: document.lm2:53048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53048) · [H5Ppublic.h:9490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9490) · [Адаптер LMX: document.lm2:53048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53048)
+  Источник: [H5Ppublic.h:9460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9460) · [LMX adapter: document.lm2:53048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53048) · [H5Ppublic.h:9490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9490) · [LMX adapter: document.lm2:53048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53048)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e0c6fa1856b0eeab).
 
@@ -6795,7 +6795,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-372)
 
-  Источник: [H5Ppublic.h:8920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8920) · [Адаптер LMX: document.lm2:54648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54648) · [H5Ppublic.h:8949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8949) · [Адаптер LMX: document.lm2:54648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54648)
+  Источник: [H5Ppublic.h:8920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8920) · [LMX adapter: document.lm2:54648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54648) · [H5Ppublic.h:8949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8949) · [LMX adapter: document.lm2:54648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54648)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca03412fda38390a).
 
@@ -6826,7 +6826,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-454)
 
-  Источник: [H5Ppublic.h:8951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8951) · [Адаптер LMX: document.lm2:54435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54435) · [H5Ppublic.h:8974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8974) · [Адаптер LMX: document.lm2:54435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54435)
+  Источник: [H5Ppublic.h:8951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8951) · [LMX adapter: document.lm2:54435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54435) · [H5Ppublic.h:8974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8974) · [LMX adapter: document.lm2:54435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54435)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_29c07613c78c3194).
 
@@ -6865,7 +6865,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-276)
 
-  Источник: [H5Ppublic.h:8975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8975) · [Адаптер LMX: document.lm2:54681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54681) · [H5Ppublic.h:9016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9016) · [Адаптер LMX: document.lm2:54681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54681)
+  Источник: [H5Ppublic.h:8975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8975) · [LMX adapter: document.lm2:54681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54681) · [H5Ppublic.h:9016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9016) · [LMX adapter: document.lm2:54681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54681)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f7f5d92168856da3).
 
@@ -6896,7 +6896,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-889)
 
-  Источник: [H5Ppublic.h:9491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9491) · [Адаптер LMX: document.lm2:54111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54111) · [H5Ppublic.h:9517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9517) · [Адаптер LMX: document.lm2:54111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54111)
+  Источник: [H5Ppublic.h:9491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9491) · [LMX adapter: document.lm2:54111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54111) · [H5Ppublic.h:9517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9517) · [LMX adapter: document.lm2:54111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54111)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_56cead3c54be6533).
 
@@ -6931,7 +6931,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4590)
 
-  Источник: [H5Ppublic.h:4068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4068) · [Адаптер LMX: document.lm2:52407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52407) · [H5Ppublic.h:4097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4097) · [Адаптер LMX: document.lm2:52407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52407)
+  Источник: [H5Ppublic.h:4068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4068) · [LMX adapter: document.lm2:52407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52407) · [H5Ppublic.h:4097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4097) · [LMX adapter: document.lm2:52407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9aebb393ab673dec).
 
@@ -6991,7 +6991,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-275)
 
-  Источник: [H5Pocpl.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-265) · [H5Ppublic.h:2349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2349) · [Адаптер LMX: document.lm2:55494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55494)
+  Источник: [H5Pocpl.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-265) · [H5Ppublic.h:2349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2349) · [LMX adapter: document.lm2:55494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55494)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_826f98536e523e06).
 
@@ -7038,7 +7038,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-201)
 
-  Источник: [H5Pocpl.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-181) · [H5Ppublic.h:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2399) · [Адаптер LMX: document.lm2:56036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56036)
+  Источник: [H5Pocpl.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-181) · [H5Ppublic.h:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2399) · [LMX adapter: document.lm2:56036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c757ac765130168b).
 
@@ -7085,7 +7085,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pstrcpl.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=ru#line-137)
 
-  Источник: [H5Pstrcpl.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=ru#line-127) · [H5Ppublic.h:9311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9311) · [Адаптер LMX: document.lm2:46238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46238)
+  Источник: [H5Pstrcpl.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=ru#line-127) · [H5Ppublic.h:9311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9311) · [LMX adapter: document.lm2:46238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46238)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1e9cca01ad5b3eba).
 
@@ -7173,7 +7173,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-607)
 
-  Источник: [H5Pocpypl.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-587) · [H5Ppublic.h:9939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9939) · [Адаптер LMX: document.lm2:55464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55464)
+  Источник: [H5Pocpypl.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-587) · [H5Ppublic.h:9939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9939) · [LMX adapter: document.lm2:55464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55464)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_24936e715718d598).
 
@@ -7214,7 +7214,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plcpl.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=ru#line-136)
 
-  Источник: [H5Plcpl.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=ru#line-123) · [H5Ppublic.h:8899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8899) · [Адаптер LMX: document.lm2:55479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55479)
+  Источник: [H5Plcpl.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=ru#line-123) · [H5Ppublic.h:8899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8899) · [LMX adapter: document.lm2:55479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55479)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c6ed654b45ae8bd2).
 
@@ -7257,7 +7257,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3665)
 
-  Источник: [H5Pdcpl.c:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3649) · [H5Ppublic.h:6535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6535) · [Адаптер LMX: document.lm2:51599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51599)
+  Источник: [H5Pdcpl.c:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-3649) · [H5Ppublic.h:6535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6535) · [LMX adapter: document.lm2:51599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51599)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0375ce4d97f2c832).
 
@@ -7318,7 +7318,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1404)
 
-  Источник: [H5Pdapl.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1386) · [H5Ppublic.h:7692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7692) · [Адаптер LMX: document.lm2:46816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46816)
+  Источник: [H5Pdapl.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1386) · [H5Ppublic.h:7692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7692) · [LMX adapter: document.lm2:46816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46816)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_70f7dedc6ba6e676).
 
@@ -7371,7 +7371,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1063)
 
-  Источник: [H5Plapl.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1051) · [H5Ppublic.h:9518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9518) · [Адаптер LMX: document.lm2:55414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55414)
+  Источник: [H5Plapl.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1051) · [H5Ppublic.h:9518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9518) · [LMX adapter: document.lm2:55414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55414)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c6fb2b132569d5c2).
 
@@ -7436,7 +7436,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1131)
 
-  Источник: [H5Plapl.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1119) · [H5Ppublic.h:9567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9567) · [Адаптер LMX: document.lm2:45914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45914)
+  Источник: [H5Plapl.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-1119) · [H5Ppublic.h:9567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9567) · [LMX adapter: document.lm2:45914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45914)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1c992818349b2d73).
 
@@ -7476,7 +7476,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-923)
 
-  Источник: [H5Plapl.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-911) · [H5Ppublic.h:9660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9660) · [Адаптер LMX: document.lm2:47143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47143)
+  Источник: [H5Plapl.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-911) · [H5Ppublic.h:9660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9660) · [LMX adapter: document.lm2:47143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47143)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_dbf4256a70f0ab19).
 
@@ -7530,7 +7530,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-323)
 
-  Источник: [H5Pgcpl.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-305) · [H5Ppublic.h:9038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9038) · [Адаптер LMX: document.lm2:56004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56004)
+  Источник: [H5Pgcpl.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-305) · [H5Ppublic.h:9038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9038) · [LMX adapter: document.lm2:56004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56004)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_86f657801139e82b).
 
@@ -7593,7 +7593,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-411)
 
-  Источник: [H5Pgcpl.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-401) · [H5Ppublic.h:9077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9077) · [Адаптер LMX: document.lm2:55494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55494)
+  Источник: [H5Pgcpl.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-401) · [H5Ppublic.h:9077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9077) · [LMX adapter: document.lm2:55494](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55494)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f41265b744e3efd5).
 
@@ -7639,7 +7639,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-225)
 
-  Источник: [H5Pgcpl.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-209) · [H5Ppublic.h:9136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9136) · [Адаптер LMX: document.lm2:56036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56036)
+  Источник: [H5Pgcpl.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-209) · [H5Ppublic.h:9136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9136) · [LMX adapter: document.lm2:56036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56036)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e51fdea0ffb51acd).
 
@@ -7683,7 +7683,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Plapl.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-853)
 
-  Источник: [H5Plapl.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-834) · [H5Ppublic.h:9682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9682) · [Адаптер LMX: document.lm2:54833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54833)
+  Источник: [H5Plapl.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=ru#line-834) · [H5Ppublic.h:9682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9682) · [LMX adapter: document.lm2:54833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54833)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_213ddcf2100a0f5c).
 
@@ -7739,7 +7739,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4550)
 
-  Источник: [H5Pfapl.c:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4539) · [H5Ppublic.h:5365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5365) · [Адаптер LMX: document.lm2:45758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45758)
+  Источник: [H5Pfapl.c:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4539) · [H5Ppublic.h:5365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5365) · [LMX adapter: document.lm2:45758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45758)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e34c9baf36bf234b).
 
@@ -7777,7 +7777,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1426)
 
-  Источник: [H5Ppublic.h:7864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7864) · [Адаптер LMX: document.lm2:53317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53317) · [H5Ppublic.h:7886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7886) · [Адаптер LMX: document.lm2:53317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53317)
+  Источник: [H5Ppublic.h:7864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7864) · [LMX adapter: document.lm2:53317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53317) · [H5Ppublic.h:7886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7886) · [LMX adapter: document.lm2:53317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53317)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f58c7231eb35978c).
 
@@ -7814,7 +7814,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDcore.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-545)
 
-  Источник: [H5Ppublic.h:3447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3447) · [Адаптер LMX: document.lm2:53929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53929) · [H5Ppublic.h:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3485) · [Адаптер LMX: document.lm2:53929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53929)
+  Источник: [H5Ppublic.h:3447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3447) · [LMX adapter: document.lm2:53929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53929) · [H5Ppublic.h:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3485) · [LMX adapter: document.lm2:53929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53929)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_75b343dd9f8a63bc).
 
@@ -7843,7 +7843,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2043)
 
-  Источник: [H5Ppublic.h:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3628) · [Адаптер LMX: document.lm2:53410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53410) · [H5Ppublic.h:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3648) · [Адаптер LMX: document.lm2:53410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53410)
+  Источник: [H5Ppublic.h:3628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3628) · [LMX adapter: document.lm2:53410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53410) · [H5Ppublic.h:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3648) · [LMX adapter: document.lm2:53410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53410)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9f3ab950d649881c).
 
@@ -7872,7 +7872,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2510)
 
-  Источник: [H5Ppublic.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3649) · [Адаптер LMX: document.lm2:52374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52374) · [H5Ppublic.h:3669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3669) · [Адаптер LMX: document.lm2:52374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52374)
+  Источник: [H5Ppublic.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3649) · [LMX adapter: document.lm2:52374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52374) · [H5Ppublic.h:3669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3669) · [LMX adapter: document.lm2:52374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_89e9680aa4e9ff11).
 
@@ -7910,7 +7910,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:3101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3101)
 
-  Источник: [H5Ppublic.h:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3670) · [Адаптер LMX: document.lm2:53992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53992) · [H5Ppublic.h:3720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3720) · [Адаптер LMX: document.lm2:53992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53992)
+  Источник: [H5Ppublic.h:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3670) · [LMX adapter: document.lm2:53992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53992) · [H5Ppublic.h:3720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3720) · [LMX adapter: document.lm2:53992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53992)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a074e753b3cbbc0c).
 
@@ -7948,7 +7948,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3288)
 
-  Источник: [H5Ppublic.h:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3721) · [Адаптер LMX: document.lm2:52136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52136) · [H5Ppublic.h:3758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3758) · [Адаптер LMX: document.lm2:52136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52136)
+  Источник: [H5Ppublic.h:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3721) · [LMX adapter: document.lm2:52136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52136) · [H5Ppublic.h:3758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3758) · [LMX adapter: document.lm2:52136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_287c58657d9d6b37).
 
@@ -7977,7 +7977,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5047)
 
-  Источник: [H5Ppublic.h:3759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3759) · [Адаптер LMX: document.lm2:53896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53896) · [H5Ppublic.h:3775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3775) · [Адаптер LMX: document.lm2:53896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53896)
+  Источник: [H5Ppublic.h:3759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3759) · [LMX adapter: document.lm2:53896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53896) · [H5Ppublic.h:3775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3775) · [LMX adapter: document.lm2:53896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53896)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_21210195f97935ac).
 
@@ -8008,7 +8008,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-659)
 
-  Источник: [H5Ppublic.h:10586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10586) · [Адаптер LMX: document.lm2:52391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52391) · [H5Ppublic.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10605) · [Адаптер LMX: document.lm2:52391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52391)
+  Источник: [H5Ppublic.h:10586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10586) · [LMX adapter: document.lm2:52391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52391) · [H5Ppublic.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10605) · [LMX adapter: document.lm2:52391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52391)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5ffe53412dcb6b21).
 
@@ -8043,7 +8043,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1282)
 
-  Источник: [H5Ppublic.h:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2858) · [Адаптер LMX: document.lm2:52425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52425) · [H5Ppublic.h:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2887) · [Адаптер LMX: document.lm2:52425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52425)
+  Источник: [H5Ppublic.h:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2858) · [LMX adapter: document.lm2:52425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52425) · [H5Ppublic.h:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2887) · [LMX adapter: document.lm2:52425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4f8e1758e068e562).
 
@@ -8079,7 +8079,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-621)
 
-  Источник: [H5Ppublic.h:2889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2889) · [Адаптер LMX: document.lm2:54472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54472) · [H5Ppublic.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2912) · [Адаптер LMX: document.lm2:54472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54472)
+  Источник: [H5Ppublic.h:2889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2889) · [LMX adapter: document.lm2:54472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54472) · [H5Ppublic.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2912) · [LMX adapter: document.lm2:54472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f4685b696cb648e6).
 
@@ -8115,7 +8115,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2887)
 
-  Источник: [H5Ppublic.h:3798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3798) · [Адаптер LMX: document.lm2:52476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52476) · [H5Ppublic.h:3828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3828) · [Адаптер LMX: document.lm2:52476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52476)
+  Источник: [H5Ppublic.h:3798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3798) · [LMX adapter: document.lm2:52476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52476) · [H5Ppublic.h:3828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3828) · [LMX adapter: document.lm2:52476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52476)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c39c53deb33aea2e).
 
@@ -8144,7 +8144,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-183)
 
-  Источник: [H5Ppublic.h:9018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9018) · [Адаптер LMX: document.lm2:54126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54126) · [H5Ppublic.h:9037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9037) · [Адаптер LMX: document.lm2:54126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54126)
+  Источник: [H5Ppublic.h:9018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9018) · [LMX adapter: document.lm2:54126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54126) · [H5Ppublic.h:9037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9037) · [LMX adapter: document.lm2:54126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2af0cfec745332a0).
 
@@ -8177,7 +8177,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2113)
 
-  Источник: [H5Ppublic.h:4035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4035) · [Адаптер LMX: document.lm2:52224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52224) · [H5Ppublic.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4067) · [Адаптер LMX: document.lm2:52224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52224)
+  Источник: [H5Ppublic.h:4035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4035) · [LMX adapter: document.lm2:52224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52224) · [H5Ppublic.h:4067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4067) · [LMX adapter: document.lm2:52224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52224)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f647fa0f13637ef7).
 
@@ -8206,7 +8206,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6481)
 
-  Источник: [H5Ppublic.h:5867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5867) · [Адаптер LMX: document.lm2:54613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54613) · [H5Ppublic.h:5884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5884) · [Адаптер LMX: document.lm2:54613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54613)
+  Источник: [H5Ppublic.h:5867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5867) · [LMX adapter: document.lm2:54613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54613) · [H5Ppublic.h:5884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5884) · [LMX adapter: document.lm2:54613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54613)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bac587d46e3a6406).
 
@@ -8242,7 +8242,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-869)
 
-  Источник: [H5Ppublic.h:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2913) · [Адаптер LMX: document.lm2:55941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55941) · [H5Ppublic.h:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2944) · [Адаптер LMX: document.lm2:55941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55941)
+  Источник: [H5Ppublic.h:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2913) · [LMX adapter: document.lm2:55941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55941) · [H5Ppublic.h:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2944) · [LMX adapter: document.lm2:55941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55941)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_17c49682dc2541da).
 
@@ -8273,7 +8273,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-778)
 
-  Источник: [H5Ppublic.h:2946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2946) · [Адаптер LMX: document.lm2:54486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54486) · [H5Ppublic.h:2968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2968) · [Адаптер LMX: document.lm2:54486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54486)
+  Источник: [H5Ppublic.h:2946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2946) · [LMX adapter: document.lm2:54486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54486) · [H5Ppublic.h:2968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2968) · [LMX adapter: document.lm2:54486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54486)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_53a49e4d3cebb185).
 
@@ -8308,7 +8308,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1144)
 
-  Источник: [H5Ppublic.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2969) · [Адаптер LMX: document.lm2:54707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54707) · [H5Ppublic.h:3003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3003) · [Адаптер LMX: document.lm2:54707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54707)
+  Источник: [H5Ppublic.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2969) · [LMX adapter: document.lm2:54707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54707) · [H5Ppublic.h:3003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3003) · [LMX adapter: document.lm2:54707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54707)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5b56f7c4d26632f7).
 
@@ -8337,7 +8337,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-441)
 
-  Источник: [H5Ppublic.h:3004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3004) · [Адаптер LMX: document.lm2:54190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54190) · [H5Ppublic.h:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3025) · [Адаптер LMX: document.lm2:54190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54190)
+  Источник: [H5Ppublic.h:3004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3004) · [LMX adapter: document.lm2:54190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54190) · [H5Ppublic.h:3025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3025) · [LMX adapter: document.lm2:54190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_438dacedbc17f2b9).
 
@@ -8380,7 +8380,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2719)
 
-  Источник: [H5Ppublic.h:4146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4146) · [Адаптер LMX: document.lm2:53425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53425) · [H5Ppublic.h:4164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4164) · [Адаптер LMX: document.lm2:53425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53425)
+  Источник: [H5Ppublic.h:4146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4146) · [LMX adapter: document.lm2:53425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53425) · [H5Ppublic.h:4164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4164) · [LMX adapter: document.lm2:53425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53425)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7fe56921787dc521).
 
@@ -8417,7 +8417,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-539)
 
-  Источник: [H5Ppublic.h:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3026) · [Адаптер LMX: document.lm2:54665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54665) · [H5Ppublic.h:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3058) · [Адаптер LMX: document.lm2:54665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54665)
+  Источник: [H5Ppublic.h:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3026) · [LMX adapter: document.lm2:54665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54665) · [H5Ppublic.h:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3058) · [LMX adapter: document.lm2:54665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54665)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e0ea80df1f444e1f).
 
@@ -8446,7 +8446,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-357)
 
-  Источник: [H5Ppublic.h:3059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3059) · [Адаптер LMX: document.lm2:53489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53489) · [H5Ppublic.h:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3075) · [Адаптер LMX: document.lm2:53489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53489)
+  Источник: [H5Ppublic.h:3059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3059) · [LMX adapter: document.lm2:53489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53489) · [H5Ppublic.h:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3075) · [LMX adapter: document.lm2:53489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53489)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_416ded0b4a87d470).
 
@@ -8490,7 +8490,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1472)
 
-  Источник: [H5Pdxpl.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1454) · [H5Ppublic.h:8070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8070) · [Адаптер LMX: document.lm2:50402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50402)
+  Источник: [H5Pdxpl.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1454) · [H5Ppublic.h:8070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8070) · [LMX adapter: document.lm2:50402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50402)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_bb41d8c968fb3d57).
 
@@ -8549,7 +8549,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5FDcore.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-498)
 
-  Источник: [H5FDcore.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-487) · [H5Ppublic.h:4331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4331) · [Адаптер LMX: document.lm2:51825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51825)
+  Источник: [H5FDcore.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=ru#line-487) · [H5Ppublic.h:4331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4331) · [LMX adapter: document.lm2:51825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51825)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1b9405339125ec92).
 
@@ -8593,7 +8593,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2009)
 
-  Источник: [H5Pfapl.c:1996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1996) · [H5Ppublic.h:4574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4574) · [Адаптер LMX: document.lm2:51177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51177)
+  Источник: [H5Pfapl.c:1996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-1996) · [H5Ppublic.h:4574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4574) · [LMX adapter: document.lm2:51177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51177)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ad24e63be792eae9).
 
@@ -8665,7 +8665,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2481)
 
-  Источник: [H5Pfapl.c:2471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2471) · [H5Ppublic.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4606) · [Адаптер LMX: document.lm2:45724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45724)
+  Источник: [H5Pfapl.c:2471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2471) · [H5Ppublic.h:4606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4606) · [LMX adapter: document.lm2:45724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45724)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_59fc5087e6e0437a).
 
@@ -8723,7 +8723,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2989)
 
-  Источник: [H5Pfapl.c:2978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2978) · [H5Ppublic.h:4667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4667) · [Адаптер LMX: document.lm2:52827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52827)
+  Источник: [H5Pfapl.c:2978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2978) · [H5Ppublic.h:4667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4667) · [LMX adapter: document.lm2:52827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f70b8dabc76cf890).
 
@@ -8842,7 +8842,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3186)
 
-  Источник: [H5Pfapl.c:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3172) · [H5Ppublic.h:4715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4715) · [Адаптер LMX: document.lm2:52136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52136)
+  Источник: [H5Pfapl.c:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-3172) · [H5Ppublic.h:4715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4715) · [LMX adapter: document.lm2:52136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_863d23647d694f79).
 
@@ -8890,7 +8890,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5009)
 
-  Источник: [H5Pfapl.c:4990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4990) · [H5Ppublic.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4883) · [Адаптер LMX: document.lm2:51809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51809)
+  Источник: [H5Pfapl.c:4990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4990) · [H5Ppublic.h:4883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4883) · [LMX adapter: document.lm2:51809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51809)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3f26c1f44d2726f5).
 
@@ -8930,7 +8930,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-525)
 
-  Источник: [H5Pdeprec.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-515) · [H5Ppublic.h:10564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10564) · [Адаптер LMX: document.lm2:45740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45740)
+  Источник: [H5Pdeprec.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-515) · [H5Ppublic.h:10564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10564) · [LMX adapter: document.lm2:45740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45740)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_90c4169272d8a2f4).
 
@@ -8977,7 +8977,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1215)
 
-  Источник: [H5Pfcpl.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1201) · [H5Ppublic.h:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3100) · [Адаптер LMX: document.lm2:45775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45775)
+  Источник: [H5Pfcpl.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1201) · [H5Ppublic.h:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3100) · [LMX adapter: document.lm2:45775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45775)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_353a0bfb61fec799).
 
@@ -9021,7 +9021,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-577)
 
-  Источник: [H5Pfcpl.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-565) · [H5Ppublic.h:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3137) · [Адаптер LMX: document.lm2:55533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55533)
+  Источник: [H5Pfcpl.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-565) · [H5Ppublic.h:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3137) · [LMX adapter: document.lm2:55533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e2d04ba52557a77c).
 
@@ -9227,7 +9227,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2842)
 
-  Источник: [H5Pfapl.c:2740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2740) · [H5Ppublic.h:4936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4936) · [Адаптер LMX: document.lm2:45811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45811)
+  Источник: [H5Pfapl.c:2740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2740) · [H5Ppublic.h:4936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4936) · [LMX adapter: document.lm2:45811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45811)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ffc647897216f222).
 
@@ -9289,7 +9289,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pgcpl.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-145)
 
-  Источник: [H5Pgcpl.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-135) · [H5Ppublic.h:9169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9169) · [Адаптер LMX: document.lm2:54849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54849)
+  Источник: [H5Pgcpl.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=ru#line-135) · [H5Ppublic.h:9169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9169) · [LMX adapter: document.lm2:54849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54849)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5c32dd2eb6d02c2e).
 
@@ -9353,7 +9353,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2079)
 
-  Источник: [H5Pfapl.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2066) · [H5Ppublic.h:5316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5316) · [Адаптер LMX: document.lm2:45656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45656)
+  Источник: [H5Pfapl.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2066) · [H5Ppublic.h:5316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5316) · [LMX adapter: document.lm2:45656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45656)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d41e8fc8a8f3cbf0).
 
@@ -9401,7 +9401,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6446)
 
-  Источник: [H5Pfapl.c:6434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6434) · [H5Ppublic.h:5813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5813) · [Адаптер LMX: document.lm2:55662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55662)
+  Источник: [H5Pfapl.c:6434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6434) · [H5Ppublic.h:5813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5813) · [LMX adapter: document.lm2:55662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55662)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c3960ce5564e2300).
 
@@ -9484,7 +9484,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-811)
 
-  Источник: [H5Pfcpl.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-796) · [H5Ppublic.h:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3167) · [Адаптер LMX: document.lm2:56102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56102)
+  Источник: [H5Pfcpl.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-796) · [H5Ppublic.h:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3167) · [LMX adapter: document.lm2:56102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56102)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c03c7cf64b7224cd).
 
@@ -9531,7 +9531,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-744)
 
-  Источник: [H5Pfcpl.c:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-727) · [H5Ppublic.h:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3236) · [Адаптер LMX: document.lm2:55563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55563)
+  Источник: [H5Pfcpl.c:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-727) · [H5Ppublic.h:3236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3236) · [LMX adapter: document.lm2:55563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55563)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3d33fad551214512).
 
@@ -9578,7 +9578,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1095)
 
-  Источник: [H5Pfcpl.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1078) · [H5Ppublic.h:3268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3268) · [Адаптер LMX: document.lm2:56065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56065)
+  Источник: [H5Pfcpl.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-1078) · [H5Ppublic.h:3268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3268) · [LMX adapter: document.lm2:56065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56065)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_66dad18b22368059).
 
@@ -9616,7 +9616,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-389)
 
-  Источник: [H5Pfcpl.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-377) · [H5Ppublic.h:3304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3304) · [Адаптер LMX: document.lm2:55157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55157)
+  Источник: [H5Pfcpl.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-377) · [H5Ppublic.h:3304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3304) · [LMX adapter: document.lm2:55157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55157)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef022c151ac168c1).
 
@@ -9666,7 +9666,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2689)
 
-  Источник: [H5Pfapl.c:2669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2669) · [H5Ppublic.h:5433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5433) · [Адаптер LMX: document.lm2:51193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51193)
+  Источник: [H5Pfapl.c:2669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2669) · [H5Ppublic.h:5433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5433) · [LMX adapter: document.lm2:51193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51193)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f650708bdb647574).
 
@@ -9719,7 +9719,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-495)
 
-  Источник: [H5Pfcpl.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-472) · [H5Ppublic.h:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3328) · [Адаптер LMX: document.lm2:56021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56021)
+  Источник: [H5Pfcpl.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-472) · [H5Ppublic.h:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3328) · [LMX adapter: document.lm2:56021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-56021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_aecf46cf342dba29).
 
@@ -9757,7 +9757,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfcpl.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-314)
 
-  Источник: [H5Pfcpl.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-303) · [H5Ppublic.h:3370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3370) · [Адаптер LMX: document.lm2:51265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51265)
+  Источник: [H5Pfcpl.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=ru#line-303) · [H5Ppublic.h:3370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3370) · [LMX adapter: document.lm2:51265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51265)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e207fb04d5a4fd1a).
 
@@ -9810,7 +9810,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2474)
 
-  Источник: [H5Ppublic.h:8706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8706) · [Адаптер LMX: document.lm2:54519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54519) · [H5Ppublic.h:8759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8759) · [Адаптер LMX: document.lm2:54519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54519)
+  Источник: [H5Ppublic.h:8706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8706) · [LMX adapter: document.lm2:54519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54519) · [H5Ppublic.h:8759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8759) · [LMX adapter: document.lm2:54519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54519)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_30d87e7967f1f1a7).
 
@@ -9843,7 +9843,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1352)
 
-  Источник: [H5Ppublic.h:7310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7310) · [Адаптер LMX: document.lm2:55802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55802) · [H5Ppublic.h:7341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7341) · [Адаптер LMX: document.lm2:55802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55802)
+  Источник: [H5Ppublic.h:7310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7310) · [LMX adapter: document.lm2:55802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55802) · [H5Ppublic.h:7341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7341) · [LMX adapter: document.lm2:55802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55802)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_78bc168b870d169e).
 
@@ -9880,7 +9880,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1042)
 
-  Источник: [H5Ppublic.h:7911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7911) · [Адаптер LMX: document.lm2:53032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53032) · [H5Ppublic.h:7948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7948) · [Адаптер LMX: document.lm2:53032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53032)
+  Источник: [H5Ppublic.h:7911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7911) · [LMX adapter: document.lm2:53032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53032) · [H5Ppublic.h:7948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7948) · [LMX adapter: document.lm2:53032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_208e6134bdfdc7bf).
 
@@ -9918,7 +9918,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1288)
 
-  Источник: [H5Pdxpl.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1275) · [H5Ppublic.h:7949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7949) · [Адаптер LMX: document.lm2:42388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42388)
+  Источник: [H5Pdxpl.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1275) · [H5Ppublic.h:7949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7949) · [LMX adapter: document.lm2:42388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_56adafcf48f1dc97).
 
@@ -9949,7 +9949,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1669)
 
-  Источник: [H5Ppublic.h:7968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7968) · [Адаптер LMX: document.lm2:54076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54076) · [H5Ppublic.h:7990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7990) · [Адаптер LMX: document.lm2:54076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54076)
+  Источник: [H5Ppublic.h:7968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7968) · [LMX adapter: document.lm2:54076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54076) · [H5Ppublic.h:7990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7990) · [LMX adapter: document.lm2:54076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_da7a3a271905f1d1).
 
@@ -9980,7 +9980,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2672)
 
-  Источник: [H5Ppublic.h:8840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8840) · [Адаптер LMX: document.lm2:53786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53786) · [H5Ppublic.h:8865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8865) · [Адаптер LMX: document.lm2:53786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53786)
+  Источник: [H5Ppublic.h:8840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8840) · [LMX adapter: document.lm2:53786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53786) · [H5Ppublic.h:8865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8865) · [LMX adapter: document.lm2:53786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c0b4370b58ca3421).
 
@@ -10009,7 +10009,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2604)
 
-  Источник: [H5Ppublic.h:8790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8790) · [Адаптер LMX: document.lm2:53826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53826) · [H5Ppublic.h:8810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8810) · [Адаптер LMX: document.lm2:53826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53826)
+  Источник: [H5Ppublic.h:8790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8790) · [LMX adapter: document.lm2:53826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53826) · [H5Ppublic.h:8810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8810) · [LMX adapter: document.lm2:53826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d6fb1133debf9b2a).
 
@@ -10056,7 +10056,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2442)
 
-  Источник: [H5Ppublic.h:8644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8644) · [Адаптер LMX: document.lm2:54535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54535) · [H5Ppublic.h:8704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8704) · [Адаптер LMX: document.lm2:54535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54535)
+  Источник: [H5Ppublic.h:8644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8644) · [LMX adapter: document.lm2:54535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54535) · [H5Ppublic.h:8704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8704) · [LMX adapter: document.lm2:54535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54535)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d6b151632f7ce192).
 
@@ -10099,7 +10099,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1216)
 
-  Источник: [H5Pdxpl.c:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1204) · [H5Ppublic.h:7991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7991) · [Адаптер LMX: document.lm2:42484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42484)
+  Источник: [H5Pdxpl.c:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1204) · [H5Ppublic.h:7991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7991) · [LMX adapter: document.lm2:42484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42484)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_aef44ab37d6c0e60).
 
@@ -10133,7 +10133,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2412)
 
-  Источник: [H5Ppublic.h:8617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8617) · [Адаптер LMX: document.lm2:52054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52054) · [H5Ppublic.h:8642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8642) · [Адаптер LMX: document.lm2:52054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52054)
+  Источник: [H5Ppublic.h:8617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8617) · [LMX adapter: document.lm2:52054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52054) · [H5Ppublic.h:8642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8642) · [LMX adapter: document.lm2:52054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52054)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9562cfdc570161f3).
 
@@ -10168,7 +10168,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1389)
 
-  Источник: [H5Ppublic.h:8016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8016) · [Адаптер LMX: document.lm2:52652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52652) · [H5Ppublic.h:8043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8043) · [Адаптер LMX: document.lm2:52652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52652)
+  Источник: [H5Ppublic.h:8016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8016) · [LMX adapter: document.lm2:52652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52652) · [H5Ppublic.h:8043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8043) · [LMX adapter: document.lm2:52652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52652)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b5bc4c8f1acfa77b).
 
@@ -10197,7 +10197,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1588)
 
-  Источник: [H5Ppublic.h:8044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8044) · [Адаптер LMX: document.lm2:52541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52541) · [H5Ppublic.h:8068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8068) · [Адаптер LMX: document.lm2:52541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52541)
+  Источник: [H5Ppublic.h:8044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8044) · [LMX adapter: document.lm2:52541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52541) · [H5Ppublic.h:8068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8068) · [LMX adapter: document.lm2:52541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52541)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f4dd76efb5a2cfdc).
 
@@ -10252,7 +10252,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdapl.c:1291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=ru#line-1291)
 
-  Источник: [H5Ppublic.h:7496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7496) · [Адаптер LMX: document.lm2:55781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55781) · [H5Ppublic.h:7570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7570) · [Адаптер LMX: document.lm2:55781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55781)
+  Источник: [H5Ppublic.h:7496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7496) · [LMX adapter: document.lm2:55781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55781) · [H5Ppublic.h:7570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-7570) · [LMX adapter: document.lm2:55781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55781)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec50b40c654f475b).
 
@@ -10295,7 +10295,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-982)
 
-  Источник: [H5Pdxpl.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-972) · [H5Ppublic.h:8147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8147) · [Адаптер LMX: document.lm2:47082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47082)
+  Источник: [H5Pdxpl.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-972) · [H5Ppublic.h:8147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8147) · [LMX adapter: document.lm2:47082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47082)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3b03adc77640e8b1).
 
@@ -10344,7 +10344,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1252)
 
-  Источник: [H5Pdxpl.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1239) · [H5Ppublic.h:8181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8181) · [Адаптер LMX: document.lm2:46396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46396)
+  Источник: [H5Pdxpl.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1239) · [H5Ppublic.h:8181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8181) · [LMX adapter: document.lm2:46396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b00e2c73e3459964).
 
@@ -10403,7 +10403,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1636)
 
-  Источник: [H5Pdxpl.c:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1617) · [H5Ppublic.h:8259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8259) · [Адаптер LMX: document.lm2:54866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54866)
+  Источник: [H5Pdxpl.c:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1617) · [H5Ppublic.h:8259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8259) · [LMX adapter: document.lm2:54866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54866)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_cef8a020540d0c95).
 
@@ -10444,7 +10444,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2637)
 
-  Источник: [H5Pdxpl.c:2625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2625) · [H5Ppublic.h:8813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8813) · [Адаптер LMX: document.lm2:51697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51697)
+  Источник: [H5Pdxpl.c:2625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2625) · [H5Ppublic.h:8813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8813) · [LMX adapter: document.lm2:51697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51697)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64e71f9f59f500e4).
 
@@ -10487,7 +10487,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2571)
 
-  Источник: [H5Pdxpl.c:2559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2559) · [H5Ppublic.h:8761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8761) · [Адаптер LMX: document.lm2:51741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51741)
+  Источник: [H5Pdxpl.c:2559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2559) · [H5Ppublic.h:8761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8761) · [LMX adapter: document.lm2:51741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51741)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_64a0928f498b7909).
 
@@ -10531,7 +10531,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1183)
 
-  Источник: [H5Pdxpl.c:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1169) · [H5Ppublic.h:8292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8292) · [Адаптер LMX: document.lm2:51757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51757)
+  Источник: [H5Pdxpl.c:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1169) · [H5Ppublic.h:8292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8292) · [LMX adapter: document.lm2:51757](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51757)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3e9a48fb1c37fc6b).
 
@@ -10583,7 +10583,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2375)
 
-  Источник: [H5Pdxpl.c:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2360) · [H5Ppublic.h:8574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8574) · [Адаптер LMX: document.lm2:45512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45512)
+  Источник: [H5Pdxpl.c:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2360) · [H5Ppublic.h:8574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8574) · [LMX adapter: document.lm2:45512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f4e0ee7270c47c0d).
 
@@ -10628,7 +10628,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1354)
 
-  Источник: [H5Pdxpl.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1342) · [H5Ppublic.h:8321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8321) · [Адаптер LMX: document.lm2:46220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46220)
+  Источник: [H5Pdxpl.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1342) · [H5Ppublic.h:8321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8321) · [LMX adapter: document.lm2:46220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46220)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4c3ca7201f92b1ca).
 
@@ -10677,7 +10677,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:1558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1558)
 
-  Источник: [H5Pdxpl.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1541) · [H5Ppublic.h:8351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8351) · [Адаптер LMX: document.lm2:45932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45932)
+  Источник: [H5Pdxpl.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-1541) · [H5Ppublic.h:8351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8351) · [LMX adapter: document.lm2:45932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_04499cd5f28d9be4).
 
@@ -10773,7 +10773,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-680)
 
-  Источник: [H5Pocpypl.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-661) · [H5Ppublic.h:9710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9710) · [Адаптер LMX: document.lm2:47126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47126)
+  Источник: [H5Pocpypl.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-661) · [H5Ppublic.h:9710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9710) · [LMX adapter: document.lm2:47126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_90e7be70fc7a9cf3).
 
@@ -10840,7 +10840,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-739)
 
-  Источник: [H5Pocpypl.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-724) · [H5Ppublic.h:9825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9825) · [Адаптер LMX: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
+  Источник: [H5Pocpypl.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-724) · [H5Ppublic.h:9825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9825) · [LMX adapter: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_258ab2f880f6f733).
 
@@ -10883,7 +10883,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-829)
 
-  Источник: [H5Ppublic.h:9901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9901) · [Адаптер LMX: document.lm2:52617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52617) · [H5Ppublic.h:9938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9938) · [Адаптер LMX: document.lm2:52617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52617)
+  Источник: [H5Ppublic.h:9901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9901) · [LMX adapter: document.lm2:52617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52617) · [H5Ppublic.h:9938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9938) · [LMX adapter: document.lm2:52617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_564b0df34feea6b3).
 
@@ -10933,7 +10933,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6204)
 
-  Источник: [H5Pfapl.c:6179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6179) · [H5Ppublic.h:5491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5491) · [Адаптер LMX: document.lm2:54598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54598)
+  Источник: [H5Pfapl.c:6179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6179) · [H5Ppublic.h:5491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5491) · [LMX adapter: document.lm2:54598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54598)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d85fd4d326c85785).
 
@@ -10974,7 +10974,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6097)
 
-  Источник: [H5Ppublic.h:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4165) · [Адаптер LMX: document.lm2:53363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53363) · [H5Ppublic.h:4182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4182) · [Адаптер LMX: document.lm2:53363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53363)
+  Источник: [H5Ppublic.h:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4165) · [LMX adapter: document.lm2:53363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53363) · [H5Ppublic.h:4182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4182) · [LMX adapter: document.lm2:53363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ca5e3244b7a679da).
 
@@ -11003,7 +11003,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6142)
 
-  Источник: [H5Ppublic.h:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4183) · [Адаптер LMX: document.lm2:53945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53945) · [H5Ppublic.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4200) · [Адаптер LMX: document.lm2:53945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53945)
+  Источник: [H5Ppublic.h:4183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4183) · [LMX adapter: document.lm2:53945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53945) · [H5Ppublic.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4200) · [LMX adapter: document.lm2:53945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ef04b151d356ba27).
 
@@ -11085,7 +11085,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpypl.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-784)
 
-  Источник: [H5Pocpypl.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-766) · [H5Ppublic.h:10032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10032) · [Адаптер LMX: document.lm2:45956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45956)
+  Источник: [H5Pocpypl.c:766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=ru#line-766) · [H5Ppublic.h:10032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10032) · [LMX adapter: document.lm2:45956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-45956)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ffd6160550b5b392).
 
@@ -11124,7 +11124,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:6063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6063)
 
-  Источник: [H5Pfapl.c:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6051) · [H5Ppublic.h:5471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5471) · [Адаптер LMX: document.lm2:50589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50589)
+  Источник: [H5Pfapl.c:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-6051) · [H5Ppublic.h:5471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5471) · [LMX adapter: document.lm2:50589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50589)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_49df97fd8599ac14).
 
@@ -11163,7 +11163,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1457)
 
-  Источник: [H5P.c:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1435) · [H5Ppublic.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-625) · [Адаптер LMX: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
+  Источник: [H5P.c:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1435) · [H5Ppublic.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-625) · [LMX adapter: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_648d2bc8c02e13c6).
 
@@ -11194,7 +11194,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1588)
 
-  Источник: [H5P.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1569) · [H5Ppublic.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-643) · [Адаптер LMX: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
+  Источник: [H5P.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1569) · [H5Ppublic.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-643) · [LMX adapter: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e1113bfb39ed298b).
 
@@ -11223,7 +11223,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-88)
 
-  Источник: [H5P.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-66) · [H5Ppublic.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-660) · [Адаптер LMX: document.lm2:42337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42337)
+  Источник: [H5P.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-66) · [H5Ppublic.h:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-660) · [LMX adapter: document.lm2:42337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3105c0ef8aae735b).
 
@@ -11280,7 +11280,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1355)
 
-  Источник: [H5P.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1316) · [H5Ppublic.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-677) · [Адаптер LMX: document.lm2:50495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50495)
+  Источник: [H5P.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1316) · [H5Ppublic.h:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-677) · [LMX adapter: document.lm2:50495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50495)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2d826394c0d4a9ba).
 
@@ -11318,7 +11318,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-228)
 
-  Источник: [H5P.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-205) · [H5Ppublic.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-713) · [Адаптер LMX: document.lm2:41520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41520)
+  Источник: [H5P.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-205) · [H5Ppublic.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-713) · [LMX adapter: document.lm2:41520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c00e08f4144aae1d).
 
@@ -11371,7 +11371,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-164)
 
-  Источник: [H5P.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-129) · [H5Ppublic.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-837) · [Адаптер LMX: document.lm2:47234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47234)
+  Источник: [H5P.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-129) · [H5Ppublic.h:837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-837) · [LMX adapter: document.lm2:47234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47234)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_22b3aa43a6a13bcf).
 
@@ -11418,7 +11418,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-858)
 
-  Источник: [H5P.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-834) · [H5Ppublic.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-880) · [Адаптер LMX: document.lm2:41363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41363)
+  Источник: [H5P.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-834) · [H5Ppublic.h:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-880) · [LMX adapter: document.lm2:41363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3bb03368c0905dea).
 
@@ -11467,7 +11467,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-491)
 
-  Источник: [H5Pdeprec.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-469) · [H5Ppublic.h:10378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10378) · [Адаптер LMX: document.lm2:52769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52769)
+  Источник: [H5Pdeprec.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-469) · [H5Ppublic.h:10378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10378) · [LMX adapter: document.lm2:52769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52769)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e7d0bbf501b7a161).
 
@@ -11524,7 +11524,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-811)
 
-  Источник: [H5P.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-786) · [H5Ppublic.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-909) · [Адаптер LMX: document.lm2:52807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52807)
+  Источник: [H5P.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-786) · [H5Ppublic.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-909) · [LMX adapter: document.lm2:52807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52807)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6c848cdd7d35a39b).
 
@@ -11565,7 +11565,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1002)
 
-  Источник: [H5P.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-981) · [H5Ppublic.h:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-963) · [Адаптер LMX: document.lm2:41986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41986)
+  Источник: [H5P.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-981) · [H5Ppublic.h:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-963) · [LMX adapter: document.lm2:41986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-41986)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_14ff1ef5a7afaecc).
 
@@ -11605,7 +11605,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-689)
 
-  Источник: [H5P.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-666) · [H5Ppublic.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-983) · [Адаптер LMX: document.lm2:47113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47113)
+  Источник: [H5P.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-666) · [H5Ppublic.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-983) · [LMX adapter: document.lm2:47113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4eb7059e5eba4337).
 
@@ -11640,7 +11640,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1245)
 
-  Источник: [H5Ppublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1001) · [Адаптер LMX: document.lm2:49602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49602) · [H5Ppublic.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1032) · [Адаптер LMX: document.lm2:49602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49602)
+  Источник: [H5Ppublic.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1001) · [LMX adapter: document.lm2:49602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49602) · [H5Ppublic.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1032) · [LMX adapter: document.lm2:49602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-49602)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_713ed1b627359a10).
 
@@ -11699,7 +11699,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-893)
 
-  Источник: [H5P.c:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-872) · [H5Ppublic.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1033) · [Адаптер LMX: document.lm2:42337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42337)
+  Источник: [H5P.c:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-872) · [H5Ppublic.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1033) · [LMX adapter: document.lm2:42337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42337)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_00d70399d9c5af5c).
 
@@ -11728,7 +11728,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1499)
 
-  Источник: [H5P.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1478) · [H5Ppublic.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1096) · [Адаптер LMX: document.lm2:42324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42324)
+  Источник: [H5P.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1478) · [H5Ppublic.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1096) · [LMX adapter: document.lm2:42324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_2edbbc46d1dc2f9e).
 
@@ -11757,7 +11757,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1538)
 
-  Источник: [H5P.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1518) · [H5Ppublic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1240) · [Адаптер LMX: document.lm2:42311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42311)
+  Источник: [H5P.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1518) · [H5Ppublic.h:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1240) · [LMX adapter: document.lm2:42311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42311)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_eb571e30a8640091).
 
@@ -11788,7 +11788,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4968)
 
-  Источник: [H5Ppublic.h:3601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3601) · [Адаптер LMX: document.lm2:53693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53693) · [H5Ppublic.h:3627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3627) · [Адаптер LMX: document.lm2:53693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53693)
+  Источник: [H5Ppublic.h:3601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3601) · [LMX adapter: document.lm2:53693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53693) · [H5Ppublic.h:3627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3627) · [LMX adapter: document.lm2:53693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53693)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_9aa4dc8c74086344).
 
@@ -11817,7 +11817,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2451)
 
-  Источник: [H5Ppublic.h:3776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3776) · [Адаптер LMX: document.lm2:54348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54348) · [H5Ppublic.h:3797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3797) · [Адаптер LMX: document.lm2:54348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54348)
+  Источник: [H5Ppublic.h:3776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3776) · [LMX adapter: document.lm2:54348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54348) · [H5Ppublic.h:3797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3797) · [LMX adapter: document.lm2:54348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_48e741a67295ff8b).
 
@@ -11846,7 +11846,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pmapl.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=ru#line-182)
 
-  Источник: [H5Ppublic.h:9260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9260) · [Адаптер LMX: document.lm2:54175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54175) · [H5Ppublic.h:9278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9278) · [Адаптер LMX: document.lm2:54175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54175)
+  Источник: [H5Ppublic.h:9260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9260) · [LMX adapter: document.lm2:54175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54175) · [H5Ppublic.h:9278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9278) · [LMX adapter: document.lm2:54175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54175)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6ebba2436f9c4161).
 
@@ -11883,7 +11883,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2369)
 
-  Источник: [H5Ppublic.h:3829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3829) · [Адаптер LMX: document.lm2:51893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51893) · [H5Ppublic.h:3866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3866) · [Адаптер LMX: document.lm2:51893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51893)
+  Источник: [H5Ppublic.h:3829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3829) · [LMX adapter: document.lm2:51893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51893) · [H5Ppublic.h:3866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3866) · [LMX adapter: document.lm2:51893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51893)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f67dd3749cf6ea3d).
 
@@ -11915,7 +11915,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2285)
 
-  Источник: [H5Ppublic.h:3867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3867) · [Адаптер LMX: document.lm2:51920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51920) · [H5Ppublic.h:3887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3887) · [Адаптер LMX: document.lm2:51920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51920)
+  Источник: [H5Ppublic.h:3867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3867) · [LMX adapter: document.lm2:51920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51920) · [H5Ppublic.h:3887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3887) · [LMX adapter: document.lm2:51920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_7ac5f3e548e60a28).
 
@@ -11951,7 +11951,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4670)
 
-  Источник: [H5Ppublic.h:3888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3888) · [Адаптер LMX: document.lm2:53873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53873) · [H5Ppublic.h:3931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3931) · [Адаптер LMX: document.lm2:53873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53873)
+  Источник: [H5Ppublic.h:3888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3888) · [LMX adapter: document.lm2:53873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53873) · [H5Ppublic.h:3931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-3931) · [LMX adapter: document.lm2:53873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53873)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a7a4b4909785621e).
 
@@ -11980,7 +11980,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5290)
 
-  Источник: [H5Ppublic.h:5658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5658) · [Адаптер LMX: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712) · [H5Ppublic.h:5673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5673) · [Адаптер LMX: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712)
+  Источник: [H5Ppublic.h:5658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5658) · [LMX adapter: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712) · [H5Ppublic.h:5673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5673) · [LMX adapter: document.lm2:52712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-52712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_913b6d730899f946).
 
@@ -12013,7 +12013,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-948)
 
-  Источник: [H5Ppublic.h:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1256) · [Адаптер LMX: document.lm2:54098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54098) · [H5Ppublic.h:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1278) · [Адаптер LMX: document.lm2:54098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54098)
+  Источник: [H5Ppublic.h:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1256) · [LMX adapter: document.lm2:54098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54098) · [H5Ppublic.h:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1278) · [LMX adapter: document.lm2:54098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54098)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3ac8eaa182438d72).
 
@@ -12050,7 +12050,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-418)
 
-  Источник: [H5Ppublic.h:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2222) · [Адаптер LMX: document.lm2:53841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53841) · [H5Ppublic.h:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2253) · [Адаптер LMX: document.lm2:53841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53841)
+  Источник: [H5Ppublic.h:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2222) · [LMX adapter: document.lm2:53841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53841) · [H5Ppublic.h:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2253) · [LMX adapter: document.lm2:53841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c8e38660327e8a10).
 
@@ -12093,7 +12093,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-747)
 
-  Источник: [H5Ppublic.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1279) · [Адаптер LMX: document.lm2:50076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50076) · [H5Ppublic.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1299) · [Адаптер LMX: document.lm2:50076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50076)
+  Источник: [H5Ppublic.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1279) · [LMX adapter: document.lm2:50076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50076) · [H5Ppublic.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1299) · [LMX adapter: document.lm2:50076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50076)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5ef8c4fc68de0889).
 
@@ -12126,7 +12126,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-442)
 
-  Источник: [H5Ppublic.h:10535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10535) · [Адаптер LMX: document.lm2:54726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54726) · [H5Ppublic.h:10562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10562) · [Адаптер LMX: document.lm2:54726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54726)
+  Источник: [H5Ppublic.h:10535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10535) · [LMX adapter: document.lm2:54726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54726) · [H5Ppublic.h:10562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10562) · [LMX adapter: document.lm2:54726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-54726)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_ec7825f4521bfa1d).
 
@@ -12289,7 +12289,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-395)
 
-  Источник: [H5Pdeprec.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-255) · [H5Ppublic.h:10264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10264) · [Адаптер LMX: document.lm2:50236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50236)
+  Источник: [H5Pdeprec.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-255) · [H5Ppublic.h:10264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10264) · [LMX adapter: document.lm2:50236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50236)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a0c50e7c11ff669b).
 
@@ -12574,7 +12574,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-585)
 
-  Источник: [H5P.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-445) · [H5Ppublic.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1300) · [Адаптер LMX: document.lm2:50202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50202)
+  Источник: [H5P.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-445) · [H5Ppublic.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1300) · [LMX adapter: document.lm2:50202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50202)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a55eb56463967b6d).
 
@@ -12617,7 +12617,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1062)
 
-  Источник: [H5P.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1038) · [H5Ppublic.h:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1550) · [Адаптер LMX: document.lm2:42365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42365)
+  Источник: [H5P.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1038) · [H5Ppublic.h:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1550) · [LMX adapter: document.lm2:42365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42365)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_6b933bb69fb85e3e).
 
@@ -12689,7 +12689,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1175)
 
-  Источник: [H5P.c:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1121) · [H5Ppublic.h:1570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1570) · [Адаптер LMX: document.lm2:53607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53607)
+  Источник: [H5P.c:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1121) · [H5Ppublic.h:1570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1570) · [LMX adapter: document.lm2:53607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-53607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c2cc27f121e395c3).
 
@@ -12800,7 +12800,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdeprec.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-212)
 
-  Источник: [H5Pdeprec.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-72) · [H5Ppublic.h:10259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10259) · [Адаптер LMX: document.lm2:50134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50134)
+  Источник: [H5Pdeprec.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=ru#line-72) · [H5Ppublic.h:10259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-10259) · [LMX adapter: document.lm2:50134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50134)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_4f521d758ef12f2e).
 
@@ -13121,7 +13121,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-402)
 
-  Источник: [H5P.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-247) · [H5Ppublic.h:1616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1616) · [Адаптер LMX: document.lm2:50164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50164)
+  Источник: [H5P.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-247) · [H5Ppublic.h:1616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1616) · [LMX adapter: document.lm2:50164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-50164)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_a855fb73e8b651c5).
 
@@ -13164,7 +13164,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1295)
 
-  Источник: [H5P.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1268) · [H5Ppublic.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1897) · [Адаптер LMX: document.lm2:47097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47097)
+  Источник: [H5P.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1268) · [H5Ppublic.h:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1897) · [LMX adapter: document.lm2:47097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47097)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_c638a7bb91872e43).
 
@@ -13216,7 +13216,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-643)
 
-  Источник: [H5P.c:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-611) · [H5Ppublic.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1923) · [Адаптер LMX: document.lm2:48780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48780)
+  Источник: [H5P.c:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-611) · [H5Ppublic.h:1923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1923) · [LMX adapter: document.lm2:48780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-48780)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_0f4e2a8a24e54ba9).
 
@@ -13264,7 +13264,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdxpl.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2259)
 
-  Источник: [H5Pdxpl.c:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2235) · [H5Ppublic.h:8535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8535) · [Адаптер LMX: document.lm2:55698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55698)
+  Источник: [H5Pdxpl.c:2235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=ru#line-2235) · [H5Ppublic.h:8535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-8535) · [LMX adapter: document.lm2:55698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55698)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_1f3c06a85b8768a1).
 
@@ -13312,7 +13312,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4929)
 
-  Источник: [H5Pfapl.c:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4913) · [H5Ppublic.h:4542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4542) · [Адаптер LMX: document.lm2:51632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51632)
+  Источник: [H5Pfapl.c:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4913) · [H5Ppublic.h:4542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4542) · [LMX adapter: document.lm2:51632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51632)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_54e2d287a91b835f).
 
@@ -13359,7 +13359,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2421)
 
-  Источник: [H5Pfapl.c:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2399) · [H5Ppublic.h:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4907) · [Адаптер LMX: document.lm2:55384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55384)
+  Источник: [H5Pfapl.c:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2399) · [H5Ppublic.h:4907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-4907) · [LMX adapter: document.lm2:55384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55384)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3c1a5c86437aa535).
 
@@ -13398,7 +13398,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pmapl.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=ru#line-151)
 
-  Источник: [H5Pmapl.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=ru#line-133) · [H5Ppublic.h:9236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9236) · [Адаптер LMX: document.lm2:55139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55139)
+  Источник: [H5Pmapl.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=ru#line-133) · [H5Ppublic.h:9236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-9236) · [LMX adapter: document.lm2:55139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-55139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_d7e9ec61045a2dda).
 
@@ -13440,7 +13440,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2326)
 
-  Источник: [H5Pfapl.c:2315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2315) · [H5Ppublic.h:5148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5148) · [Адаптер LMX: document.lm2:51893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51893)
+  Источник: [H5Pfapl.c:2315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2315) · [H5Ppublic.h:5148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5148) · [LMX adapter: document.lm2:51893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51893)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_e4de44b047b2c53c).
 
@@ -13484,7 +13484,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2242)
 
-  Источник: [H5Pfapl.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2231) · [H5Ppublic.h:5694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5694) · [Адаптер LMX: document.lm2:51920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51920)
+  Источник: [H5Pfapl.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-2231) · [H5Ppublic.h:5694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5694) · [LMX adapter: document.lm2:51920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_5ec7d8faea5c1417).
 
@@ -13530,7 +13530,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:4626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4626)
 
-  Источник: [H5Pfapl.c:4616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4616) · [H5Ppublic.h:5178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5178) · [Адаптер LMX: document.lm2:51787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51787)
+  Источник: [H5Pfapl.c:4616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-4616) · [H5Ppublic.h:5178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5178) · [LMX adapter: document.lm2:51787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_3c40b6c7b08087df).
 
@@ -13568,7 +13568,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pfapl.c:5325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5325)
 
-  Источник: [H5Pfapl.c:5315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5315) · [H5Ppublic.h:5675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5675) · [Адаптер LMX: document.lm2:46787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46787)
+  Источник: [H5Pfapl.c:5315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=ru#line-5315) · [H5Ppublic.h:5675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-5675) · [LMX adapter: document.lm2:46787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-46787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_f25e5294fc33ae8c).
 
@@ -13604,7 +13604,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pdcpl.c:2982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2982)
 
-  Источник: [H5Pdcpl.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2972) · [H5Ppublic.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6810) · [Адаптер LMX: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
+  Источник: [H5Pdcpl.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=ru#line-2972) · [H5Ppublic.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-6810) · [LMX adapter: document.lm2:42418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-42418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_670a4e9e9dbdf158).
 
@@ -13655,7 +13655,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5Pocpl.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-378)
 
-  Источник: [H5Pocpl.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-354) · [H5Ppublic.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2805) · [Адаптер LMX: document.lm2:51771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51771)
+  Источник: [H5Pocpl.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=ru#line-354) · [H5Ppublic.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-2805) · [LMX adapter: document.lm2:51771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-51771)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_b98e2440f807418d).
 
@@ -13695,7 +13695,7 @@ Property list настраивает создание, доступ и пере�
 
   **Реализация C:** [H5P.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1414)
 
-  Источник: [H5P.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1390) · [H5Ppublic.h:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1955) · [Адаптер LMX: document.lm2:47068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47068)
+  Источник: [H5P.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=ru#line-1390) · [H5Ppublic.h:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ppublic.h&lang=ru#line-1955) · [LMX adapter: document.lm2:47068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-47068)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.ru.md#method-capi_211a53ecf2b6fa72).
 

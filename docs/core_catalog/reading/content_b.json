@@ -4,7 +4,7 @@
     "pixels": {
       "intro": {
         "ru": "Pixel — отдельная клетка цифрового изображения. В raster image, растровой картинке, такие клетки образуют решётку значений. При увеличении фотографии становится видно, как из них складываются плавные на первый взгляд края.",
-        "en": "Zoom into a photograph and smooth edges turn into coloured cells. A raster image stores such a grid of values; its file size also depends on how those values are packed."
+        "en": "Zoom into a photograph and smooth edges turn into coloured cells called pixels. A raster image stores such a grid of values; its file size also depends on how those values are packed."
       },
       "sections": [
         {
@@ -120,7 +120,7 @@
     "raster-vector": {
       "intro": {
         "ru": "Rasterization — превращение геометрических фигур в pixels. Круг можно описать центром и радиусом или сохранить как цветные клетки: первый способ задаёт форму, второй фиксирует её изображение на выбранной сетке.",
-        "en": "A circle can be described by its centre and radius or saved as coloured cells. One representation defines geometry; the other records an image on a chosen grid."
+        "en": "A circle can be described by its centre and radius or saved as coloured cells. One representation defines geometry; the other records an image on a chosen grid. Rasterization is the conversion from those geometric shapes into pixels."
       },
       "sections": [
         {
@@ -139,7 +139,7 @@
             "en": "Where an edge crosses a cell"
           },
           "body": {
-            "ru": "Rasterizer определяет, какие pixels покрывает фигура. На наклонной границе одни клетки заполнены целиком, другие частично. Сглаживание учитывает это промежуточное покрытие, чтобы край выглядел ровнее. Оно не увеличивает геометрическую точность исходного контура: результат по-прежнему ограничен разрешением изображения и выбранным способом выборки.",
+            "ru": "Rasterizer определяет, какие pixels покрывает фигура. На наклонной границе одни клетки заполнены целиком, другие частично. Antialiasing учитывает это промежуточное покрытие, чтобы край выглядел ровнее. Оно не увеличивает геометрическую точность исходного контура: результат по-прежнему ограничен разрешением изображения и выбранным способом выборки.",
             "en": "A rasterizer determines which pixels a shape covers. Along a diagonal edge some cells are fully covered and others only partly. Antialiasing represents intermediate coverage to soften the boundary. It does not improve the underlying path: the displayed result still depends on image resolution and the sampling method."
           }
         },
@@ -149,8 +149,8 @@
             "en": "Rendering involves several decisions"
           },
           "body": {
-            "ru": "После определения покрытия остаётся выбрать цвет, прозрачность и порядок наложения. Полупрозрачные фигуры могут дать разные результаты при перестановке. Для одинакового вывода важны система координат, правила заполнения контуров и обрезка за границами области. Rasterization соединяет геометрическое описание с конкретным экраном или файлом, на котором его покажут.",
-            "en": "Coverage still leaves colour, opacity and compositing order to decide. Swapping translucent shapes may change the result. Consistent rendering also requires coordinate conventions, path fill rules and clipping to the output area. Rasterization connects a geometric description with the particular screen or image file that will display it."
+            "ru": "После определения покрытия остаётся выбрать цвет, прозрачность и порядок compositing — соединения новых цветов с уже нарисованными. Полупрозрачные фигуры могут дать разные результаты при перестановке. Для одинакового вывода важны система координат, правила заполнения контуров и обрезка за границами области. Rasterization соединяет геометрическое описание с конкретным экраном или файлом, на котором его покажут.",
+            "en": "Coverage still leaves colour, opacity and compositing order to decide. Compositing combines incoming colours with those already drawn. Swapping translucent shapes may change the result. Consistent rendering also requires coordinate conventions, path fill rules and clipping to the output area. Rasterization connects a geometric description with the particular screen or image file that will display it."
           }
         }
       ],
@@ -245,8 +245,8 @@
             "en": "From object to camera"
           },
           "body": {
-            "ru": "Вершины модели сначала заданы в собственной системе координат. Преобразования размещают объект в сцене и описывают взгляд камеры. Проекция переводит видимое пространство к изображению. Порядок преобразований имеет значение: повернуть предмет вокруг собственного центра и повернуть его уже после переноса — разные действия с разными результатами.",
-            "en": "Model vertices begin in local coordinates. Transformations place the object in the scene and express the camera view. Projection maps visible space towards the image. Order matters: rotating an object around its own centre and rotating it after translation are different operations with different outcomes."
+            "ru": "Vertices — точки, задающие геометрию модели, — сначала записаны в её собственной системе координат. Преобразования размещают объект в сцене и описывают взгляд камеры. Проекция переводит видимое пространство к изображению. Порядок преобразований имеет значение: повернуть предмет вокруг собственного центра и повернуть его уже после переноса — разные действия с разными результатами.",
+            "en": "Vertices, the points defining a model’s geometry, begin in its local coordinates. Transformations place the object in the scene and express the camera view. Projection maps visible space towards the image. Order matters: rotating an object around its own centre and rotating it after translation are different operations with different outcomes."
           }
         },
         {
@@ -255,8 +255,8 @@
             "en": "From triangles to fragments"
           },
           "body": {
-            "ru": "Clipping убирает части за пределами видимой области. Rasterization определяет покрываемые позиции pixels и создаёт фрагменты, для которых вычисляются цвет и другие значения. Один pixel может получить несколько кандидатов. Depth test помогает выбрать видимую поверхность; blending задаёт, как новый цвет соединяется с уже накопленным.",
-            "en": "Clipping removes parts outside the visible region. Rasterization produces fragments at covered pixel positions, where colour and other values are calculated. Several candidates can reach one pixel. A depth test helps select visible surfaces; blending specifies how an incoming colour combines with the colour already accumulated."
+            "ru": "Clipping убирает части за пределами видимой области. Rasterization определяет покрываемые позиции pixels и создаёт фрагменты, для которых вычисляются цвет и другие значения. Один pixel может получить несколько кандидатов. Depth test сравнивает глубину нового fragment с уже сохранённой и помогает выбрать видимую поверхность; blending задаёт, как новый цвет соединяется с уже накопленным.",
+            "en": "Clipping removes parts outside the visible region. Rasterization produces fragments at covered pixel positions, where colour and other values are calculated. Several candidates can reach one pixel. A depth test compares a new fragment’s depth with the stored depth to help select visible surfaces; blending specifies how an incoming colour combines with the colour already accumulated."
           }
         },
         {
@@ -354,7 +354,7 @@
     "vectors-transforms": {
       "intro": {
         "ru": "Vector — набор числовых компонентов, который может описывать направление или перемещение. Три числа также могут задавать точку или размер; их смысл зависит от системы координат и правил преобразования.",
-        "en": "Three numbers may describe a point, a direction or a size. Their meaning comes from a coordinate system and transformation rules; the numbers alone do not carry those conventions."
+        "en": "A vector is a set of numeric components that can describe a direction or displacement. Three numbers may also describe a point or a size. Their meaning comes from a coordinate system and transformation rules; the numbers alone do not carry those conventions."
       },
       "sections": [
         {
@@ -363,8 +363,8 @@
             "en": "Points, directions and distance"
           },
           "body": {
-            "ru": "Разность двух точек даёт vector перемещения. Его длина выражает расстояние в выбранных единицах, а normalization оставляет направление с единичной длиной. Dot product помогает сравнивать направления; в трёх измерениях cross product строит перпендикуляр. Для нулевого vector направление не определено, поэтому normalization требует отдельной обработки этого случая.",
-            "en": "Subtracting two points gives a displacement vector. Its length measures distance in the chosen units; normalization retains direction with unit length. A dot product compares directions, while a three-dimensional cross product constructs a perpendicular. A zero vector has no direction, so normalization requires handling that case explicitly."
+            "ru": "Разность двух точек даёт vector перемещения. Его длина выражает расстояние в выбранных единицах, а normalization оставляет направление с единичной длиной. Dot product складывает попарные произведения компонентов двух vectors и даёт одно число, помогающее сравнивать их направления; в трёх измерениях cross product строит перпендикуляр. Для нулевого vector направление не определено, поэтому normalization требует отдельной обработки этого случая.",
+            "en": "Subtracting two points gives a displacement vector. Its length measures distance in the chosen units; normalization retains direction with unit length. A dot product sums pairwise products of two vectors’ components to produce a number that helps compare their directions, while a three-dimensional cross product constructs a perpendicular. A zero vector has no direction, so normalization requires handling that case explicitly."
           }
         },
         {
@@ -373,8 +373,8 @@
             "en": "Matrices change the description"
           },
           "body": {
-            "ru": "Matrices удобно объединяют повороты, масштабирование и, в homogeneous coordinates, переносы. Последовательность умножений задаёт порядок действий. Quaternions часто используют для представления пространственных поворотов, но и здесь нужны соглашения о компонентах и порядке композиции. Полезная проверка — преобразовать одну известную точку и три оси, прежде чем обрабатывать всю модель.",
-            "en": "Matrices combine rotations, scaling and, in homogeneous coordinates, translation. Multiplication order specifies the sequence. Quaternions often represent spatial rotations, but component and composition conventions still matter. A useful check is to transform one known point and the three axes before processing an entire model."
+            "ru": "Matrices удобно объединяют повороты и масштабирование. Homogeneous coordinates добавляют к обычным координатам ещё одну компоненту, чтобы выразить переносы тем же способом. Последовательность умножений задаёт порядок действий. Quaternion — объект с четырьмя числовыми компонентами; его нормированную форму используют для пространственных поворотов. Здесь тоже нужны соглашения о компонентах и порядке композиции. Полезная проверка — преобразовать одну известную точку и три оси, прежде чем обрабатывать всю модель.",
+            "en": "Matrices combine rotations and scaling. Homogeneous coordinates add a component to ordinary coordinates so translation can use the same machinery. Multiplication order specifies the sequence. A quaternion has four numeric components; its normalized form can represent a spatial rotation. Component and composition conventions still matter. A useful check is to transform one known point and the three axes before processing an entire model."
           }
         },
         {
@@ -472,7 +472,7 @@
     "collisions": {
       "intro": {
         "ru": "Collision detection — определение пересечений объектов. Чтобы мяч не проходил сквозь стену, программе нужно узнать, встречаются ли их формы. В большом мире сначала выгодно исключить заведомо далёкие пары.",
-        "en": "To keep a ball from passing through a wall, a program must determine whether their shapes meet. In a large world, it first pays to reject obviously distant pairs."
+        "en": "Collision detection determines whether objects intersect. To keep a ball from passing through a wall, a program must determine whether their shapes meet. In a large world, it first pays to reject obviously distant pairs."
       },
       "sections": [
         {
@@ -491,8 +491,8 @@
             "en": "Then inspect the actual shape"
           },
           "body": {
-            "ru": "На следующем этапе проверяют геометрию выбранных пар. У выпуклых фигур удобные свойства, поэтому сложные формы часто разбивают на более простые. Triangulation превращает контур в треугольники, сохраняя заданную область при корректной обработке отверстий. Полученные треугольники полезны и при рисовании, и в геометрических вычислениях, но сами по себе ещё не задают физику.",
-            "en": "The next stage tests the geometry of selected pairs. Convex shapes have useful properties, so complex objects are often decomposed. Triangulation turns contours into triangles, preserving the intended region when holes are handled correctly. These triangles serve rendering and geometric calculations, but do not themselves define physical behaviour."
+            "ru": "На следующем этапе проверяют геометрию выбранных пар. У convex shape отрезок между любыми двумя её точками целиком остаётся внутри фигуры. Это свойство упрощает проверки, поэтому сложные формы часто разбивают на convex части. Triangulation превращает контур в треугольники, сохраняя заданную область при корректной обработке отверстий. Полученные треугольники полезны и при рисовании, и в геометрических вычислениях, но сами по себе ещё не задают физику.",
+            "en": "The next stage tests the geometry of selected pairs. In a convex shape, the line segment between any two of its points stays entirely within the shape. This simplifies geometric tests, so complex objects are often decomposed into convex parts. Triangulation turns contours into triangles, preserving the intended region when holes are handled correctly. These triangles serve rendering and geometric calculations, but do not themselves define physical behaviour."
           }
         },
         {
@@ -590,7 +590,7 @@
     "sprites": {
       "intro": {
         "ru": "Sprite — небольшое изображение, включаемое в сцену как отдельный элемент. Игрового персонажа можно каждый кадр рисовать в новом месте; множество таких повторно используемых элементов образует движущийся мир.",
-        "en": "A game character can be a small image drawn at a new position each frame. A sprite scene assembles these reusable pieces into an animated picture."
+        "en": "A sprite is a small image placed in a scene as an independent element. A game character can use a sprite drawn at a new position each frame; many such reusable pieces form an animated picture."
       },
       "sections": [
         {
@@ -599,8 +599,8 @@
             "en": "A set of pictures becomes motion"
           },
           "body": {
-            "ru": "Анимация переключает изображения по времени: шаг, следующий шаг, возвращение к началу цикла. Длительность кадров может различаться. Опорная точка задаёт, где изображение крепится к положению персонажа, поэтому смена картинки не должна случайно сдвигать ноги или голову. Прозрачные поля вокруг рисунка тоже влияют на размещение и размер используемой области.",
-            "en": "Animation changes images over time: one step, the next, then a return to the cycle start. Frames need not have equal durations. An anchor attaches the image to the character position, preventing accidental jumps when frames change. Transparent margins also affect placement and the size of the occupied image region."
+            "ru": "Анимация переключает изображения по времени: шаг, следующий шаг, возвращение к началу цикла. Длительность кадров может различаться. Опорная точка задаёт, где изображение крепится к положению персонажа, поэтому смена картинки не должна случайно сдвигать ноги или голову. Прозрачные поля вокруг рисунка тоже влияют на размещение и размер используемой области. Несколько кадров часто хранят на одном большом изображении — texture atlas, где у каждого кадра свой прямоугольник.",
+            "en": "Animation changes images over time: one step, the next, then a return to the cycle start. Frames need not have equal durations. An anchor attaches the image to the character position, preventing accidental jumps when frames change. Transparent margins also affect placement and the size of the occupied image region. Several frames often share one large image, a texture atlas, with a separate rectangle for each frame."
           }
         },
         {
@@ -609,8 +609,8 @@
             "en": "An atlas groups images"
           },
           "body": {
-            "ru": "Несколько кадров можно разместить на одном большом изображении. Тогда sprite хранит ссылку на нужный прямоугольник texture atlas. Это облегчает совместное использование текстуры. Между областями часто оставляют поля: при фильтрации соседние цвета не должны случайно попадать на край персонажа. Схема texture atlas показывает хранение, а не расположение объектов в игровом мире.",
-            "en": "Several frames can share a larger image. Each sprite then refers to a rectangle within that atlas, making texture sharing easier. Padding between regions helps prevent filtering from sampling neighbouring artwork. The atlas diagram describes storage, not the arrangement of objects in the game world."
+            "ru": "Sprite хранит ссылку на нужный прямоугольник texture atlas. Это облегчает совместное использование текстуры. Между областями часто оставляют поля: при фильтрации соседние цвета не должны случайно попадать на край персонажа. Схема texture atlas показывает хранение, а не расположение объектов в игровом мире.",
+            "en": "Each sprite refers to a rectangle within the atlas, making texture sharing easier. Padding between regions helps prevent filtering from sampling neighbouring artwork. The atlas diagram describes storage, not the arrangement of objects in the game world."
           }
         },
         {
@@ -706,7 +706,7 @@
     "tilemaps": {
       "intro": {
         "ru": "Tile map — карта из повторяющихся графических клеток, называемых tiles. Большой мир собирается как мозаика: немного видов клеток, много повторений. Расположение элементов хранится отдельно от их изображений.",
-        "en": "A large game world can be assembled like a mosaic: a small palette of cells repeated many times. A tile map stores their arrangement separately from their pictures."
+        "en": "A tile map assembles a world from reusable graphic cells called tiles. A small palette of tiles can form a large mosaic; their arrangement is stored separately from their pictures."
       },
       "sections": [
         {
@@ -715,8 +715,8 @@
             "en": "A cell records a choice"
           },
           "body": {
-            "ru": "Число в клетке указывает на изображение в tileset. Один рисунок травы можно использовать в сотнях мест без отдельных копий pixels. Координаты клетки переводятся в экранное положение по правилам сетки. Кроме привычных квадратов встречаются изометрические и шестиугольные карты, поэтому формулу расположения нельзя молча считать одинаковой для всех файлов.",
-            "en": "A number in a cell selects an image from a tile set. One grass tile can appear hundreds of times without separate pixel copies. Cell coordinates map to display positions according to the grid convention. Isometric and hexagonal maps also exist, so placement rules cannot silently be assumed identical for every file."
+            "ru": "Число в клетке указывает на изображение в tileset — общем наборе картинок для этих клеток. Один рисунок травы можно использовать в сотнях мест без отдельных копий pixels. Координаты клетки переводятся в экранное положение по правилам сетки. Кроме привычных квадратов встречаются изометрические и шестиугольные карты, поэтому формулу расположения нельзя молча считать одинаковой для всех файлов.",
+            "en": "A number in a cell selects an image from a tile set, the shared collection of available tile pictures. One grass tile can appear hundreds of times without separate pixel copies. Cell coordinates map to display positions according to the grid convention. Isometric and hexagonal maps also exist, so placement rules cannot silently be assumed identical for every file."
           }
         },
         {
@@ -822,7 +822,7 @@
     "gui": {
       "intro": {
         "ru": "GUI, graphical user interface, — графический способ взаимодействия с программой. Одну кнопку можно активировать мышью, клавишей или пальцем; разные события должны приводить к одному понятному действию и показывать его результат.",
-        "en": "A button looks simple until someone activates it with a mouse, a key or a finger. An interface must connect different events to one understandable action and show the result."
+        "en": "A graphical user interface (GUI) lets people operate a program through visible controls. A button looks simple until someone activates it with a mouse, a key or a finger. An interface must connect different events to one understandable action and show the result."
       },
       "sections": [
         {
@@ -841,8 +841,8 @@
             "en": "Two ways to describe controls"
           },
           "body": {
-            "ru": "В retained mode — модели с сохранённым деревом controls — библиотека удерживает элементы и их свойства. В immediate mode — модели текущего описания controls — программа регулярно описывает, что следует показать сейчас. В обоих случаях состояние приложения должно оставаться согласованным. Выбранный файл, выделенный текст или открытая панель не должны неожиданно исчезать только из-за очередной перерисовки окна.",
-            "en": "A retained interface keeps a tree of controls and properties. An immediate interface regularly describes what should appear now. Both require consistent application state. A selected file, text selection or open panel should not disappear merely because the window is redrawn. The choice changes ownership and update patterns, not the need for state."
+            "ru": "Controls — элементы взаимодействия, например кнопки и текстовые поля. В retained mode библиотека сохраняет их дерево и свойства между обновлениями. В immediate mode — модели текущего описания controls — программа регулярно описывает, что следует показать сейчас. В обоих случаях состояние приложения должно оставаться согласованным. Выбранный файл, выделенный текст или открытая панель не должны неожиданно исчезать только из-за очередной перерисовки окна.",
+            "en": "Controls are interaction elements such as buttons and text fields. In retained mode, the library keeps their tree and properties between updates. In immediate mode, the program regularly describes what should appear now. Both require consistent application state. A selected file, text selection or open panel should not disappear merely because the window is redrawn. The choice changes ownership and update patterns, not the need for state."
           }
         },
         {
@@ -942,7 +942,7 @@
     "fonts": {
       "intro": {
         "ru": "Font — набор форм и правил изображения текста. Glyph — конкретная нарисованная форма. Между символами в памяти и строкой на странице работают выбор font, shaping — формирование glyphs и вычисление их позиций.",
-        "en": "Text in memory is a sequence of characters; text on a page is a collection of positioned shapes. Font selection, shaping and layout connect these representations."
+        "en": "Text in memory is a sequence of characters; text on a page is a collection of positioned shapes. A font supplies the drawn forms and rules for using them. Shaping selects these forms, called glyphs, and calculates their positions from the character sequence; layout places the resulting text into lines and regions."
       },
       "sections": [
         {
@@ -961,8 +961,8 @@
             "en": "A line has geometry"
           },
           "body": {
-            "ru": "Baseline служит опорой для букв, а metrics — параметры размеров — определяют высоты и продвижение по строке. Видимая ширина рисунка не обязательно равна расстоянию до следующего glyph. Kerning уточняет интервалы отдельных пар. Перенос строки должен учитывать уже сформированный текст и доступную ширину, иначе правильные буквы окажутся в неудобочитаемом расположении.",
-            "en": "A baseline anchors letters, while metrics specify heights and advances. A glyph’s visible width need not equal the distance to the next glyph. Kerning adjusts particular pairs. Line breaking must consider shaped text and available width; individually correct letters can still form an awkward or unreadable arrangement."
+            "ru": "Baseline — воображаемая опорная линия для букв. Metrics задают их размеры; advance определяет, насколько следует продвинуться по строке перед следующим glyph. Видимая ширина рисунка не обязательно равна расстоянию до следующего glyph. Kerning уточняет интервалы отдельных пар. Перенос строки должен учитывать уже сформированный текст и доступную ширину, иначе правильные буквы окажутся в неудобочитаемом расположении.",
+            "en": "A baseline is the imaginary reference line on which letters sit. Metrics describe their dimensions; an advance specifies how far to move along the line before the next glyph. A glyph’s visible width need not equal the distance to the next glyph. Kerning adjusts the spacing of particular glyph pairs. Line breaking must consider shaped text and available width; individually correct letters can still form an awkward or unreadable arrangement."
           }
         },
         {
@@ -1090,7 +1090,7 @@
           },
           "body": {
             "ru": "Эмулятор terminal читает escape sequences — управляющие последовательности — и обновляет экранные клетки. Число байтов строки, число символов и занятая ширина могут различаться. Редактирование ввода добавляет историю и перемещение курсора. При изменении размера окна интерфейс должен пересчитать размещение; нельзя навсегда привязывать его к ширине, которую программа увидела при запуске.",
-            "en": "A terminal emulator interprets control sequences and updates screen cells. Byte count, character count and display width can differ. Input editing adds history and cursor motion. Resizing the window requires recalculating layout rather than permanently relying on the width observed at startup. Correct terminal behaviour therefore involves both streams and state."
+            "en": "A terminal emulator interprets escape sequences, control instructions embedded in the stream instead of ordinary visible text, and updates screen cells. Byte count, character count and display width can differ. Input editing adds history and cursor motion. Resizing the window requires recalculating layout rather than permanently relying on the width observed at startup. Correct terminal behaviour therefore involves both streams and state."
           }
         }
       ],
@@ -1189,8 +1189,8 @@
             "en": "First locate and align"
           },
           "body": {
-            "ru": "Снимок может быть повёрнут, снят под углом или освещён неравномерно. Служебные узоры помогают определить положение кода и геометрию сетки. QR и Data Matrix используют разные способы организации таких элементов. Свободное поле вокруг символа помогает отделить его от соседнего рисунка; тесная декоративная рамка может помешать даже хорошей камере.",
-            "en": "A photograph may be rotated, tilted or unevenly lit. Structural patterns help locate the code and recover its grid geometry. QR and Data Matrix organize these elements differently. A clear margin helps separate the symbol from nearby artwork; a tight decorative border can defeat even a good camera."
+            "ru": "Снимок может быть повёрнут, снят под углом или освещён неравномерно. Служебные узоры помогают определить положение кода и геометрию сетки. QR и Data Matrix используют разные способы организации таких элементов. Одну светлую или тёмную клетку сетки называют module. Свободное поле вокруг символа помогает отделить его от соседнего рисунка; тесная декоративная рамка может помешать даже хорошей камере.",
+            "en": "A photograph may be rotated, tilted or unevenly lit. Structural patterns help locate the code and recover its grid geometry. QR and Data Matrix organize these elements differently. A module is one light or dark cell in the grid. A clear margin helps separate the symbol from nearby artwork; a tight decorative border can defeat even a good camera."
           }
         },
         {
@@ -1199,7 +1199,7 @@
             "en": "Cells must become a message"
           },
           "body": {
-            "ru": "После определения сетки считывают светлые и тёмные модули, применяют правила формата и декодируют полезные данные. Это могут быть текст, адрес или другое содержимое. Код не обязательно ведёт в интернет: действие выбирает читающее приложение. Декодированная строка и команда открыть её — два разных шага, которые интерфейс должен различать.",
+            "ru": "После определения сетки считывают светлые и тёмные modules, применяют правила формата и декодируют полезные данные. Это могут быть текст, адрес или другое содержимое. Код не обязательно ведёт в интернет: действие выбирает читающее приложение. Декодированная строка и команда открыть её — два разных шага, которые интерфейс должен различать.",
             "en": "After recovering the grid, the decoder reads light and dark modules, applies format rules and reconstructs the payload. It may contain text, an address or other data. A code does not inherently open the internet: the reading application chooses the action. Decoding a string and opening it are separate steps."
           }
         },
@@ -1325,8 +1325,8 @@
             "en": "Buffers provide working time"
           },
           "body": {
-            "ru": "Buffer — участок памяти с очередной порцией samples. Устройство потребляет их с постоянной скоростью, а программа должна успевать готовить следующую порцию. Больший buffer обычно увеличивает запас времени и задержку. При смешивании нескольких звуков сумма может выйти за допустимый диапазон: уровень нужно контролировать, чтобы избежать грубого ограничения амплитуды.",
-            "en": "A buffer holds the next block of samples. Hardware consumes them at a steady rate while the program prepares another block. Larger buffers generally provide more scheduling margin and more latency. Mixing sounds can push the sum outside the valid range, so levels must be managed to avoid clipping."
+            "ru": "Buffer — участок памяти с очередной порцией samples. Устройство потребляет их с постоянной скоростью, а программа должна успевать готовить следующую порцию. Больший buffer обычно увеличивает запас времени и задержку. При смешивании нескольких звуков сумма может выйти за допустимый диапазон: уровень нужно контролировать, чтобы избежать clipping: значения за пределами диапазона обрезаются до его границ, и форма волны искажается.",
+            "en": "A buffer holds the next block of samples. Hardware consumes them at a steady rate while the program prepares another block. Larger buffers generally provide more scheduling margin and more latency, the delay before prepared sound is heard. Mixing sounds can push the sum outside the valid range, so levels must be managed to avoid clipping: forcing out-of-range values to the limits changes the waveform."
           }
         }
       ],
@@ -1421,8 +1421,8 @@
             "en": "Content and packaging"
           },
           "body": {
-            "ru": "WAV может содержать разные способы представления звука, хотя часто встречается с PCM — последовательностью samples. WebM связывает несколько потоков в одном container. Поэтому расширение файла ещё не отвечает на все вопросы decoder. Нужно прочитать описание: какие codecs используются, сколько channels у звука и как устроены кадры изображения.",
-            "en": "WAV can hold different audio representations, although PCM sample data is common. WebM packages multiple streams in one container. A filename extension therefore does not answer every decoder question. Read the description to determine codecs, audio channels and video frame organization before interpreting the payload."
+            "ru": "WAV может содержать разные способы представления звука, хотя часто встречается с PCM (pulse-code modulation), где каждый sample записан числом, представляющим амплитуду сигнала. WebM связывает несколько потоков в одном container. Поэтому расширение файла ещё не отвечает на все вопросы decoder. Нужно прочитать описание: какие codecs используются, сколько channels у звука и как устроены кадры изображения.",
+            "en": "WAV can hold different audio representations, although PCM (pulse-code modulation), where each sample is stored as a numerical signal amplitude, is common. WebM packages multiple streams in one container. A filename extension therefore does not answer every decoder question. Read the description to determine codecs, audio channels and video frame organization before interpreting the payload."
           }
         },
         {
@@ -1541,8 +1541,8 @@
             "en": "An event is not a waveform"
           },
           "body": {
-            "ru": "Note On и Note Off управляют началом и окончанием нот. Другие MIDI messages меняют настройки инструмента и выразительные параметры. Одни и те же события могут звучать по-разному на разных инструментах. Чтобы воспроизвести запись, нужны и последовательность событий, и устройство или программа, которая превратит их в audio samples.",
-            "en": "Note On and Note Off control note starts and ends. Other MIDI messages change instrument settings and expressive parameters. The same events can sound different on different instruments. Playback therefore needs both the event sequence and a device or program that turns it into audio samples."
+            "ru": "Note On и Note Off управляют началом и окончанием нот. Другие MIDI messages меняют настройки инструмента и выразительные параметры. Одни и те же события могут звучать по-разному на разных инструментах. Чтобы воспроизвести запись, нужны и последовательность событий, и устройство или программа, которая превратит их в audio samples. Одновременно звучащие части создают отдельные voices — независимые генераторы звука, которые затем смешиваются.",
+            "en": "Note On and Note Off control note starts and ends. Other MIDI messages change instrument settings and expressive parameters. The same events can sound different on different instruments. Playback therefore needs both the event sequence and a device or program that turns it into audio samples. Simultaneously sounding parts use separate voices, independent sound generators whose outputs are then mixed."
           }
         },
         {
@@ -1551,8 +1551,8 @@
             "en": "A timbre has several ingredients"
           },
           "body": {
-            "ru": "Synthesizer — генератор звучания — может вычислять волну или воспроизводить сохранённые samples. SoundFont связывает такие samples с диапазонами нот и параметрами звучания. Envelope описывает изменение уровня во времени: например, быстрое начало и постепенное затухание. Одновременные ноты создают отдельные voices, которые затем смешиваются в общий звуковой buffer.",
-            "en": "A synthesizer may calculate a waveform or play stored samples. SoundFont associates samples with note ranges and sound parameters. An envelope describes level over time, such as a sharp onset followed by decay. Simultaneous notes create separate voices that are mixed into a common audio buffer."
+            "ru": "Synthesizer — генератор звучания — может вычислять волну или воспроизводить сохранённые samples. SoundFont связывает такие samples с диапазонами нот и параметрами звучания. Envelope описывает изменение уровня во времени: например, быстрое начало и постепенное затухание. Полученные voices смешиваются в общий звуковой buffer.",
+            "en": "A synthesizer may calculate a waveform or play stored samples. SoundFont associates samples with note ranges and sound parameters. An envelope describes level over time, such as a sharp onset followed by decay. The resulting voices are mixed into a common audio buffer."
           }
         },
         {
@@ -1561,7 +1561,7 @@
             "en": "Music needs accurate timing"
           },
           "body": {
-            "ru": "Планировщик должен помещать события в правильные моменты внутри audio blocks. Если откладывать всё до начала следующего блока, ритм может стать неточным. При остановке воспроизведения нужно завершить активные voices и обработать удержание нот. Число voices и объём набора samples влияют на потребление памяти и работу генератора в реальном времени.",
+            "ru": "Scheduler должен помещать события в правильные моменты внутри audio blocks. Если откладывать всё до начала следующего блока, ритм может стать неточным. При остановке воспроизведения нужно завершить активные voices и обработать удержание нот. Число voices и объём набора samples влияют на потребление памяти и работу генератора в реальном времени.",
             "en": "A scheduler places events at the correct instants within audio blocks. Deferring every event to the next block boundary can disturb timing. Stopping playback must handle active voices and sustained notes. Voice count and sample-bank size affect memory use and whether synthesis can keep up with real-time playback."
           }
         }
@@ -1669,8 +1669,8 @@
             "en": "The chosen block has edges"
           },
           "body": {
-            "ru": "В анализ попадает ограниченный отрезок сигнала. Window function — весовая функция окна — изменяет вклад samples около его краёв. Это помогает управлять растеканием энергии по spectrum, но влияет на различимость близких частот. Более длинный фрагмент даёт другой частотный масштаб, одновременно охватывая больше времени и возможных изменений самого сигнала.",
-            "en": "Analysis uses a limited segment of a signal. A window function weights samples near its edges, controlling spectral leakage while affecting separation of nearby frequencies. A longer block provides finer frequency spacing but also spans more time, during which the signal itself may change."
+            "ru": "В анализ попадает ограниченный отрезок сигнала. Window function задаёт веса samples, обычно уменьшая вклад значений около краёв отрезка. Это позволяет управлять spectral leakage — появлением вклада исходного колебания на соседних частотах из-за ограничения записи конечным отрезком, — но влияет на различимость близких частот. Более длинный фрагмент даёт другой частотный масштаб, одновременно охватывая больше времени и возможных изменений самого сигнала.",
+            "en": "Analysis uses a limited segment of a signal. A window function weights the samples, usually reducing contributions near the segment edges. This controls spectral leakage, where restricting a wave to a finite segment spreads its contribution into neighbouring frequencies, while affecting separation of nearby frequencies. A longer block provides finer frequency spacing but also spans more time, during which the signal itself may change."
           }
         },
         {
@@ -1679,8 +1679,8 @@
             "en": "When the event time matters"
           },
           "body": {
-            "ru": "Короткий щелчок и устойчивый тон требуют разных вопросов к данным. Последовательность окон показывает изменение spectrum во времени. Wavelet transform использует элементы разных масштабов и помогает рассматривать краткие и протяжённые особенности. Ни один рисунок не сообщает всё сразу: нужно заранее решить, ищем ли частоту, время события, энергию или изменение формы.",
-            "en": "A brief click and a sustained tone call for different questions. Successive windows reveal spectral change over time. A wavelet transform uses components at different scales to examine brief and extended features. No single plot reveals everything: decide whether the goal is frequency, event timing, energy or a changing waveform."
+            "ru": "Короткий щелчок и устойчивый тон требуют разных вопросов к данным. Последовательность окон показывает изменение spectrum во времени. Wavelet transform сопоставляет сигнал с короткими колебаниями — wavelets, — сдвинутыми по времени и растянутыми до разных масштабов. Так можно рассматривать и краткие, и протяжённые особенности. Ни один рисунок не сообщает всё сразу: нужно заранее решить, ищем ли частоту, время события, энергию или изменение формы.",
+            "en": "A brief click and a sustained tone call for different questions. Successive windows reveal spectral change over time. A wavelet transform compares the signal with short oscillating shapes called wavelets, shifted in time and stretched to different scales. This exposes both brief and extended features. No single plot reveals everything: decide whether the goal is frequency, event timing, energy or a changing waveform."
           }
         }
       ],
@@ -1775,8 +1775,8 @@
             "en": "Neighbours produce a new sample"
           },
           "body": {
-            "ru": "Простой пример — скользящее среднее: новое значение получается из нескольких соседних. FIR filter использует конечный набор входных samples. Весовые коэффициенты задают, какие изменения он пропускает и подавляет. Даже сглаживание имеет цену: острые переходы становятся мягче, а обработка может добавлять задержку. Выбор коэффициентов определяется желаемым частотным ответом.",
-            "en": "A moving average is a simple example: several neighbouring samples produce a new value. An FIR filter uses a finite set of input samples. Its weights determine which changes pass or are suppressed. Smoothing has costs: sharp transitions soften, and processing may introduce delay. Weights are chosen for the required frequency response."
+            "ru": "Простой пример — скользящее среднее: новое значение получается из нескольких соседних. FIR filter (finite impulse response) вычисляет выход из конечного набора входных samples. Весовые коэффициенты задают, какие изменения он пропускает и подавляет. Даже сглаживание имеет цену: острые переходы становятся мягче, а обработка может добавлять задержку. Выбор коэффициентов определяется frequency response — тем, как filter меняет амплитуду и фазу колебаний разных частот.",
+            "en": "A moving average is a simple example: several neighbouring samples produce a new value. An FIR (finite impulse response) filter computes its output from a finite set of input samples. Its weights determine which changes pass or are suppressed. Smoothing has costs: sharp transitions soften, and processing may introduce delay. Weights are chosen for the required frequency response: how the filter changes the amplitude and phase of oscillations at different frequencies."
           }
         },
         {
@@ -1785,8 +1785,8 @@
             "en": "Feedback adds memory"
           },
           "body": {
-            "ru": "IIR filter использует и предыдущие выходные значения. Это позволяет получать длительный отклик при небольшом числе коэффициентов, но делает устойчивость особенно важной. Начальное состояние, округление и слишком сильное усиление могут повлиять на результат. Automatic gain control регулирует уровень по измеренному сигналу; слишком быстрая реакция способна заметно менять характер звучания.",
-            "en": "An IIR filter also uses previous outputs. This produces long responses with relatively few coefficients but makes stability especially important. Initial state, rounding and excessive gain can affect the result. Automatic gain control adjusts level from measured signal properties; overly fast reactions can audibly change the sound’s character."
+            "ru": "IIR filter (infinite impulse response) использует и предыдущие выходные значения. Это позволяет получать длительный отклик при небольшом числе коэффициентов, но делает устойчивость особенно важной. Начальное состояние, округление и слишком сильное усиление могут повлиять на результат. Automatic gain control регулирует уровень по измеренному сигналу; слишком быстрая реакция способна заметно менять характер звучания.",
+            "en": "An IIR (infinite impulse response) filter also uses previous outputs. This produces long responses with relatively few coefficients but makes stability especially important. Initial state, rounding and excessive gain can affect the result. Automatic gain control adjusts level from measured signal properties; overly fast reactions can audibly change the sound’s character."
           }
         },
         {
@@ -1881,8 +1881,8 @@
     },
     "modems": {
       "intro": {
-        "ru": "Modem превращает цифровое сообщение в сигнал, пригодный для передачи, и восстанавливает данные на другой стороне. Канал может переносить электрические колебания, свет или звук.",
-        "en": "A modem turns a digital message into a signal suitable for transmission and recovers data at the other end. The channel may carry electrical variations, light or sound."
+        "ru": "Modem выполняет modulation — превращает цифровое сообщение в сигнал, пригодный для передачи, — и demodulation, восстановление данных из принятого сигнала. Канал может переносить электрические колебания, свет или звук.",
+        "en": "A modem performs modulation, turning a digital message into a signal suitable for transmission, and demodulation, recovering data from the received signal. The channel may carry electrical variations, light or sound."
       },
       "sections": [
         {
@@ -1901,8 +1901,8 @@
             "en": "The receiver first finds timing"
           },
           "body": {
-            "ru": "Шум искажают канал, а часы устройств могут немного расходиться. Приёмник оценивает границы symbols, уровень и параметры несущего колебания. Затем он выбирает наиболее вероятные переданные состояния. Изображение волн помогает увидеть, что передача — физический процесс: корректная последовательность bits в памяти ещё не гарантирует, что другая сторона правильно различит сигнал.",
-            "en": "Noise alters the channel, and device clocks may differ slightly. A receiver estimates symbol boundaries, level and carrier parameters before deciding which states were probably transmitted. Waveform diagrams emphasize that transmission is physical: a correct in-memory bit sequence does not guarantee that another device can distinguish the resulting signal."
+            "ru": "Шум искажает канал, а часы устройств могут немного расходиться. Приёмник оценивает границы symbols, уровень и параметры carrier — колебания, которое переносит сообщение через изменения своих параметров. Затем он выбирает наиболее вероятные переданные состояния. Изображение волн помогает увидеть, что передача — физический процесс: корректная последовательность bits в памяти ещё не гарантирует, что другая сторона правильно различит сигнал.",
+            "en": "Noise alters the channel, and device clocks may differ slightly. A receiver estimates symbol boundaries, level and the parameters of the carrier, the wave whose changing properties convey the message, before deciding which states were probably transmitted. Waveform diagrams emphasize that transmission is physical: a correct in-memory bit sequence does not guarantee that another device can distinguish the resulting signal."
           }
         },
         {
@@ -2000,7 +2000,7 @@
     "floating-point": {
       "intro": {
         "ru": "Floating-point — запись числа со значащей частью и масштабом, похожая на научную запись. Она охватывает очень разные величины, но сохраняет ограниченное число значащих цифр.",
-        "en": "Floating-point represents a number using a significand and a scale, much like scientific notation. It covers widely different magnitudes while retaining only a limited number of significant digits."
+        "en": "Floating-point represents a number using significant digits and a scale, much like scientific notation. It covers widely different magnitudes while retaining only a limited number of significant digits."
       },
       "sections": [
         {
@@ -2135,8 +2135,8 @@
             "en": "Remainders form a repeating cycle"
           },
           "body": {
-            "ru": "Modular arithmetic оставляет остаток от деления на выбранный modulus. Это похоже на часы: после последней отметки счёт возвращается к началу. Обратный элемент для умножения существует не всегда; важна взаимная простота числа и modulus. GCD, наибольший общий делитель, помогает проверять это условие и сокращать дроби.",
-            "en": "Modular arithmetic retains the remainder for a chosen modulus. It resembles a clock: after the final mark, counting returns to the beginning. A multiplicative inverse does not always exist; the value and modulus must be coprime. The greatest common divisor, or GCD, helps check this condition and reduce fractions."
+            "ru": "Modular arithmetic оставляет остаток от деления на выбранный modulus. Это похоже на часы: после последней отметки счёт возвращается к началу. Multiplicative inverse — число, которое при умножении на исходное даёт остаток 1 по этому modulus. Оно существует, когда исходное число и modulus являются coprime: их единственный общий положительный делитель — 1. GCD (greatest common divisor), наибольший общий делитель, помогает проверять это условие и сокращать дроби.",
+            "en": "Modular arithmetic retains the remainder for a chosen modulus. It resembles a clock: after the final mark, counting returns to the beginning. A multiplicative inverse is a number whose product with the original leaves remainder 1 under that modulus. It exists when the value and modulus are coprime: their only common positive divisor is 1. The greatest common divisor, or GCD, helps check this condition and reduce fractions."
           }
         },
         {
@@ -2361,8 +2361,8 @@
             "en": "A name captures a recurring problem"
           },
           "body": {
-            "ru": "Bessel functions появляются в задачах с цилиндрической симметрией, gamma function расширяет связь с factorial, а error function связана с интегралом гауссовой формы. Это не один общий алгоритм, а семейство разных объектов. Чтобы выбрать нужный, сначала определяют математическую модель, её параметры и условия на границе рассматриваемой области.",
-            "en": "Bessel functions arise in problems with cylindrical symmetry, the gamma function extends a relationship with factorials, and the error function involves a Gaussian integral. These are different mathematical objects, not one universal algorithm. Selection begins with the model, its parameters and its boundary conditions."
+            "ru": "Bessel functions описывают, например, колебания в задачах с цилиндрической симметрией. Gamma function продолжает factorial на нецелые аргументы: для целого `n ≥ 0` выполняется `Γ(n + 1) = n!`. Error function связана с накопленной площадью под колоколообразной Gaussian curve и встречается в задачах о вероятностях и распространении тепла. Это не один общий алгоритм, а семейство разных объектов. Чтобы выбрать нужный, сначала определяют математическую модель, её параметры и условия на границе рассматриваемой области.",
+            "en": "Bessel functions describe, for example, oscillations in problems with cylindrical symmetry. The gamma function extends factorials to noninteger arguments: for integer `n ≥ 0`, `Γ(n + 1) = n!`. The error function relates to accumulated area under a bell-shaped Gaussian curve and appears in probability and heat-diffusion problems. These are different mathematical objects, not one universal algorithm. Selection begins with the model, its parameters and its boundary conditions."
           }
         },
         {
@@ -2371,8 +2371,8 @@
             "en": "One formula may not work well everywhere"
           },
           "body": {
-            "ru": "Ряд может быстро сходиться около одной точки и медленно — далеко от неё. Recurrence связывает соседние значения, но направление вычисления влияет на устойчивость. Asymptotic approximation помогает при больших аргументах. Поэтому библиотека нередко выбирает разные методы для разных областей, сохраняя общий интерфейс для пользователя.",
-            "en": "A series may converge quickly near one point and slowly elsewhere. Recurrences connect neighbouring values, but evaluation direction affects stability. Asymptotic approximations help for large arguments. A library may therefore select different numerical methods across the domain while exposing one consistent function interface."
+            "ru": "Ряд может быстро сходиться около одной точки и медленно — далеко от неё. Recurrence связывает соседние значения, но направление вычисления влияет на устойчивость. Asymptotic approximation описывает главное поведение функции при приближении к пределу, например при очень больших аргументах, вместо вычисления всех деталей исходного выражения. Поэтому библиотека нередко выбирает разные методы для разных областей, сохраняя общий интерфейс для пользователя.",
+            "en": "A series may converge quickly near one point and slowly elsewhere. Recurrences connect neighbouring values, but evaluation direction affects stability. An asymptotic approximation describes a function’s leading behaviour towards a limit, such as very large arguments, without evaluating every detail of the original expression. A library may therefore select different numerical methods across the domain while exposing one consistent function interface."
           }
         },
         {
@@ -2381,8 +2381,8 @@
             "en": "Domain and result scale matter"
           },
           "body": {
-            "ru": "Возле нулей относительная ошибка может быть огромной даже при малой абсолютной. Около особенностей результат способен быстро расти. Иногда удобнее вычислить логарифм функции или её масштабированный вариант. Хороший пример использования сообщает не только название функции, но также диапазон аргументов, требуемую точность и способ обработки особых значений.",
-            "en": "Near a zero, relative error can be large even when absolute error is small. Near singularities, values may grow rapidly. Sometimes a logarithm or scaled form is more useful. A sound example states the argument range, required accuracy and treatment of exceptional values as well as the function’s name."
+            "ru": "Absolute error измеряет само отклонение результата; relative error сравнивает его с величиной правильного ответа. Поэтому возле нулей relative error может быть огромной даже при малой absolute error. Около особенностей результат способен быстро расти. Иногда удобнее вычислить логарифм функции или её масштабированный вариант. Хороший пример использования сообщает не только название функции, но также диапазон аргументов, требуемую точность и способ обработки особых значений.",
+            "en": "Absolute error measures the difference from the correct value; relative error compares that difference with the size of the correct value. Near a zero, relative error can therefore be large even when absolute error is small. Near singularities, values may grow rapidly. Sometimes a logarithm or scaled form is more useful. A sound example states the argument range, required accuracy and treatment of exceptional values as well as the function’s name."
           }
         }
       ],
@@ -2491,8 +2491,8 @@
             "en": "Local influence simplifies editing"
           },
           "body": {
-            "ru": "Basis functions определяют вклад точек на разных участках. У B-spline их поддержка ограничена, поэтому изменение одной точки влияет только на связанные части кривой. Knot vector задаёт разбиение параметра; степень и кратность knots влияют на гладкость. Эти параметры описывают математическое устройство линии, а не просто количество видимых точек.",
-            "en": "Basis functions determine each point’s contribution along the curve. B-spline basis functions have limited support, so moving one control point affects only associated portions. A knot vector divides the parameter domain; degree and knot multiplicity affect smoothness. These describe mathematical structure, not merely the number of visible points."
+            "ru": "Basis functions определяют вклад точек на разных участках. У B-spline каждая basis function ненулевая только на ограниченном участке; поэтому изменение одной точки влияет лишь на связанные части кривой. Knot vector — упорядоченная последовательность значений параметра, разделяющая эти участки. Степень полиномов и число повторений каждого knot влияют на гладкость. Эти параметры описывают математическое устройство линии, а не просто количество видимых точек.",
+            "en": "Basis functions determine each point’s contribution along the curve. Each B-spline basis function is nonzero over only a limited interval, so moving one control point affects only associated portions. A knot vector is an ordered sequence of parameter values dividing these intervals. Polynomial degree and knot multiplicity, the number of times a knot repeats, affect smoothness. These describe mathematical structure, not merely the number of visible points."
           }
         },
         {
@@ -2597,8 +2597,8 @@
             "en": "Small contributions add up"
           },
           "body": {
-            "ru": "Простейшее правило заменяет кривую прямоугольниками или прямыми отрезками. Более сложные quadrature rules выбирают точки и веса так, чтобы точнее учитывать форму функции. Увеличение числа вычислений часто улучшает ответ, но его польза зависит от гладкости. Узкий пик между выбранными точками можно пропустить даже при правдоподобном результате.",
-            "en": "A simple rule replaces the curve with rectangles or straight segments. More elaborate quadrature rules choose points and weights to capture its shape better. Additional evaluations often improve the answer, but smoothness matters. A narrow peak between sampled points can be missed even when the result looks plausible."
+            "ru": "Простейшее правило заменяет кривую прямоугольниками или прямыми отрезками. Quadrature rule задаёт, в каких точках вычислить функцию и с какими весами сложить результаты. Более сложные правила точнее учитывают её форму. Увеличение числа вычислений часто улучшает ответ, но его польза зависит от гладкости. Узкий пик между выбранными точками можно пропустить даже при правдоподобном результате.",
+            "en": "A simple rule replaces the curve with rectangles or straight segments. A quadrature rule specifies where to evaluate the function and how to weight and add the results. More elaborate rules capture its shape better. Additional evaluations often improve the answer, but smoothness matters. A narrow peak between sampled points can be missed even when the result looks plausible."
           }
         },
         {
@@ -2607,8 +2607,8 @@
             "en": "Refine where the problem is difficult"
           },
           "body": {
-            "ru": "Adaptive quadrature сравнивает оценки и делит сложные участки на меньшие. Пользователь задаёт absolute tolerance и relative tolerance — требования к абсолютной и относительной погрешности. Эти числа управляют работой метода, но не заменяют знания об особенностях функции. Известный разрыв или сингулярность полезно сообщить алгоритму через подходящее разбиение или выбор метода.",
-            "en": "Adaptive quadrature compares estimates and subdivides difficult regions. Absolute and relative tolerances specify requested error scales. These control the method but cannot replace knowledge of the integrand. Known discontinuities or singularities should inform interval splitting or method selection, rather than being left for sampling to discover accidentally."
+            "ru": "Adaptive quadrature сравнивает оценки и делит сложные участки на меньшие. Пользователь задаёт absolute tolerance — допустимое отклонение самого числа — и relative tolerance, допустимую долю от величины результата. Эти числа управляют работой метода, но не заменяют знания об особенностях функции. Известный разрыв или сингулярность полезно сообщить алгоритму через подходящее разбиение или выбор метода.",
+            "en": "Adaptive quadrature compares estimates and subdivides difficult regions. An absolute tolerance sets an allowed numerical difference; a relative tolerance sets an allowed fraction of the result’s magnitude. These control the method but cannot replace knowledge of the integrand. Known discontinuities or singularities should inform interval splitting or method selection, rather than being left for sampling to discover accidentally."
           }
         },
         {
@@ -2723,8 +2723,8 @@
             "en": "Each step proposes another answer"
           },
           "body": {
-            "ru": "Алгоритм оценивает направление улучшения и выбирает величину шага. Gradient сообщает локальный наклон; методы вроде L-BFGS используют накопленную информацию о ходе поиска. Levenberg–Marquardt предназначен для нелинейных least-squares задач. Конкретный метод должен соответствовать доступным производным, ограничениям, размеру задачи и стоимости одного вычисления модели.",
-            "en": "The algorithm estimates an improving direction and selects a step size. A gradient describes local slope; methods such as L-BFGS use information accumulated during the search. Levenberg–Marquardt addresses nonlinear least-squares problems. The method must fit available derivatives, constraints, problem size and the cost of evaluating the model."
+            "ru": "Алгоритм оценивает направление улучшения и выбирает величину шага. Gradient собирает производные по параметрам: он показывает, как меняется objective function при малом изменении каждого из них. L-BFGS оценивает изменение gradient по ограниченной истории предыдущих шагов, чтобы выбирать следующее направление. Levenberg–Marquardt предназначен для нелинейных least-squares задач. Конкретный метод должен соответствовать доступным производным, ограничениям, размеру задачи и стоимости одного вычисления модели.",
+            "en": "The algorithm estimates an improving direction and selects a step size. A gradient collects derivatives with respect to the parameters: it describes how the objective changes when each parameter changes slightly. L-BFGS estimates how gradients change from a limited history of previous steps to choose another direction. Levenberg–Marquardt addresses nonlinear least-squares problems. The method must fit available derivatives, constraints, problem size and the cost of evaluating the model."
           }
         },
         {
@@ -2839,8 +2839,8 @@
             "en": "Step size affects the result"
           },
           "body": {
-            "ru": "Крупный шаг экономит вычисления, но может пропустить быстрое изменение. Маленький шаг требует больше работы. Adaptive solver оценивает локальную ошибку и подбирает шаг под заданные tolerances. Это не делает исходную модель точной автоматически: ошибки измерений, приближённые силы и неверные начальные условия остаются даже при очень аккуратном численном решении.",
-            "en": "Large steps save evaluations but may miss rapid changes. Small steps require more work. An adaptive solver estimates local error and adjusts steps to requested tolerances. This does not automatically make the model accurate: measurement error, approximate forces and wrong initial conditions remain even with careful numerical integration."
+            "ru": "Крупный шаг экономит вычисления, но может пропустить быстрое изменение. Маленький шаг требует больше работы. Adaptive solver оценивает локальную ошибку и подбирает шаг под заданные tolerances — пределы оценённой погрешности. Это не делает исходную модель точной автоматически: ошибки измерений, приближённые силы и неверные начальные условия остаются даже при очень аккуратном численном решении.",
+            "en": "Large steps save evaluations but may miss rapid changes. Small steps require more work. An adaptive solver estimates local error and adjusts steps to requested tolerances, limits on the estimated error. This does not automatically make the model accurate: measurement error, approximate forces and wrong initial conditions remain even with careful numerical integration."
           }
         },
         {
@@ -2849,8 +2849,8 @@
             "en": "Some systems need specialized treatment"
           },
           "body": {
-            "ru": "Stiffness возникает, когда устойчивость заставляет некоторые методы брать шаги намного меньше, чем хотелось бы по наблюдаемому изменению. Неявные методы могут помочь, ценой дополнительных вычислений. Отдельно обрабатывают события: контакт с границей, смену режима или остановку. Для проверки полезны сохранение известных величин и сравнение решений при более строгих tolerances.",
-            "en": "Stiffness can force some methods to take much smaller steps for stability than the visible motion suggests. Implicit methods can help at additional computational cost. Events such as boundaries, mode changes or stopping conditions need attention. Check known invariants and compare solutions obtained with stricter tolerances."
+            "ru": "Stiffness возникает, когда устойчивость заставляет некоторые методы брать шаги намного меньше, чем хотелось бы по наблюдаемому изменению. Implicit method задаёт следующий шаг уравнением, в котором новое, ещё неизвестное состояние само участвует в вычислении скорости изменения. Это может помочь с устойчивостью, но на каждом шаге приходится дополнительно решать уравнение или систему уравнений. Отдельно обрабатывают события: контакт с границей, смену режима или остановку. Для проверки полезны сохранение известных величин и сравнение решений при более строгих tolerances.",
+            "en": "Stiffness can force some methods to take much smaller steps for stability than the visible motion suggests. An implicit method defines the next step through an equation in which the new, still unknown state participates in calculating the rate of change. This can help stability, but each step requires solving an additional equation or system of equations. Events such as boundaries, mode changes or stopping conditions need attention. Check known invariants and compare solutions obtained with stricter tolerances."
           }
         }
       ],
@@ -2938,7 +2938,7 @@
     "random-sampling": {
       "intro": {
         "ru": "Pseudorandom generator, или PRNG, вычисляет последовательность, похожую по нужным свойствам на случайную. Начальное состояние — seed — позволяет воспроизвести эксперимент и разобраться в неожиданном результате.",
-        "en": "A pseudorandom generator, or PRNG, computes a sequence with selected random-like properties. Its seed permits reproducing an experiment and investigating an unexpected result."
+        "en": "A pseudorandom generator, or PRNG, computes a sequence with selected random-like properties. Its seed, the input used to establish the initial state, permits reproducing an experiment and investigating an unexpected result."
       },
       "sections": [
         {
@@ -3085,8 +3085,8 @@
             "en": "Coordinates arrive with assumptions"
           },
           "body": {
-            "ru": "Datum задаёт систему отсчёта, а высота может измеряться относительно разных поверхностей. Сообщения NMEA передают значения вместе с признаками качества и другими полями. Прежде чем рисовать точку, нужно разобрать формат, единицы и состояние измерения. Количество десятичных знаков показывает формат записи; само по себе оно не доказывает точности приёмника.",
-            "en": "A datum defines the reference system; heights may refer to different surfaces. NMEA messages carry coordinates along with quality indicators and other fields. Before plotting a point, parse the format, units and measurement status. Decimal digits indicate formatting, not proof of the receiver’s accuracy."
+            "ru": "Datum задаёт привязку системы координат к Земле: опорную модель её формы и правила отсчёта положения. Высота при этом может измеряться относительно разных поверхностей. Сообщения NMEA передают значения вместе с признаками качества и другими полями. Прежде чем рисовать точку, нужно разобрать формат, единицы и состояние измерения. Количество десятичных знаков показывает формат записи; само по себе оно не доказывает точности приёмника.",
+            "en": "A datum ties a coordinate system to Earth through a reference model of its shape and conventions for locating positions. Heights may still refer to different surfaces. NMEA messages carry coordinates along with quality indicators and other fields. Before plotting a point, parse the format, units and measurement status. Decimal digits indicate formatting, not proof of the receiver’s accuracy."
           }
         }
       ],
@@ -3309,8 +3309,8 @@
             "en": "Numbers need a CRS"
           },
           "body": {
-            "ru": "Coordinate reference system, или CRS, объясняет смысл координат: единицы, проекцию и систему отсчёта. Два слоя могут содержать похожие числа и находиться в разных местах. Перед совмещением проверяют CRS и при необходимости выполняют преобразование. Расстояния и площади также требуют подходящей модели: рисование на плоской карте не делает все её измерения неискажёнными.",
-            "en": "A coordinate reference system, or CRS, specifies units, projection and reference frame. Two layers can contain similar numbers yet describe different locations. Check their CRS before overlaying them and transform when needed. Distance and area calculations also require an appropriate model; a flat map is not distortion-free."
+            "ru": "Coordinate reference system, или CRS, объясняет смысл координат: единицы и систему отсчёта, а для проецированных координат ещё и map projection — правило переноса искривлённой поверхности на плоскость. Два слоя могут содержать похожие числа и находиться в разных местах. Перед совмещением проверяют CRS и при необходимости выполняют преобразование. Расстояния и площади также требуют подходящей модели: рисование на плоской карте не делает все её измерения неискажёнными.",
+            "en": "A coordinate reference system, or CRS, specifies units and a reference frame. Projected coordinates also use a map projection, the rule for mapping a curved surface onto a plane. Two layers can contain similar numbers yet describe different locations. Check their CRS before overlaying them and transform when needed. Distance and area calculations also require an appropriate model; a flat map is not distortion-free."
           }
         },
         {
@@ -3419,8 +3419,8 @@
             "en": "Direction depends on the observer"
           },
           "body": {
-            "ru": "Звёздные координаты и направление над местным горизонтом описывают положение по-разному. Вращение Земли меняет видимый небосвод даже за одну ночь. Преобразование учитывает место и время наблюдения, а для более точных задач — дополнительные физические эффекты. Поэтому одинаковые числовые углы без названия reference frame ещё нельзя надёжно сравнивать между собой.",
-            "en": "Celestial coordinates and directions above a local horizon describe position differently. Earth’s rotation changes the apparent sky during one night. Transformations use observing location and time, with additional physical effects for greater precision. Identical numerical angles cannot be reliably compared without identifying their reference frames."
+            "ru": "Звёздные координаты и направление над местным горизонтом описывают положение по-разному. Вращение Земли меняет видимый небосвод даже за одну ночь. Преобразование учитывает место и время наблюдения, а для более точных задач — дополнительные физические эффекты. Reference frame задаёт начало, направления осей и правила отсчёта положения. Поэтому одинаковые числовые углы без указания reference frame ещё нельзя надёжно сравнивать между собой.",
+            "en": "Celestial coordinates and directions above a local horizon describe position differently. Earth’s rotation changes the apparent sky during one night. Transformations use observing location and time, with additional physical effects for greater precision. A reference frame specifies an origin, axis directions and conventions for locating positions. Identical numerical angles cannot be reliably compared without identifying their reference frames."
           }
         },
         {
@@ -3429,8 +3429,8 @@
             "en": "Time has several working scales"
           },
           "body": {
-            "ru": "UTC удобно связывает вычисление с гражданским временем, но некоторые астрономические расчёты используют другие time scales. Нельзя заменять их друг другом только потому, что все они записаны датой и временем. Библиотеки семейства SOFA и ERFA предоставляют операции преобразования; вызывающий код всё равно должен знать, какую именно шкалу представляет входное значение.",
-            "en": "UTC connects calculations with civil time, but some astronomical computations use other time scales. They are not interchangeable merely because each is written as a date and time. SOFA and ERFA provide transformation routines; the calling code must still identify the scale represented by each input."
+            "ru": "UTC удобно связывает вычисление с гражданским временем, но некоторые астрономические расчёты используют другие time scales. Time scale задаёт, как измеряют ход времени и от каких опорных значений его отсчитывают. Нельзя заменять их друг другом только потому, что все они записаны датой и временем. Библиотеки семейства SOFA и ERFA предоставляют операции преобразования; вызывающий код всё равно должен знать, какую именно шкалу представляет входное значение.",
+            "en": "UTC connects calculations with civil time, but some astronomical computations use other time scales. A time scale defines how time’s progression is measured and which reference values are used to count it. They are not interchangeable merely because each is written as a date and time. SOFA and ERFA provide transformation routines; the calling code must still identify the scale represented by each input."
           }
         },
         {
@@ -3439,8 +3439,8 @@
             "en": "An orbit model has a useful range"
           },
           "body": {
-            "ru": "Модель движения спутника использует исходные параметры и epoch — момент, к которому они относятся. SGP4 связан с определённым способом описания орбиты. Произвольная подстановка параметров из другой модели может дать неверный результат. При удалении от epoch и изменении условий точность прогноза меняется, поэтому полезно хранить происхождение исходных данных и оценивать допустимый интервал применения.",
-            "en": "A satellite model uses initial parameters and an epoch: the time they refer to. SGP4 is associated with a particular orbit representation. Substituting parameters from another model can produce incorrect results. Forecast accuracy changes away from the epoch and with conditions, so retain data provenance and assess the useful prediction interval."
+            "ru": "Модель движения спутника использует исходные параметры и epoch — момент, к которому они относятся. SGP4 — модель вычисления положения и скорости спутника по исходным параметрам орбиты и заданному времени. Она рассчитана на определённый смысл этих параметров. Произвольная подстановка параметров из другой модели может дать неверный результат. При удалении от epoch и изменении условий точность прогноза меняется, поэтому полезно хранить происхождение исходных данных и оценивать допустимый интервал применения.",
+            "en": "A satellite model uses initial parameters and an epoch: the time they refer to. SGP4 is a model for calculating a satellite’s position and velocity from initial orbital parameters and a requested time. It expects those parameters to have a specific meaning. Substituting parameters from another model can produce incorrect results. Forecast accuracy changes away from the epoch and with conditions, so retain data provenance and assess the useful prediction interval."
           }
         }
       ],
@@ -3547,8 +3547,8 @@
             "en": "Prediction meets observation"
           },
           "body": {
-            "ru": "Kalman filter чередует prediction по модели и update по измерению. Оценка uncertainty влияет на то, насколько сильно новое наблюдение изменит прогноз. Это похоже на согласование двух источников информации с разной надёжностью. Метод опирается на предположения о модели и ошибках; неверные предположения могут сделать красивую плавную траекторию систематически неправильной.",
-            "en": "A Kalman filter alternates model-based prediction with measurement updates. Estimated uncertainty influences how strongly an observation changes the prediction. This combines information sources with different reliability. The method depends on assumptions about dynamics and errors; bad assumptions can produce a smooth-looking but systematically incorrect trajectory."
+            "ru": "Kalman filter чередует prediction по модели и update по измерению. Uncertainty описывает возможный разброс ошибки оценки. Она влияет на то, насколько сильно новое наблюдение изменит прогноз. Это похоже на согласование двух источников информации с разной надёжностью. Метод опирается на предположения о модели и ошибках; неверные предположения могут сделать красивую плавную траекторию систематически неправильной.",
+            "en": "A Kalman filter alternates model-based prediction with measurement updates. Uncertainty describes the possible spread of estimation error. It influences how strongly an observation changes the prediction. This combines information sources with different reliability. The method depends on assumptions about dynamics and errors; bad assumptions can produce a smooth-looking but systematically incorrect trajectory."
           }
         },
         {
@@ -3647,8 +3647,8 @@
     },
     "feedback-control": {
       "intro": {
-        "ru": "Feedback — обратная связь: система измеряет результат своего действия и сравнивает его с целью. PID controller использует эту ошибку, чтобы непрерывно корректировать управляющее воздействие.",
-        "en": "Feedback measures the result of an action and compares it with a target. A PID controller uses that error to continually adjust the control effort."
+        "ru": "Feedback — обратная связь: система измеряет результат своего действия и сравнивает его с целью. PID controller использует текущую ошибку, её накопление и скорость изменения, чтобы непрерывно корректировать управляющее воздействие.",
+        "en": "Feedback measures the result of an action and compares it with a target. A PID controller combines present error, accumulated error and its rate of change to continually adjust the control effort."
       },
       "sections": [
         {
@@ -3677,8 +3677,8 @@
             "en": "Real actuators have limits"
           },
           "body": {
-            "ru": "Нагреватель не выдаст отрицательную мощность и не превысит свой максимум. При насыщении integral может продолжать накапливаться; anti-windup ограничивает последствия. Derivative чувствителен к шуму и часто требует фильтрации. Испытания включают изменение цели, возмущение и достижение пределов, чтобы увидеть overshoot, время установления и поведение после возвращения в рабочий диапазон.",
-            "en": "A heater cannot deliver negative power or exceed its maximum. Under saturation, the integral may keep accumulating; anti-windup limits the consequences. Derivative action is noise-sensitive and often needs filtering. Evaluate target changes, disturbances and actuator limits to observe overshoot, settling and recovery into the operating range."
+            "ru": "Нагреватель не выдаст отрицательную мощность и не превысит свой максимум. При достижении такого предела integral может продолжать накапливаться. Anti-windup ограничивает или корректирует этот накопленный вклад, чтобы controller не продолжал требовать недоступное воздействие. Derivative чувствителен к шуму и часто требует фильтрации. Испытания включают изменение цели, возмущение и достижение пределов, чтобы увидеть overshoot — переход регулируемой величины за целевой уровень, — время установления и поведение после возвращения в рабочий диапазон.",
+            "en": "A heater cannot deliver negative power or exceed its maximum. At that limit, the integral may keep accumulating. Anti-windup limits or corrects the accumulated contribution so the controller does not keep demanding unavailable control effort. Derivative action is noise-sensitive and often needs filtering. Evaluate target changes, disturbances and actuator limits to observe overshoot, where the controlled value passes beyond its target, along with settling and recovery into the operating range."
           }
         }
       ],
@@ -3789,8 +3789,8 @@
             "en": "Loss guides learning"
           },
           "body": {
-            "ru": "Forward pass вычисляет ответ. Loss function сравнивает его с целью, а backpropagation вычисляет влияние параметров на loss через цепочку операций. Optimizer использует эти производные для обновления параметров. Повторение по batches постепенно изменяет модель. Это не доказательство понимания предмета: сеть подбирает параметры в пределах данных, архитектуры и выбранной задачи.",
-            "en": "A forward pass computes an answer. A loss function compares it with a target, while backpropagation calculates parameter influence through the operation chain. An optimizer uses these derivatives to update parameters. Repeating this over batches changes the model within the limits of its data, architecture and objective."
+            "ru": "Forward pass вычисляет ответ. Loss function сравнивает его с целью, а backpropagation вычисляет производные loss по параметрам через цепочку операций. Вместе эти производные образуют gradient: они показывают, как небольшие изменения параметров влияют на loss. Optimizer использует gradient для обновления параметров. Повторение по batches, группам примеров, постепенно изменяет модель. Это не доказательство понимания предмета: сеть подбирает параметры в пределах данных, архитектуры и выбранной задачи.",
+            "en": "A forward pass computes an answer. A loss function compares it with a target, while backpropagation calculates derivatives of the loss with respect to parameters through the operation chain. Together these derivatives form the gradient: they show how small parameter changes affect the loss. An optimizer uses the gradient to update parameters. Repeating this over batches, groups of examples, changes the model within the limits of its data, architecture and objective."
           }
         },
         {
@@ -3799,8 +3799,8 @@
             "en": "Structure reflects the task"
           },
           "body": {
-            "ru": "Convolution использует локальные отношения, pooling объединяет области, а recurrent layers работают с последовательностями. Выбор архитектуры должен соответствовать данным и ограничениям исполнения. Качество оценивают на примерах, не участвовавших в обучении, и проверяют типичные ошибки. Большое значение softmax само по себе не гарантирует правильного ответа на незнакомом входе.",
-            "en": "Convolution uses local relationships, pooling combines regions, and recurrent layers process sequences. Architecture should fit data and execution constraints. Evaluate examples excluded from training and examine typical failures. A large softmax output does not by itself establish that a prediction is correct on unfamiliar input."
+            "ru": "Convolution применяет один набор весов к разным локальным областям данных; pooling сводит каждую область к небольшому числу значений, например максимуму. Recurrent layers передают состояние между шагами последовательности. Выбор архитектуры должен соответствовать данным и ограничениям исполнения. Качество оценивают на примерах, не участвовавших в обучении, и проверяют типичные ошибки. Softmax превращает набор чисел в положительные доли с суммой 1. Большая доля сама по себе не гарантирует правильного ответа на незнакомом входе.",
+            "en": "Convolution applies one set of weights to different local regions; pooling summarizes each region with a few values, such as its maximum. Recurrent layers pass state between steps of a sequence. Architecture should fit data and execution constraints. Evaluate examples excluded from training and examine typical failures. Softmax converts a set of numbers into positive proportions summing to 1. A large proportion does not by itself establish that a prediction is correct on unfamiliar input."
           }
         }
       ],
@@ -3899,8 +3899,8 @@
             "en": "Neighbourhoods depend on training"
           },
           "body": {
-            "ru": "Модель учится отображать объекты в пространство признаков. Какой смысл имеет близость, определяется данными и задачей обучения. Два текста могут оказаться рядом из-за темы, формулировки или других признаков. Координаты обычно нельзя читать по отдельности как готовые человеческие свойства. Двумерная картинка помогает объяснить идею, но сильно упрощает настоящее пространство.",
-            "en": "A model learns to map objects into a feature space. Training data and objectives determine what proximity means. Texts may be close because of topic, wording or other features. Individual coordinates generally are not ready-made human concepts. A two-dimensional diagram explains the idea but greatly simplifies the actual space."
+            "ru": "Модель учится отображать объекты в feature space — систему числовых координат, в которой сравниваются их представления. Какой смысл имеет близость, определяется данными и задачей обучения. Два текста могут оказаться рядом из-за темы, формулировки или других признаков. Координаты обычно нельзя читать по отдельности как готовые человеческие свойства. Двумерная картинка помогает объяснить идею, но сильно упрощает настоящее пространство.",
+            "en": "A model learns to map objects into a feature space, the numerical coordinate system in which their representations are compared. Training data and objectives determine what proximity means. Texts may be close because of topic, wording or other features. Individual coordinates generally are not ready-made human concepts. A two-dimensional diagram explains the idea but greatly simplifies the actual space."
           }
         },
         {
@@ -3909,8 +3909,8 @@
             "en": "Search requires compatible representations"
           },
           "body": {
-            "ru": "Запрос и документы нужно представлять совместимыми embeddings. Затем расстояние или similarity ранжирует кандидатов. Нормализация и выбор metric влияют на порядок результатов; одинаковая размерность разных моделей не делает их пространства взаимозаменяемыми. Vector database хранит такие представления и помогает искать соседей, а метаданные связывают найденный vector с исходным документом.",
-            "en": "Queries and documents need compatible embeddings. A distance or similarity measure then ranks candidates. Normalization and metric choice affect ordering; equal dimensionality does not make different models interchangeable. A vector database stores representations and supports neighbour search, while metadata connects each result to its original document."
+            "ru": "Запрос и документы нужно представлять совместимыми embeddings. Затем расстояние или similarity ранжирует кандидатов. Normalization приводит vectors к выбранному масштабу, часто к единичной длине. Она и выбор metric, правила вычисления расстояния, влияют на порядок результатов; одинаковая размерность разных моделей не делает их пространства взаимозаменяемыми. Vector database хранит такие представления и помогает искать соседей, а метаданные связывают найденный vector с исходным документом.",
+            "en": "Queries and documents need compatible embeddings. A distance or similarity measure then ranks candidates. Normalization puts vectors on a chosen scale, often unit length. This and the metric, the rule for measuring distance, affect ordering; equal dimensionality does not make different models interchangeable. A vector database stores representations and supports neighbour search, while metadata connects each result to its original document."
           }
         },
         {

@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="300" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">Adding areas</title>
 <desc id="description">Rectangle areas approximate the integral over the chosen interval.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">Adding areas</tspan>
 </text>
-<line x1="95" y1="385" x2="825" y2="385" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<line x1="95" y1="385" x2="95" y2="135" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<rect x="120" y="264.27" width="77" height="120.73" rx="0" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<rect x="199" y="244.444" width="77" height="140.556" rx="0" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<rect x="278" y="229.269" width="77" height="155.731" rx="0" fill="#8bd47b" stroke="#24324a" stroke-width="2"/>
-<rect x="357" y="221.057" width="77" height="163.943" rx="0" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<rect x="436" y="221.057" width="77" height="163.943" rx="0" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<rect x="515" y="229.269" width="77" height="155.731" rx="0" fill="#8bd47b" stroke="#24324a" stroke-width="2"/>
-<rect x="594" y="244.444" width="77" height="140.556" rx="0" fill="#64c9e8" stroke="#24324a" stroke-width="2"/>
-<rect x="673" y="264.27" width="77" height="120.73" rx="0" fill="#ffcf58" stroke="#24324a" stroke-width="2"/>
-<path d="M 120.00 275.00 L 126.30 273.27 L 132.60 271.55 L 138.90 269.82 L 145.20 268.11 L 151.50 266.40 L 157.80 264.69 L 164.10 263.00 L 170.40 261.32 L 176.70 259.66 L 183.00 258.00 L 189.30 256.37 L 195.60 254.75 L 201.90 253.16 L 208.20 251.58 L 214.50 250.03 L 220.80 248.50 L 227.10 247.00 L 233.40 245.53 L 239.70 244.09 L 246.00 242.67 L 252.30 241.29 L 258.60 239.94 L 264.90 238.63 L 271.20 237.35 L 277.50 236.11 L 283.80 234.91 L 290.10 233.74 L 296.40 232.62 L 302.70 231.54 L 309.00 230.50 L 315.30 229.51 L 321.60 228.56 L 327.90 227.66 L 334.20 226.80 L 340.50 225.99 L 346.80 225.23 L 353.10 224.52 L 359.40 223.86 L 365.70 223.25 L 372.00 222.69 L 378.30 222.18 L 384.60 221.73 L 390.90 221.32 L 397.20 220.97 L 403.50 220.68 L 409.80 220.43 L 416.10 220.24 L 422.40 220.11 L 428.70 220.03 L 435.00 220.00 L 441.30 220.03 L 447.60 220.11 L 453.90 220.24 L 460.20 220.43 L 466.50 220.68 L 472.80 220.97 L 479.10 221.32 L 485.40 221.73 L 491.70 222.18 L 498.00 222.69 L 504.30 223.25 L 510.60 223.86 L 516.90 224.52 L 523.20 225.23 L 529.50 225.99 L 535.80 226.80 L 542.10 227.66 L 548.40 228.56 L 554.70 229.51 L 561.00 230.50 L 567.30 231.54 L 573.60 232.62 L 579.90 233.74 L 586.20 234.91 L 592.50 236.11 L 598.80 237.35 L 605.10 238.63 L 611.40 239.94 L 617.70 241.29 L 624.00 242.67 L 630.30 244.09 L 636.60 245.53 L 642.90 247.00 L 649.20 248.50 L 655.50 250.03 L 661.80 251.58 L 668.10 253.16 L 674.40 254.75 L 680.70 256.37 L 687.00 258.00 L 693.30 259.66 L 699.60 261.32 L 705.90 263.00 L 712.20 264.69 L 718.50 266.40 L 724.80 268.11 L 731.10 269.82 L 737.40 271.55 L 743.70 273.27 L 750.00 275.00" fill="none" stroke="#24324a" stroke-width="6"/>
-<text x="465" y="438" text-anchor="middle" font-size="24" fill="#24324a">
+<line x1="95" y1="385" x2="825" y2="385" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="95" y1="385" x2="95" y2="135" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="120" y="264.27" width="77" height="120.73" rx="0" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<rect x="199" y="244.444" width="77" height="140.556" rx="0" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<rect x="278" y="229.269" width="77" height="155.731" rx="0" fill="#8cb27b" stroke="#172a43" stroke-width="2"/>
+<rect x="357" y="221.057" width="77" height="163.943" rx="0" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<rect x="436" y="221.057" width="77" height="163.943" rx="0" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<rect x="515" y="229.269" width="77" height="155.731" rx="0" fill="#8cb27b" stroke="#172a43" stroke-width="2"/>
+<rect x="594" y="244.444" width="77" height="140.556" rx="0" fill="#59b4ca" stroke="#172a43" stroke-width="2"/>
+<rect x="673" y="264.27" width="77" height="120.73" rx="0" fill="#d8b365" stroke="#172a43" stroke-width="2"/>
+<path d="M 120.00 275.00 L 126.30 273.27 L 132.60 271.55 L 138.90 269.82 L 145.20 268.11 L 151.50 266.40 L 157.80 264.69 L 164.10 263.00 L 170.40 261.32 L 176.70 259.66 L 183.00 258.00 L 189.30 256.37 L 195.60 254.75 L 201.90 253.16 L 208.20 251.58 L 214.50 250.03 L 220.80 248.50 L 227.10 247.00 L 233.40 245.53 L 239.70 244.09 L 246.00 242.67 L 252.30 241.29 L 258.60 239.94 L 264.90 238.63 L 271.20 237.35 L 277.50 236.11 L 283.80 234.91 L 290.10 233.74 L 296.40 232.62 L 302.70 231.54 L 309.00 230.50 L 315.30 229.51 L 321.60 228.56 L 327.90 227.66 L 334.20 226.80 L 340.50 225.99 L 346.80 225.23 L 353.10 224.52 L 359.40 223.86 L 365.70 223.25 L 372.00 222.69 L 378.30 222.18 L 384.60 221.73 L 390.90 221.32 L 397.20 220.97 L 403.50 220.68 L 409.80 220.43 L 416.10 220.24 L 422.40 220.11 L 428.70 220.03 L 435.00 220.00 L 441.30 220.03 L 447.60 220.11 L 453.90 220.24 L 460.20 220.43 L 466.50 220.68 L 472.80 220.97 L 479.10 221.32 L 485.40 221.73 L 491.70 222.18 L 498.00 222.69 L 504.30 223.25 L 510.60 223.86 L 516.90 224.52 L 523.20 225.23 L 529.50 225.99 L 535.80 226.80 L 542.10 227.66 L 548.40 228.56 L 554.70 229.51 L 561.00 230.50 L 567.30 231.54 L 573.60 232.62 L 579.90 233.74 L 586.20 234.91 L 592.50 236.11 L 598.80 237.35 L 605.10 238.63 L 611.40 239.94 L 617.70 241.29 L 624.00 242.67 L 630.30 244.09 L 636.60 245.53 L 642.90 247.00 L 649.20 248.50 L 655.50 250.03 L 661.80 251.58 L 668.10 253.16 L 674.40 254.75 L 680.70 256.37 L 687.00 258.00 L 693.30 259.66 L 699.60 261.32 L 705.90 263.00 L 712.20 264.69 L 718.50 266.40 L 724.80 268.11 L 731.10 269.82 L 737.40 271.55 L 743.70 273.27 L 750.00 275.00" fill="none" stroke="#172a43" stroke-width="6"/>
+<text x="465" y="438" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="465" dy="0">Function · Rectangles · Axis</tspan>
 </text>
 </g>

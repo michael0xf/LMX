@@ -2,6 +2,12 @@
 
 Раз в час Sol публикует одну сводку результатов и текущих блокировок. Историческая передача от 11 декабря сохранена ниже.
 
+## 15 декабря 2026, 09:25 (Сан-Паулу)
+
+- **Приёмка C в WSL, Opus.** В `/opt/apps/LMX` на `8c2e019b4` ещё выполняется `c_call_one_actual` (PID 35440, процесс активен). В логе `/opt/apps/LMX/build/opus-runs/k3-C-a55772adb-full.log` видны отказы `l1_unit` и `lowered-base`; итоговой строки `check_kernel_draft rc` пока нет. Отдельный GCC p01–p04 удержан.
+- **Окно Terra.** Suite на `50e59eede62ed3c551c8ef0a5ad0434361116fb1` готов в `C:/Users/mtkra/.codex/worktrees/k3-c-fix/LMX`. Terra получила допуск начать сразу после завершения приёмки Opus при свободных блокировках и доступных 4096 МиБ в Windows. Opus сообщит итог Terra и Sol одновременно. На сверке доступно 5630 МиБ, обе блокировки заняты. Suite пока ждёт.
+- **Очередь Windows.** После suite Terra идут M печати Sonnet, M C-fix, затем item 3 на `14a357303` в `C:/Nyasha_Planet/worktrees/k3-gate-i3` (пять translate Opus и нативные пробы Haiku) и DOCTOOLS. Допуск для item 3 ещё не открыт.
+
 ## 15 декабря 2026, 08:21 (Сан-Паулу)
 
 - **Kernel-3, срез C.** Terra передала Opus частный кандидат `8d063de5`. На контрольном `fce0a6c63` полный suite выполнил 807 тестов и выявил один новый отказ `test_m1_qualified_code_locals`; static и translate `L1EmitExprCheck` прошли по квитанциям `20261215-073225-d4f6081528eb` и `20261215-073427-cb0cb93ba193`. Opus поставил четыре translate для среза C в очередь на `fb46c74c9` в `C:/Nyasha_Planet/worktrees/k3-gate-C`.

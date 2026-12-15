@@ -525,11 +525,13 @@ layout:
     # what the one classification of the head of a TYPE tells besides its shape (Binding walk_slot_to_int classified), taken in the scope of the list that holds the place and before the walk is
     # put back: the kind (Binding kinds), the levels of pointers written over what the head names, and the owner, the record of a layout or the Structure of the program that the head
     # names (lmx, whose record is that of the layout, among them) or, for a named signature, the Structure or the group of declarations it describes; none for an Array, for a head that tells
-    # none and for a system TYPE that is no record. The walk holds one, which its callers copy from at once
+    # none and for a system TYPE that is no record. For a named signature it tells too the alias, the declaration its head names (the slot of the `S :: @Pair` that stands for the TYPE): two
+    # aliases of one template are two identities, nominal by the head, whose owner is the same; none for any other kind. The walk holds one, which its callers copy from at once
     BindingHead:
         kind :int
         levels :size_t
         owner :@KernelLmx
+        alias :@@
     # a place of the DATA of a method as the contract of the DATA tells it: its number among the places, in the order of their declaration, its slot, the name it
     # declares, the head of its TYPE as written (the head of the group of a NAME, of a one-cell declaration or of a Frame; 0 for a record), the TYPE of a record (its
     # description, the wrapper of the absence taken off; 0 for the others) and the slot of the first field of the value it is given (the record itself where it
@@ -544,6 +546,7 @@ layout:
         kind :int
         owner :@KernelLmx
         levels :size_t
+        alias :@@
         type :@KernelLmx
         source :@@
     # the contract of the DATA of a method: whether its places were told (known 0 where a scan failed or an os receiver with no target tells nothing), the places, and the
@@ -561,6 +564,7 @@ layout:
         result_kind :int
         result_owner :@KernelLmx
         result_levels :size_t
+        result_alias :@@
     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
     # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot. The NAME of a declaration group
     # carries the head of the TYPE its group is written with, the name of the Frame of the group (head), and, where it is given a value
@@ -583,6 +587,7 @@ layout:
         head_kind :int
         head_owner :@KernelLmx
         head_levels :size_t
+        head_alias :@@
         # the contract of the DATA of what a call is bound to, made when it is first asked for (Binding\walk_result_to_ref_data target); freed with the walk
         data :@BindingData
     # a receiver the language reads by its word, and how (Binding receivers)

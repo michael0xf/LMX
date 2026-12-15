@@ -7,7 +7,7 @@ include: "<stddef.h>"
 # declaration for the locals of the CODE, and kept by Typing in the node of the variable: one of each kind, and a formal of a target whose TYPE only the target sees. The same classification
 # tells the owner the head names (the record of a layout, the Structure of the program, the template of a signature) and the levels of pointers written over it, in the contract and in the row.
 # The result of a DATA, the TYPE its field return writes, is told the same by the contract (BindingData result_kind, result_owner, result_levels): a system TYPE, a record, a model, a signature, an
-# Array, and a Structure that only the target of a call holds.
+# Array, and a Structure that only the target of a call holds. A named signature tells its alias too, the declaration its head names: two aliases of one template are two identities.
 DataContractCheck:
     return: int
     run:
@@ -47,6 +47,9 @@ DataContractCheck:
         # a result whose TYPE is a Structure that only the target holds: classified in the scope of the DATA of the target, not in that of the caller
         if: DataContractCheck\source_count_which_to_int\check("callee:\n    Inner:\n        int: v\n    return: @Inner\n    go:\n        return: 1\nprobe:\n    return: int\n    run:\n        return: callee\\go(1)\n" 0U 14) != 0
             return: 13
+        # two named signatures of ONE template written for two places: two identities, nominal by the head: different aliases, the same owner
+        if: DataContractCheck\source_count_which_to_int\check("Pair:\n    int: a\n    int: b\n    return: int\nS1 :: @Pair\nS2 :: @Pair\nprobe:\n    @S1: x\n    @S2: y\n    return: int\n    run:\n        return: 1\n" 0U 15) != 0
+            return: 14
         Platform\text\line("kernel data_contract: PASS")
         return: 0
     ---
@@ -126,6 +129,8 @@ DataContractCheck:
                 return: DataContractCheck\arena_context_to_int\scope(arena context)
             if: which = 14
                 return: DataContractCheck\arena_context_to_int\result_scope(arena context)
+            if: which = 15
+                return: DataContractCheck\arena_context_to_int\aliases(arena context)
             own :@BindingData Binding\walk_to_ref_data\own(context)
             if: own = 0
                 return: 10
@@ -133,25 +138,26 @@ DataContractCheck:
                 rec :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\record(arena context "Rec")
                 if: rec = 0
                     return: 50
-                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\record rec 1U)
+                return: DataContractCheck\data_kind_owner_levels_alias_to_int\result(own Binding\kinds\record rec 1U 0)
             if: which = 11
                 pair :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\structure(arena context "Pair")
                 if: pair = 0
                     return: 50
-                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\model pair 2U)
+                return: DataContractCheck\data_kind_owner_levels_alias_to_int\result(own Binding\kinds\model pair 2U 0)
             if: which = 12
                 described :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\structure(arena context "Pair")
-                if: described = 0
+                named :@@ DataContractCheck\arena_context_name_to_ref_slot\field(arena context "S")
+                if: described = 0 || named = 0
                     return: 50
-                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\signature described 1U)
+                return: DataContractCheck\data_kind_owner_levels_alias_to_int\result(own Binding\kinds\signature described 1U named)
             if: which = 13
-                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\array 0 0U)
+                return: DataContractCheck\data_kind_owner_levels_alias_to_int\result(own Binding\kinds\array 0 0U 0)
             if: which = 1
                 mixed :int DataContractCheck\arena_data_to_int\mixed(arena own)
                 if: mixed != 0
                     return: mixed
                 # the result `int` of that DATA is a system TYPE: no owner, no levels
-                return: DataContractCheck\data_kind_owner_levels_to_int\result(own Binding\kinds\typed 0 0U)
+                return: DataContractCheck\data_kind_owner_levels_alias_to_int\result(own Binding\kinds\typed 0 0U 0)
             if: which = 2
                 if: own\known != 1 || own\count != 1U || own\answer != Binding\answers\absent || own\result_slot != 0
                     return: 20
@@ -212,6 +218,25 @@ DataContractCheck:
             if: DataContractCheck\arena_name_text_to_int\spelled(arena x\name "x") = 0 || DataContractCheck\arena_name_text_to_int\spelled(arena x\head "int") = 0 || x\source != 0
                 return: 13
             return: 0
+        # two places whose TYPES are two named signatures of one template: each says its own alias (the declaration of its name), the owner is the same template, in the contract and in the row
+        aliases:
+            own :@BindingData Binding\walk_to_ref_data\own(context)
+            if: own = 0 || own\count != 2U
+                return: 10
+            pair :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\structure(arena context "Pair")
+            first :@@ DataContractCheck\arena_context_name_to_ref_slot\field(arena context "S1")
+            second :@@ DataContractCheck\arena_context_name_to_ref_slot\field(arena context "S2")
+            if: pair = 0 || first = 0 || second = 0 || first = second
+                return: 11
+            if: DataContractCheck\arena_context_index_owner_levels_alias_to_int\formal(arena context 0U pair 1U first) != 0
+                return: 12
+            if: DataContractCheck\arena_context_index_owner_levels_alias_to_int\formal(arena context 1U pair 1U second) != 0
+                return: 13
+            x :@BindingFormal own\formals
+            y :@BindingFormal (own\formals + 1U)
+            if: x\alias = y\alias
+                return: 14
+            return: 0
         # the result of the target of a call whose TYPE is a Structure that the target alone holds: its owner is that Structure, found in the scope of the target, with one pointer over it
         result_scope:
             i :size_t 0U
@@ -229,7 +254,7 @@ DataContractCheck:
             inner :@KernelLmx DataContractCheck\arena_lmx_name_to_ref_lmx\member(arena callee_data "Inner")
             if: inner = 0
                 return: 12
-            return: DataContractCheck\data_kind_owner_levels_to_int\result(data Binding\kinds\model inner 1U)
+            return: DataContractCheck\data_kind_owner_levels_alias_to_int\result(data Binding\kinds\model inner 1U 0)
         # the places of the DATA, in the order of their declaration, one of each kind: a system TYPE, the record of a layout, a model, a signature, an Array
         formals:
             if: DataContractCheck\arena_context_index_wanted_to_int\formal(arena context 0U Binding\kinds\typed) != 0
@@ -245,17 +270,18 @@ DataContractCheck:
             # the owner and the levels of each: none for a system TYPE and an Array, the record of the layout under one pointer, the Structure under two, the template of the signature
             rec :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\record(arena context "Rec")
             pair :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\structure(arena context "Pair")
-            if: rec = 0 || pair = 0
+            sig :@@ DataContractCheck\arena_context_name_to_ref_slot\field(arena context "S")
+            if: rec = 0 || pair = 0 || sig = 0
                 return: 60
-            if: DataContractCheck\arena_context_index_owner_levels_to_int\formal(arena context 0U 0 0U) != 0
+            if: DataContractCheck\arena_context_index_owner_levels_alias_to_int\formal(arena context 0U 0 0U 0) != 0
                 return: 70
-            if: DataContractCheck\arena_context_index_owner_levels_to_int\formal(arena context 1U rec 1U) != 0
+            if: DataContractCheck\arena_context_index_owner_levels_alias_to_int\formal(arena context 1U rec 1U 0) != 0
                 return: 80
-            if: DataContractCheck\arena_context_index_owner_levels_to_int\formal(arena context 2U pair 2U) != 0
+            if: DataContractCheck\arena_context_index_owner_levels_alias_to_int\formal(arena context 2U pair 2U 0) != 0
                 return: 90
-            if: DataContractCheck\arena_context_index_owner_levels_to_int\formal(arena context 3U pair 1U) != 0
+            if: DataContractCheck\arena_context_index_owner_levels_alias_to_int\formal(arena context 3U pair 1U sig) != 0
                 return: 100
-            if: DataContractCheck\arena_context_index_owner_levels_to_int\formal(arena context 4U 0 0U) != 0
+            if: DataContractCheck\arena_context_index_owner_levels_alias_to_int\formal(arena context 4U 0 0U 0) != 0
                 return: 110
             return: 0
         # the locals of the CODE by the row of their declaration: a record (lt), a declaration of one cell (lq), a group of each other kind
@@ -274,19 +300,20 @@ DataContractCheck:
                 return: 60
             rec :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\record(arena context "Rec")
             pair :@KernelLmx DataContractCheck\arena_context_name_to_ref_lmx\structure(arena context "Pair")
-            if: rec = 0 || pair = 0
+            sig :@@ DataContractCheck\arena_context_name_to_ref_slot\field(arena context "S")
+            if: rec = 0 || pair = 0 || sig = 0
                 return: 65
-            if: DataContractCheck\arena_context_name_owner_levels_to_int\local(arena context "lt" 0 0U) != 0
+            if: DataContractCheck\arena_context_name_owner_levels_alias_to_int\local(arena context "lt" 0 0U 0) != 0
                 return: 70
-            if: DataContractCheck\arena_context_name_owner_levels_to_int\local(arena context "lq" 0 0U) != 0
+            if: DataContractCheck\arena_context_name_owner_levels_alias_to_int\local(arena context "lq" 0 0U 0) != 0
                 return: 80
-            if: DataContractCheck\arena_context_name_owner_levels_to_int\local(arena context "lr" rec 1U) != 0
+            if: DataContractCheck\arena_context_name_owner_levels_alias_to_int\local(arena context "lr" rec 1U 0) != 0
                 return: 90
-            if: DataContractCheck\arena_context_name_owner_levels_to_int\local(arena context "lm" pair 1U) != 0
+            if: DataContractCheck\arena_context_name_owner_levels_alias_to_int\local(arena context "lm" pair 1U 0) != 0
                 return: 100
-            if: DataContractCheck\arena_context_name_owner_levels_to_int\local(arena context "ls" pair 1U) != 0
+            if: DataContractCheck\arena_context_name_owner_levels_alias_to_int\local(arena context "ls" pair 1U sig) != 0
                 return: 110
-            if: DataContractCheck\arena_context_name_owner_levels_to_int\local(arena context "la" 0 0U) != 0
+            if: DataContractCheck\arena_context_name_owner_levels_alias_to_int\local(arena context "la" 0 0U 0) != 0
                 return: 120
             return: 0
         # the formal of the target of the call, whose TYPE is a Structure of the target alone: a model, told by the contract made with the container of the target
@@ -406,6 +433,28 @@ DataContractCheck:
             roots :@@ (cast: (@@) context\roots\storage)
             return: DataContractCheck\arena_lmx_name_to_ref_lmx\member(arena (cast: (@KernelLmx) roots[0]) name)
     ---
+    arena_context_name_to_ref_slot:
+        arena :@KernelArena
+        context :@BindingWalk
+        name :@char
+        return: @@
+        # the slot of the field of the root of the module the walk was made from that is named by the word, whatever the field is (a TYPE alias `S :: @Pair` among them); 0 where there is none
+        field:
+            if: context\roots = 0 || length(context\roots) = 0U
+                return: 0
+            roots :@@ (cast: (@@) context\roots\storage)
+            root :@KernelLmx (cast: (@KernelLmx) roots[0])
+            word :@KernelLmx Names\arena_bytes_count\intern(arena name Memory\text\measure(name))
+            if: word = 0 || root = 0
+                return: 0
+            slots :@@ (cast: (@@) root\storage)
+            i :size_t 0U
+            while: i < length(root)
+                if: Names\arena_slot\lookup(arena slots + i) = word
+                    return: slots + i
+                i := i + 1U
+            return: 0
+    ---
     arena_lmx_name_to_ref_lmx:
         arena :@KernelArena
         parent :@KernelLmx
@@ -424,12 +473,13 @@ DataContractCheck:
                 i := i + 1U
             return: 0
     ---
-    arena_context_index_owner_levels_to_int:
+    arena_context_index_owner_levels_alias_to_int:
         arena :@KernelArena
         context :@BindingWalk
         index :size_t
         owner :@KernelLmx
         levels :size_t
+        alias :@@
         return: int
         # the owner and the levels that the contract and the declaration row tell of the place number index of the DATA the walk binds, against the Structure or the record the head must
         # name and the pointers written over it; 0 where both say it
@@ -446,14 +496,19 @@ DataContractCheck:
                 return: 4
             if: Binding\walk_slot_to_size_t\head_levels(context place\slot) != levels
                 return: 5
+            if: place\alias != alias
+                return: 6
+            if: Binding\walk_slot_to_ref_slot\head_alias(context place\slot) != alias
+                return: 7
             return: 0
     ---
-    arena_context_name_owner_levels_to_int:
+    arena_context_name_owner_levels_alias_to_int:
         arena :@KernelArena
         context :@BindingWalk
         name :@char
         owner :@KernelLmx
         levels :size_t
+        alias :@@
         return: int
         # the declaration of the variable of that name: the owner and the levels its row tells; 0 where they are the given ones, 1 where there is no such declaration
         local:
@@ -465,15 +520,18 @@ DataContractCheck:
                         return: 2
                     if: row\head_levels != levels
                         return: 3
+                    if: row\head_alias != alias
+                        return: 4
                     return: 0
                 i := i + 1U
             return: 1
     ---
-    data_kind_owner_levels_to_int:
+    data_kind_owner_levels_alias_to_int:
         data :@BindingData
         kind :int
         owner :@KernelLmx
         levels :size_t
+        alias :@@
         return: int
         # what the contract tells of the TYPE the result is written with, against the kind the case says (Binding kinds), the owner its head must name (0 for none) and the levels of pointers
         # over it; 0 where all three are as given
@@ -486,4 +544,6 @@ DataContractCheck:
                 return: 3
             if: data\result_levels != levels
                 return: 4
+            if: data\result_alias != alias
+                return: 5
             return: 0

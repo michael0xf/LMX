@@ -1,0 +1,59 @@
+# C4: the s3a machine cases under the template design, a plan (15 December 2026)
+
+Author: sonnet. Basis: tests/s3a_machine.lm2 and tests/s3a-machine-reference.txt on 99bc0c709 (23 cases: m01-m10 mode 0, m11 and n1-n6 mode 1, p1-p3 mode 2, g1 mode 3, t1 mode 4, t2 mode 5), the failure
+map class C4 (13 failing: m01-m09, p1, g1, t1, t2), the pins of Astra relayed by Opus (R3), and the printer slice (k3-print @ a4fce4a78: a template TYPE is written as its head, `[n]int`).
+Nothing here is run. The plan has to be confirmed in three places (section 4) before the code is written.
+
+## 1. What each failing case pins now
+
+The old pin (12 December): the template has a system name `[n0]int` and a "counters Structure" whose fields are the counter words (`fields 1: n`). Since redisign 5 there is no counter name and no counters
+Structure: `Types template_name` of a TYPE with a template is THE HEAD STRUCTURE AS WRITTEN (Builder arena_head_status_template_to_ref_lmx keeps the complete written type expression in a one-slot holder),
+and a display spelling never serves as identity. Astra's pins (R3): keep apart the descriptor ADDRESS, the source HEAD identity and COMPATIBILITY; different addresses never prove a mismatch, the same spelling
+never proves equality; the same graph gives the same recipe with the same bindings, but not equal TypeRefs and not equal results of separate calls; each execution has its own local descriptor.
+
+| Case | Source (run part) | Old expected | New pin |
+| --- | --- | --- | --- |
+| m01 | `[2]@(n)int: v` | name [2]@(n0)int / fields 1: n | name `[2]@(n)int`, head same, reread, bound words |
+| m02 | `[n]int: v` | name [n0]int / fields 1: n | name `[n]int`, head same, reread, bound words |
+| m03 | `[n]@int: v` | name [n0]@int | name `[n]@int`, ... |
+| m04 | `[n]@(a)int: v` | name [n0]@(n1)int / fields 2: n, a | name `[n]@(a)int`, ... (two bound words) |
+| m05 | `[n]@[b]int: v` | name [n0]@[n1]int | name `[n]@[b]int`, ... |
+| m06 | `@(a)[](b)int: v` | name @(n0)[](n1)int | name `@(a)[](b)int`, ... |
+| m07 | `[5][n]int: v` | name [5][n0]int / fields 2 (garbage) | name `[5][n]int`, literals kept, ... |
+| m08 | `[](arr)int: v` | name [](n0)int / fields 1: arr | name `[](arr)int`, ... |
+| m09 | `[](n)int: v` | name [](n0)int | name `[](n)int`, ... |
+| p1 | `[a]@(b)int: x` and `[n]@(m)int: y` | one type | **different types** (two recipes, two descriptors; the new rule) |
+| g1 | `[n]int: v` mode 3 | marker [n0]int: product 1 unknown 1 | marker `[n]int`: product 1 unknown 1 (the marker and the product are unchanged) |
+| t1 | mode 4 on `[](n)int: v`, `n` renamed `arr` in the live graph | name [](n0)int / fields 1: arr | name `[](arr)int` (the live graph is the description) |
+| t2 | mode 5 on `[n]@(a)int: v`, `n` renamed `b` | name [n0]@(n1)int / fields 2: b, a | name `[b]@(a)int` |
+
+Unchanged and green: m10 (`[2]@(3)int`: no template, `name none`), m11 and n1-n6 (plain internal names), p2 (different) and p3 (`[](2)int` and `[][]int`: one type).
+
+## 2. The mode 0 line set (proposal)
+
+The `fields` line is removed (it read the first slot of every part as a counter word: `check error 14` for a part that is a word or a literal square, the garbage for the rest). In its place, for modes 0, 4 and 5:
+
+- `name <text>`: Printer arena_head text of template_name (done by the printer slice);
+- `head same <1|0>`: template_name is the very head Structure of the declaration (the same node, not a copy), which the Builder promises; 1 expected for every case;
+- `reread <1|0>`: the canonical text parsed again as the head of a Frame, built and printed again, is the same text (the fixed point of print and read, literals, `[]` and `@` included);
+- `bound <n>`: how many words of the head's squares and groups Binding holds a row for in the same walk (the same bindings; n counts the counter words: 1 for `[n]int`, 2 for `[n]@(a)int`, 0 for `[2]@(3)int`).
+
+## 3. New cases (Astra's ADD list)
+
+- `[a + 1]int` (an expression extent with an operator): name, head same, reread, bound 1.
+- the same spelling under two owners: two Structures each with `run: [n]int: v`; their descriptors are different (different TypeRef addresses) and their recipes are equal (same canonical text); mode 2 prints `different types` and a new
+  line `same recipe 1`.
+- repeated execution: the template classify called twice on the same head gives two descriptors (`different types`) with the same recipe (`same recipe 1`), the satisfies comparison after evaluation (when it exists) is the
+  one that equates them; this case waits for `satisfies` if Typing has no such call yet.
+
+## 4. Open points to confirm before the code
+
+1. The exact meaning of "the same nodes and bindings" and of "re-read": the plan reads the first as `head same` plus `bound`, the second as the print-read-print fixed point. If Astra means something stricter (the bindings rows of the
+   re-read head equal those of the source), the test needs a second walk over the re-read graph.
+2. The new line set replaces the old reference texts of m01-m09, t1, t2 completely; the reference is regenerated from the actual output after review, the old `n0`, `fields` and slot bytes never appear again.
+3. `Typing same` (typing.lm2 730-735) is boolean and must never return 2 (Opus relayed it); I have not looked at that code in this plan, and it is not a part of the s3a cases unless a case reaches it.
+
+## 5. Size, dependencies
+
+Size M (the mode 0/4/5 writer of about 60 lines, the reread helper of about 40, the reference regenerated for 13 cases, 3 new cases). Depends on the printer slice (C3) being run: the name lines come from Printer arena_head text.
+No dependency on D1 or on the registry. Runs: s3a_machine only (one entry, one translation).

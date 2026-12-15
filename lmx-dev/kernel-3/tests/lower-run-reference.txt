@@ -8,7 +8,7 @@ Counter:
     read:
         return: calls
     run:
-        int: value Target\run(y := Counter\next(), x := Counter\next())
+        value :int Target\run(y := Counter\next(), x := Counter\next())
         if: value != 21
             return: 1
         if: Counter\read() != 2
@@ -67,7 +67,7 @@ a:
         return: a
     fill:
         a := 1
-        int: first read()
+        first :int read()
         read(7)
         return: first * 10 + read()
 probe:
@@ -79,18 +79,18 @@ n:
     int: n
     return: int
     kept:
-        int: mine n
+        mine :int n
         if: mine <= 1
             return: 1
-        int: product kept(mine - 1)
+        product :int kept(mine - 1)
         return: mine * product
     shared:
         if: n <= 1
             return: 1
-        int: product shared(n - 1)
+        product :int shared(n - 1)
         return: product * n
     check:
-        int: product kept(5)
+        product :int kept(5)
         return: product * 10 + n
 probe:
     return: int
@@ -101,18 +101,18 @@ n:
     int: n
     return: int
     kept:
-        int: mine n
+        mine :int n
         if: mine <= 1
             return: 1
-        int: product kept(mine - 1)
+        product :int kept(mine - 1)
         return: mine * product
     shared:
         if: n <= 1
             return: 1
-        int: product shared(n - 1)
+        product :int shared(n - 1)
         return: product * n
     check:
-        int: product kept(5)
+        product :int kept(5)
         return: product * 10 + n
 probe:
     return: int
@@ -148,7 +148,7 @@ tick:
         calls := calls + 1
         return: value
     run:
-        int: r 0
+        r :int 0
         if: ask(1) != 0 || ask(1) != 0
             r := 1
         return: r * 10 + calls
@@ -161,7 +161,7 @@ tick:
         calls := calls + 1
         return: value
     run:
-        int: r 0
+        r :int 0
         if: ask(0) != 0 || ask(1) != 0
             r := 1
         return: r * 10 + calls
@@ -174,7 +174,7 @@ tick:
         calls := calls + 1
         return: value
     run:
-        int: r 0
+        r :int 0
         if: ask(0) != 0 && ask(1) != 0
             r := 1
         return: r * 10 + calls
@@ -187,13 +187,13 @@ tick:
         calls := calls + 1
         return: value
     run:
-        int: r 0
+        r :int 0
         if: ask(1) != 0 && ask(1) != 0
             r := 1
         return: r * 10 + calls
 == lexical_place_without_a_frame 5 223
 outer:
-    int: x 5
+    x :int 5
     return: int
     inner:
         return: int
@@ -208,7 +208,7 @@ probe:
         return: outer\inner\get()
 == lexical_place_with_the_frame 7 220
 outer:
-    int: x 5
+    x :int 5
     return: int
     inner:
         return: int
@@ -257,12 +257,12 @@ Pair:
 probe:
     return: int
     run:
-        @lmx: arena 0
+        arena :@lmx 0
         sys\bindNatives(arena)
-        @S: add @Pair\sum
-        @S: take @Pair\difference
-        int: x add(5 3)
-        int: y take(5 3)
+        add :@S @Pair\sum
+        take :@S @Pair\difference
+        x :int add(5 3)
+        y :int take(5 3)
         return: x * 10 + y
 == ref_default_in_the_entry 7 678
 Lowered:
@@ -298,7 +298,7 @@ Pair:
     difference:
         return: a - b
 Table:
-    @: add @Pair\sum
+    add :@ @Pair\sum
     return: int
     run:
         return: 7
@@ -325,7 +325,7 @@ Lowered:
 probe:
     return: int
     run:
-        @lmx: arena 0
+        arena :@lmx 0
         sys\bindNatives(arena)
         return: Table\run()
 Shape:
@@ -342,12 +342,12 @@ Pair:
     difference:
         return: a - b
 Table:
-    @S: add @Pair\sum
-    @S: take @Pair\difference
+    add :@S @Pair\sum
+    take :@S @Pair\difference
     return: int
     run:
-        int: x add(5 3)
-        int: y take(5 3)
+        x :int add(5 3)
+        y :int take(5 3)
         return: x * 10 + y
 == ref_assignment_and_actual 82 890
 Lowered:
@@ -385,9 +385,9 @@ Pair:
 probe:
     return: int
     run:
-        @lmx: arena 0
+        arena :@lmx 0
         sys\bindNatives(arena)
-        @S: chosen @Pair\sum
+        chosen :@S @Pair\sum
         chosen := @Pair\difference
         return: Use\run(@Pair\sum) * 10 + chosen(5 3)
 Use:
@@ -429,11 +429,11 @@ Pair:
     difference:
         return: a - b
     invoke:
-        @S: chosen @difference
+        chosen :@S @difference
         return: chosen(a b)
 probe:
     return: int
     run:
-        @lmx: arena 0
+        arena :@lmx 0
         sys\bindNatives(arena)
         return: Pair\invoke(5 3)

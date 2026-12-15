@@ -94,8 +94,8 @@ Builder:
         arena :@KernelArena
         structure :@KernelLmx
         return: int
-        # the slots of a Structure whose inner ones are done: a declaration its TYPE admits becomes its record under the
-        # declared name, other structures stay in their original slots
+        # the slots of a Structure whose inner ones are done: the single declaration `name :T value` its TYPE admits becomes its record under the
+        # declared name; every other Structure, a group `int: a := 1, b` among them, stays in its original slot as written
         settle:
             slots :@@ (cast: (@@) structure\storage)
             i :size_t 0U
@@ -515,43 +515,6 @@ Builder:
                 return: 0
             first :char ((cast: (@char) name\storage))@
             return: first = '`' || Scan\character\is_word_start_byte(first) != 0
-    ---
-    arena_body:
-        arena :@KernelArena
-        body :@KernelLmx
-        return: int
-        assignment:
-            if: length(body) < 2U
-                return: 0
-            slots :@@ (cast: (@@) body\storage)
-            if: Records\value\type_of((cast: (@byte) slots[1])) != Types\arena_to_ref_lmx\name(arena)
-                return: 0
-            return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[1]) ":=")
-    ---
-    arena_body_type_out_name:
-        arena :@KernelArena
-        @KernelLmx: body type
-        out_name :@@KernelLmx
-        return: @byte
-        # The record of a declaration of type: one name, then nothing, one literal value or the elements of an Array, in
-        # [...] or in a group, which ARRAY_STORAGE 4.3 does not tell apart; admitted by the translator's own functions
-        # (Admission), 0 keeps the tree
-        record:
-            if: length(body) = 0U || length(body) > 4U
-                return: 0
-            slots :@@ (cast: (@@) body\storage)
-            declared :@KernelLmx Names\arena_slot\lookup(arena @slots[0])
-            if: Builder\arena_value_name\declared_name(arena, (cast: (@byte) slots[0]), declared) = 0
-                return: 0
-            out_name@ := declared
-            if: length(body) = 1U
-                return: Admission\arena_type\uninitialized(arena type)
-            written :size_t 1U
-            if: Builder\arena_body\assignment(arena body) != 0
-                written := 2U
-            if: written >= length(body) || length(body) > written + 2U
-                return: 0
-            return: Builder\arena_slots_count_type\value(arena, slots + written, length(body) - written, type)
     ---
     arena_slots_count_type:
         arena :@KernelArena

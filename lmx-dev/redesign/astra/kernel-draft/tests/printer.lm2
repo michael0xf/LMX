@@ -172,7 +172,7 @@ PrinterCheck:
         from_lmx_resolves_no_name:
             @char:
                 lines := "Holder:\n    Model: x\n    y := z + w(v)\n    @Missing: p\n"
-                declared := "Model:\n    int: v\nint: z 1\nw: 2\nMissing:\nHolder:\n    Model: x\n    y := z + w(v)\n    @Missing: p\n"
+                declared := "Model:\n    int: v\nz :int 1\nw: 2\nMissing:\nHolder:\n    Model: x\n    y := z + w(v)\n    @Missing: p\n"
             @KernelLmx:
                 alone := sys.fromLmx(PrinterCheck\arena_text\made(arena lines))
                 after := sys.fromLmx(PrinterCheck\arena_text\made(arena declared))
@@ -192,7 +192,7 @@ PrinterCheck:
             return: 0
         # forms the sets do not hold: literals with suffixes, floats, hexadecimal and octal, escapes and declarations
         literals:
-            source :@char "f(1.5f 100L 0x1FU 017 1.0e3 0x1p3 2.5L 'a' '\\'' '\\001' L'w' \"q\\\"\\n\\001{m}\" L\"w\\u0436\")\nx :float 0.1f\ny :double -2\nu :uint 5\nv :ulonglong 18446744073709551615U\nc :char 65\nn :int -2147483647\nm :[2][2]int [[1 -2] [3 4]]\ns :[]char \"ab\"\np :@char \"ab\"\nq :@ 4096\nz :int\nldouble: w 2\nv :[2]ldouble [1.5L -3]\n"
+            source :@char "f(1.5f 100L 0x1FU 017 1.0e3 0x1p3 2.5L 'a' '\\'' '\\001' L'w' \"q\\\"\\n\\001{m}\" L\"w\\u0436\")\nx :float 0.1f\ny :double -2\nu :uint 5\nv :ulonglong 18446744073709551615U\nc :char 65\nn :int -2147483647\nm :[2][2]int [[1 -2] [3 4]]\ns :[]char \"ab\"\np :@char \"ab\"\nq :@ 4096\nz :int\nw :ldouble 2\nv :[2]ldouble [1.5L -3]\n"
             return: PrinterCheck\arena_source_count_label\trip(arena source Memory\text\measure(source) "literals")
         # the sources the parser set reads
         set:

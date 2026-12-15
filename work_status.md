@@ -2,6 +2,36 @@
 
 Раз в три часа по команде Astra Luna готовит и публикует сводку LMX. Здесь указаны задачи, исполнители, ветки, пути, проверки и препятствия. Передача Sol от 11 декабря сохранена ниже.
 
+## ASTRA-LMX-20261215T175435Z — сводка на 15 декабря 2026, 14:54:35 (Сан-Паулу)
+
+Срез составлен по готовым сообщениям Opus, Sonnet, Terra и Haiku, Git, предыдущему MCP `service_status` и имеющимся отчётам. Сама сводка не запускала проверок или сборок. На срезе в отдельном окне шёл ранее разрешённый набор CASTDOCS. Для этого отчёта WSL не вызывался, поэтому состояние WSL-копии не обновлено.
+
+### Краткие числа
+
+- Опубликованы шесть K3 gate-срезов — M item 3 с `parser_random`, D1(s), DOCTOOLS, FrameName/collision, D6 и g1/NET #2. Также в опубликованной истории есть обновление `work_plan.md` `d1098330e`, предок main `9b5543fe2`.
+- Одно завершённое выполнение CASES содержит 71 из 71 квитанций с exit 0, но итоговая сводная проверка не принята. Остались 19 unresolved, 12 opaque и неполное покрытие двух recursive contexts.
+- На срезе выполнялся один набор генераторов Luna. Ещё пять последующих направлений перечислены ниже, часть из них ожидала окна или зависимости. Это инвентарь по доступным сообщениям, не полный счёт проекта.
+
+### Завершённые публикации
+
+- **M item 3 и `parser_random`.** Windows, `C:\Nyasha_Planet\worktrees\k3-gate-i3b`, в запуске detached `78db5fe8b`, опубликован `315c112f4`. Пять gate-проверок прошли. `parser_random` прошёл `translate` в run `20261215-120610-95fda93fa814`. Отчёты — `C:\Nyasha_Planet\LMX\build\lmx_dev\coordinated-windows-runs`.
+- **D1(s).** Windows, `C:\Nyasha_Planet\worktrees\k3-gate-s1`, detached `6ba8f6936`, опубликован `ab76191ff`. Binding `20261215-120042-3bbd37401c87` и base `20261215-120458-7a44b3ab0b92` прошли.
+- **DOCTOOLS.** Windows, worktree `C:\Nyasha_Planet\worktrees\doc-gate`, опубликован `989c08e0b`. Генераторные проверки и `merge_doc_examples --site --check` прошли. Приёмку проверил Opus.
+- **FrameName и collision gate.** Windows, `C:\Nyasha_Planet\worktrees\k3-gate-pub2`, опубликован `aaa533347`. Base translate run `20261215-134226-e1f724de729c`, CollisionAssertions 141009 и 141220 прошли, native завершился с exit 0.
+- **D6.** Windows, `C:\Nyasha_Planet\worktrees\k3-gate-d6`, run-head `dbf143af7`, опубликован `f4d64750d`. Восемь translate-входов и native-проверки прошли. Отчёты Haiku — `C:\Users\mtkra\AppData\Local\Temp\claude\6d92abb4660ab27f\scratchpad\d6pair\diffs.txt` и `natives_d6.json`.
+- **g1 / NET #2.** Windows, `C:\Nyasha_Planet\worktrees\k3-g1i`, detached `8f1174a4a`, опубликован `9b5543fe2`. Translate прошёл 26/26, native завершён, итог Opus — 18 PASS. Отчёт Sonnet — `C:\claude\new\relay\SONNET-K3-G1-NET-REPORT-1215.sonnet.out.txt`, журналы находятся под `C:\Users\mtkra\AppData\Local\Temp\claude\6d92abb4660ab27f\8270bbe9-b963-4602-8e14-d1b0ec0459f2\scratchpad\s23`.
+
+### Незавершённая работа и очередность
+
+- **Luna — CASTDOCS.** Windows, `C:\Users\mtkra\.codex\worktrees\luna-k3-castdocs-carry\LMX`, detached база `d1098330e`. На срезе после завершения `build_site_index --refresh-adapter-help` работал `docs/core_catalog/tools/build_method_help.py`; остальные генераторы и проверки ещё не выполнены. Окно Haiku было 25 минут с расчётным пиком 2500 MiB. В дереве оставались четыре согласованных исходных файла и четыре сгенерированные страницы `html/operators/{db-redis,document-markup}.{en,ru}.md`; локальных коммитов не было. Журнал окна — `C:\Users\mtkra\AppData\Local\Temp\luna-castdocs-d109-20261215`.
+- **Terra — CASES manual review.** Windows snapshot `C:\Users\mtkra\AppData\Local\Temp\terra-cases-e31-kpfdfvzq`, не Git checkout. Содержимое закреплено на `e31c205993567d308ff8fed91343b898c38bbd9b`, архив SHA256 `d3cdbc2b86b953f3ffdaa28cd638bc448ee528b4a41e511fa2c07a5b1f5fc430`. Batch-driver `batch_driver.py`, evidence `reports\source-evidence.json`, per-case receipts `reports\<case>\receipt.json`. 71 вход завершился с exit 0, входы не изменены. Итог `merged-sibling-frame.json` SHA256 `9dc5e0d3e9d5504eec055f9611f6481e7c559418a3255acc7e6cdc14c0fa3161`. В нём missing=0, 26 старых `parser_random` candidates, 19 unresolved, 12 opaque. `PlacesCheck` не покрывает два recursive contexts, поэтому merge завершился exit 1. Следующий шаг — ручной review, batch повторять не нужно.
+- **Sonnet — DATA-contract.** Windows, `C:\Nyasha_Planet\worktrees\k3-dc`, detached `16c95f532` на опубликованной базе `9b5543fe2`, clean и committed. Код и `tests/data_contract.lm2` готовы, static checks прошли. Translate/native ожидают GO Haiku. Sonnet также сообщил открытый D6b `case head_extent_unwritten_then_written`; следующим планом идут D6b, names-index и performance measurement.
+- **Terra — D1.** Windows, `C:\Users\mtkra\.codex\worktrees\terra-d1-9b-wip\LMX`, detached `e2eb8ea21914cc8551fa99be6ad5717d27380586`, tree `85388518e023593d661ab927204fd1dd4f8ae5cd` поверх `9b5543fe2`. WIP сохранён, не опубликован. Отказ `lowerer` для separate invocation frames остаётся. CALL-target accessor пока `unknown`, пока не подключены DATA-contract facts. ShapePreparationCheck подготовлен в `dev\k3-frames\terra\shape-preparation-gate-e2eb\preparation.json` и `bootstrap-check.json` на 188 inputs, manifest SHA256 `2899fea12d255b4cee85b4e77969ee1aa8a1b32b5f9ae7a5309c9e7d78cbf990`. Receipt для gate ещё отсутствуют. Ожидание — GO Haiku после Luna, затем static, translate и GCC native.
+- **Haiku — очередь native/translate.** Windows. `C:\Nyasha_Planet\worktrees\haiku-rebase-9b5` на `a36683c58`, clean, 11 commits поверх `9b5543fe2`. `C:\Nyasha_Planet\worktrees\haiku-main-9b5` на `9b5543fe2`, clean. D6 8/8 translate и native завершены. Следом планировались шесть stack entries и два base translates, затем Opus WSL acceptance. Driver `scratchpad\slot9\slot9_driver.py` указан без полного абсолютного пути; он написан, но main package отсутствует, TranslationCheck registry tests ещё не написаны.
+- **Opus — полная WSL-приёмка.** Предыдущий WSL N запуск остановили в 13:31 из-за памяти, он не завершён и не засчитан. Новый полный запуск по `9b5543fe2` ожидал окна после Luna, Terra ShapePreparationCheck и Haiku stack. Windows wrapper — `C:\Users\mtkra\AppData\Local\Temp\claude\6d92abb4660ab27f\b79b4933-abc1-4eae-98f7-6361633964ee\scratchpad\wsl_n\wsl_full.sh`; заявленные WSL-логи — `/opt/apps/LMX/build/opus-runs/k3-full-g1*.log`. Фактический WSL-статус этой сводкой не проверялся.
+
+Последний доступный MCP `service_status` показывал `compilerWindow=closed`, `pipelineBusy=false`, accepted closure без permit. Этот ответ не привязан к 14:54:35 и приведён только как last-known. Последняя ранее проверенная WSL-копия была `/opt/apps/LMX`, `main` на `989c08e0b`, clean. Её актуальность относительно `9b5543fe2` в этом срезе не проверялась из-за запрета Astra вызывать WSL без отдельного GO.
+
 ## ASTRA-LMX-20261215T145753Z-TEST — пробная сводка, 15 декабря 2026, 12:05 (Сан-Паулу)
 
 Срез снят около 15:05 UTC из текущих сообщений, `lmx-dev service_status`, Git и доступных отчётов. Это пробная сводка, без новых сборок, запусков агентов или изменения плана.
